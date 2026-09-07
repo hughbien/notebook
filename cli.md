@@ -46,7 +46,8 @@ Common flags:
 
 ## `find`
 
-**Summary:** Recursively searches directory trees by name, type, size, timestamp, permissions, and other attributes.
+**Summary:** Recursively searches directory trees by name, type, size, timestamp, permissions, and
+other attributes.
 
 **Install:** Included in most Linux distributions via GNU findutils.
 
@@ -162,7 +163,8 @@ For code repositories, `rg` is usually a nicer default than `grep -R`.
 
 ## `bc`
 
-**Summary:** Arbitrary-precision command-line calculator. Useful when shell integer arithmetic is insufficient.
+**Summary:** Arbitrary-precision command-line calculator. Useful when shell integer arithmetic is
+insufficient.
 
 **Install:**
 
@@ -215,7 +217,8 @@ du -B1 * | numfmt --field=1 --to=iec         # make byte counts from du human-re
 
 ## `fd`
 
-**Summary:** Fast, ergonomic alternative to `find`. Has simpler syntax, sensible defaults, colors, and respects `.gitignore`.
+**Summary:** Fast, ergonomic alternative to `find`. Has simpler syntax, sensible defaults, colors,
+and respects `.gitignore`.
 
 **Install:**
 
@@ -249,7 +252,8 @@ On Debian/Ubuntu, the package may be called `fd-find` and the executable may be 
 
 ## `sd`
 
-**Summary:** Simple replacement-focused alternative to `sed`. Uses modern regex syntax and straightforward in-place editing.
+**Summary:** Simple replacement-focused alternative to `sed`. Uses modern regex syntax and
+straightforward in-place editing.
 
 **Install:**
 
@@ -281,7 +285,8 @@ fd -e go --exec sd 'oldName' 'newName'       # rename a symbol across all Go fil
 
 ## `fzf`
 
-**Summary:** Interactive fuzzy finder. Turns files, history, processes, git branches, and arbitrary lists into searchable menus.
+**Summary:** Interactive fuzzy finder. Turns files, history, processes, git branches, and arbitrary
+lists into searchable menus.
 
 **Install:**
 
@@ -319,7 +324,8 @@ export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git' # use fd for fz
 
 ## `rg`
 
-**Summary:** `ripgrep`. Very fast recursive text search designed for source-code repositories. Respects `.gitignore` automatically.
+**Summary:** `ripgrep`. Very fast recursive text search designed for source-code repositories.
+Respects `.gitignore` automatically.
 
 **Install:**
 
@@ -351,7 +357,8 @@ rg --line-number --no-heading . | fzf        # fuzzy-search lines from the entir
 
 ## `choose`
 
-**Summary:** Human-friendly alternative to `cut` and simple `awk` expressions. Selects fields using zero-based indexes and ranges.
+**Summary:** Human-friendly alternative to `cut` and simple `awk` expressions. Selects fields using
+zero-based indexes and ranges.
 
 **Install:**
 
@@ -389,7 +396,8 @@ echo 'foo bar baz' | choose -1               # select the last field without kno
 
 ## `calc`
 
-**Summary:** Interactive arbitrary-precision calculator with a richer mathematical language than shell arithmetic or `bc`.
+**Summary:** Interactive arbitrary-precision calculator with a richer mathematical language than
+shell arithmetic or `bc`.
 
 **Install:**
 
@@ -428,4 +436,5 @@ For interactive daily use:
 fd + rg + sd + choose + fzf   # modern ergonomic Unix CLI toolkit
 ```
 
-Still know `find`, `grep`, `sed`, and `xargs`, because they are available on almost every Unix/Linux machine.
+Still know `find`, `grep`, `sed`, and `xargs`, because they are available on almost every Unix/Linux
+machine.
