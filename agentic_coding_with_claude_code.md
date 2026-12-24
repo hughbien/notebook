@@ -4,94 +4,118 @@ By Eden Marco
 
 ## Preface
 
-Eden Marco's central question is **what should the model see at its next decision?** A coding agent
-repeatedly reads, decides and acts. The software around it determines which instructions survive,
-what actions are available and how much evidence comes back. A developer can change all three.
+A coding agent is a program that lets a model take an action, examine what happened and choose
+another action. Each decision depends on what the program shows the model. Eden Marco follows that
+idea from the first prompt in a terminal to automated code reviews and teams of agents. The skill
+to practice throughout is deciding **what the next decision requires, who should make it and what
+evidence would show it was right**.
 
-The examples assume comfort with Git, a Unix-like shell, Python or TypeScript, environment
-variables, and the basics of language models, retrieval and tool use. The early chapters build
-HookHub, a Next.js catalog of Claude Code hooks. Later examples draw on IceBreaker, a Python
-project, and on agents built outside Claude Code.
+The book assumes experience with Git, a shell, Python or TypeScript, environment variables,
+language models and retrieval. Have Claude Code access, Node.js and npm for HookHub, the Next.js
+project that ties together the early chapters. Later exercises use GitHub CLI, Actions, Cursor
+and Claude Desktop. Packt supplies a code bundle (chapter 12) and
+[color figures](https://packt.link/gbp/9781806022595).
 
-The [companion repository](https://github.com/PacktPublishing/Agentic-Coding-with-Claude-Code) and
-Packt bundle contain the larger projects. Commands and UI labels reflect the March 2026 book. Its
-author draws on experiments and public material. Treat descriptions of internal prompts and routing
-as explanatory models. The smaller examples below adapt the workflows for practice.
+Commands and interface labels follow the March 2026 edition. The author draws on public material
+and his own experiments. Treat his accounts of internal prompts and routing as models of observed
+behavior. The compact practice exercises below adapt the book's examples.
 
 ## Chapter 1: Context Engineering
 
-An **agent harness** runs the model's loop. It gathers instructions and evidence, exposes tools,
-handles failures and permissions, and decides what to send back after each action. The initial user
-prompt is just one input. By the fifth step, the model may also see persistent rules, search
-results, failed commands and a proposed solution that turned out to be wrong.
+**Context** is everything the model can use when it chooses its next action. The context window
+is the finite amount it can consider at once. **Context engineering** is deciding what enters that
+window, what stays and what can leave. A good initial prompt helps the first decision. By the fifth
+decision, a failed command, an old assumption or the absence of a needed tool can matter more.
+
+### Follow one turn through the system
+
+The **agent harness** is the software that runs the loop. It selects instructions and tools, checks
+permissions, runs calls and handles errors. A model that can look up a single failing test needs
+less material up front than one that must infer the cause from a pasted build log.
 
 ```mermaid
 flowchart LR
-    A[Task and persistent rules] --> B[Select context and tools]
-    B --> C[Model decides next step]
-    C -->|Tool request| D[Check permission and execute]
-    D --> E[Observe result or error]
+    A[Task and saved rules] --> B[Select context]
+    B --> C[Model chooses]
+    C -->|Tool request| D[Check and execute]
+    D --> E[Result or error]
     E --> B
-    C -->|Enough evidence| F[Answer or hand off]
+    C -->|Enough evidence| F[Respond]
 ```
 
-This history costs tokens and time. Quality can decline before the window fills. **Poisoning** means
-a false result becomes a premise for later work. **Confusion** means irrelevant information steers a
-decision. **Clash** means two inputs disagree. If a failed migration is treated as successful, check
-the live schema. If unrelated UI conventions are affecting a database edit, narrow the input. If two
-specs name different fields, decide which one is authoritative.
+The return arrow explains why a longer window alone cannot solve the problem. Each result costs
+time and tokens to process. Quality can decline well before the window fills. Diagnose the failure
+before adding more material.
 
-### Choose among four interventions
-
-| Strategy | When to use it | How to apply it |
+| Symptom | What happened | Response |
 |---|---|---|
-| Write | A fact must outlive the chat. | Put team rules in `./CLAUDE.md`, personal preferences in `~/.claude/CLAUDE.md` and specialized knowledge in files you can import. |
-| Select | Only part of the repository matters. | Attach a file with `@`, use directory-specific instructions or retrieve the relevant definition when needed. |
-| Compress | Earlier decisions matter but a long investigation is over. | Use `/compact` and verify the retained decisions. Use `/clear` to abandon a misleading thread while retaining persistent memory. |
-| Isolate | Research produces far more detail than the caller needs. | Give a subagent one question and ask it to return findings and evidence. Keep its search transcript separate. |
+| Poisoning | A guessed database column becomes a premise for later edits. | Read the schema and replace the false premise. |
+| Confusion | An example from a different service steers the implementation. | Remove the irrelevant example. |
+| Clash | Two instructions name different test runners. | Resolve which rule applies here and correct the source. |
 
-### Make memory updates repeatable
+### Choose among four ways to manage context
 
-Suppose a payment branch needs a note on rounding. In a practice Git checkout with
-`context/payment-flow.md` already written, run this shell fragment twice on a branch named
-`feature/payment-rounding`.
+- **Write** stable knowledge where the next session can find it. Commit team conventions in
+  `./CLAUDE.md`. Keep cross-project preferences in `~/.claude/CLAUDE.md`. Use `/memory` to inspect
+  the scope. A personal shortcut makes a poor team requirement.
+- **Select** only what matters now. Directory-specific guidance, explicit `@` references and tools
+  that fetch evidence on demand all help. Editing calls for nearby style examples. Running a build
+  calls for the project's scripts.
+- **Compress** a useful conversation with `/compact`. Check that decisions and exceptions survived.
+  Use `/clear` to abandon a bad line of inquiry. It clears conversation history while retaining
+  persistent memory, so a bad rule in a file can resurface.
+- **Isolate** noisy research in a subagent, a worker with a separate context window. Give it a
+  question and ask for a short conclusion with evidence. A worker returning its entire transcript
+  defeats much of the benefit.
+
+### Try a repeatable import
+
+In a disposable Git checkout, start on a branch named `feature/payment-retry`. Run this shell
+example twice from the root. It adapts Marco's branch-based selector.
 
 ```sh
+mkdir -p context
+printf '%s\n' 'Reuse the payment ID when retrying.' > context/payment.md
+touch CLAUDE.md
 case "$(git branch --show-current)" in
   feature/payment-*)
-    ref='@./context/payment-flow.md'
-    touch CLAUDE.md
+    ref='@./context/payment.md'
     grep -qxF "$ref" CLAUDE.md || printf '%s\n' "$ref" >> CLAUDE.md
     ;;
 esac
-grep -cxF '@./context/payment-flow.md' CLAUDE.md
+grep -cxF '@./context/payment.md' CLAUDE.md
 ```
 
-Expect one matching line. The fixed-string, whole-line comparison prevents duplicate imports. The
-book also selects context by words in a submitted prompt, such as "migration." A limitation of
-appending to persistent memory is that switching branches or topics does not undo an earlier import.
-Review the file before committing it. For a one-off question, attach the note directly.
+Expect `1` both times. Exact whole-line matching prevents duplicate imports. In a fresh session,
+ask how a retry should identify the payment. A count of one proves the file was written. The
+answer tests whether the instruction reached the model.
 
-### Write a system prompt with room for judgment
+The book also selects by keywords when a prompt arrives. **Adding the right context and removing
+obsolete context are separate jobs.** Switching topics will never remove an appended line. Attach
+a note to one request if its relevance is temporary.
 
-Define the role, available evidence, decision criteria and escalation boundary. The bakery example
-gives a support agent authority to inspect orders, propose an ordinary remedy and confirm the
-outcome. An exception outside policy goes to a human. "Use good judgment" leaves the threshold
-undefined. A fixed count of follow-up questions wastes turns when the order record already settles
-the issue. Encode truly fixed decisions in code and reserve judgment for ambiguous cases.
+### Give judgment a boundary
+
+A system prompt sets durable expectations for the agent. Marco's bakery assistant checks an order,
+identifies the underlying problem, offers a remedy within policy and confirms the next step. A
+refund outside policy goes to a person. That boundary works across novel complaints. "Be helpful"
+leaves authority undefined, while requiring three questions wastes time when the order record
+settles the matter. If every branch is fixed in advance, encode it in ordinary software.
 
 ## Chapter 2: The Gist of Claude Code
 
-HookHub is a directory of open-source hooks. Its first release has one job. A visitor can browse a
-grid and follow a card to the right repository. This is small enough to check in a browser and rich
-enough to show how project memory, tool permissions and specifications interact.
+Claude Code is a coding agent that works in a project directory, where it can read files, run
+commands and propose edits. **Spec-driven design** gives it a written description of a successful
+result before it starts changing code. Build one small page to learn which facts Claude can discover
+from the repository, which decisions you must supply and how to check what a user actually sees.
 
-### Establish the baseline
+### Start from a known working page
 
-Install Claude Code using the
-[setup instructions referenced by the book](https://code.claude.com/docs/en/setup#native-install-recommended).
-With Node and npm available, run these commands in a writable workspace. The book uses macOS or a
-Unix-like shell such as WSL.
+HookHub catalogs open-source Claude Code hooks, commands that run when an event occurs. Its first
+release lets visitors browse cards and follow links to the underlying repositories. Start with Node,
+npm, a Unix-like shell (WSL on Windows) and the
+[Claude Code installation referenced by the book](https://code.claude.com/docs/en/setup#native-install-recommended).
+In a writable workspace, choose the Next.js defaults.
 
 ```sh
 claude --version
@@ -100,245 +124,237 @@ cd hookhub
 npm run dev
 ```
 
-Choose the Next.js defaults and open the address the server prints, normally
-`http://localhost:3000`. Confirm the starter page appears. A missing package script often means you
-started in the parent folder. Resolve package permissions before continuing.
+Visit the address printed by the server, usually `http://localhost:3000`. Resolve npm permissions or
+check for a missing `package.json` before asking the agent to build anything. The starter page gives
+you a baseline for distinguishing setup problems from regressions.
 
-In a second terminal at the project root, register the Playwright browser server with Claude Code
-and start the client.
+The **Model Context Protocol (MCP)** lets Claude use external capabilities. Playwright supplies
+browser controls. In a second terminal inside `hookhub/`, register it and launch Claude.
 
 ```sh
 claude mcp add playwright npx @playwright/mcp@latest
 claude
 ```
 
-The book uses `-s user` when it wants the tool available across projects. Run `/mcp` to check the
-connection. Ask Playwright to open your local page and report its heading. Inspect the requested URL
-and tool permission. A connected server and a successful browser action establish different facts.
+Marco uses user scope (`-s user`) to share the tool across projects. Check `/mcp`, then ask Claude
+to open the local page and report its heading. Inspect the navigation request before approving it.
+Registration, a live connection and a successful action are three distinct checks.
 
-### Separate durable knowledge from optional context
+### Separate the source of each decision
 
-Run `/init`. Review the proposed root `CLAUDE.md` for the actual framework, purpose, directory
-structure and commands. Approve changes individually while learning the project. Session-wide
-approval means you will have fewer chances to catch an unexpected edit.
+Run `/init`. Review the proposed `CLAUDE.md` before accepting it. Approving edits one at a time
+preserves opportunities to catch wrong paths that session-wide approval can conceal.
 
-Create two more files **under the directory containing `package.json`**.
+| File relative to `hookhub/` | What belongs there |
+|---|---|
+| `CLAUDE.md` | Purpose, actual framework, layout, run and test commands. Correct the generated guesses. |
+| `memory/frontend/CLAUDE.md` | Focused React and Next.js conventions. Marco adapts a Cursor rule. Check that borrowed assumptions fit. |
+| `memory/spec/CLAUDE.md` | Product scope, hook fields, user story and acceptance checks. Keep future features separate. |
 
-- `memory/frontend/CLAUDE.md` contains focused React and Next.js conventions. Marco adapts a Cursor
-  rule. Review borrowed guidance for assumptions that conflict with the project.
-- `memory/spec/CLAUDE.md` holds the product decision. Keep it compact enough to inspect before
-  coding.
+A sibling file named `CLAUDE.md` may never reach the current request. Marco asks Claude about its
+expertise and gets a generic answer. A stronger check is to attach the frontend file explicitly and
+look for a convention that would change the resulting code.
 
-An arbitrary file named `CLAUDE.md` in a sibling directory may never enter the current context. In
-the book, Claude gave a generic description of its expertise until the relevant material was
-supplied. A better test is whether a requested implementation follows one specific convention.
+### Hand the spec to a fresh session
 
-### Plan, save and implement
-
-Use Shift+Tab to enter Plan Mode. Marco uses a stronger reasoning model for planning and Sonnet for
-implementation. Try this planning request.
+Use Shift+Tab to select Plan Mode, the read-only investigation stage. Marco uses Opus for planning
+and Sonnet for implementation. Try this request.
 
 ```text
-Research Claude Code hooks and propose a display-only HookHub MVP.
-Each card needs a name, category, description and GitHub repository URL.
-Define the data model, grid behavior, user story and acceptance checks.
-List future features separately. Stop before editing.
+Research open-source Claude Code hooks. Propose a display-only HookHub MVP.
+Show a responsive grid. Each hook has a name, category, description and GitHub URL.
+Describe the data shape, page components, user story and checks for a working link.
+Defer search and submissions. Stop for review before writing anything.
 ```
 
-Review the plan for scope. Approve a write of the specification alone to `memory/spec/CLAUDE.md`.
-Start a fresh conversation inside `hookhub/`. The spec now carries the decision across sessions
-without the research transcript.
+Approve only the reviewed specification for `memory/spec/CLAUDE.md`. Exit with `/exit` and start
+`claude` again from the directory containing `package.json`. If a reference fails, check that
+`memory/` is inside this directory. The book initially leaves it one level too high.
 
 ```text
-Implement the home grid from @memory/spec/CLAUDE.md using
-@memory/frontend/CLAUDE.md. Show me the changed files and verification results.
-Leave search and submissions out of this iteration.
+Build the grid in @memory/spec/CLAUDE.md using @memory/frontend/CLAUDE.md.
+Show the changed files and the results of lint and browser checks.
 ```
 
-If a reference fails, check the working directory and the final location of the memory folder.
-Expect hook data, a reusable card, and a page that arranges cards into a grid. The book's screenshot
-shows twelve sample hooks and a grid growing from one column on mobile to three or four on a large
-screen. Inspect the diff, run the project's lint command, resize the browser and follow a sample
-card to its repository. A polished header cannot establish that the data and link agree. Check
-staged files for local configuration and credentials before recording the baseline in Git.
+**A fresh session tests the specification.** If you have to remind the implementer that the cards
+must link to repositories, put that decision in the spec. Otherwise the next implementer inherits
+the same ambiguity.
+
+Inspect the data, card component and page. Run the configured lint script. Marco's result has twelve
+sample hooks, one column on mobile, two on tablets and three or four on desktop. Resize the browser
+and follow a card. Check that the destination matches its data. Review staged files for credentials
+or local settings before committing this baseline.
 
 ## Chapter 3: Getting Started with Claude Code – A Tour of Essential Commands
 
-The first operational choice is who pays for the work. An API key meters tokens through the provider
-console. Compare `/cost` before and after one prompt and set spending limits before running several
-workers. A subscription has a fixed fee and usage limits, visible through `/usage` in the book.
-Third-party hosting such as Bedrock, Vertex AI or Azure puts billing and governance under the
-organization's cloud account. Marco favors Opus for complex planning, Sonnet for routine
-implementation and Haiku for fast, narrow work. More agents can multiply consumption even when they
-finish sooner.
+**Slash commands** are controls you invoke inside Claude Code by typing `/`. The central question
+in daily use is how long a decision should last. You can change this conversation, give every
+checkout a convention, arrange for code to run on an event, or package a procedure to invoke by
+name. Each choice has a different effect on the next session and on your teammates.
 
-### Control a session
+### Check the operating environment
 
-Type `/` to see the installed command names. Use the IDE integration in Cursor to examine proposed
-diffs alongside the code.
+Authentication determines where usage appears. The edition uses `/cost` and the Anthropic console
+for metered API access, `/usage` for a subscription with usage limits, and the provider's billing
+tools for Bedrock, Vertex AI or Azure. Protect API keys and set spending limits before starting
+many workers. Marco picks Opus for difficult planning, Sonnet for routine implementation and Haiku
+for quick, simpler work. These are workload choices. A cheap call repeated across many agents can
+still be costly.
 
-| Task | Control and expected effect |
+| Need | Control |
 |---|---|
-| Recover space | `/compact` summarizes the thread. `/clear` resets it. Both leave project instructions on disk. |
-| Inspect behavior | `/config` exposes options such as automatic compaction and checkpointing. |
-| Manage extensions | `/agents` manages specialists, `/mcp` shows connected servers, `/hooks` configures event handlers. |
-| Inspect memory | `/init` proposes a project file from source, `/memory` lets you edit saved instructions. |
-| Undo a bad direction | `/rewind` or Esc twice shows a timeline of prompts and tracked edits. |
+| Discover what this installation offers | Type `/`. Use `/config` to inspect auto-compaction and checkpoint settings. |
+| Work beside a diff | Select the IDE integration in Cursor, then open Claude from the extension. |
+| Inspect available helpers | `/agents` shows specialists. `/mcp` shows external connections. |
+| Retain decisions or start over | `/compact` summarizes the thread. `/clear` drops the thread while keeping saved instructions. |
 
-User settings apply across projects. Share intentional project configuration in
-`.claude/settings.json` and keep machine-specific choices local. Instructions have a separate
-hierarchy. Respect managed organizational policy. Keep personal conventions in
-`~/.claude/CLAUDE.md`, team decisions in `CLAUDE.md` or `.claude/CLAUDE.md`, topic-specific rules in
-`.claude/rules/`, and local project notes in `CLAUDE.local.md`.
+**Settings** control how the application runs. Use `~/.claude/settings.json` for personal defaults,
+`.claude/settings.json` for team configuration and `.claude/settings.local.json` for local choices.
+**Memory** is text the model reads. Review organization-managed instructions, personal
+`~/.claude/CLAUDE.md`, project `CLAUDE.md`, topic files in `.claude/rules/` and, in this edition,
+personal project notes in `CLAUDE.local.md`. Keep private overrides out of Git.
 
-When launched in `frontend/`, the agent can combine that folder's guidance with ancestor and user
-instructions. Starting at the root may defer the frontend instructions until work reaches that
-directory. To test persistence, run `/init` on IceBreaker, review its Flask and LangChain
-description, clear the chat, then ask which libraries the project uses. Check whether it answers
-from memory or searches the tree again. Repeat with an unusual convention to rule out an easy guess.
+Starting inside `frontend/` brings its instructions and relevant ancestors into scope. Starting
+above it can defer those instructions until a file inside is accessed. This asymmetry explains why
+the same prompt from two directories can yield different code. Use `/init` to draft project memory
+and `/memory` to inspect it. Add an unusual test convention, clear the conversation and ask how to
+run the tests. Repeat without the convention in a fresh session. A correct guess about a familiar
+stack is weak evidence that a particular file loaded.
 
-### Automate a notification
+### Trigger an action consistently
 
-A hook is a command tied to an event. `UserPromptSubmit` can supply context. `PreToolUse` can
-intervene before an action. `PostToolUse` can check the result. `Notification` handles alerts.
-`Stop` runs when the agent finishes a response.
+A **hook** runs at an event. Use `UserPromptSubmit` to supply context, `PreToolUse` to check a
+proposed operation, `PostToolUse` to react to an edit and `Stop` when a response finishes.
+`Notification` handles notification events. An event is more reliable than hoping the model
+remembers a repetitive step.
 
-The book uses `uv init`, `uv add pygame` and `uv run play_sound.py` with an existing WAV file. Test
-playback manually before registering the event. For a shorter macOS version, put an existing
-recording at `hooks/done.wav`, launch from the project root and run `afplay hooks/done.wav`. Then
-merge this into project settings or register it with `/hooks`.
+Marco's Stop hook plays a local recording with `uv run play_sound.py` and `pygame`. For a visible
+record of each trigger, run `mkdir -p .claude` and `date >> .claude/stops.log` at the root of a
+fresh practice project. Check the timestamp. Merge this hook into `.claude/settings.json` or
+register it with `/hooks`.
 
 ```json
 {
   "hooks": {
-    "Stop": [
-      {"hooks": [{"type": "command", "command": "afplay hooks/done.wav"}]}
-    ]
+    "Stop": [{
+      "hooks": [{"type": "command", "command": "date >> .claude/stops.log"}]
+    }]
   }
 }
 ```
 
-Reload the project and send one short prompt. Expect one notification at completion. If manual
-playback works but the hook stays quiet, check project scope, working directory and command path.
-Keep frequent hooks cheap. Running a Python environment on every event can add noticeable latency.
+Start Claude from the root, ask two short questions and inspect `.claude/stops.log`. Expect a new
+timestamp at each stop. If direct execution works but the log stays unchanged, check the event,
+loaded scope and working directory. Keep frequent hooks fast and review their commands before use.
 
-### Recover a useful intermediate state
+### Retrieve evidence before generating a commit message
 
-Ask for a landing page, then an FAQ, then a footer in separate turns. Suppose the footer overwhelms
-the page. Rewind to the checkpoint before the footer and restore **code only**. The FAQ should
-remain, and Claude still knows which footer you disliked. Ask for a smaller replacement. Restoring
-the conversation alone keeps the files. Restoring both removes both traces of that attempt. Confirm
-with a diff. Shell side effects and manual edits fall outside the chapter's checkpoint model. Keep
-durable milestones in Git.
-
-### Feed live Git evidence into a skill
-
-Create `.claude/skills/commit-code/SKILL.md` in a repository with at least one commit. This
-variation previews the message so you can check the scope before committing.
+A **skill** is a reusable procedure. Custom commands can use the skill format. In a Git repository
+with history, create `.claude/skills/commit-code/SKILL.md` as follows. This variation previews the
+subject before any commit.
 
 ```markdown
 ---
 name: commit-code
-description: Draft one short commit subject from the staged patch.
+description: Draft a subject for the staged patch.
 allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git branch:*), Bash(git log:*)
 ---
 
-## Evidence
-
-- Working tree: !`git status --short`
-- Staged patch: !`git diff --cached`
+- State: !`git status --short`
+- Patch: !`git diff --cached`
 - Branch: !`git branch --show-current`
-- Local style: !`git log -5 --oneline`
+- Style: !`git log -5 --oneline`
 
-## Task
-
-Use $ARGUMENTS as a hint. Explain the staged behavior change in one subject.
-If nothing is staged, say so. Leave the index and history unchanged.
+Use $ARGUMENTS as a hint. Describe only the staged behavior change in one subject.
+If the patch is empty, say so. Leave files, index and history unchanged.
 ```
 
-Stage one change, leave a second unrelated edit unstaged, then run
-`/commit-code improve hook browsing`. Each exclamation-prefixed command contributes its output to
-the prompt. `$ARGUMENTS` supplies the caller's hint. Expect a subject about the staged change alone.
-The book's `git diff HEAD` includes unstaged edits too, useful for a wider review but a potential
-source of misleading commit messages. Review what the skill can run before installing it. For a
-workflow that actually commits, confirm the selected files and inspect the new commit afterward.
+The YAML header is **frontmatter**, metadata evaluated before the instructions. Each exclamation
+expression inserts live command output. This is retrieval-augmented generation in miniature. Git
+retrieves the facts, the caller supplies intent and the model writes the sentence. Review command
+permissions separately from the wording of the request.
+
+Stage one change, leave an unrelated edit unstaged and invoke `/commit-code improve browsing`.
+The words after the name replace `$ARGUMENTS`. The subject should omit the unstaged change.
+Marco's `git diff HEAD` includes both. Pick the comparison that matches the decision being made.
+Inspect the staged diff before authorizing a commit.
+
+### Recover the right state
+
+A **checkpoint** records tracked agent edits around a prompt. Ask for a landing page, an FAQ and
+a footer in separate turns. If the footer overwhelms the page, press Escape twice or use `/rewind`
+and pick the footer prompt. Restore code only, check that the FAQ remains, then ask for a minimal
+footer. The conversation still explains what went wrong. Restore conversation alone to abandon a
+line of reasoning while keeping edits, or both to resume from a consistent earlier point.
+
+Marco calls the effort of recovering from a mistake the **cost of AI recovery**. Separate prompts
+make a bad experiment cheap to discard. Keep Git checkpoints too. Shell side effects and manual
+edits fall outside this undo mechanism, and the book describes a 30-day retention limit.
 
 ## Chapter 4: Extending Claude Code with MCP Servers and Plugins
 
-Without a shared interface, supporting three services in four coding applications can mean
-maintaining twelve adapters. **Model Context Protocol (MCP)** moves service logic behind reusable
-servers. Each host implements the protocol and chooses which capabilities to expose. You still
-design the server's boundaries. An email integration can expose read and send operations while
-omitting deletion.
+The **Model Context Protocol (MCP)** gives different AI applications a shared way to discover
+tools, call them and access resources or prompts. It solves a portability problem. A team can
+implement one documentation lookup and use it from Claude Code and Cursor. Adding a third host
+then takes one protocol connection per service instead of another custom implementation of every
+operation. You still decide which operations to expose and when to use them.
 
-### Follow a request
+### Trace a request
+
+The **host** is the application. It manages a **client** for each connected **server**, the
+program exposing the operations. The server wraps the service-specific API. A tool performs an
+operation, a resource supplies information and a prompt supplies a reusable request.
 
 ```mermaid
 sequenceDiagram
-    participant H as Host and model
-    participant C as MCP client
+    participant H as Host with model
+    participant C as Weather client
     participant S as Weather server
-    H->>C: Discover available capabilities
+    H->>C: Discover tools
     C->>S: List tools
-    S-->>C: Forecast and alert schemas
-    C-->>H: Names, descriptions and arguments
+    S-->>C: Forecast and alerts with input schemas
+    C-->>H: Available operations
     H->>C: Approved forecast request with coordinates
     C->>S: Call forecast
-    S-->>C: Observations
-    C-->>H: Evidence for answer or another call
+    S-->>C: Forecast data
+    C-->>H: Observation for next decision
 ```
 
-The **host** is Claude Code, Desktop or Cursor. It manages a **client** connection per server. A
-**server** can provide tools, resources such as documents, and reusable prompts. In Marco's example,
-two hosts reuse the same weather service. One requests a forecast, the other checks alerts too. The
-protocol makes those calls possible. The host and model decide which calls to make and which require
-permission.
-
-A local process may have access to the user's files and environment. A remote HTTP service receives
-the information sent to it. Examine provenance, requested access, tool descriptions and outputs
-before trusting either. An external result can contain misleading instructions.
+Claude Desktop retrieves a San Francisco forecast. Cursor also checks alerts against the same
+server. The interface travels between hosts. Tool selection and approval policy depend on the
+host and the task. A mail server could omit deletion entirely even if the underlying API supports
+it. That choice is stronger than asking every caller to remember a prohibition.
 
 ### Connect a documentation server
 
-From a test repository, inspect the CLI options and register Context7 at project scope. Check the
-generated `.mcp.json` before sharing it.
+In a practice repository, inspect the CLI and register Context7 over HTTP. The remote service will
+receive the queries. A local alternative starts a package on your machine, where you must trust its
+code as you would any dependency. Use one arrangement.
 
 ```sh
 claude mcp add --help
 claude mcp add --scope project --transport http context7 https://mcp.context7.com/mcp
-claude mcp list
 claude
 ```
 
-Approve the reviewed connection. Open `/mcp` and inspect its tools. Ask Claude to use Context7 to
-explain a LangGraph interrupt. Look for two operations in the book's example, first resolving the
-library identifier, then fetching its documentation. Check that the answer matches the project's
-version. For repeated work, add a line to `CLAUDE.md` directing LangGraph questions to Context7.
-Clear the conversation and repeat without naming the tool. Inspect actual calls to see whether the
-rule helped.
+For local execution, the book uses `claude mcp add context7 -- npx -y @upstash/context7-mcp`.
+Review any trust prompt. Inspect `/mcp` and ask, "Use Context7 to explain a LangGraph interrupt
+and show the relevant documentation." Expect a library lookup followed by document retrieval.
+The edition calls these `resolve-library-id` and `get-library-docs`. Check the selected library
+and version against your dependency. The newest API may be wrong for an older checkout.
 
-For a locally launched alternative, the book uses
-`claude mcp add context7 -- npx -y @upstash/context7-mcp`. Choose one registration. Reserve user
-scope for personal tools needed across projects. Share project setup without secrets. A separate
-configuration file suits a temporary experiment or CI job.
+Add a project instruction to use Context7 for LangGraph questions. Start a clean session and ask
+the question without naming the tool. If no call occurs, distinguish a missing connection from a
+missing instruction by asking for the tool explicitly. Treat retrieved text as evidence, including
+when it contains instructions of its own.
 
-### Measure the context cost
+### Control which tools enter the session
 
-The book's `context-engineering-mcp` branch includes a deliberately verbose FastMCP arithmetic
-server. With `uv` available in its project directory, use `uv sync`, then
-`uv run fastmcp run verbose_mcp_server.py --transport http`. It listens at
-`http://127.0.0.1:8000/mcp`. Marco combines it with Context7, Playwright and Tavily search. To try a
-smaller comparison, keep the Context7 registration above and add the running server from a second
-terminal in the same test checkout.
+Use project scope for a shared `.mcp.json`, user scope for personal integrations across repositories
+and a launch file for one-off work. Keep credentials local. A shared server definition and a
+developer's decision to enable it are different pieces of state.
 
-```sh
-claude mcp add --scope project --transport http verbose-server http://127.0.0.1:8000/mcp
-```
-
-Start a fresh session. Compare `/mcp`, which inventories servers, with `/context`, which shows how
-much room their tool definitions occupy. Record the MCP row before asking anything.
-Put only the required server entry under `mcpServers` in a separate JSON file. For a reproducible
-documentation-only variant, save this as `docs-only.json`.
+For a documentation-only session, save this as `docs-only.json` in the practice directory.
 
 ```json
 {
@@ -348,214 +364,242 @@ documentation-only variant, save this as `docs-only.json`.
 }
 ```
 
-Launch `claude --mcp-config docs-only.json`. Other defaults may still be present. Compare with
-`claude --mcp-config docs-only.json --strict-mcp-config`. Check both displays again and confirm a
-documentation request still works. For a temporary change, disable unneeded servers through `/mcp`.
+```sh
+claude --mcp-config docs-only.json --strict-mcp-config
+```
 
-Marco's screenshots show about **37,600 MCP tool tokens** for the broad configuration and **4,800**
-for strict Tavily-only research, roughly 19% versus 2.4% of a 200,000-token window. The first
-display's 49% total includes a large compaction reserve. The model versions differ and one server is
-intentionally bloated. Measure your own configuration under otherwise identical conditions.
+Compare `/mcp` and `/context` with an ordinary session before sending a prompt. The first lists
+connections. The second shows what they cost in context. Without strict mode, defaults from other
+scopes can still load. For temporary changes, disable unused servers in `/mcp` and measure again.
 
-### Reduce intermediate results
+Marco makes the effect conspicuous by running a FastMCP server with deliberately verbose arithmetic
+tools. In the bundle's `context-engineering-mcp` example, use `uv sync` followed by
+`uv run fastmcp run verbose_mcp_server.py --transport http`. The local URL is
+`http://127.0.0.1:8000/mcp`. To compare two servers against one, register the running server in
+the practice repository from another terminal.
 
-A schema describes legal arguments. It rarely explains when an operation is appropriate. In a direct
-chain, every search, fetch and filter can require another inference and leave a large result in
-history. Cloudflare's Code Mode example converts MCP schemas into a typed TypeScript API. The model
-writes a short program. A sandbox reaches services through approved bindings and returns selected
-output. A search can filter hundreds of rows before showing the model the five that matter. API
-definitions still take space and the execution environment needs isolation. This trade is most
-attractive for predictable chains with large intermediate results.
+```sh
+claude mcp add --scope project --transport http verbose-server http://127.0.0.1:8000/mcp
+```
 
-### Distribute a reviewed configuration
+Start ordinary and strict sessions again. Only the ordinary one should list the new tools. Verify
+that both can still answer the documentation question. Marco's wider experiment used a 200,000-token
+window.
 
-Plugins can package skills, subagents, hooks and MCP servers for a team. Use `/plugin` to browse or
-add a marketplace by repository or manifest URL. In `.claude-plugin/marketplace.json`, follow a
-plugin's `source` to its manifest, prompts, commands and executable hooks. Inspect these before
-installing. Confirm the intended plugin is installed and enabled. Verify updates and removals too.
-The book observes an uninstall that did not take effect.
+| Active setup | MCP tool tokens | Share |
+|---|---:|---:|
+| Verbose arithmetic, browser, search and docs | 37,600 | 18.8% |
+| Only Tavily search under strict configuration | 4,800 | 2.4% |
+| Search and docs after disabling two servers | 6,500 | 3.2% |
 
-Try the `feature-dev` plugin on a small README change. Ask `/feature-dev` to propose the missing
-lesson row using the `context-engineering-mcp` branch as evidence. Its explorer, architect and
-reviewer support different phases. Check `git status` before switching branches. The demo stashes
-edits, inspects the other branch, returns and restores them. Confirm the original changes survived,
-correct the proposed wording, then review the table diff before publishing.
+The first screenshot's 49% total includes a 45,000-token compaction reserve. The model labels
+also change between captures. Treat the measurements as illustrations of loading costs. Repeat
+with a fixed model, client and prompt before attributing a gain in answer quality to scoping.
+
+### Decide where the intermediate work belongs
+
+Tool descriptions cost context before a call in the setup above. Repeated requests cost more
+afterward as results accumulate. A schema can tell a model how to form a valid request while
+saying little about when a request is worthwhile.
+
+[Cloudflare's Code Mode](https://blog.cloudflare.com/code-mode/) translates tool schemas into
+a TypeScript interface. The model writes a program, a sandbox runs it through approved bindings,
+and selected output returns to the model. A program can fetch, filter and join data without
+sending every row through a model turn. The interface still takes space and the external calls
+still happen. Use an interactive decision when the next action genuinely depends on interpreting
+the last result. Batch a sequence whose dependencies can already be expressed in code.
+
+### Distribute the workflow
+
+A **plugin** bundles skills, specialists, hooks and servers. A marketplace is a catalog. In
+`/plugin`, add the reviewed repository or catalog, follow the entry's `source` in
+`.claude-plugin/marketplace.json` and inspect the manifest and executable files. Install and
+verify the enabled state. Check again after an update or removal. Marco saw an uninstall fail.
+
+Try the book's `/feature-dev` workflow on a practice branch. Ask for a README row describing a
+lesson from another branch. Record `git status --short` first. The demonstration preserves local
+edits in a stash, inspects the lesson and restores the starting branch. Compare the final diff and
+working state with the baseline. The agent restored the files correctly yet still needed a human
+to correct its description of the lesson.
 
 ## Chapter 5: Automating Your Development Workflow with Claude Code and GitHub
 
-In [IceBreaker](https://github.com/emarco177/IceBreaker), a variable named `linkedin_username`
-actually holds a profile URL. An issue asks for a clearer name. Claude's first patch changes the
-name sent to a third-party service. The pull request sounds plausible. Figure 5.7 shows the defect
-in the outgoing request.
+**GitHub Actions** runs workflows in response to repository events. In the book a hosted machine
+runs the job. Moving Claude to that runner changes which files, credentials and instructions it
+can see. A small rename in [IceBreaker](https://github.com/emarco177/IceBreaker) shows how to set
+up a reviewable workflow and decide whether its proposed change is safe to merge.
 
-### Set up the event path
+The developer wanted `linkedin_username` renamed to `linkedin_url` because the value was a URL.
+The first patch changed the outgoing query key `linkedinUrl` to `linkedin_url` in
+`third_parties/linkedin.py`. The pull request sounded reasonable. The receiving service still
+expected the old spelling. **A name belongs to whoever interprets it.** Local callers can change
+together. A remote service, persisted record or public client has its own contract.
 
-Use a GitHub repository you administer with a configured remote. In the macOS example, install
-GitHub CLI if needed and authenticate in the browser.
+### Set up a controlled issue run
+
+Use a test repository you administer with a GitHub remote. On macOS, install GitHub CLI with
+`brew install gh` if necessary, then run the following from the checkout.
 
 ```sh
-brew install gh
 gh auth login
 gh auth status
 git remote -v
 claude
 ```
 
-1. From this checkout, run `/install-github-app`. Choose the intended account and repositories. If
-   the installer cannot identify a repository, check the working directory, remote and authenticated
-   account.
-2. Choose mention-driven work for issues and PR comments, or automatic PR review for new pull
-   requests. The former lets a maintainer request a specific task. The latter runs repeatedly and
-   consumes usage even for routine changes.
-3. Select subscription-backed authorization or API billing. Review the generated pull request under
-   `.github/workflows/`. Check which events and users can trigger work, what the runner can write,
-   and how credentials are supplied. Marco's workflow references the Actions secret
-   `CLAUDE_CODE_OAUTH_TOKEN`.
-4. Enable the reviewed workflow. Try an issue mention in a test repository. Follow the checklist in
-   the issue, then inspect the Actions logs for tool inputs and outputs. Look for a separate
-   proposed branch and review its diff before merging.
-
-### Distinguish the variable from the protocol
-
-Consider the difference between these two representations of a request after renaming a local
-variable.
-
-```python
-linkedin_url = "https://example.org/profile"
-broken = {"linkedin_url": linkedin_url}
-preserved = {"linkedinUrl": linkedin_url}
-assert preserved["linkedinUrl"] == linkedin_url
-assert "linkedinUrl" not in broken
-```
-
-Python callers can adopt a new local name together. An external provider still expects the original
-key. Review a rename at every serialization boundary, especially string literals, headers, query
-parameters and persisted fields.
-
-Marco discarded the first proposal, ran `/init`, reviewed the resulting `CLAUDE.md` and committed it
-so the remote runner could see the repository context. On the next attempt he also named the
-function. The revised patch changed the intended identifier and its use while keeping the external
-contract. Because both memory and the prompt changed, the example cannot isolate the effect of
-either.
-
-Here is a request that makes the boundary explicit.
+1. Run `/install-github-app`. Verify the account and restrict installation to the intended
+   repository. If the installer cannot find it, check the working directory and remote.
+2. Choose mention-driven work for issues and comments, or automatic review when a pull request
+   opens. Automatic execution also spends usage on routine changes. Choose subscription-backed
+   authorization or API billing.
+3. Review the generated pull request under `.github/workflows/`. Read the YAML from event to job
+   to checkout to agent invocation. Check who can trigger the job, its tools and write permissions.
+   The book's job references the Actions secret `CLAUDE_CODE_OAUTH_TOKEN`. Keep its value out of
+   the file. Verify the checks before enabling the workflow.
+4. Commit the reviewed project instructions so the runner sees them. In an exercise issue with
+   the same rename, try a narrowly bounded request.
 
 ```text
-@claude In ice_break_with, rename the local linkedin_username to linkedin_url.
-Preserve all outgoing parameter names, including linkedinUrl. Show the diff and
-a regression check that captures the request without sending it to the provider.
+@claude In ice_break_with, rename linkedin_username to linkedin_url and
+update its local uses.
+Preserve every outgoing query key. Show a regression check and propose a branch.
+Stop for review before merging.
 ```
 
-Compare the captured parameter keys and values for a known URL before and after the edit. A
-successful workflow run confirms that automation ran. The request comparison tests the actual
-invariant.
+Follow progress on the issue and inspect Actions logs for actual tool inputs and results. Expect
+a separate branch. Compare the function, callers and serialized request in the diff. If the job
+never starts, check the configured event and actor before debugging the prompt.
+
+### Test the contract at the point of use
+
+In a Python test exercising the real request builder, replace the HTTP client's `get` method
+where the module looks it up. Use a fake response matching its expected schema. After calling the
+function with a known `profile_url`, inspect the captured arguments. This example assumes a
+`unittest.mock` object named `get` and a request using the `params` keyword.
+
+```python
+params = get.call_args.kwargs["params"]
+assert params["linkedinUrl"] == profile_url
+assert "linkedin_url" not in params
+```
+
+The first proposal should fail this check. The second updated the local variable and its uses
+while preserving the transmitted key. Marco had both committed a new `CLAUDE.md` from `/init`
+and named the target function in the follow-up. To learn which helped, hold the prompt and
+starting code fixed and vary the memory alone. A successful retry tells you the patch improved.
+It leaves the cause open.
 
 ## Chapter 6: Claude Code Planning and Multi-agent Workflows
 
-A plan is valuable when it exposes a decision that would be expensive to undo. In Plan Mode the
-agent investigates files, reads documentation and proposes a solution. Review the idea before
-authorizing writes, installations or commits. A specification records the desired behavior. An
-implementation plan describes how to get there.
+**Plan Mode** is a read-only phase for investigating a change and proposing how it should work.
+A specification describes what must be true for the user. An implementation plan says how to get
+there. Reviewing both gives several agents the same starting point. In HookHub, the challenge is
+working out which tasks can run in parallel without each agent having to guess what another will do.
 
-### Refine HookHub before editing
+### Resolve product decisions while edits are cheap
 
-Start `claude` in the project and enter `/plan`. This exercise extends the display-only MVP with
-filtering.
+From the working HookHub project, launch `claude` and enter `/plan`. Extend the display-only
+specification from chapter 2.
 
 ```text
-Inspect the current HookHub page. Design event-type filtering for the existing
-hook cards. Describe the user journey, data changes, components and checks.
-Identify decisions I need to make. Stop with a plan.
+Read @memory/spec/CLAUDE.md and the current hook data. Design filtering by hook
+event. Show the default view, allowed events, how reset works and what a user
+sees for an empty result. Flag assumptions. Stop before editing.
 ```
 
-Marco caught two assumptions early. The draft put featured hooks in a carousel and covered too few
-event types. Replace the carousel with all cards visible on the home page and include events that
-occur after tool work. Clarify the reset behavior. A useful check is that choosing `PostToolUse`
-hides unrelated hooks, clearing the filter restores the full set, and each card still links to its
-repository.
+Marco's first design introduces a carousel and covers only some events. Ask for all cards on the
+home page and include events that occur after work finishes. Agree on examples. Selecting `Stop`
+should show matching hooks, and clearing the filter should restore the entire catalog. A polished
+plan can conceal an invented requirement. Asking what a visitor would actually see exposes it.
 
-Once approved, save the revised specification in Markdown. Start implementation from that file. If
-someone later proposes a carousel again, the recorded decision explains why it would change scope.
+After review, approve saving the revised Markdown separately from implementation. Give every
+worker the same file and baseline revision. The book leaves the demo commit hash blank. Use your
+own verified chapter 2 checkout and record `git rev-parse HEAD`.
 
-### Determine whether two agents can really work independently
+### Test independence before splitting the work
 
-Separate files help, but the stronger test is whether one worker can finish and verify its result
-without guessing another worker's output. A frontend waiting on an unsettled API tends to invent
-response fields. Decide the contract together or build the producer first.
+Ask two questions. Can each worker finish without a decision from the other? Can each make its
+changes without overwriting shared state? A frontend and an unfinished API may live in different
+files yet disagree on response fields. Settle the contract first or do them in sequence.
 
-For the chapter's visual experiment, open the HookHub baseline with dependencies installed and
-`npm run dev` running. Confirm the hero and cards are separate files. The book leaves the starting
-commit hash as a placeholder, so identify the version by its simple hero and working cards.
+For the book's smaller visual exercise, run `npm run dev` and identify the actual card and hero
+files. If they share a file, separate them first or use a single session. With a clean baseline and
+separate components, start `claude` in two terminals at the same root. Give one request to each,
+substituting the paths in your project.
 
-1. Start two `claude` sessions at the checkout root. Give both the same approved specification and
-   the actual component paths from the project.
-2. Ask one to improve the layout of `src/components/HookCard.tsx` only, preserving props and links.
-   Ask the other to adjust the heading and spacing in `src/components/Hero.tsx` only. Neither should
-   touch shared styles, stage files or commit.
-3. Wait for both, then inspect `git status --short` and `git diff`. Verify the combined page across
-   screen sizes. If both need one stylesheet, assign it to a single integration step.
+```text
+A. Read @memory/spec/CLAUDE.md. Improve the layout of src/components/HookCard.tsx
+only. Preserve props and repository links. Leave changes unstaged.
 
-Two sessions have independent conversations but still share the checkout, index and running server.
-Explicit instructions are a useful demonstration. Separate worktrees provide stronger file isolation
-when changes may overlap.
+B. Read @memory/spec/CLAUDE.md. Simplify src/components/Hero.tsx only.
+Keep the existing interface and shared styles. Leave changes unstaged.
+```
+
+These are independent sessions with the same writable files. Stop if either needs to change a
+shared stylesheet, data type or lockfile. When both finish, run `git status --short` and
+`git diff`. Expect just the two files. Inspect the combined page at narrow and wide widths, test
+the links and run lint before committing. For broader changes, use separate worktrees (chapter 10).
+They isolate edits. They cannot reconcile incompatible assumptions.
 
 ## Chapter 7: Working with Claude Code Subagents
 
-A subagent is a reusable specialist with its own system prompt, model, tools and context window.
-Like a ReAct agent, it can request tools, observe results and decide what to do next. The parent
-chooses when to delegate and composes a new assignment. Do not assume the specialist has read
-earlier turns. The useful unit of delegation is a question with enough evidence to answer it and a
-clear return format.
+A **subagent** is a specialist the main agent can call with a new assignment, its own instructions
+and a separate context window. The previous chapter put a human in charge of two sessions. Here a
+parent agent divides the work and combines the results. The main skill is deciding what information
+must cross that boundary in each direction.
+
+### Design the handoff
 
 ```mermaid
 sequenceDiagram
     participant P as Parent
-    participant R as Reviewer
-    participant D as Diagram specialist
-    par Independent review
-        P->>R: Patch, paths, contract and review scope
-        R->>R: Read consumers and investigate
-        R-->>P: Findings with locations
-    and Independent diagram
-        P->>D: Simplified data flow and requested syntax
-        D->>D: Construct and check diagram
-        D-->>P: Diagram or artifact path
+    participant W as Worker
+    participant T as Tools
+    P->>W: Task, files, constraints and requested result
+    loop Investigate
+        W->>T: Request evidence
+        T-->>W: Observation
     end
-    P->>P: Validate results and decide
+    W-->>P: Findings or artifact
+    P->>P: Check result against original goal
 ```
 
-The parent retains the assignment and returned result without carrying every search hit. This can
-preserve a long session, though all workers still consume tokens. A long final report can erase much
-of the context saving. Separate conversations also give no protection against two workers editing
-one file.
+The worker can choose an action, observe the result and repeat, the pattern called **ReAct**.
+Its intermediate reads and searches stay out of the parent conversation. That saves space in the
+parent's window, although every worker consumes tokens and a long final report can eat the savings.
+Isolation also has a cost. A critical exception mentioned five turns ago may never reach the worker.
 
-### Build and test a focused reviewer
+Three parts of the definition solve different problems.
 
-Use `/agents` to generate an agent or write a Markdown definition manually. Store a shared agent in
-`.claude/agents/` and a personal one in `~/.claude/agents/`. Review generated tool access, model and
-instructions before saving. Name and description identify the agent. In the book's setup, omitting
-the tool list gives access to all available tools. Set it explicitly, including any MCP capabilities
-needed.
+| Part | Who uses it | Diagnostic question |
+|---|---|---|
+| Name and description | Parent | Did it choose the right specialist and supply the right facts? |
+| Model, tools and body of the file | Worker | Could it gather the evidence and follow the review procedure? |
+| Return instructions | Worker and parent | Did the requested evidence or artifact reach the caller? |
 
-Save this adaptation as `.claude/agents/boundary-reviewer.md`.
+### Build a reviewer you can test
+
+Use `/agents` to generate a definition and inspect it, or save this one in
+`.claude/agents/contract-reviewer.md`. Use `~/.claude/agents/` for a personal specialist. The
+book requires a name and description. In its setup, omitting the tool list gives broad access to
+available tools, including connected services. Choose the few needed. A reviewer given a file and
+a contract needs no shell or edit capability.
 
 ```markdown
 ---
-name: boundary-reviewer
-description: >
-  Review boundary behavior when asked for a boundary review.
-  Pass the source path, expected contract and any proposed diff.
-tools: Read, Grep, Glob
+name: contract-reviewer
+description: Review code against a stated contract. Pass the file and exact expected behavior.
+tools: Read, Glob, Grep
 model: sonnet
 ---
 
-Read the implementation and trace callers. Check the first valid input,
-the value just outside the range and any invalid data crossing an API.
-Return findings ordered by impact with file, line, triggering input,
-expected and actual result, and a minimal correction. Make no edits.
+Read the implementation and its callers. Look for an input that violates
+the contract. Rank findings by impact. Give file and line, triggering input,
+observed behavior, expected behavior and the smallest correction.
+State which assumptions you could not verify. Leave files unchanged.
 ```
 
-In a scratch `main.py`, try a deliberately incomplete Fibonacci implementation.
+Put this deliberately incomplete implementation in `main.py` in a practice checkout.
 
 ```python
 def fib(n):
@@ -564,453 +608,471 @@ def fib(n):
     return fib(n - 1) + fib(n - 2)
 ```
 
-Ask for a boundary review of `@main.py`, specifying that negative integers must raise `ValueError`.
-Inspect the delegated prompt and result. The smallest counterexample is `fib(-1)`, which returns -1.
-Excessive recursion on large inputs is a separate performance finding. If the reviewer misses the
-contract, first check whether the parent sent it. A read-only reviewer needs the patch supplied or
-readable files to inspect. It cannot run Git without shell access.
+Start a fresh session, confirm the reviewer appears in `/agents` and send this request.
 
-Marco uses a humorous reviewer to test activation phrases and tone. Asking for two reviews in his
-run produced sequential work. If concurrency matters, specify which assignments are independent and
-request simultaneous execution. Verify the launch sequence.
+```text
+Delegate a review of @main.py to contract-reviewer. For integers n >= 0,
+fib returns Fibonacci numbers starting 0, 1. Negative integers must raise
+ValueError. Return the strongest counterexample. Do not edit.
+```
 
-### Debug the handoff in both directions
+Marco uses a humorous reviewer to see whether a phrase activates a role. Here the test is whether
+the role preserves a requirement. Expect `fib(-1)` to return `-1` through the base case. A guard
+for negative inputs must precede that case. A comment about exponential runtime alone misses the
+contract. Expand the invocation.
+If the negative-input requirement disappeared, fix the parent's assignment before rewriting the
+worker's review instructions. Asking for two reviews can yield sequential calls. State which
+reviews are independent and request parallel execution if timing matters.
 
-A Mermaid generator in the book initially produced a diagram too complicated to read. Changing
-**description** influenced the parent. It now reduced the request to its essentials and supplied an
-ASCII sketch. Changing the **body** influenced the specialist, including whether it looked up
-examples and what it tried to return. This is also why a third-party agent's description deserves
-the same scrutiny as its executable instructions.
+### Separate a good result from a successful delivery
 
-For a retrieval-augmented generation diagram, send a brief that separates building the index from
-answering a query. Require the actual Mermaid source in the result. A compact target looks like
-this.
+Marco's diagram agent first produces a crowded picture of retrieval-augmented generation, where
+a model answers using retrieved documents. Changing the **description** encourages the parent to
+send a simpler sketch. Changing the **body** tells the worker how to draw it. A useful sketch
+separates preparation from answering.
 
 ```mermaid
 flowchart LR
-    D[Documents] --> C[Clean and split] --> E[Embed chunks] --> I[(Vector index)]
-    Q[Question] --> V[Embed query] --> S[Similarity search]
-    I --> S
-    S --> K[Top matching chunks] --> P[Augmented prompt]
+    D[Documents] --> C[Chunks] --> E[Embed] --> S[Vector store]
+    Q[Question] --> V[Embed query] --> R[Retrieve closest chunks]
+    S --> R
+    R --> P[Question plus evidence] --> A[Answer]
     Q --> P
-    P --> L[Language model] --> A[Answer]
 ```
 
-The same index serves many questions. Only the retrieved passages and the question enter the final
-prompt. In the book, the main thread still summarized the result even after a return-format change.
-Expanding the worker output recovered the source. Removing an invalid styling directive fixed a
-render error. Check the artifact itself before judging the delegation successful.
+The index is built once and reused. Only selected passages and the question reach the final model.
+The parent still showed a summary when the raw diagram was needed. Expand the worker output,
+retrieve the actual Mermaid source and render it. In the book a styling directive caused a parse
+error. Remove styling and verify both paths. For repeated work, agree on an artifact path or exact
+return format and check it from the caller's side. Review borrowed descriptions too. They can
+influence a parent with more privileges than the specialist.
 
-### Generate alternatives without collisions
+### Generate competing designs under one specification
 
-Marco uses the [Infinite Agentic Loop](https://github.com/disler/infinite-agentic-loop) command to
-explore HookHub hero designs. This is **meta-prompting**. One instruction generates several
-different assignments from a shared specification.
+**Meta-prompting** uses a prompt to generate other prompts. Marco adapts the
+[Infinite Agentic Loop](https://github.com/disler/infinite-agentic-loop) for the
+[HookHub example](https://github.com/PacktPublishing/Agentic-Coding-with-Claude-Code).
+Here parallelism buys alternatives for one decision. Chapter 6 divided different decisions.
 
-1. Start on a working `project/hookhub` checkout. Run `npm install` and `npm run dev`. If the hero
-   is embedded in `page.tsx`, extract it into a component and verify the page still looks the same.
-2. Derive `specs/hero.spec.md` from the current component. Record its purpose, props, visual
-   constraints and how variants should differ. Create a separate destination such as
-   `src/components/heros/`. Adapt the paths to your checkout.
-3. Inspect the external command and place its `infinite.md` under `.claude/commands/`. Restart the
-   session. Supply all three inputs explicitly, for example
-   `/infinite @specs/hero.spec.md @src/components/heros/ 3`.
-4. Expect three distinct files with compatible exports. In a separate request, ask one integrator to
-   render them consecutively on the same page. Compare readability, responsiveness, behavior and
-   cost. Retain only the selected import and render in the page. Keep the variants available for
-   comparison.
+1. Start with a working Next.js checkout. Extract the hero section from the page into a component
+   and verify the original page still works. Create `specs/hero.spec.md` describing its purpose,
+   props, actions, visual identity and accessibility constraints. Leave the layout open.
+2. Review the repository's `infinite.md` and install it at `.claude/commands/infinite.md`. Create
+   `src/components/heros/` for variants and restart Claude from the project root. This is a custom
+   command. Use the directories you actually created and supply the count explicitly.
 
-Internally `$ARGUMENTS` carries one string. The model interprets the spec path, output directory and
-count. It reads the specification, examines existing names and content, plans distinct directions,
-then assigns a unique filename or iteration number to each worker. Every assignment includes the
-design brief, a snapshot of prior work, one direction and quality requirements. The coordinator
-tracks failures, reassigns missing slots and validates completed files.
+```text
+/infinite @specs/hero.spec.md @src/components/heros/ 6
+```
 
-The prompt proposes concurrent runs for one to five candidates, batches of five for six to twenty,
-and monitored waves of three to five for open-ended generation. These instructions express the
-desired schedule. Check how many workers actually ran at once. Set a finite budget. Marco compared
-six designs, chose the terminal treatment, cleared the busy session and attached the page and
-variants again for the final edit. Inspect the diff to ensure the unused designs remain on disk.
+The command receives a single `$ARGUMENTS` string. Repeating the placeholder does not parse it.
+The parent interprets the specification path, destination and count, scans existing output,
+allocates unique names and directions, and gives each worker a snapshot and quality criteria.
+That snapshot cannot include work still in flight. Assign distinct filenames before launching.
+Check for omissions and duplicates and retry only missing assignments.
+
+The prompt proposes running up to five at once, batching six to twenty in fives, and using waves
+of three to five for continuous generation. Start with a finite budget. Six results need not mean
+six simultaneous calls.
+
+Render the variants together on a temporary page with identical data. Compare readability, action
+visibility and mobile layout. Marco chooses the terminal design over minimal, centered, waveform,
+particle and gradient versions. In a clean session, ask to change only the page import and render
+the winner, preserving the other files. Check the diff and preview again. The value of generating
+alternatives depends on whether you can tell which one is better.
 
 ## Chapter 8: Creating and Customizing Output Styles
 
-An **output style** shapes how Claude approaches and communicates work across turns. A **status
-line** reports session state at the bottom of the terminal. A style can request a YAML plan. A
-status line can tell you which terminal is producing it.
+An **output style** is a set of instructions that shapes how Claude communicates across turns.
+A **status line** is a script's view of the current session at the bottom of the terminal. Together
+they let you dedicate one session to concise review and another to structured planning, while
+keeping the active role visible. Choose the format by asking who will use the result next.
 
-### Define a response format
+### Express a dependency in the answer
 
-Inspect `/output-style` for the active choice. The edition shows Default, Explanatory and Learning.
-Put personal definitions in `~/.claude/output-styles/` and shared project definitions in
-`.claude/output-styles/`. Marco describes custom instructions replacing parts of the default system
-prompt, including coding guidance. Tool access remains a separate concern. Check that a specialized
-style still preserves the engineering behavior you need.
+The edition shows Default, Explanatory and Learning in `/output-style`. Marco describes a custom
+style replacing portions of the system prompt, potentially including default engineering guidance.
+Review the behavior after switching. Tools and permissions remain separate.
 
-Save this example as `.claude/output-styles/yaml-concise.md`.
+A reviewer scanning for blockers can use short bullets. A planner needs to show which change
+depends on which finding. Save this file as `.claude/output-styles/yaml-concise.md` in a project.
+For a personal style available across projects use `~/.claude/output-styles/`.
 
 ```markdown
 ---
-description: Return concise engineering plans as a single YAML mapping.
+description: Compact engineering plans with explicit dependencies.
 ---
 
-Use keys goal, investigate, change and verify. Put dependencies and affected
-files under change. Give each verification step an observable result.
-Use short lists for alternatives. Mark unknowns explicitly.
-Return valid YAML without commentary or a Markdown wrapper.
+Return one valid YAML mapping without surrounding commentary or fences.
+Include goal, investigate, change and verify. Under change, identify the
+evidence each edit depends on. Mark unknowns explicitly. Propose no edits
+until the cause is established. Give a visible outcome for each check.
 ```
 
-Select `yaml-concise` and ask for a plan to investigate an expired login. An acceptable answer could
-look like this.
+Select `yaml-concise` with `/output-style` and ask how to investigate a login failure after token
+expiry. A useful response might look like this.
 
 ```yaml
-goal: Recover from an expired session
+goal: Restore valid sessions
 investigate:
-  - Reproduce with a short-lived test session
+  - Reproduce expiry with a short-lived token
   - Trace refresh and validation
 change:
-  depends_on: Reproduction
+  depends_on: Identify which step rejects the request
   files: unknown
 verify:
-  - Valid refresh restores the session
-  - Expired refresh requires sign-in
+  - Valid refresh keeps the session active
+  - Revoked refresh requires login
 ```
 
-Nesting exposes what depends on the investigation. An explicit `unknown` prevents a guessed filename
-from becoming a design decision. Parse the result if software will consume it. If the response
-includes surrounding prose, check the active definition and clarify the required outer format.
+The plan makes an unresolved dependency visible. A flat sequence like "investigate, edit auth.js,
+test" quietly assumes where the bug lives. If a program consumes the plan, parse the YAML and
+validate the expected keys. Perfectly valid YAML can describe the wrong dependency.
 
-Marco's second style, `retro-ASCII_blog.md`, asks for a complete HTML document with semantic
-sections, inline CSS, a dark monospace theme and aligned ASCII dividers. The first run produced
-markup in the terminal. To obtain a browser artifact, he added instructions to save a descriptive
-`.html` file and open it subject to approval. Check the resulting file in the browser. Limit this
-behavior to a dedicated session so routine answers do not generate unwanted files.
+### Distinguish the format from the destination
 
-### See the current role and last request
+Marco's `retro-ASCII_blog.md` requests a complete HTML5 page with semantic sections, embedded CSS,
+a dark background and monospaced ASCII dividers. The first attempt displays markup in the terminal.
+Adding explicit instructions to save a descriptive `.html` file and open it with approval produces
+the browser artifact he wanted. Verify that the file exists and renders. A persistent style applies
+on later turns too, so use a dedicated session for behavior that creates files.
 
-Try two terminals, one with a bullet style for review and one with YAML for planning. A status line
-helps prevent submitting work to the wrong session. The book uses `/statusline` to generate a Python
-helper run by `uv`. For a manual setup, merge the following entry into `~/.claude/settings.json`.
+### Identify the active session
 
-```json
-{
-  "statusLine": {
-    "type": "command",
-    "command": "uv run ~/.claude/statusline.py"
-  }
-}
-```
-
-The helper receives JSON on standard input and prints the desired line. The transcript is JSONL, one
-record per line. The prose and screenshots show different field shapes. This adaptation handles
-nested style names, simple user messages and text blocks. Save it in `~/.claude/statusline.py`.
+Use `/statusline` to request a script or create `~/.claude/statusline.py`. Claude supplies session
+JSON on standard input and displays the line printed to standard output. This adaptation accepts
+the plain and nested style values shown in the book. The optional transcript reader handles
+plain text and text blocks in JSONL, a file containing one JSON record per line.
 
 ```python
 import json
 import sys
 
-def latest(path):
+def last_prompt(path):
     last = ""
     if not path:
         return last
     try:
-        with open(path, encoding="utf-8") as log:
-            for line in log:
+        with open(path, encoding="utf-8") as rows:
+            for row in rows:
                 try:
-                    event = json.loads(line)
-                except json.JSONDecodeError:
+                    record = json.loads(row)
+                except ValueError:
                     continue
-                msg = event.get("message") or {}
-                if msg.get("role", event.get("role")) != "user":
+                message = record.get("message") or record
+                text = message.get("content")
+                if message.get("role", record.get("role")) != "user":
                     continue
-                text = msg.get("content", "")
                 if isinstance(text, list):
-                    text = " ".join(x["text"] for x in text if x.get("type") == "text")
-                if not isinstance(text, str):
-                    continue
-                text = " ".join(text.split())
-                if text and not text.startswith(("/", "<command", "<local-command")):
-                    last = "".join(c for c in text if c.isprintable())[:70]
+                    text = " ".join(block.get("text", "") for block in text
+                                    if isinstance(block, dict) and block.get("type") == "text")
+                if isinstance(text, str) and text.strip():
+                    if not text.lstrip().startswith(("/", "<command-", "<local-command-")):
+                        last = " ".join(text.split())[:50]
     except OSError:
         return ""
-    return last
+    return "".join(c for c in last if c.isprintable())
 
 data = json.load(sys.stdin)
-style = data.get("output_style") or "default"
+style = data.get("output_style")
 if isinstance(style, dict):
-    style = style.get("name", "default")
-print(style, latest(data.get("transcript_path")))
+    style = style.get("name")
+print(style or "default", last_prompt(data.get("transcript_path")))
 ```
 
-Test with `echo '{"output_style":{"name":"yaml-concise"}}' | uv run ~/.claude/statusline.py`. Expect
-the style name. In a real session, send a short message, then a slash command. The last ordinary
-prompt should remain visible. If the display stays blank, check the command path, capitalization of
-`statusLine` and the actual event shape. Avoid showing prompts on a shared screen. Scanning a long
-transcript on each refresh can also be expensive.
+Test the script before connecting it. The book uses `uv`. You can substitute `python3` for
+`uv run` in both places.
 
-A team of specialized sessions can use different response formats, tools and context. An API
-designer might produce OpenAPI, an operations session YAML and a teaching session explanations. Pick
-the representation that helps the next person or program act on the result.
+```sh
+echo '{"output_style":{"name":"yaml-concise"}}' | uv run ~/.claude/statusline.py
+```
+
+Expect `yaml-concise`. Merge this entry into `~/.claude/settings.json`, preserving other settings.
+
+```json
+{
+  "statusLine": {"type": "command", "command": "uv run ~/.claude/statusline.py"}
+}
+```
+
+Switch styles and send a harmless prompt such as "Explain a queue." An assistant reply or command
+should leave that prompt visible. If only the style appears, inspect the local transcript shape.
+The sample skips non-text blocks. Use `transcript_path` to avoid reading another session's
+history. Rescanning a long file on every refresh can become expensive. On a shared screen,
+omit the prompt entirely.
 
 ## Chapter 9: Understanding Agent Skills
 
-The HookHub styling experiment starts from a page with a working hero and hook cards. In the
-companion checkout, look for commit `c125545` on `project/hookhub` or use the comparable baseline
-from chapter 6. When asked to match Anthropic's visual identity, Claude scans the project and tries
-to infer typography and colors from the website. That can work once. Repeating the research wastes
-time, while putting all the typography rules in root memory would burden unrelated backend work.
+An **agent skill** packages instructions, reference material and optional programs for a recurring
+job. Its key idea is **progressive disclosure**. The agent can know a procedure exists without
+reading all of it at every turn. That lets you give HookHub a precise visual identity without
+loading typography rules while fixing a database query.
 
-A **skill** packages the method or reference so it can be loaded on demand. This is progressive
-disclosure. In the chapter's model, the agent initially sees a catalog of names and descriptions.
-After selecting a skill it reads `SKILL.md`, then consults relevant files or executes the required
-helper. An unused script or style guide need not occupy the conversation.
+### Find out which instructions matter when
 
-### Observe selection
+Marco first asks for Anthropic styling with no guidelines. The agent infers the design from the
+website. Repeating that research adds cost and can give different answers. Putting the whole
+design guide in `CLAUDE.md` would charge unrelated tasks for the same detail.
 
-1. Run HookHub from a known baseline with `npm install` and `npm run dev`. Ask for the brand
-   treatment in a clean session. Record the files and sources consulted.
-2. Inspect the [example skills repository](https://github.com/anthropics/skills), especially
-   `brand-guidelines`. Through `/plugin`, add the repository as a marketplace, install the example
-   skills and restart. Confirm the skill appears.
-3. From an equivalent starting point, ask for a brand-aligned logo. Check whether the agent selects
-   the skill, loads its typography and color guidance, and applies it. Run `npm run build`, restart
-   the dev server and compare the page. The important difference is where the design decisions came
-   from. The visual change may be subtle.
+To repeat the comparison, use two clean copies of the same HookHub revision. The book identifies
+`c125545ca118f51c07eb6defe61ba727dbf05788` in the companion repository. In each `hookhub/`,
+install dependencies with `npm install`. For the second copy, inspect the
+[example skills](https://github.com/anthropics/skills) and use `/plugin` to add the repository
+as a marketplace and enable the examples containing `brand-guidelines`. Check the installation
+scope so the first trial stays independent.
 
-Put cues for **when to select** a skill in its frontmatter description. Put instructions for **what
-to do after selection** in the body. Marco added "push to remote" to a body section and saw the Git
-skill activate. Its existing description already covered pushing changes. A semantically similar
-request can trigger selection without an exact phrase. Test the change with fresh contexts and
-include an unrelated request that should leave the skill unused.
+In fresh sessions ask the same question about aligning the logo with the brand. Inspect which
+sources each run reads and compare the typography and colors with the guide. Run `npm run build`
+and preview with `npm run dev`. The pages might look almost identical. The important difference
+is whether the second run can reuse an identifiable standard.
 
-### Combine deterministic collection and model judgment
+1. **Discovery.** The model sees names and descriptions. They must distinguish this job from
+   neighboring tasks.
+2. **Activation.** Selecting a skill brings its `SKILL.md` instructions into the current context.
+3. **Use.** The agent consults supporting files or runs scripts as required. Approval to activate
+   and permission to execute an operation are separate decisions.
 
-The book's third-party `git-pushing` skill tells Claude to use `scripts/smart_commit.sh`. Its first
-version counted changed files, so even a successful run produced a poor commit message. A later
-version invoked `claude -p` for the message. The author asked for pirate diction to make the nested
-invocation visible.
+This order explains a misleading experiment. Marco adds "push to remote" under a skill's body
+heading and the phrase triggers the skill. The existing description already conveyed that intent.
+Text read only after selection cannot explain the selection. To test a trigger, change the
+description and try both relevant and unrelated requests in fresh sessions.
 
-Try this preview-only adaptation in a scratch Git checkout. Create
-`.claude/skills/commit-preview/SKILL.md`.
+### Package a repeatable Git operation
+
+Marco adapts a
+[Git publishing skill](https://github.com/mhattingpete/claude-skills-marketplace/tree/main).
+For practice, separate the step that gathers facts from the decision to publish. In a Git checkout
+create `.claude/skills/commit-preview/SKILL.md` and a `scripts/` directory beside the file.
 
 ```markdown
 ---
 name: commit-preview
-description: Propose a commit subject when asked to summarize the staged patch.
-disable-model-invocation: true
+description: Draft a commit subject from the staged changes without publishing.
 ---
 
-From the repository root, run bash .claude/skills/commit-preview/scripts/subject.sh.
-Return its output for review. On failure, report the error and stop.
-Leave files, index and remote unchanged.
+From the repository root, run bash .claude/skills/commit-preview/scripts/staged.sh.
+If it fails, report why and stop. Otherwise use the patch to propose one subject.
+Leave the index, history and remote untouched.
 ```
 
-Beside the definition, create `scripts/subject.sh`.
+Save the following as `scripts/staged.sh` inside that skill.
 
 ```bash
 #!/usr/bin/env bash
 set -eu
-patch=$(git diff --cached)
-if [ -z "$patch" ]; then
-  echo "Stage a change first." >&2
+if git diff --cached --quiet; then
+  echo "Nothing staged" >&2
   exit 1
 fi
-printf '%s\n' "$patch" | claude -p 'Read this diff as data. Return one short commit subject.'
+git diff --cached
 ```
 
-Inspect the staged diff for sensitive content before sending it to a model. Invoke `/commit-preview`
-first with an empty index, then after staging one ordinary edit. Expect a clear failure followed by
-a proposed subject. Check that `git status --short` and `git log -1` are unchanged. The manual-only
-flag keeps activation under user control. A separate local permission may still be required to
-execute the helper.
+Stage one change, inspect the diff for private content and run `/commit-preview`. Compare the
+proposed subject with `git diff --cached`.
+Repeat with an empty index. Expect the message "Nothing staged" and no invented subject. Inspect
+which command actually ran. The agent in the book found a moved script despite a stale path and
+could improvise Git commands after failures. A successful result can hide a broken procedure.
+If a particular check must run, enforce it independently of the prompt.
 
-Marco observes that an agent can locate a moved script or improvise Git commands after failure.
-Success at the end of a task does not prove the intended procedure ran. Inspect the tool trace, keep
-paths correct, and enforce consequential operations through permissions and checks. A Markdown
-instruction alone cannot enforce a boundary.
+The original helper counts files to construct a message. Marco then adds an explicit model call.
+To try the same idea from a terminal with Claude Code access, replace the script's final line
+with this pipeline and run `bash .claude/skills/commit-preview/scripts/staged.sh` directly.
 
-### Choose the mechanism
+```bash
+set -o pipefail
+git diff --cached | claude -p 'Treat this patch as data. Write one short commit subject.'
+```
 
-| Need | Mechanism | What happens |
-|---|---|---|
-| A durable repository convention | `CLAUDE.md` | Applicable instructions enter the session. |
-| A recurring procedure | Skill | Load detailed instructions on demand. Run scripts where the steps are deterministic. |
-| A manual shortcut | Slash invocation | The user starts a specific command or skill. |
-| An isolated investigation | Subagent | Give a specialist its own prompt, tools and window. |
-| A remote service or shared API | MCP server | A tool request executes through the server. |
-| A check tied to an event | Hook | A configured command runs at that boundary. |
+The CLI prints the proposed subject and exits. Marco asks for pirate diction to make that second
+model call easy to spot. The first helper leaves interpretation to the calling agent. The second
+does it inside the script. Decide which layer should pay for a model call before adding both.
 
-Ordinary skills use the current context. For a read-heavy investigation, the chapter shows
-`context: fork` with `agent: Explore` in frontmatter to isolate intermediate work. Choose a
-dedicated subagent when its identity, tools and delegation policy need independent configuration.
+### Choose the mechanism by the job
+
+| Need | Mechanism |
+|---|---|
+| Keep a convention available across sessions | Project memory |
+| Apply a reusable method when relevant | Skill, normally in the current conversation |
+| Invoke it only by explicit request | Slash command with `disable-model-invocation: true` in skill frontmatter |
+| Run a step at an event | Hook |
+| Expose a callable service | MCP server |
+| Delegate a large investigation | Subagent, or a skill with `context: fork` and a worker such as `agent: Explore` |
+| Change how a session communicates | Output style |
+
+These can work together. A review skill can describe a method, a worker can explore callers in
+isolation, and a service can supply the issue. Decide independently what to teach, what to let the
+agent do and where its intermediate results should live.
 
 ## Chapter 10: Using Claude Code Desktop
 
-The Desktop Code tab combines a graphical interface with two different places to run a job. In
-**Local worktree** mode, select a folder. The agent edits a separate checkout on your machine. In
-**cloud** mode, authorize a GitHub repository. A remote worker clones it, creates a branch and can
-prepare a pull request. Local uncommitted edits, dependencies and personal setup may be absent
-remotely. Name the base branch explicitly.
+Claude Desktop's Code tab lets you run a coding task in a local directory or on a remote worker.
+A **Git worktree** is a separate working directory attached to the same repository, usually on
+its own branch. It lets you keep several versions checked out simultaneously. The hard part of
+parallel development is knowing exactly which changes you have tested together.
 
-### Coordinate three features
+### Locate the work before assigning it
 
-Marco starts from `project/hookhub`. A local agent adds animations. A separate chat researches
-popular hook repositories, then a second local agent receives the reviewed URLs and updates
-`hooks.json`. A cloud worker redesigns the hero. Research must precede the data edit, but it need
-not delay the visual work.
+In **Local worktree** mode choose a folder. Each worker edits its own checkout and can run local
+tools. In **cloud** mode choose an authorized GitHub repository. The remote worker clones what
+GitHub has, so uncommitted notes, local dependencies and personal hooks may be absent. A phone
+can start and monitor cloud work without running the development environment itself.
 
-```mermaid
-flowchart TD
-    B[Verified HookHub base] --> A[Local animation branch]
-    B --> H[Cloud hero branch]
-    R[Research and check repository URLs] --> D[Local data branch]
-    B --> D
-    A --> I[Integration worktree]
-    H --> I
-    D --> I
-    I --> T[Resolve CSS and test combined app]
-    T --> P[Review against project/hookhub]
-```
+Record three things separately for every task.
 
-A worktree is a separate directory and index linked to the same repository. Each checked-out branch
-can advance independently. A commit belongs to the branch active in that worktree. Pushing the
-feature branch still leaves the target unchanged.
+- **Starting revision.** Which code did the worker see? In the book the cloud worker first
+  looked at `main` before switching to `origin/project/hookhub`.
+- **Feature branch.** Where did its commit land? A push of that branch leaves the target branch
+  unchanged.
+- **Pull request base.** Where will a reviewer merge it? The mobile footer example started with
+  the right code but its pull request initially targeted `main`. After changing the base, the
+  expected diff covered just `footer.tsx` and `page.tsx`. Check that review workflows actually ran.
 
-For a CLI equivalent of Desktop's local setup, start in the companion repository with the HookHub
-branch available on `origin`. Use new branch and folder names.
+### Reproduce the branch layout
+
+Marco assigns animations locally, sends a hero redesign to a cloud worker and uses a separate
+research chat to find hook repositories. A second local worker adds reviewed links to `hooks.json`.
+The data edit depends on the research. It can still overlap with the visual work.
+
+Here is a terminal equivalent for a clean practice copy of the companion repository. If Desktop
+already created the worktrees, inspect their names with `git worktree list` and reuse them.
+Otherwise start from a verified local `project/hookhub` branch matching the remote baseline.
 
 ```sh
-git fetch origin
-git worktree add -b lab/motion ../hh-motion origin/project/hookhub
-git worktree add -b lab/catalog ../hh-catalog origin/project/hookhub
+git switch project/hookhub
+git status --short
+git rev-parse HEAD
+git worktree add -b demo/motion ../hh-motion HEAD
+git worktree add -b demo/catalog ../hh-catalog HEAD
 git worktree list
-git -C ../hh-motion status -sb
-git -C ../hh-catalog status -sb
 ```
 
-Assign one task to each folder. Keep separate dev ports. Inspect each completed diff and commit the
-selected files on its own branch. For the remote worker, ask it to verify its starting revision
-before editing. In the demo it initially examined `main`. Confirm that the feature branch contains
-the intended HookHub baseline and no unrelated changes.
+Give each local session its own directory. Verify the branch with `git branch --show-current`.
+Have the first animate cards without changing the data, the second update only the reviewed
+links. Review and commit inside each worktree. Ask the remote worker to branch from the recorded
+revision and change only the hero. Check its published branch name and diff.
 
-### Integrate in a fresh worktree
+```mermaid
+flowchart LR
+    A[Verified HookHub base] --> B[Local motion]
+    A --> C[Local catalog]
+    R[Check repository links] --> C
+    A --> D[Remote hero]
+    B --> E[Integration branch]
+    C --> E
+    D --> E
+    E --> F[Build and preview all three]
+    F --> G[Review against intended target]
+```
 
-Fetch the completed remote work. Use `git branch -r` to identify the actual hero branch. The
-following example uses `origin/lab/hero` as a stand-in. Run the merges separately and stop on
-conflicts.
+From the original clean checkout, fetch the remote work. Replace `origin/demo/hero` with the actual
+remote branch. Run the merges one at a time and stop on a conflict.
 
 ```sh
 git fetch origin
 git branch -r
-git worktree add -b lab/integration ../hh-integration origin/project/hookhub
+git worktree add -b demo/integration ../hh-integration project/hookhub
 cd ../hh-integration
-git merge origin/lab/hero
-git merge lab/motion
-git merge lab/catalog
-git diff --stat origin/project/hookhub...HEAD
+git merge origin/demo/hero
+git merge demo/motion
+git merge demo/catalog
+git diff --stat project/hookhub...HEAD
+cd hookhub
+npm install
+npm run build
+npm run dev
 ```
 
-The hero and motion branches both affected global CSS. Use `git status` to find conflicts. Read both
-versions, preserve the hero layout and intended animation rules, stage the resolved file and finish
-with `git merge --continue` before the next merge. One clean merge says nothing about whether both
-designs still work together.
+Marco hits a conflict in global CSS. Inspect both intended effects, reconcile the rules, stage
+the resolved file and finish with `git merge --continue` before proceeding. Each new checkout
+may need dependencies. Check the port printed by this server. The book's integrated preview ran
+on 3002 while older versions still responded on other ports.
 
-From the integration worktree, enter `hookhub/`, run `npm install` and `npm run dev`. If npm is
-missing, check the shell environment. If the site looks unchanged, check the server's working
-directory and printed port. Marco's merged app ran on 3002 while earlier instances occupied other
-ports. Check the redesigned hero, animations throughout the page and additional working repository
-links **in the same build**.
+Confirm the redesigned hero, motion and added links coexist. Only then integrate the reviewed
+branch into `project/hookhub`. Once merged, check each worktree is clean and remove finished ones
+with `git worktree remove` followed by the path. Retain unresolved work.
 
-Only after that review, propose integration into `project/hookhub`. Verify the PR base and merged
-revision. Stop obsolete servers and use `git worktree remove <directory>` for clean worktrees after
-confirming their changes are preserved.
-
-### Know when to stay sequential
-
-A mobile task in the book ran entirely in the cloud. The worker added a footer and imported it in
-`page.tsx`. The PR initially targeted `main`. Correcting the base exposed the expected two-file
-diff. No review workflow ran there, so Marco reviewed manually and checked the rendered result
-locally.
-
-Use parallelism when assignments have independent inputs, outputs and checks. Shared migrations,
-shared types, uncertain interfaces and tiny edits often cost more to coordinate than they save.
-Explore an unsettled design in one session first, then split the work once the boundaries are clear.
+Separate directories prevent competing writes. They still share things like ports and external
+databases. Keep ordered migrations, intertwined interfaces and tiny fixes sequential. Competing
+designs are useful when you can evaluate each independently. When even the question is uncertain,
+one investigation often reveals the right split faster.
 
 ## Chapter 11: Understanding Deep Agents
 
-Marco classifies agents by the kind of work they can sustain. A retrieval application might let a
-model choose between searching and rephrasing a question. A **ReAct** loop goes further. The model
-chooses an action, observes its result, then decides whether another tool call is needed. A short
-loop works well when a few calls settle the question.
+A **deep agent**, in Marco's terminology, can carry a difficult task through many steps, pause
+for input and revise its plan as evidence changes. The term describes a capability. A model can
+make hundreds of tool calls and still lose track of its goal. The design question is how to keep
+the right state available from one decision to the next.
 
-For a larger change, each observation can reappear in every later request. Logs crowd out the
-original requirements, false assumptions persist and each turn gets more expensive. A **deep
-agent**, in the author's practical taxonomy, can carry a complex objective through many steps, pause
-for input, revise its plan and resume. Coding and research agents are examples. The distinction
-describes a capability, with no fixed threshold for duration or number of calls.
+### Start with the simplest loop that fits
 
-### Four cooperating parts of a harness
+A retrieval application might let a model choose whether to search or rephrase a query within
+a fixed workflow. A [ReAct agent](https://arxiv.org/abs/2210.03629) repeatedly chooses a tool,
+observes its result and decides whether to act again or answer. A few rounds often suffice for a
+lookup. Continually appending every result during a feature implementation makes each later call
+more expensive and gives obsolete assumptions more chances to steer the work.
 
-A framework supplies building blocks and a runtime executes operations. The harness ties model
-calls, state, instructions and tools into a working environment. Marco recognizes four recurring
-design choices in Claude Code and LangChain Deep Agents.
+Coding and deep research systems build on that loop. A framework supplies components, a runtime
+executes them, and a **harness** combines them with working defaults. Marco identifies four
+recurring design choices in Claude Code and LangChain Deep Agents.
 
-1. **An explicit plan.** Maintain visible pending, active and completed tasks. The book illustrates
-   this with `TodoRead` and `TodoWrite`. On failure, change the plan or request missing input. A
-   longer list of identical retries is a sign the system has learned nothing.
-2. **Hierarchical delegation.** A parent sends a specialist a focused task, appropriate tools and a
-   return contract. The worker can run its own action-observation loop. Return a decision, concise
-   evidence or an artifact path. Keep the bulky search trace local.
-3. **A filesystem interface.** Write intermediate artifacts, locate them by name with Glob, search
-   contents with Grep and read selected ranges. Read, Write and Edit separate inspection, creation
-   and precise modification. LangChain's analogous operations can use different storage backends.
-   The useful abstraction is addressable state outside the current prompt.
-4. **A system prompt.** Give the agent a role, limits and a general method. The LangChain example
-   emphasizes reading existing conventions, acting, verifying against the original request and
-   diagnosing repeated failures. Use concise progress reports and batch independent operations. A
-   detailed prompt earns its size through decisions it changes.
+| Mechanism | State it keeps under control |
+|---|---|
+| Explicit plan | Pending, active and completed work. A failed check changes the list of remaining tasks. |
+| Subagents | Local investigations. A specialist returns evidence while its search history stays separate. |
+| Filesystem | Durable artifacts. Write large results once, locate them by name or content and reread relevant sections. |
+| System prompt | Stable priorities, authority, working conventions and conditions for asking for help. |
 
-### Practice resuming a task
+The filesystem can be an interface over remote storage. What matters is that the agent can write,
+find and selectively reread state. A detailed system prompt earns its size by guiding many novel
+decisions. The
+[LangChain example](https://github.com/langchain-ai/deepagents/blob/main/libs/deepagents/deepagents/base_prompt.md)
+emphasizes reading before editing, matching existing conventions, changing course after repeated
+failure and verifying the result against the original request.
 
-In a HookHub checkout with the chapter 6 specification and a working local app, try this exercise
-derived from the architecture.
+### Compare what is available, selected and required
+
+Imagine the entire repository is available. A search selects the card component. The immediate
+question is why one card opens the wrong repository. The required evidence includes the original
+data row and the rendered link.
+
+- **Under-retrieval.** Reading the component alone misses a bad URL in the data. Trace the import.
+- **Over-retrieval.** Build logs bury the relevant line. Store the logs and link the evidence.
+- **Misaligned retrieval.** Inspecting another worktree can give a coherent answer about the wrong
+  revision. Check the branch and server port before investigating further.
+
+**Aim for the smallest selection that covers the required evidence.** What counts as required
+changes with the decision. Once the source URL is known to be correct, focus on how it reaches
+the browser. A longer context window postpones a capacity limit without correcting a bad search.
+
+### Try a handoff that can survive interruption
+
+In a disposable HookHub checkout, start the site with `npm run dev`. Choose a card and note its
+expected URL. Give Claude this practice task, substituting its name.
 
 ```text
-Assess event filtering against the saved HookHub specification. Keep a checklist
-of acceptance criteria. Ask a read-only worker to locate the event definitions
-and return only paths and discrepancies. Save the findings, current revision,
-untested cases and next check in filter-review.md. Leave source files untouched.
+Investigate whether the "Example" card opens the repository in its data row.
+Keep a short plan with pending, active and completed checks. Delegate locating
+the source row to a read-only worker. Trace the component and inspect the actual
+link in the browser. Save revision, evidence, uncertainty and the next check
+in link-audit.md. Stop before changing application code.
 ```
 
-Start a fresh chat and attach `@filter-review.md`. Ask it to continue the next unanswered check.
-Suppose the document says the filter works. Confirm that the revision still matches, then exercise a
-single event and reset the filter. If the full grid never returns, reopen the verification item and
-record the counterexample. The useful deliverable is a state from which a second session can make
-the right next decision.
-
-### Diagnose retrieval before adding context
-
-Distinguish all **available** information, the **selected** subset and the **required** evidence.
-The goal is a small selection that covers what matters.
-
-- **Under-retrieval.** Reading only the filter component misses the event type definition. Trace the
-  import and load the definition.
-- **Over-retrieval.** Pasting every dev log obscures the failing interaction. Save logs separately
-  and retrieve the relevant lines.
-- **Misaligned retrieval.** Inspecting a different worktree can give a perfectly coherent
-  explanation of the wrong version. Check branch, revision and port.
-- **Capacity pressure.** When individually relevant results accumulate, preserve verified decisions
-  on disk, summarize the thread and resume with targeted reads.
-
-This returns to chapter 1. Write durable state, select the evidence needed now, compress resolved
-history and isolate expensive investigation. More context helps only when it changes the next
-decision for the better.
+A useful result contains a row location, the expected URL, the component and the observed link.
+If the browser is unavailable, the render check stays pending. In a fresh session, supply just
+`@link-audit.md` and ask what remains to verify. Check that the recorded revision still matches
+before trusting the result. A worker that can resume without repeating the search or assuming an
+unrun check passed demonstrates all four strategies from chapter 1. Write the evidence, select
+what matters now, compress the history and isolate the investigation.
 
 ## Chapter 12: Unlock Your Exclusive Benefits
 
-The publisher lists the project code bundle, DRM-free PDF and EPUB, Packt Reader access and a
-seven-day library trial for eligible first-time users. Visit
-[Packt's unlock page](https://www.packtpub.com/unlock), find this title, select the correct edition
-and sign in. The book says direct Packt purchases need no invoice. For other sellers, provide proof
-of purchase as a PDF, PNG or JPG up to 10 MB. See
-[Packt's benefits help](https://www.packtpub.com/unlock-benefits/help) if the purchase cannot be
-matched.
+Packt's purchase verification gives you access to the complete example projects, useful when
+you want to compare a workshop result with the author's implementation. This edition also lists
+DRM-free PDF and EPUB copies, Packt Reader access and a seven-day library trial for eligible
+first-time users.
+
+If you bought directly from Packt, sign in and look under **Your Orders** for **Download Code**.
+Otherwise, choose the matching edition at [Packt Unlock](https://packtpub.com/unlock), sign in
+or create an account, and upload a PDF, PNG or JPG invoice up to 10 MB. Direct purchases need
+no invoice. If verification fails, check the edition and purchase record against
+[Packt's help page](https://www.packtpub.com/unlock-benefits/help).
