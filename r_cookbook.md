@@ -9,14 +9,14 @@ shows us specific tasks that R was built to handle.
 This chapter explains how to download, install, and run R. It's pretty straightforward like any
 other software package. On OS X, I used homebrew <http://mxcl.github.com/homebrew/>:
 
-```text
+```sh
 brew install R
 ```
 
 Or you can download directly from the R website <http://www.r-project.org/>. R works from the
 command line:
 
-```text
+```console
 % R
 R Version 2.13.2 (2011-90-30)
 ...
@@ -29,7 +29,7 @@ A good IDE to use is RStudio <http://rstudio.org/>. To download more packages, y
 CRAN <http://cran.r-project.org/>, aka the Comprehensive R Archive Network. In R, you can start the
 documentation or get help:
 
-```text
+```r
 > help.start()
 > help(functionname)        # or ?functionname
 > RSiteSearch("key phrase")
@@ -43,7 +43,7 @@ documentation or get help:
 
 R is known for its REPL. Just enter in expressions and R will implicitly call the `print` function.
 
-```text
+```r
 > pi
 [1] 3.141593
 > print(pi)
@@ -53,7 +53,7 @@ R is known for its REPL. Just enter in expressions and R will implicitly call th
 The assignment operator is `<-`. There's also `<<-` which is a forced global assignment. R also
 supports `=` and `->`. The `ls` function will display variables in your workspace:
 
-```text
+```r
 > ls()
 [1] "f" "x" "y"
 > ls.str()
@@ -65,7 +65,7 @@ y: num 50
 Delete variables with `rm()`. This works with single variables, varargs, or with the named parameter
 `list`. Vectors can be created with `c()`.
 
-```text
+```r
 > rm(x)
 > rm(x, y, z)
 > rm(list=c(x, y, z))
@@ -74,7 +74,7 @@ Delete variables with `rm()`. This works with single variables, varargs, or with
 Vectors can only contain the same type. R will implicitly cast to the lowest common denominator.
 Types are called "modes".
 
-```text
+```r
 > mode(3.1415)
 [1] "numeric"
 > mode("foo")
@@ -94,14 +94,14 @@ Some basic statistic functions to use on vectors or data frames:
 
 Most of these have a `na.rm` option to remove `NA` values from vectors.
 
-```text
+```r
 > mean(c(0,1,1,2,3,NA), na.rm=TRUE)
 [1] 1.4
 ```
 
 R supports sequences with a shortcut for iterating by 1:
 
-```text
+```r
 > seq(from=1, to=5, by=2)
 [1] 1 3 5
 > seq(from=1, to=5, length.out=3)
@@ -115,7 +115,7 @@ R supports sequences with a shortcut for iterating by 1:
 Access elements using the `[]` operator. The first index is `1`, not `0` like other languages. You
 can use sequences or vectors to access elements.
 
-```text
+```r
 > fib <- c(0,1,1,2,3,5,8,13,21,34)
 > fib[1]  # first index is 1, not 0
 [1] 0
@@ -127,7 +127,7 @@ can use sequences or vectors to access elements.
 
 Use negative indexes to access the "inverse" - as in everything but that negative index.
 
-```text
+```r
 > fib[-1]
 [1] 1 1 2 3 5 8 13 21 34
 > fib[-(1:3)]
@@ -136,7 +136,7 @@ Use negative indexes to access the "inverse" - as in everything but that negativ
 
 You can even use a vector of boolean values to select specific elements.
 
-```text
+```r
 > fib[fib < 5]
 [1] 1 1 2 3
 > fib[fib %% 2 == 0]
@@ -147,7 +147,7 @@ Comparison operators work with scalars as well as vectors. The available compari
 `==`, `!=`, `<`, `>`, `<=`, `>=`. When used when vectors, they return a vector of
 per-element-results.
 
-```text
+```r
 > 3 == pi
 [1] FALSE
 > v <- c(3, pi, 4)
@@ -160,7 +160,7 @@ per-element-results.
 Vector arithmetic works just like scalars. If an operation is performed with a vector and scalar,
 the scalar becomes a vector with repeat elements.
 
-```text
+```r
 > v <- c(11,12,13,14,15)
 > w <- c(1,2,3,4,5)
 > v + w
@@ -171,7 +171,7 @@ the scalar becomes a vector with repeat elements.
 
 Let's define a function for the coefficient of variation:
 
-```text
+```r
 > cv <- function(x) {
   sd(x) / mean(x)
 }
@@ -214,13 +214,13 @@ You can save R scripts to an external file and execute its content from the REPL
 function. It takes an optional `echo` parameter for whether or not script lines should be echoed
 before executed:
 
-```text
+```r
 > source("hello.R", echo=TRUE)
 ```
 
 You can also run the script without the REPL:
 
-```text
+```console
 % R CMD BATCH scriptfile outputfile
 % Rscript scriptfile arg1 arg2 arg3
 ```
@@ -235,7 +235,7 @@ stdout. Some useful options are:
 
 Inside your R script, command line arguments can be accessed from the `commandArgs` function.
 
-```text
+```r
 #!/usr/bin/Rscript --slave
 argv <- commandArgs(TRUE)
 x <- as.numeric(argv[1])
@@ -249,7 +249,7 @@ Use `Sys.getenv('VAR')` and `Sys.setenv('VAR')` to get and set environment varia
 useful for customizations. Use `help(options)` to see your available options. You can also preload
 packages that you use often in your .Rprofile file:
 
-```text
+```r
 suppressMessages(require(tseries))
 ```
 
@@ -263,14 +263,14 @@ into R.
 You can do data entry directly into R. For simple datasets, vectors will suffice with the `c()`
 function. You can create a data frame and edit it:
 
-```text
+```r
 > scores <- data.frame()
 > scores <- edit(score)
 ```
 
 Floating point output prints up to 7 digits. You may want more or less:
 
-```text
+```r
 > print(pi, digits=4)
 [1] 3.142
 > print(100*pi, digits=4)
@@ -281,7 +281,7 @@ Floating point output prints up to 7 digits. You may want more or less:
 digits argument just like print. `cat` lets you redirect output to a file with its file argument. Or
 just use `sink`.
 
-```text
+```r
 > cat("The answer is", answer, "\n", file="filename")
 > sink("filename")
 ...everything outputs to file...
@@ -306,7 +306,7 @@ these functions, many of them include extra options. Most of these work with URI
 To work with MySQL databases, install the `RMySQL` package. `dbConnect` establishes a database
 connection, `dbGetQuery` to do a SELECT, and `dbDisconnect` to terminate the connection.
 
-```text
+```r
 > library(RMySql)
 > con <- dbConnect(MySQL(), user="userid", password="pswd",
 +   host="hostname", client.flag=CLIENT_MULTI_RESULTS)
@@ -315,7 +315,7 @@ connection, `dbGetQuery` to do a SELECT, and `dbDisconnect` to terminate the con
 You can place these parameters in `~/.my.cnf` to avoid hard coding them into R. After establishing a
 connection, you can perform operations:
 
-```text
+```r
 > rows <- dbGetQuery(con, "SELECT * from SurveyResults WHERE City='Chicago'")
 > if (dbMoreResults(con)) dbNextResult(con)
 > print(rows)
@@ -350,7 +350,7 @@ this object in memory.
 Every object in R has a class. While the number 3 is of numeric mode, its class could be weight or
 distance or height or time.
 
-```text
+```r
 > d <- as.Date("2010-03-15")
 > mode(d)
 [1] "numeric"
@@ -360,7 +360,7 @@ distance or height or time.
 
 In R, scalars and vectors are the same thing. A scalar is just a vector containing one element.
 
-```text
+```r
 > length(pi)
 [1] 1
 > pi[1]
@@ -371,7 +371,7 @@ In R, scalars and vectors are the same thing. A scalar is just a vector containi
 
 Matrices are vectors with dimensions.
 
-```text
+```r
 > A <- 1:6
 > dim(A)
 NULL
@@ -396,7 +396,7 @@ A data frame is a tabular data structure with rows and columns implemented by a 
 are vectors or factors - the columns of the data frame. They must all have the same length. The
 columns have names.
 
-```text
+```r
 > dataframe[i]   # where i is the column number
 > dataframe$name # where name is the column name
 > dataframe[i,j] # for particular cell
@@ -407,7 +407,7 @@ columns have names.
 You probably shouldn't be adding single data items to a vector, as it's bad for memory unless your
 data is very small. If you need to though:
 
-```text
+```r
 > v <- c(1,2,3)
 > v[4] <- 4
 > append(v, c(5,6))
@@ -419,7 +419,7 @@ data is very small. If you need to though:
 When you operate on vectors of different lengths, R uses the Recycling Rule. It repeats the vector
 of smaller length to fit.
 
-```text
+```r
 c(1,2,3,4,5,6) + c(1,2,3) 
 # ...1,2,3 repeats and becomes...
 c(1,2,3,4,5,6) + c(1,2,3,1,2,3)
@@ -429,7 +429,7 @@ Turn a vector into a factor with the `factor` function. It takes an optional sec
 contains the full list of possible values (if your first parameter doesn't include all possible
 values).
 
-```text
+```r
 > f <- factor(c("Win", "Win", "Lose"), c("Win", "Tie", "Lose"))
 > f
 [1] Win Win Lose
@@ -439,7 +439,7 @@ The `stack` function is useful for combining multiple vectors. It works with lis
 function to create a list. Use double brackets to extract single elements and single brackets to
 extract sublists.
 
-```text
+```r
 > years <- list(1960, 1964, 1976, 1994)
 > years[[1]]
 [1] 1960
@@ -465,19 +465,19 @@ extract sublists.
 Assign NULL to an element in a list to remove it. Use the `unlist()` function to flatten a list into
 a vector. To remove all NULL elements, this expression will remove them:
 
-```text
+```r
 > lst[sapply(lst, is.null)] <- NULL
 ```
 
 More generically, it removes any elements using an expression:
 
-```text
+```r
 > lst[lst < 0] <- NULL
 ```
 
 Besides using `dim()`, you can also use the `matrix()` function to create a new matrix.
 
-```text
+```r
 > matrix(vec, rowdim, coldim)
 > matrix(vec, 2, 3)
 ```
@@ -492,14 +492,14 @@ Some common operations for matrices are:
 By default, matrix column/row names are numeric indices. You can give useful names instead with the
 `rownames()` and `colnames()` functions.
 
-```text
+```r
 > rownames(mat) <- c("rowname1", "rowname2", ...)
 > colnames(mat) <- c("colname1", "colname2", ...)
 ```
 
 Create data frames using the `data.frame()` or `as.data.frame()` functions:
 
-```text
+```r
 > dfrm <- data.frame(v1, v2, v3, f1, f2)            # from vectors
 > dfrm <- data.frame(name1=v1, name2=v2, name3=v3)  # with headers
 > dfrm <- as.data.frame(list.of.vectors)            # from list
@@ -508,7 +508,7 @@ Create data frames using the `data.frame()` or `as.data.frame()` functions:
 `rbind` and `cbind` are useful functions to combine row/column vectors into a data frame. You can
 use it to add a row to an existing data frame:
 
-```text
+```r
 > newRow <- data.frame(city="San Jose", state="CA")
 > suburbs <- rbind(suburbs, newRow)
 ```
@@ -516,7 +516,7 @@ use it to add a row to an existing data frame:
 If you do this often, you may want to preallocate the memory so your code runs faster. Here `n` is
 the number of rows:
 
-```text
+```r
 > suburbs <- data.frame(city=numeric(n), state=numeric(n))
 ```
 
@@ -529,7 +529,7 @@ access via column names. The `subset()` function is useful for building subsets 
 `colnames()` and `rownames()` work just like matrices for setting column/row names. You can edit a
 data frame with a spreadsheet-like interface:
 
-```text
+```r
 > temp <- edit(dfrm)
 > dfrm <- temp         # happy with changes
 > fix(dfrm)            # do it in one go, if you're brave
@@ -538,7 +538,7 @@ data frame with a spreadsheet-like interface:
 Use `na.omit` to remove rows containing NAs with data frames. The `subset()` function can be used to
 remove columns:
 
-```text
+```r
 > subset(dfrm, select=-badboy)  # removes badboy column
 ```
 
@@ -563,7 +563,7 @@ and `mapply`. Teetor also talks about `by` and `split`.
 
 An important R idiom is using factors to designate groups. For example:
 
-```text
+```r
 > v <- c(40,2,83,28,58)
 > f <- factor(c("A","C","A","B","C"))
 ```
@@ -571,7 +571,7 @@ An important R idiom is using factors to designate groups. For example:
 The vector and factor can be compared side-by-side, we'll see that group "A" contains both 40 and
 83. This is called grouping factors.
 
-```text
+```r
 > groups <- split(x, f)
 > # ... or ....
 > groups <- unstack(data.frame(x, f))
@@ -580,21 +580,21 @@ The vector and factor can be compared side-by-side, we'll see that group "A" con
 Use the `lapply` and `sapply` functions to perform a function to each element on a list. `lapply`
 always returns a list while `sapply` returns a vector if possible.
 
-```text
+```r
 > lst <- lapply(lst, fn)
 ```
 
 The `apply` function works for matrices. It can run a function on a row-by-row basis and return the
 results in a vector.
 
-```text
+```r
 > results <- apply(mat, 1, fn)   # 1 for row-by-row, 2 for col-by-col
 ```
 
 The `tapply` function works with groups. For example, you can compute the sum or average for each
 unique group.
 
-```text
+```r
 > tapply(vec, factors, fn)
 ```
 
@@ -602,7 +602,7 @@ The `by` function works with data frames and groups. It applies a function to ro
 grouping them by factors. The `mapply` function works on parallel vectors/lists. It applies the
 function element-wise to each vector:
 
-```text
+```r
 > mapply(fn, list1, list2, ..., listn)
 ```
 
@@ -625,14 +625,14 @@ create each one. Some useful packages are:
 Use the `nchar()` function to get the length of a string. Don't use the `length()` function, which
 is meant for vectors/scalars. Use `paste()` to concatenate strings together:
 
-```text
+```r
 > paste("Everybody", "loves", "stats.", sep=" ")
 [1] "Everybody loves stats."
 ```
 
 The `substr()` function lets you extract substrings.
 
-```text
+```r
 > substr("Statistics", 1, 4)  # start and end indeces
 [1] "Stat"
 ```
@@ -649,7 +649,7 @@ Use `format()` or `as.character()` to convert a date object to a string. If you 
 year, month, and day - use the `ISOdate(y,m,d)` function. The `julian` function specifies the number
 of days since epoch. To extract each portion of a date:
 
-```text
+```r
 > d <- as.Date("2010-03-15")
 > p <- as.POSIXlt(d)
 > p$mday
@@ -664,7 +664,7 @@ There's also `$sec`, `$min`, `$hour`, `$wday`, `$yday`, and `$isdst`.
 
 The `seq` function works with dates also to create a sequence of dates:
 
-```text
+```r
 > seq(from=startDate, to=endDate, by=1)
 > seq(from=startDate, by=1, length.out=7)
 > seq(from=startDate, by="month", length.out=12)
@@ -725,7 +725,7 @@ for example `pbinom`.
 Suppose we've got a binomial random variable X over 10 trials where each trial has a probability
 success of 1/2. To calculate the probability of observing x = 7:
 
-```text
+```r
 > dbinom(7, size=10, prob=0.5)
 [1] 0.1171875
 ```
@@ -734,7 +734,7 @@ R calls this the "density function", others call it "probability mass function" 
 function". Use the "distribution function" aka "cumulative probability function" to determine
 probability of x <= 7:
 
-```text
+```r
 > pbinom(7, size=10, prob=0.5)
 [1] 0.9453125
 ```
@@ -742,7 +742,7 @@ probability of x <= 7:
 The complement to the cumulative probability is the "survival function" P(X > x) which just needs
 the argument `lower.tail=F`:
 
-```text
+```r
 > pbinom(7, size=10, prob=0.5, lower.tail=F)
 [1] 0.0546875
 ```
@@ -754,7 +754,7 @@ Given a probability, p, and a distribution, you want to determine the correspond
 the value, x, such that P(X <= x) = p. A quantile is sort of an inverse probability. Every
 distribution has a prefixed "q" function to calculate quantiles:
 
-```text
+```r
 > qnorm(0.05, mean=100, sd=15)  # the first arg is the probability
 [1] 75.3272
 > pnorm(75.3272, mean=100, sd=15)
@@ -765,7 +765,7 @@ A common case for computing quantiles is to find the confidence intervals. For e
 want to know the 95% confidence interval (alpha=0.05) of a standard normal variable. That's the
 quantiles with probabilities of alpha/2 and (1-alpha)/2 (0.025 and 0.975):
 
-```text
+```r
 > qnorm(c(0.025, 0.975))
 [1] -1.95994 1.959964
 ```
@@ -773,7 +773,7 @@ quantiles with probabilities of alpha/2 and (1-alpha)/2 (0.025 and 0.975):
 The `plot(x, y)` function is a simple plotting function. You can use it to look at probability
 distributions. See `?plot` for more information about how to label an axis.
 
-```text
+```r
 > x <- seq(from=-3, to=+3, length.out=100)
 > plot(x, dnorm(x))
 ```
@@ -781,7 +781,7 @@ distributions. See `?plot` for more information about how to label an axis.
 Usually we add a shaded region to the plot for more information. This is done with the `polygon`
 function call after the `plot` call.
 
-```text
+```r
 x <- seq(from=-3, to=+3, length.out=100)
 y <- dnorm(x)
 plot(x, y, main="Standard Normal Distribution", type='l',
@@ -816,7 +816,7 @@ tests.
 
 Use the `summary(data)` function to get useful statistical summary of your data:
 
-```text
+```r
 > summary(vec)
   Min. 1st Qu. Median   Mean 3rd Qu.   Max.
 0.1803 1.1090  1.9520 2.1750 2.6920 7.3290
@@ -828,7 +828,7 @@ This works with vectors, matrices, and data frames.
 The `mean` function accepts expressions to compute relative frequencies. For example, you can
 determine the relative frequency of positive numbers in a vector:
 
-```text
+```r
 > x <- c(-1, 0, 1, 2, 3)
 > mean(x > 0)  # should be 3/5
 [1] 0.6
@@ -837,7 +837,7 @@ determine the relative frequency of positive numbers in a vector:
 `table` is a useful function to tabulate factors. For example, the initial and outcome factors can
 be cross-tabulated:
 
-```text
+```r
 > table(initial, outcome)
         outcome
 initial Fail Pass
@@ -850,7 +850,7 @@ Using `table` and `summary` together can perform a chi-squared test given two fa
 includes a p-value. A p-value < 0.05 indicates the variables are likely not independent and a
 p-value > 0.05 fails to provide any such evidence. Or you can use `chisq.test`.
 
-```text
+```r
 > summary(table(fac1, fac2))
 ```
 
@@ -872,7 +872,7 @@ other confidence intervals.
 
 To calculate the confidence interval of a median instead of the mean, use `wilcox.test`:
 
-```text
+```r
 > wilcox.test(x, conf.int=T)
 ```
 
@@ -884,7 +884,7 @@ Use `prop.test(x, n, p)` to test a sample proportion. For example, say the Cubs 
 last 20 games (55%). Should you be very confident that the Cubs will win more than 1/2 of their
 remainder games this year?
 
-```text
+```r
 > prop.test(11, 20, 0.5, alternative="greater")
 1-sample proportions test with continuity correction
 data: 11 out of 20, null probability 0.5
@@ -906,7 +906,7 @@ indicates that it is not likely normally distributed.
 Use the package `tseries` and `runs.test` to determine if a sequence of binary events is random or
 not. A p-value < 0.05 means that the series is likely not random.
 
-```text
+```r
 > library(tseries)
 > runs.test(as.factor(s))
 ```
@@ -918,7 +918,7 @@ likely significant.
 The Kolmogorov-Smirnov test compares two samples to determine if they were drawn from the same
 distribution.
 
-```text
+```r
 > ks.test(x, y)
 ```
 
@@ -948,7 +948,7 @@ The do a scatterplot of paired observations, just pass it to the `plot(x,y)` fun
 is in a data frame, pass it to `plot(dataframe)`. See `?plot` for more info about its optional
 arguments:
 
-```text
+```r
 > plot(X, main="Title", xlab="X Axis", ylab="Y Axis")
 > # ... or ...
 > plot(x, ann=F)  # without annotations
@@ -960,7 +960,7 @@ without displaying data, then add the data later using `points(x, y)`.
 
 You can group scatter plots using factors with the `pch` argument.
 
-```text
+```r
 > plot(x, y, pch=as.integer(factor))
 ```
 
@@ -972,7 +972,7 @@ Use the `legend()` function to add a legend to your plot. This is especially use
 
 Often times you'll want to plot the regression line of a scatter plot:
 
-```text
+```r
 > m <- lm(y ~ x)
 > plot(y ~ x)
 > abline(m)
@@ -988,14 +988,14 @@ make horizontal/vertical lines.
 
 You may also want to create a plot for each level in a factor. This is called a conditioning plot:
 
-```text
+```r
 > coplot(y ~ x | f)
 ```
 
 Another plot you can do is bar plots. Use the `barplot` function and pass in a vector of data. Bar
 plots can include various options for display:
 
-```text
+```r
 > barplot(heights,
 +   main="Mean Temp. by Month",
 +   names.arg=c("May", "Jun", "Jul", "Aug", "Sep"), + ylab="Temp (deg. F)")
@@ -1017,7 +1017,7 @@ Use the `hist(x)` function to create a histogram. The second argument to this fu
 of bins. You can add a density estimate with a call to `lines(desntiy(x))`. A neat way to create a
 histogram for discrete datasets:
 
-```text
+```r
 > plot(table(x), type="h")
 ```
 
@@ -1026,7 +1026,7 @@ typically done to determine if your data is normally distributed.
 
 Use the `curve` function to graph the value of a function:
 
-```text
+```r
 > curve(sin, -3, +3)  # graph sine function from -3 to +3
 ```
 
@@ -1036,14 +1036,14 @@ to 2 with `pwd(lwd=2)`. Get the current line width option with `pwd("lwd")`.
 The global graphic option `ask` can be set to ask you before overriding plots. This is useful if
 you're plotting a lot:
 
-```text
+```r
 > par(ask=T)
 ```
 
 If you want to display plots side by side, use the `mfrow=(c(N,M))` graphics option for an NxM
 matrix:
 
-```text
+```r
 > par(mfrow=(c(2,4)))
 ```
 
@@ -1057,7 +1057,7 @@ plotting. then call `dev.off()` when finished plotting.
 
 The `lm` function performs a simple linear regression:
 
-```text
+```r
 > lm(y ~ x)
 Call:
 lm(formula = y ~ x)
@@ -1076,7 +1076,7 @@ y = 17.72 + 3.25x + error
 
 You can perform multiple linear regressions at once:
 
-```text
+```r
 > m <- lm(y ~ u + v + w)
 ```
 
@@ -1095,7 +1095,7 @@ You can gather regression statistics with these functions:
 Recipe 11.4 is important, it explains the summary output for linear regression models. Here's the
 whole summary:
 
-```text
+```r
 > summary(m)
 Call:
 lm(formula = y ~ u + v + w)
@@ -1158,7 +1158,7 @@ To force an intercept of zero, use append `+ 0` to your linear model formula. Fo
 
 Use `u*v` to deal with interaction terms. For example:
 
-```text
+```r
 > lm(y ~ u*v)
 > # ... expands to ...
 > # y = b0 + b1u + b2v + b3uv + error
@@ -1171,7 +1171,7 @@ If you have a lot of regression variables to choose from and you want to choose 
 `step()` function. It can do backwards (remove under-performers) or go forwards (adds new ones to
 improve the model).
 
-```text
+```r
 > # going backwards
 > full.model <- lm(y ~ x1 + x2 + x3 + x4)
 > reduced.model <- step(full.model, direction="backward")
@@ -1186,14 +1186,14 @@ The `lm()` function has a `subset` argument which takes a sequence or vector. Fo
 If you want to use expressions inside your regression formula, you'll have to surround them within
 the `I(...)` function. Otherwise, they may be mistaken for an interaction term.
 
-```text
+```r
 > lm(y ~ u + I(u^2))
 ```
 
 For polynomials, use the `poly(x, n, raw=T)` function. Regression formulas work fine with
 transformation functions like `log()`:
 
-```text
+```r
 > lm(log(y) ~ x)
 ```
 
@@ -1201,7 +1201,7 @@ If you're trying to find the best power transformation for your model, you might
 the Box-Cox procedure. It's the `boxcox` function available in the `MASS` package. It identifies a
 power where transforming your response variable will improve the fit of your model:
 
-```text
+```r
 > library(MASS)
 > m <- lm(y ~ x)
 > bc <- boxcox(m)  # returns (x,y) pairs displayed in plot
@@ -1237,7 +1237,7 @@ Given two groups that are normally distributed, you may want to know if the grou
 significantly different means. This is a one-way ANOVA, it's useful for clinical trial data. Use the
 `oneway.test` function:
 
-```text
+```r
 > oneway.test(x ~ f)  # where f is the factor groups
 ```
 
@@ -1253,7 +1253,7 @@ results from `aov(x ~ f)`.
 If the groups are not normally distributed but have similar shapes, you want to do an ANOVA on the
 medians. Use the Kruskal-Wallis test.
 
-```text
+```r
 > kruskal.test(x ~ f)
 ```
 
@@ -1279,7 +1279,7 @@ frames and matrices.
 Given two parallel vectors and you want to quickly compare them side by side, use `cbind`. For
 example, instead of using `print`:
 
-```text
+```r
 > print(x)
 [1] ......
 > print(y)
@@ -1322,7 +1322,7 @@ function call. It's like the splat operator in Ruby.
 You can define your own binary operators. R recognizes any function names that start and end with
 `%` as binary operators:
 
-```text
+```r
 > '%+-% <- function(x, margin) x + c(01,+1)*margin
 > 100 %+-% (1.96*15)
 [1] 70.6 129.4
@@ -1342,14 +1342,14 @@ Use the function `eigen` to calculate the eigenvalues and eigenvectors of a matr
 
 Use the `prcomp` function to identify principal components of a multi-variable dataset:
 
-```text
+```r
 > r <- prcomp(~x + y + z)
 > summary(r)
 ```
 
 Here's a simple algorithm to identify clusters in your dataset:
 
-```text
+```r
 > d <- dist(x)             # compute distances between observations
 > hc <- hclust(d)          # form hierarchical clusters
 > clust <- cutree(hc, k=n) # organize into largest n clusters
@@ -1359,7 +1359,7 @@ Given a dataset and a function to calculate a statistic from the dataset, you mi
 a confidence interval for that statistic. The `boot` package includes a `boot` function to calculate
 that:
 
-```text
+```r
 > library(boot)
 > bootfun <- function(data, indices) { ... }
 > reps <- boot(data, bootfun, R=999)
@@ -1377,14 +1377,14 @@ vectors, but found out he was missing out on a lot of features by doing so. He r
 The base distribution of R comes with `ts` class, it's not recommended for general use because it's
 too restrictive.
 
-```text
+```r
 > library(xts)
 > ts <- xts(x, dt)   # x is vector of data, dt vector of dates
 ```
 
 For a concrete example;
 
-```text
+```r
 > prices <- c(132.45, 130.85, 130.00, 129.55, 130.85)
 > dates <- as.Date(c("2010-01-04", "2010-01-05", "2010-01-06",
                      "2010-01-07", "2010-01-05"))
@@ -1396,7 +1396,7 @@ For a concrete example;
 
 You can extract the two vectors using `coredata(ts)` or `index(ts)`.
 
-```text
+```r
 > plot(ibm.daily, type="l")      # to plot a line graph
 > plot(ibm.infl, screens=1)      # plots two time series in ibm.infl at once
 > plot(ibm.infl, screens=c(1,2)) # plots in different graphs
@@ -1405,13 +1405,13 @@ You can extract the two vectors using `coredata(ts)` or `index(ts)`.
 Use `head(ts)` or `tail(ts)` to examin the start/end of the time series. Use `ts[i]` or `ts[i,j]` to
 get subsets of the time series. Indeces can be dates also. To merge several time series together:
 
-```text
+```r
 > merge(ts1, ts2, ...)
 ```
 
 Sometimes you want to pad a time series. This can also be done with `merge`:
 
-```text
+```r
 > dates <- seq(from=as.Date("..."), to=as.Date("..."))
 > empty <- xts(,dates)
 > merge(ts, empty, all=T)
@@ -1423,7 +1423,7 @@ vectors, R is pretty smart about it.
 
 Sometimes you'll want to compute the moving average of a time series:
 
-```text
+```r
 > library(xts)
 > ma <- rollmean(ts, k)                 # k is the number of periods
 > ma <- rollmean(ts, k, align="right")  # only use historical data
@@ -1431,7 +1431,7 @@ Sometimes you'll want to compute the moving average of a time series:
 
 You can even apply functions towards specific days of the week:
 
-```text
+```r
 > apply.daily(ts, fn)
 > apply.weekly(ts, fn)
 > apply.monthly(ts, fn)
@@ -1441,7 +1441,7 @@ You can even apply functions towards specific days of the week:
 
 Or even apply a rolling function to all data points:
 
-```text
+```r
 > rollapply(ts, width, fn)   # optional align="right" argument
 ```
 
@@ -1452,7 +1452,7 @@ correlations via the cross-correlation function.
 You may want to detrend your time series - removing a upward or downward slope. You can use linear
 regression to identify the trend component and then subtract it from the original time series:
 
-```text
+```r
 > m <- lm(coredata(ts) ~ index(ts))
 > detr <- xts(resid(m), index(ts))   # just the residuals for flatness
 ```
@@ -1460,7 +1460,7 @@ regression to identify the trend component and then subtract it from the origina
 If a time series is mean reverting, it tends to return to its long-run average. You can test for
 this using the Augmented Dickey-Fuller test.
 
-```text
+```r
 > library(tseries)
 > adf.test(ts)
 ```
@@ -1470,7 +1470,7 @@ A low p-value < 0.05 indicates there's significance in mean reverting.
 If you have a noisy time series, you can smooth the data with the `dpill` and `locploy` function
 from the KernSmooth package.
 
-```text
+```r
 > library(KernSmooth)
 > gridsize <- length(y)
 > bw <- dpill(t, y, gridsize=gridsize)

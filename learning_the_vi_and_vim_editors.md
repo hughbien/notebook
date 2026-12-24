@@ -11,7 +11,7 @@ sensitive, not echoed, and do not required an "Enter".
 When you open a file, vi copies it into a buffer and displays it for editing. Saving copies the
 buffer contents back into the disk. Use the `vi` command to open a file for editing.
 
-```text
+```console
 $ vi practice
 ```
 
@@ -172,7 +172,7 @@ You can mark your place in a file with `m`:
 ex is a line editor underlaying vi. Back then, programmers would print a single line to view it and
 edit.
 
-```text
+```console
 $ ex practice
 "practice" 6 lines, 320 characters
 :1p
@@ -244,20 +244,20 @@ Some common ex commands to saving, reading, and quitting:
 
 The substitution command has this syntax:
 
-```text
+```vim
 :s/old/new/
 ```
 
 This works on the current line and works on the first occurrence of the 'old' pattern. Use the `g`
 option which stands for global to affect all patterns of 'old' in the current line:
 
-```text
+```vim
 :s/old/new/g
 ```
 
 This command can be prefixed with a range:
 
-```text
+```vim
 :1,$s/old/new/g
 :%s/old/new/g
 ```
@@ -267,7 +267,7 @@ just hit `:` and enter the substitution command to affect only those lines.
 
 The `c` option lets you confirm substitutions:
 
-```text
+```vim
 :%s/old/new/gc
 ```
 
@@ -275,7 +275,7 @@ Just hit 'y' and enter to confirm. Hit enter to skip.
 
 Using the range prefix is useful for context sensitive replacements:
 
-```text
+```vim
 :g/condition/s/old/new/g
 ```
 
@@ -320,7 +320,7 @@ Some special characters to use in the replacement string:
 
 Use the file `~/.vimrc` or `~/.exrc` to set common options every time vi starts. An example file:
 
-```text
+```vim
 " comments start with double quotes
 set nowrapscan 
 set wrapmargin=7
@@ -343,7 +343,7 @@ Some useful options:
 
 You can execute Unix commands from vi:
 
-```text
+```vim
 :!command
 ```
 
@@ -372,7 +372,7 @@ You can map your own key sequences to more complex sequences:
 Vim has the convention of the "leader" key for users to define their own shortcuts. I usually set
 mine to comma:
 
-```text
+```vim
 let mapleader = ','
 map <leader>p :!git push<CR>
 ```
@@ -487,7 +487,7 @@ Some ways to start editing with multiple windows:
 
 The `split` commands has a few arguments of its own:
 
-```text
+```vim
 :[n]split [++opt] [+cmd] [file]
 ```
 
@@ -555,7 +555,7 @@ When working with buffers, these commands are handy:
 
 Robbins starts off with color scheme customization:
 
-```text
+```vim
 colorscheme desert
 ```
 
@@ -564,7 +564,7 @@ toggle available colorschemes.
 
 Vim has conditional constructs:
 
-```text
+```vim
 if cond expr
   line of vim code
 elseif some secondary expr
@@ -576,7 +576,7 @@ endif
 
 Vim also supports the ternary operator:
 
-```text
+```vim
 cond ? expr 1 : expr 2
 ```
 
@@ -593,7 +593,7 @@ colon. Each letter has some significance:
 
 Let's look at our first program:
 
-```text
+```vim
 let currentHour = strftime("%H")
 echo "currentHour is " . currentHour
 if currentHour < 6 + 0
@@ -612,13 +612,13 @@ colorscheme colorScheme
 The last line will produce an error because `colorScheme` will be mistaken for a literal (there's no
 colorscheme by that name). Instead, change the line to use `execute`:
 
-```text
+```vim
 execute "colorscheme " . colorScheme
 ```
 
 Vim also supports functions:
 
-```text
+```vim
 function myFunction (arg1, arg2...)
   line of code
 endfunction
@@ -627,7 +627,7 @@ call myFunction(arg1, arg2)
 
 And arrays:
 
-```text
+```vim
 let g:Favcolorschemes = ["darkblue", "morning", "shine", "evening"]
 g:Favcolorschemes[0]
 ```
@@ -645,7 +645,7 @@ Vim uses autocommands to execute commands on certain events. Some events are:
 
 The autocmd format is as follows:
 
-```text
+```vim
 autocmd [group] event pattern [nested] command
 ```
 
@@ -653,19 +653,19 @@ The events were listed above. The pattern is the file pattern for which these co
 executed if matched. The nested flag says whether or not this command can be nested with others. For
 example:
 
-```text
+```vim
 autocmd CursorMovedI * call CheckFileType()
 ```
 
 Variables prefixed with `&` represents options. You can check certain options such as:
 
-```text
+```vim
 if &filetype == ""
 ```
 
 Autocommands can be associated with groups for quick referencing and dereferencing.
 
-```text
+```vim
 augroup groupname
   autocommand lines
 augroup END
@@ -673,7 +673,7 @@ augroup END
 
 You can then delete autocommands:
 
-```text
+```vim
 autocmd! [group] [event] [pattern]
 ```
 
@@ -763,7 +763,7 @@ The syntax rules for `cinkeys` are:
 
 `cinwords` is a comma separated list, where each word signals vim to indent:
 
-```text
+```vim
 let cinwords=if,else,while,do,for,switch
 ```
 
@@ -812,7 +812,7 @@ To output a custom tagfile, use `:!ctags -f filename *.c` and `set tags=filename
 
 One of the best features of Vim is syntax highlighting:
 
-```text
+```vim
 :syntax enable
 :syntax on
 ```
@@ -820,7 +820,7 @@ One of the best features of Vim is syntax highlighting:
 You can force Vim to use a certain language for syntax highlighting via `:set syntax=language` One
 of the best features of Vim is syntax highlighting:
 
-```text
+```vim
 :syntax enable
 :syntax on
 ```
@@ -842,7 +842,7 @@ Some additional info about quickfix:
 
 Quickfix also works with `vimgrep`. To find all occurrences of a phrase:
 
-```text
+```vim
 :vimgrep phrase *.c *.h
 ```
 

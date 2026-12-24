@@ -20,7 +20,7 @@ execution speed but makes programmers happier.
 Go to [http://www.ruby-lang.org/en/downloads/] to download Ruby. Start a REPL by with the `irb`
 command (stands for interactive ruby). Here's a quick sample:
 
-```text
+```ruby
 >> puts 'hello, world'
 hello, world
 >> nil
@@ -36,7 +36,7 @@ explicitly returned, the last expression will be implicitly returned.
 
 Methods are defined like:
 
-```text
+```ruby
 def method_name(arg1, arg2)
   # method body
 end
@@ -44,7 +44,7 @@ end
 
 The last line is an implicit return value. Arrays are initiated like:
 
-```text
+```ruby
 >> animals = ['ions', 'tigers', 'bears']
 >> animals[0]
 => "lions"
@@ -52,7 +52,7 @@ The last line is an implicit return value. Arrays are initiated like:
 
 Hashes uses labels as keys and are used like:
 
-```text
+```ruby
 >> numbers = {1 => 'one', 2 => 'two', :array => [1,2,3]}
 >> numbers[1]
 => 1
@@ -62,7 +62,7 @@ Hashes uses labels as keys and are used like:
 
 Ruby supports code blocks which are functions without names:
 
-```text
+```ruby
 >> 3.times { puts 'hello world' }
 >> 3.times do
 >>   puts 'hello world'
@@ -71,7 +71,7 @@ Ruby supports code blocks which are functions without names:
 
 Arguments are passed through vertical bars:
 
-```text
+```ruby
 >> animals.each { |a| puts a }
 ```
 
@@ -79,7 +79,7 @@ Everything is an object. The number `4` is an instance of `Fixnum`, which inheri
 which inherits from `Numeric` which is an instance of `Class` which inherits from `Module` which
 inherits from `Object`. Here's a class:
 
-```text
+```ruby
 class Person
   attr_accessor :first_name, :last_name
 
@@ -96,14 +96,14 @@ end
 
 This implicitly inherits from `Object`. An explicit inherit looks like:
 
-```text
+```ruby
 class ClassName < SuperClassName
 ```
 
 Ruby uses modules when inheritance doesn't make sense. Modules are collections of
 functions/constants.
 
-```text
+```ruby
 module ToFile
   def filename
     "object_#{self.object_id}.txt"
@@ -143,7 +143,7 @@ embeddable onto small VMs, concurrency, customizable syntax, and simplicity of s
 
 The interpreter is here: <http://iolanguage.com>
 
-```text
+```io
 Io> "Hi ho, Io" print
 ```
 
@@ -151,7 +151,7 @@ No syntatic sugar, you're sending a message to the String object. Create new obj
 existing ones. We're creating a Vehicle object (not a class) and assigning a value to the
 `description` slot:
 
-```text
+```io
 Io> Vehicle := Object clone
 Io> Vehicle description := "Something to take you places"
 Io> Vehicle description
@@ -171,7 +171,7 @@ There are no classes, interfaces, or modules. There are only objects. Io uses co
 variable is lowercase than it's an instance. If it starts with an uppercase - then it's more of a
 blueprint:
 
-```text
+```io
 Io> ferrari := Vehicle clone
 Io> ferrari slotNames
 ==> list()
@@ -184,7 +184,7 @@ it an object's prototype.
 
 Methods are created like:
 
-```text
+```io
 Io> method("So, you've come for an argument." println)
 Io> Vehicle drive := method("Vroom" println)
 Io> ferrari drive
@@ -207,7 +207,7 @@ Some useful objects:
 
 Loops can be done like:
 
-```text
+```io
 loop("getting dizzy..." println)
 ^C
 while(i <= 11, i println; i = i + 1);
@@ -218,7 +218,7 @@ for(i, 1, 11, 2, i println); # optional increment
 Io has operators, to see it use `OperatorTable` in the REPL. This is another object. You can add
 operators too:
 
-```text
+```io
 OperatorTable addOperator("xor", 11)
 true xor := method(bool, if(bool, false, true))
 false xor := method(bool, if(bool, true, false))
@@ -230,7 +230,7 @@ Everything in Io are messages and Io provides reflection. A message is made up o
 Io is especially suited for DSLs since you can redefine any operators or symbols. For example, a
 "map" DSL of names to numbers:
 
-```text
+```io
 OperatorTable addAssignOperator(":", "atPutNumber")
 curlyBrackets := method(
   r := Map clone
@@ -267,7 +267,7 @@ Facts/rules go into a **knowledge base** efficient for queries. If a word begins
 it's an **atom** (like a Ruby symbol). A **variable** starts with an uppercase or underscore. Let's
 start with this knowledge base. The first three lines are facts, the last statement is a rule.
 
-```text
+```prolog
 likes(wallace, cheese).
 likes(grommit, cheese).
 likes(wendolene, sheep).
@@ -278,7 +278,7 @@ friend(X, Y) :- \+(X = Y), likes(X, Z), likes(Y, Z).
 Put this into a `friends.pl` file. Load it uses `gprolog` and enter `['friends']`. Now ask questions
 in the REPL `likes(wallace, sheep).` or `likes(grommit, cheese).`. Things get more interesting with:
 
-```text
+```prolog
 | ?- friend(wallace, wallace).
 | ?- friend(grommit, wallace).
 ```
@@ -286,7 +286,7 @@ in the REPL `likes(wallace, sheep).` or `likes(grommit, cheese).`. Things get mo
 In our rule earlier, `\+` is a logical negation so we make sure `X != Y`. Another example the author
 lists out facts about food types and their flavors:
 
-```text
+```prolog
 food_type(..name.., ..category..).
 flavor(..flavor.., ..category..).
 food_flavor(X, Y) :- food_type(X, Z), flavor(Y, Z).
@@ -294,7 +294,7 @@ food_flavor(X, Y) :- food_type(X, Z), flavor(Y, Z).
 
 Now you can ask questions like:
 
-```text
+```prolog
 food_type(What, meat).
 What = spam ? ;
 What = sauage ? ;
@@ -304,14 +304,14 @@ no
 The `What` keyword meant we asked Prolog to find some food that were meat. It can infer which are
 sweet also:
 
-```text
+```prolog
 flavor(sweet, What).
 ```
 
 Prolog's equivalent of variable assignment is called **unification** which makes two structures
 identical.
 
-```text
+```prolog
 cat(lion).
 cat(tiger).
 
@@ -321,7 +321,7 @@ twin_cats(X, Y) :- cat(X), cat(Y).
 
 `=` means unify to make both sides the same. It's similar to `==` also.
 
-```text
+```prolog
 | ?- dorothy(lion, tiger, bear).
 yes
 | ?- dorothy(One, Two, Three).
@@ -334,7 +334,7 @@ yes
 Lists have variable lengths and tuples have fixed lengths. A list is specified like `[1, 2, 3]` and
 a tuple like `(1, 2, 3)`. You can construct lists in several ways:
 
-```text
+```prolog
 (A, B, C) = (1, 2, 3).
 [1, 2, 3] = [X, Y, Z].
 [a, b, c] = [Head|Tail]
@@ -351,7 +351,7 @@ but gives you the option to.
 
 Everything is an object:
 
-```text
+```scala
 scala> println("Hello, surreal world")
 scala> 1 + 1
 scala> (1).+(1)
@@ -370,7 +370,7 @@ will complain if you use them for if statements.
 
 Functions are defined like:
 
-```text
+```scala
 def functionname {
   /* function body */
 }
@@ -379,7 +379,7 @@ def functionname {
 Scala supports ranges and tuples. `val range = 0 until 10` is a range. You can also do `(0 to 10) by
 5`. Tuples use parentheses `("Elvis", "Presley")`. Classes look like:
 
-```text
+```scala
 class Person(firstName: String, lastName: String)
 class Compass {
   val directions = List("north", "east", "south", "west")
@@ -397,7 +397,7 @@ class Employee(override val first: String,
 
 You can see the flexibility in the syntax above. Many portions are optional.
 
-```text
+```scala
 val myCompass = new Compass
 myCompass.inform("right")
 myCompass.direction
@@ -408,7 +408,7 @@ with varying arguments like Java.
 
 Singletons are created using the `object` keyword:
 
-```text
+```scala
 object TrueRing {
   def rule = println("To rule them all")
 }
@@ -417,7 +417,7 @@ TrueRing.rule
 
 Scala has **traits** which are similar to Ruby's modules:
 
-```text
+```scala
 trait Nice {
   def greet() = println("Howdily doodily.")
 }
@@ -428,7 +428,7 @@ flanders.greet
 
 Scala can infer the return type but you can also specify it:
 
-```text
+```scala
 def double(x:Int):Int = x * 2
 ```
 
@@ -436,7 +436,7 @@ Lists are created like `List(1, 2, 3)`. If you mix data types Scala will use the
 denominator **Any**. Use `()` instead of `[]` to access items in the list. You can also create a
 `Set` which has no order. Maps are created like:
 
-```text
+```scala
 Map(0 -> "zero", 1 -> "one", 2 -> "two")
 val map = new HashMap[Int, String]
 map += 4 -> "four"
@@ -446,14 +446,14 @@ map(4)
 
 Lists implement the `foreach` method which takes a code block as its argument:
 
-```text
+```scala
 list.foreach(hobbit => println(hobbit))
 ```
 
 Scala implements pattern matching which conditionally executes code based on pieces of data. The
 simplest form is match/case like switch/case:
 
-```text
+```scala
 chore match {
   case "clean dishes" => "scrub, dry"
   case "cook dinner" => "chop, sizzle"
@@ -469,7 +469,7 @@ n match {
 Scala uses actors and message passing for concurrency. Actors have pools of threads/queues. You send
 a message to an actor to place an object on its queue.
 
-```text
+```scala
 import scala.actors._
 import scala.actors.Actor._
 
@@ -517,7 +517,7 @@ model.
 
 It's entirely functional. Get started with the REPL via `erl`:
 
-```text
+```erlang
 1> % This is a comment
 1> 2 + 2.
 2> 2 + 2.0.  % 4.0, there's some coercion
@@ -529,7 +529,7 @@ It's entirely functional. Get started with the REPL via `erl`:
 
 **Atoms** start with lowercase. Variables start with an uppercase:
 
-```text
+```erlang
 Var = 1.
 ```
 
@@ -537,7 +537,7 @@ Variables are also immutable, you can't reassign `Var`.
 
 Erlang's pattern matching is similar to Prolog's:
 
-```text
+```erlang
 1> [Head | Tail] = [1, 2, 3].
 2> Head.
 1
@@ -547,13 +547,13 @@ Erlang's pattern matching is similar to Prolog's:
 
 You can even do this at the bit level using `<<` and `>>`:
 
-```text
+```erlang
 <<A:3, B:3, C:5, D:5>> = All.
 ```
 
 Erlang is dynamically typed. Let's make some functions in the file `basic.erl`:
 
-```text
+```erlang
 -module(basic).
 -export([mirror/1]).  % export function mirror, /1 means 1 parameter
 
@@ -562,14 +562,14 @@ mirror(Anything) -> Anything.
 
 Now run the REPL, to execute your module:
 
-```text
+```erlang
 c(basic).
 basic:mirror(smiling_mug).
 ```
 
 Pattern matching works on function arguments also:
 
-```text
+```erlang
 number(one)   -> 1;
 number(two)   -> 2;
 number(three) -> 3.
@@ -577,7 +577,7 @@ number(three) -> 3.
 
 This will work with atoms one, two, and three. It will error on four.
 
-```text
+```erlang
 fact(0) -> 1;
 fact(N) -> N * fact(N - 1).
 
@@ -588,7 +588,7 @@ fib(N) -> fib(N - 1) + fib(N - 2);
 
 Here's some control structures for handling branches:
 
-```text
+```erlang
 Animal = "dog".
 case Animal of
   "dog" -> underdog;
@@ -607,7 +607,7 @@ end.
 
 There's anonymous functions:
 
-```text
+```erlang
 Negate = fun(I) -> -I end.
 ```
 
@@ -635,7 +635,7 @@ Concurrency works with these primitives:
 
 Let's spawn them:
 
-```text
+```erlang
 1> c(translate).
 2> Pid = spawn(fun translate:loop/0).  % fun for function
 ```
@@ -643,7 +643,7 @@ Let's spawn them:
 Erlang has built in support for spawning remote functions also. In this case, we get a process ID
 back which you can view on your OS.
 
-```text
+```erlang
 3> Pid ! "casa".
 "house"
 "casa"
@@ -657,7 +657,7 @@ back which you can view on your OS.
 
 For remote services, you'd spawn and send with:
 
-```text
+```erlang
 spawn(Node, function)
 node@server ! message
 ```
@@ -665,7 +665,7 @@ node@server ! message
 Erlang has support for linking processes. This increases reliability. When one process dies, it will
 send an exit signal to its linked twin.
 
-```text
+```erlang
 -module(coroner).
 -export([loop/0]).
 
@@ -697,10 +697,13 @@ functions/variables reside different namespaces.
 
 Tate uses the `leiningen` tool to manage Clojure/Java configurations.
 
-```text
+```console
 $ lein new seven-languages
 $ cd seven-languages
 $ lein repl
+```
+
+```clojure
 user=> (println "Give me some Clojure!")
 Give me some Clojure!
 nil
@@ -724,7 +727,7 @@ nil
 Some common containers are lists, vectors, sets, and maps. In Clojure, lists are used for code while
 vectors are used for data:
 
-```text
+```clojure
 (list 1 2 3)
 '(1 2 3)
 
@@ -740,20 +743,20 @@ vectors are used for data:
 
 Functions are defined using `defn`:
 
-```text
+```clojure
 (defn optional-doc-string [params] body)
 (defn force-it [] (str "Use the force," "Luke."))
 ```
 
 Variable assignment is called **binding** and works via the `def` keyword.
 
-```text
+```clojure
 (def line [[0 0] [10 20]])
 ```
 
 Functions are just data and can be passed around as arguments.
 
-```text
+```clojure
 user=> (def people ["Lea", "Han Solo"])
 user=> (count "Lea")
 3
@@ -768,7 +771,7 @@ Some other useful functions which take functions as arguments:
 
 Here's an example of recursion to evaluate the size of a vector:
 
-```text
+```clojure
 (defn size [v]
   (if (empty? v)
        0
@@ -778,7 +781,7 @@ Here's an example of recursion to evaluate the size of a vector:
 This will grow the stack until all memory is exhausted. Tail recursion optimization gets around this
 but must be explicit in Clojure by using `loop` or `recur`.
 
-```text
+```clojure
 (loop [x x-initial-value, y y-initial-value] (do-something-with x y))
 ```
 
@@ -788,7 +791,7 @@ problem. Tate implements `unless` so `(unless test body)` translates to `(if (no
 Clojure executes in two stages: macro expansion then running. Some macros you've already used are
 `;` and `'`.
 
-```text
+```clojure
 (defmacro unless [test body]
   (list 'if (list 'not test) body))
 ```
@@ -799,7 +802,7 @@ Clojure uses STM (software transactional memory) to deal with concurrency. This 
 versions of data to maintain consistency and integrity. Changing state must be done within scope of
 a transaction.
 
-```text
+```clojure
 user=> (def movie (ref "Star Wars"))
 user=> movie
 #<Ref@...: "Star Wars">
@@ -824,7 +827,7 @@ approach.
 Haskell is a pure functional language with powerful features. The most popular compiler is probably
 GHC or Glasgow Haskell Compiler. Use the REPL with `ghci`.
 
-```text
+```haskell
 > 4
 > 4 * 5 + 1
 > "hello"
@@ -836,14 +839,14 @@ GHC or Glasgow Haskell Compiler. Use the REPL with `ghci`.
 
 Haskell has significant whitespace.
 
-```text
+```haskell
 > if (5 == 5) then "true" else "false"
 ```
 
 It's strongly typed, so only boolean expressions are allowed for if tests. Binding works with the
 `let` keyword. This binds variables and functions.
 
-```text
+```haskell
 > let x = 10
 > let double x = x * 2
 > double 2
@@ -852,7 +855,7 @@ It's strongly typed, so only boolean expressions are allowed for if tests. Bindi
 
 Put this into `double.hs`:
 
-```text
+```haskell
 module Main where
     
     double x = x + x
@@ -861,7 +864,7 @@ module Main where
 Now load it with `ghci` via `:load double.hs`. Haskell does a good job of inferring types, but you
 can do it explicitly:
 
-```text
+```haskell
 double :: Integer -> Integer
 double x = x + x
 ```
@@ -869,7 +872,7 @@ double x = x + x
 Use `:t` to query about types as in `:t double`. As with other languages, you can use pattern
 matching to implement factorials:
 
-```text
+```haskell
 factorial :: Integer -> Integer
 factorial 0 = 1
 factorial x = x * factorial (x - 1)
@@ -877,7 +880,7 @@ factorial x = x * factorial (x - 1)
 
 Guards use `|`:
 
-```text
+```haskell
 factorial x
   | x > 1 = x * factorial (x - 1)
   | otherwise = 1
@@ -885,7 +888,7 @@ factorial x
 
 Let's play with lists:
 
-```text
+```haskell
 let (h:t) = [1, 2, 3, 4]
 > h
 1
@@ -895,7 +898,7 @@ let (h:t) = [1, 2, 3, 4]
 
 Some pattern matching functions for lists:
 
-```text
+```haskell
 module Main where
   size [] = 0
   size (h:t) = 1 + size t
@@ -906,21 +909,21 @@ module Main where
 
 The `:` operator is used heavily for list construction/deconstruction:
 
-```text
+```haskell
 > 1:[2, 3]
 [1,2,3]
 ```
 
 Lists are homogeneous. Haskell supports ranges `[1..4]`. It also supports list comprehension:
 
-```text
+```haskell
 > [x * 2 | x <- [1, 2, 3], x /= 4]
 [2, 4, 6]
 ```
 
 Anonymous functions have the form `(\param1 .. paramn -> function_body).`
 
-```text
+```haskell
 > (\x -> x ++ " captain.") "Logical ,"
 "Logical, captain."
 > map (\x -> x * x) [1, 2, 3]
@@ -932,7 +935,7 @@ Haskell uses lazy evaluation.
 Its strongest feature is the type system. It's static but uses inference so the programmer doesn't
 have to work hard. Define your own type with `data`:
 
-```text
+```haskell
 data Boolean = True | False
 data Suit = Spades | Hearts
 data Rank = Ten | Jack | Queen | King | Ace
@@ -940,7 +943,7 @@ data Rank = Ten | Jack | Queen | King | Ace
 
 Haskell will have a tough time showing these values, use `deriving (Show)` to remedy it:
 
-```text
+```haskell
 data Suit = Spades | Hearts deriving (Show)
 type Card = (Rank, Suit)
 ```
@@ -950,7 +953,7 @@ aspect of pure functional languages by simulating state.
 
 Monads are made up of a type constructor, return function, and bind function.
 
-```text
+```haskell
 module Main where
   data Position t = Position t deriving (Show)
 
@@ -963,7 +966,7 @@ module Main where
 
 Now a pirate hunting for treasure looks like this:
 
-```text
+```haskell
 treasureMap pos = pos >>==
                   stagger >>==
                   stagger >>==

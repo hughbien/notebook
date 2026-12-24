@@ -12,7 +12,7 @@ Application -> Single View Application. Use the name "Coffee Timer".
 
 At anytime, hit `Cmd-1` to open the Project Navigator. Select `AppDelegate.swift`.
 
-```text
+```swift
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 ```
@@ -22,7 +22,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 Every app has a single app delegate -- it's responsible for being notified about important app
 events, such as finish launch or quitting.
 
-```text
+```swift
 func application(application: UIApplication, 
                  didFinishLaunchingWithOptions launchOptions: [NSObject : AnyObject]?) -> Bool {
   return true
@@ -41,7 +41,7 @@ with it.
 and click on the View Controller. You'll see a "Custom Class" field set as `ViewController`. That
 corresponds to a file in Xcode which was automatically created for us.
 
-```text
+```swift
 class ViewController: UIViewController {
   override func viewDidLoad() {
     super.viewDidLoad()
@@ -78,7 +78,7 @@ middle icon in the top right bar. `Ctrl-click` on the button and drag over to yo
 `didReceiveMemoryWarning` method. Select `Action`, name it `buttonWasPressed`, event should be
 "Touch Up Inside", and choose `Sender` for arguments.
 
-```text
+```swift
 // ViewController is the target, buttonWasPressed is the action or target action
 @IBAction func buttonWasPressed(sender: AnyObject) { // sender is our button
   println("Button was pressed.")
@@ -88,14 +88,14 @@ middle icon in the top right bar. `Ctrl-click` on the button and drag over to yo
 You may also need a reference to views in your controllers. This is what outlets are for. You can
 `Ctrl-click` and drag any view into your code to create an outlet. Try it with a label:
 
-```text
+```swift
 @IBOutlet weak var label: UILabel! // weak will be explained in Chapter 7
 ```
 
 Both IBActions and IBOutlets do not have compile time safety. If you remove/rename a connection in
 code, be sure to update it in Storyboard also.
 
-```text
+```swift
 @IBAction func buttonWasPressed(sender: AnyObject) {
   let date = NSDate()
   label.text = "Button pressed at \(date)"
@@ -110,7 +110,7 @@ its subviews using outlets.
 In Xcode, choose File -> New -> File -> Cocoa Touch -> Cocoa Touch Class. Subclass NSObject and
 name your class TimerModel.
 
-```text
+```swift
 class TimerModel: NSObject {
   var coffeeName = ""
   var duration = 0
@@ -131,7 +131,7 @@ class TimerModel: NSObject {
 
 Note the description property can also be written in shorthand since it's read-only:
 
-```text
+```swift
 override var description: String {
   return "TimerModel(\(coffeeName))"
 }
@@ -148,7 +148,7 @@ Common functions in UIViewController to override include:
 
 In ViewController:
 
-```text
+```swift
 var timerModel: TimerModel!
 
 func setupModel() {
@@ -167,7 +167,7 @@ func updateUserInterface() {
 
 `updateUserInterface` isn't being called anywhere yet. Luckily in Swift we can use observers:
 
-```text
+```swift
 var timerModel: TimerModel! {
   willSet(newModel) {
     println("About to change model to \(newModel)")

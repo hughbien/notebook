@@ -14,7 +14,7 @@ mode works well for shipping whole apps in gems or combining multiple Sinatra ap
 
 Install with:
 
-```text
+```console
 $ gem install sinatra
 $ gem install thin
 ```
@@ -24,7 +24,7 @@ use Mongrel. If there's no Mongrel, it will default to WEBrick.
 
 A full application in classic mode looks like this:
 
-```text
+```ruby
 require 'sinatra'
 
 get '/' do
@@ -41,13 +41,13 @@ order.
 
 If you do a `POST`, you'll get a 404 back:
 
-```text
+```console
 $ curl "localhost:4567" -d "foo=bar"
 ```
 
 Now let's make a rock, paper, scissors game in the file `game.rb`:
 
-```text
+```ruby
 require 'sinatra'
 
 before do
@@ -75,7 +75,7 @@ end
 
 Now just run it with `ruby game.rb` and you can make throws like this:
 
-```text
+```console
 $ curl "localhost:4567/throw/rock"
 $ curl "localhost:4567/throw/paper"
 $ curl "localhost:4567/throw/scissors"
@@ -88,7 +88,7 @@ details.
 
 Routes are commonly defined like:
 
-```text
+```ruby
 get '/' do
   "Triggered via GET"
 end
@@ -116,7 +116,7 @@ end
 
 Parameters in routes are specified with a colon and accessed with `params`:
 
-```text
+```ruby
 get '/:name' do
   "Hello, #{params[:name]}"
 end
@@ -126,7 +126,7 @@ Data from POST, PUT, or PATCH request bodies or URL query string can also be acc
 
 The splat character can be used as a greedy match:
 
-```text
+```ruby
 get '/*' do
   # /foo/bar => ["foo/bar"]
   # /foo/bar/baz/bop => ["foo/bar/baz/bop"]
@@ -136,7 +136,7 @@ end
 
 Regular expressions may also be used:
 
-```text
+```ruby
 get %r{/(sp|gr)eedy} do
   "You got caught!"
 end
@@ -146,7 +146,7 @@ You can halt a request with `halt` which takes a response code. You can `pass` a
 matching route. You can also `redirect` which defaults to a temporary redirect (use 301 for
 permanent, defaults to 302).
 
-```text
+```ruby
 get '/halt' do
   halt(500) if some_condition
 end
@@ -168,13 +168,13 @@ Sinatra uses the `public` subdirectory for static files. If you have the file `s
 the route `/static.html` will automatically direct you to the file. It will even override any `get
 "/static.html"` in your app. Configure this directory like:
 
-```text
+```ruby
 set :public_folder, File.dirname(__FILE__) + '/your_custom_location'
 ```
 
 Sinatra can use inline or external templates. Here's an example of inline:
 
-```text
+```ruby
 get '/index' do
   erb :index
 end
@@ -195,7 +195,7 @@ Erubis. Data can be passed into views by assigning and using instance variables.
 You can also use before/after filters. Without a parameter, they'll work on all requests. They also
 accept route parameters just like the HTTP verbs.
 
-```text
+```ruby
 before do
   puts "Before all requests."
 end
@@ -215,7 +215,7 @@ end
 
 404s and 500s are so common, Sinatra provides helpers to handle them gracefully.
 
-```text
+```ruby
 not_found do
   content_type :txt
   "Whoops!  You requested a route that's not available."
@@ -224,7 +224,7 @@ end
 
 For 500s:
 
-```text
+```ruby
 configure do
   set :show_exceptions, false
 end
@@ -237,7 +237,7 @@ end
 
 Use `headers` for custom response headers:
 
-```text
+```ruby
 get '/' do
   headers 'X-Custom-Value' => 'Custom HTTP header',
           'X-Custom-Value2' => 'bar'
@@ -247,7 +247,7 @@ end
 
 The `request` object has more info about incoming requests:
 
-```text
+```ruby
 get '/env' do
   content_type :txt
   request.env.map { |e| e.to_s + "\n" }
@@ -261,7 +261,7 @@ end
 
 Some helper methods can be used to set common cache headers:
 
-```text
+```ruby
 require 'uuid'
 
 expires 3600, :public, :must_revalidate
@@ -271,7 +271,7 @@ etag UUID.new.generate, :weak
 
 Cookie based sessions look like this:
 
-```text
+```ruby
 configure do
   enable :sessions
   set :session_secret, 'your_custom_value_here' # default is random per start
@@ -298,7 +298,7 @@ end
 
 Session based cookies are cleared automatically when the browser closes. To use persistent cookies:
 
-```text
+```ruby
 response.set_cookie 'foo', 'bar'
 request.cookies['foo']
 response.delete_cookie 'foo'
@@ -312,7 +312,7 @@ Attachments can be sent downstream via `attachment` method which accepts a file 
 Sinatra uses some magic to handle `self`, which evaluates differently depending on whether you're in
 the `Object` namespace or within a routing block:
 
-```text
+```ruby
 require 'sinatra'
 
 outer_self = self
@@ -332,7 +332,7 @@ Methods like `get` and `post` are defined twice, once in the Delegator mixin and
 The Delegator mixin just delegates the call to Application. The mixin is what gets mixed into the
 Object namespace. An app can be made without mixing into the Object namespace:
 
-```text
+```ruby
 require 'sinatra/base'
 
 Sinatra::Application.get('/') { 'hi' }
@@ -342,7 +342,7 @@ Sinatra::Application.run!
 Sinatra apps can be extended with extensions and helpers. Extensions exist in the Object namespace
 only. Helpers exist within route blocks and views:
 
-```text
+```ruby
 # an extension
 module Sinatra
   module PostGet
@@ -386,7 +386,7 @@ behave like an array of strings.
 
 Here's a sample Rack application:
 
-```text
+```ruby
 module MySinatra
   class Application
     def call(env)
@@ -417,7 +417,7 @@ Middleware can modify requests, the env hash, the response, or even skip endpoin
 
 Stick this into `config.ru` the run `rackup -p 4567 -s thin`:
 
-```text
+```ruby
 MyApp = proc do |env|
   [200, {'Content-Type' => 'text/plain'}, ['ok']]
 end
@@ -443,7 +443,7 @@ run MyApp
 
 Sinatra ships with a `use` method that works like rackup's.
 
-```text
+```ruby
 require 'sinatra'
 require 'rack'
 
@@ -477,7 +477,7 @@ do this:
 
 To use it with rackup:
 
-```text
+```ruby
 require './myapp'
 run MyApp
 ```
@@ -487,7 +487,7 @@ We've used `set` and `configure` before to configure settings. These settings ar
 `settings` is actually just a shortcut to the current application class. Actually, creating new
 settings will just add instance new methods to the current application class.
 
-```text
+```ruby
 configure :development, :test do
   enable :admin_access
 end
@@ -501,7 +501,7 @@ inherit its routes, middleware, error handlers, extensions, and so on.
 
 Rack also lets you mount applications on different paths with the `map` method.
 
-```text
+```ruby
 map('/example') { run MyExampleApplication }
 ```
 
@@ -510,7 +510,7 @@ From the Sinatra application's point of view, there will not be `/example`.
 
 You can even create anonymous Sinatra applications in your `config.ru`:
 
-```text
+```ruby
 app = Sinatra.new do
   get('/') { 'Hello World!' }
 end
@@ -519,7 +519,7 @@ run app
 
 You can start chaining applications, just like how middleware can be chained:
 
-```text
+```ruby
 class Foo < Sinatra::Base
   get '/foo' { 'foo' }
 end
@@ -532,7 +532,7 @@ end
 
 `Rack::Cascade` can be used in the same fashion (pretend the line `use Foo` was removed):
 
-```text
+```ruby
 run Rack::Cascade, [Foo, Bar]
 ```
 
@@ -543,14 +543,14 @@ The normal Rack response is a method of three items. Rack also accepts other for
 
 `halt` accepts the format returned as Rack responses:
 
-```text
+```ruby
 halt [418, "I'm a teapot"]
 ```
 
 Since Sinatra applications are Rack applications, they must respond to `call`. You can use this in
 modular applications:
 
-```text
+```ruby
 class Foo < Sinatra::Base
   # ...
 end

@@ -45,7 +45,7 @@ tell the server what to do with that particular thing.
 RPC style architectures tend to convey action information in other ways than the standard HTTP
 verbs. Ie. they might use the query portion of the URI:
 
-```text
+```http
 GET http://api.example.com/?q=DeleteUser&id=1
 ```
 
@@ -87,7 +87,7 @@ the author recommends using **hpricot** available http://code.whytheluckystiff.n
 
 Here's a sample Delicious client written in Ruby:
 
-```text
+```ruby
 #!/usr/bin/ruby -w 
 require 'rubygems' 
 require 'open-uri' 
@@ -273,7 +273,7 @@ The 3 basic rules for URI design:
 You can represent your resources with a wide variety of formats ranging from XML to JSON. The author
 settles on using plain old XHTML. Linked anchors are also provided in documents for connectedness:
 
-```text
+```html
 <!-- doctype & head -->
 <body>
   <ul class="planets">
@@ -379,7 +379,7 @@ the username.
 The implemented service will accept multiple representations of resources from the client. A common
 one being XML:
 
-```text
+```xml
 <user>
   <name>Leonard</name>
   <email>leonard@gmail.com</email>
@@ -397,7 +397,7 @@ ActiveRecord#to_json`. The only problem is there's no "connectedness", there's n
 between representations of resources. This is an easy problem to get around, just override your
 method to include links to relevant resources:
 
-```text
+```xml
 <users>
   <user>
     <name>Leonard</name>
@@ -442,7 +442,7 @@ Many of the URIs/actions we designed earlier were operations on a single resourc
 expose **batch operations**. Instead of a client sending issuing a DELETE to multiple URIs, a client
 can just:
 
-```text
+```http
 DELETE /bookmarks/sha1;sha2;sha3;sha4
 ```
 
@@ -538,7 +538,7 @@ An interesting feature of HTTP is the opposite of conditional gets, instead of s
 from sending data back - it saves the client from sending data to the server. This is done via the
 **Expect** header:
 
-```text
+```http
 PUT /filestore/file.txt
 Content-length: 524288000
 Expect: 100-continue

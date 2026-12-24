@@ -35,7 +35,7 @@ like instances of that class.
 
 To run a Ruby application without Ruby installed:
 
-```text
+```console
 $ docker run ruby:2.6 ruby -e "puts :hello"
 ```
 
@@ -48,13 +48,13 @@ Docker creates a new container on each run. Use `docker ps` to list running cont
 `-a` option to get all containers, including stopped ones. Remove containers with `docker rm <id>`.
 You can also use the `--rm` option to remove a container after running the command:
 
-```text
+```console
 $ docker run --rm ruby:2.6 ruby -e "puts :hello"
 ```
 
 To run multiple commands, you can start a container running an interactive Bash shell.
 
-```text
+```console
 $ docker run -i -t --rm -v ${PWD}:/usr/src/app ruby:2.6 bash
 # cd /usr/src/app
 # gem install rails
@@ -74,7 +74,7 @@ A `Dockerfile` is a blueprint used for creating images. Remember that images are
 containers. A Dockerfile is made up of various instructions like: `FROM`, `RUN`, `COPY`, `WORKDIR`.
 Here's a basic one for a Rails app:
 
-```text
+```dockerfile
 FROM ruby:2.6
 
 RUN apt-get update -yqq
@@ -97,13 +97,13 @@ filesystem. This copies our Rails application source code. It is always relative
 `WORKDIR` sets a working directory. Whenever Docker spins up this container that's produced by
 this image, the working directory is where it `cd`s into.
 
-```text
+```console
 $ docker build [options] path/to/build/directory
 ```
 
 Docker will print out an Image ID. Use `docker images` to get a list of images.
 
-```text
+```console
 $ docker run -p 3000:3000 <our custom image id> bin/rails s -b 0.0.0.0
 ```
 
@@ -120,21 +120,21 @@ traffic coming from localhost.
 Use `docker tag <image id> <name>` to name an image. The tag name can include the image/repository
 name and a tag.
 
-```text
+```console
 $ docker tag a1df0eddba18 railsapp
 $ docker tag railsapp railsapp:1.0
 ```
 
 Use the `-t` option to tag an image with the `build` command. After tagging, it's easier to run:
 
-```text
+```console
 $ docker run -p 3000:3000 railsapp:1.0 bin/rails s -b 0.0.0.0
 ```
 
 There's a `CMD` command, which can be used to execute a default command. So we don't always have to
 specify `bin/rails s`:
 
-```text
+```dockerfile
 CMD ["bin/rails", "s", "-b", "0.0.0.0"]
 ```
 
@@ -144,7 +144,7 @@ always override what command to run.
 
 To exclude files/directories use a `.dockerignore` file:
 
-```text
+```gitignore
 .git
 .gitignore
 log/*
@@ -158,7 +158,7 @@ busting works for subsequent commands, that is if a command higher up changes th
 commands also has its cache invalidated. It's recommended to run `apt-get install` commands in
 a single line to get around this:
 
-```text
+```dockerfile
 RUN apt-get update -yqq && apt-get install -yqq -- no-install-recommends \
   nodejs \
   vim
@@ -167,7 +167,7 @@ RUN apt-get update -yqq && apt-get install -yqq -- no-install-recommends \
 It's useful to copy over the Gemfile and bundle install before anything else, that way a README
 change won't trigger having to re-build all gem dependencies:
 
-```text
+```dockerfile
 COPY Gemfile* /usr/src/app/
 WORKDIR /usr/src/app
 RUN bundle install
@@ -177,7 +177,7 @@ COPY . /usr/src/app/
 
 Docker images can have labels, set via `LABEL key=value`. This is useful for metadata:
 
-```text
+```dockerfile
 LABEL maintainer="rob@DockerForRailsDevelopers.com"
 ```
 
@@ -205,7 +205,7 @@ build our image. The `path` is relative to the `docker-compose.yml` file. Ports 
 We need to turn off Ruby's output buffering, since it doesn't play well with Compose. Update
 `config/boot.rb` so that `$stdout.sync = true`. Next run:
 
-```text
+```console
 $ docker-compose up
 ```
 
@@ -262,7 +262,7 @@ useful to free up resources.
 
 ### Beyond the App: Redis
 
-```text
+```console
 $ docker run --name redis-container redis
 ```
 
@@ -277,7 +277,7 @@ redis:
 This service is a lot simpler, it just uses a pre-existing image named `redis`. We don't need to
 specify a port or volume. Connect to it with:
 
-```text
+```console
 $ docker-compose run --rm redis redis-cli -h redis
 ```
 
@@ -285,7 +285,7 @@ This starts the REPL, but how does it connect to our server? Docker Compose crea
 for our app. All containers are connected to the app's network and can communicate with each
 other. Containers can communicate outside themselves using TCP/IP.
 
-```text
+```console
 $ docker network ls
 ```
 
@@ -309,13 +309,13 @@ database:
 
 The `environment` property lets you set environment variables in your container.
 
-```text
+```console
 $ docker-compose up -d database
 ```
 
 Connect to it via:
 
-```text
+```console
 $ docker-compose run --rm database psql -U postgres -h database
 ```
 
@@ -325,13 +325,13 @@ the `docker-compose.yml` file. We should secure these settings, since we can't c
 
 Create a `.env/development/web` file:
 
-```text
+```dotenv
 DATABASE_HOST=database
 ```
 
 And create a `.env/development/database` file:
 
-```text
+```dotenv
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=some-long-secure-password
 POSTGRES_DB=myapp_development
@@ -368,7 +368,7 @@ Now our data will be persistent across container deletion/creation.
 
 Add RSpec to your Gemfile and use `docker-compose` to rebuild your image. To run tests:
 
-```text
+```console
 $ docker-compose exec web bin/rails generate rspec:install
 $ docker-compose exec web bin/rails spec
 ```
@@ -384,7 +384,7 @@ the Docker cache.
 
 You can use a Gem Cache Volume:
 
-```text
+```dockerfile
 COPY Gemfile* /usr/src/app/
 WORKDIR /usr/src/app
 
@@ -404,7 +404,7 @@ web:
 
 Now Gem installations will be cached between builds. If you add a new gem, you can simply run:
 
-```text
+```console
 $ docker-compose exec web bundle install
 ```
 
@@ -448,13 +448,13 @@ you can also host your own registry. The URL convention for an image is:
 
 Build a production image like:
 
-```text
+```console
 $ docker build -f Dockerfile.prod -t username/myapp_web:prod .
 ```
 
 Next, push it up:
 
-```text
+```console
 $ docker login
 $ docker push username/myapp_web:prod
 ```

@@ -36,14 +36,14 @@ DIV[ID=body] would match `<div id="body">` in HTML, but would not match in XHTML
 
 A **selector** is used to match elements in a document.
 
-```text
+```css
 div > div.child ~ div#sibling
 ```
 
 A **declaration** consists of a **property** followed by a colon (:), followed by a **value** (or
 multiple values).
 
-```text
+```css
 font-weight: bold;
 color: red;
 ```
@@ -53,19 +53,19 @@ The properties are "font-weight" and "color". The values are "bold" and "red".
 Declarations can be grouped together and separated with a semi-colon (;) to form a **declaration
 block**:
 
-```text
+```css
 { font-weight: bold; color: red }
 ```
 
 A **rule set** is a selector followed by a declaration block:
 
-```text
+```css
 div > div.child { font-weight: bold }
 ```
 
 Rule sets are also called **statements**. A statement can be either a rule set or an **at rule**:
 
-```text
+```css
 div { color: red }  
 @import "main.css"
 ```
@@ -79,7 +79,7 @@ ignore it. Other declarations within the declaration block will still apply.
 
 Given an invalid selector, the User Agent will ignore the entire rule set.
 
-```text
+```css
 div > div.child {
   font-weight: bold; /* still applies */
   invalid: rule; 
@@ -103,7 +103,7 @@ There are two types of length units: **relative** and **absolute**. Relative uni
 
 Example usage with an `h1`:
 
-```text
+```css
 /* h1 is 20% greater than font-size of h1 font */
 h1 { line-height: 1.2em } 
 ```
@@ -121,7 +121,7 @@ Absolute units are:
 Percentage values are always relative to another value, eg. a property of an ancestor element or the
 width of a containing block.
 
-```text
+```css
 p { line-height: 120% } /* 120% of font-size */
 div { width: 50% } /* half as wide as parent container */
 ```
@@ -132,7 +132,7 @@ Uniform resource identifiers are specified with the `url` keyword followed with 
 parenthesis. Quotes are optional, but if left off some characters may need to be escaped with
 backslashes such as parentheses, commas, whitespace, single quotes, and double quotes.
 
-```text
+```css
 div { background: url(http://www.kaching.com/images/logo.png) }
 div { background: url(/images/logo.png) }
 div { background: url("/images/logo.png") }
@@ -142,7 +142,7 @@ div { background: url("/images/logo.png") }
 
 Counters are used to add generated content such as those found in ordered lists.
 
-```text
+```css
 p { counter-increment: par-num }
 h1 { counter-reset: par-num }
 p::before { content: counter(par-num, upper-roman) ". " }
@@ -155,7 +155,7 @@ purple, red, silver, teal, white, and yellow.
 
 Colors can also be specified with a hash/RGB in hex, or rgb(values).
 
-```text
+```css
 div { color: red }
 div { color: #f00 } /* #rgb, digits are replicated */
 div { color: #ff0000 } /* #rrggbb */
@@ -170,14 +170,14 @@ synthesizer, braille, etc...
 
 Use an at-rule to specify the media target for a style sheet:
 
-```text
+```css
 @import url("fancyfonts.css") screen;
 @media print { /* style sheet goes here */ }
 ```
 
 Or you can specify your target using the media attribute of the `<link>` element:
 
-```text
+```html
 <link rel="stylesheet" 
       type="text/css" 
       media="print, handheld" 
@@ -276,7 +276,7 @@ underscores).
 
 Selectors may be grouped together into a comma-separated list:
 
-```text
+```css
 h1 { font-size: 10pt }
 h2 { font-size: 10pt }
 h3 { font-size: 10pt }
@@ -340,7 +340,7 @@ Now concatenate the numbers a-b-c (aka a\*100 + b\*10 + c). Higher specificity t
 precedence. In case of equal specificities, the rule set which occurs later in the stylesheet will
 be applied.
 
-```text
+```css
 *               /* a=0 b=0 c=0 -> specificity =   0 */
 li              /* a=0 b=0 c=1 -> specificity =   1 */
 ul li           /* a=0 b=0 c=2 -> specificity =   2 */
@@ -370,15 +370,18 @@ A user agent goes through a few steps to calculate values for properties:
 **Inheritance** occurs when an element inherits a property value from its parents. Each property
 will define whether it is inheritable in the spec.
 
-```text
+```html
 <div style="color:red">Hello <b>World</b></div> /* <b> will be red */
 ```
 
 A property can be declared with an **inherit** value explicitly, which can also be used on
 properties that are not normally inherited.
 
-```text
+```html
 <div>Hello <b>World</b></div>
+```
+
+```css
 /* CSS */
 div { color: red }
 b { color: inherit }
@@ -389,7 +392,7 @@ b { color: inherit }
 You can import style rules from another style sheet. You can also specify media dependent import
 rules.
 
-```text
+```css
 @import "mystyle.css";
 @import url("mystyle.css");
 @import url("mystyle.css") projection, tv;
@@ -412,7 +415,7 @@ rules, such as default properties to present a document (h1, h2, ul, li, p, etc.
 Rules may also be marked as **!important**. A declaration marked as !important will override other
 declarations on the same element that are not marked.
 
-```text
+```css
 p { font-size: 10pt !important } /* this rule will be enforced */
 p.class { font-size: 9pt }
 ```
@@ -439,7 +442,7 @@ Each box has a content width/height, inset padding, a border, and margin.
 
 The **margin** properties are margin-(top|right|bottom|left) or just the shortcut margin. Example:
 
-```text
+```css
 div { margin-top: 20px }
 span { margin-right: 10% }
 p { margin: 2px 5px 3px 1px }
@@ -452,7 +455,7 @@ boxes do not collapse.
 
 A **padding** property also exists, which pads the inset area of the box.
 
-```text
+```css
 div { padding-top: 20px }
 span { padding-right: 10% }
 p { padding: 2px 5px 3px 1px }
@@ -468,7 +471,7 @@ border-style - or just the shorthand border (ie. border: 1px solid #000)
 The **width** property sets the content width of the box - not the total width (which is equal to
 horizontal margin + left/right borders + horizontal padding + content width).
 
-```text
+```css
 div { width: auto } /* default, takes up 100% of containing block */
 div { width: 50% }
 div { width: 200px }
@@ -530,7 +533,7 @@ can without passing the boundaries of its containing block. Sibling elements are
 it (unless a clear declaration is specified). Generated boxes of floated elements have a
 shrink-to-fit width if its width is set to auto.
 
-```text
+```css
 div { float: left }
 div { float: right }
 p { clear: left } /* or right or both */
@@ -542,7 +545,7 @@ containing block is an ancestor box that is positioned or the viewport if that d
 properties top, right, bottom, and left can be used to set the offset (and optionally width/height).
 If the width is set to auto, an absolute positioned element has a shrink-to-fit width.
 
-```text
+```css
 div.outer { position: relative }
 div.inner { position: absolute; left: 20px; top: 30px; }
 .inner.off { left: auto; } /* default value */
@@ -569,7 +572,7 @@ border, background, width, and visibility
 **Captions** may be used to annotate a table with additional info. table-caption elements have the
 **caption-side** property which will let you place the caption above or below the table:
 
-```text
+```css
 caption { caption-side: top; } /* default */
 caption { caption-side: bottom; }
 ```
@@ -590,7 +593,7 @@ borders or backgrounds). In order of bottom to top:
 
 There are two **table width algorithms** which is set by the **table-layout** property.
 
-```text
+```css
 table { table-layout: auto } /* default */
 table { table-layout: fixed }
 ```
@@ -621,7 +624,7 @@ generic options are:
 Families given early in the list have highest priority. Authors are encouraged to use a generic
 family as the final value.
 
-```text
+```css
 p { font-family: Gill, Helvetica, sans-serif; } 
 ```
 
@@ -632,7 +635,7 @@ skewed).
 The **font-variant** property lets authors style their text so that lowercase letters use the same
 style as uppercase ones (although slightly smaller).
 
-```text
+```css
 p { font-variant: small-caps; }
 p { font-variant: normal; }  /* default */
 ```
@@ -640,7 +643,7 @@ p { font-variant: normal; }  /* default */
 **font-weight** specifies the weight (or boldness) of characters. Values may be: normal | bold |
 bolder | lighter | 100 - 900 (in steps of 100).
 
-```text
+```css
 p { font-weight: 400; } /* same as normal */
 p { font-weight: 700; } /* same as bold */
 ```
@@ -656,7 +659,7 @@ Relative sizes are calculated based on the size of the parent element:
 
 Examples:
 
-```text
+```css
 p { font-size: larger; }
 p { font-size: 1.5em; }
 p { font-size: 150%; }
@@ -672,7 +675,7 @@ There is also a shorthand **font** property whose value:
 
 Examples:
 
-```text
+```css
 p { font: bold italic 12px/1.5em Helvetica, sans-serif; }
 ```
 
@@ -688,14 +691,14 @@ white-space
 The **text-indent** property is used to indent the first line of text in a block, inline-block, or
 table cell element. Example:
 
-```text
+```css
 p { text-indent: 12px; }
 ```
 
 The **text-align** property is used to justify text in block level elements. Values for it are:
 left, right, center, and justify. Examples:
 
-```text
+```css
 p { text-align: left; } /* default in ltr languages */
 p { text-align: right; } /* default in rtl languages */
 ```
@@ -741,6 +744,6 @@ outline-color (values are colors) - outline (a shorthand property to specify the
 
 Example:
 
-```text
+```css
 p { outline: 1px dotted #000; }
 ```

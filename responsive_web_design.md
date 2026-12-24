@@ -27,7 +27,7 @@ This chapter includes a lot of tips on how to create a fluid design.
 Typesetting should be flexible. This means setting a base size for the `body` and using `em` for
 font sizes instead of `px`.
 
-```text
+```css
 body { font-size: 100%; }  /* browser default of 16px */
 h1 { font-size: 1.5em; }   /* 24px (1.5 * 16) */
 ```
@@ -43,7 +43,7 @@ we use `1.5em`.
 
 For layout, use percentages instead of fixed pixels.
 
-```text
+```css
 .blog { width: 93.75%; }  /* 900px (% of 960px) */
 ```
 
@@ -58,11 +58,13 @@ such as padding. This makes sense when you think about the box model.
 Whereas the last chapter was on layout and text, this chapter is about images and other media. These
 also need to scale correctly depending on viewport size.
 
-```text
+```html
 <div class="figure">
   <img src="robot.jpg" alt="" />
 </div>
+```
 
+```css
 .figure { width: 48%; }
 ```
 
@@ -97,11 +99,13 @@ break on smaller/larger resolutions. You can use media queries to change your la
 Media queries is a CSS3 feature born from media types. You've seen media types before. They're
 especially handy for print stylesheets:
 
-```text
+```html
 <link rel="stylesheet" href="..." media="all" />
 <link rel="stylesheet" href="..." media="screen" />
 <link rel="stylesheet" href="..." media="print" />
+```
 
+```css
 @media print {
   /* css goes here */
 }
@@ -109,7 +113,7 @@ especially handy for print stylesheets:
 
 The media query adds a query component, letting you target specific characteristics like size:
 
-```text
+```css
 @media screen and (min-width: 1024px) {
   /* css targets screens 1024px and wider */
 }
@@ -132,14 +136,14 @@ conditionally.
 Another feature to use is the `meta` element with `viewport`. Apple's iPhone was the first to
 support it, but many other devices have followed:
 
-```text
+```html
 <meta name="viewport" content="width=320" />
 ```
 
 This forces the iPhone browser to render the page with a `320px` width. By default, it shows a width
 of `980px` but scaled down to the device size.
 
-```text
+```html
 <meta name="viewport" content="initial-scale=1.0,width=device-width" />
 ```
 
@@ -151,7 +155,7 @@ more lightweight one is called `respond.js` <https://github.com/scottjehl/Respon
 supports `min-width` and `max-width`. You'll also need to add a CSS comment in your stylesheets so
 media queries can be parsed:
 
-```text
+```css
 @media screen and (max-width: 768px) {
   ...
 }/*/mediaquery*/

@@ -48,7 +48,7 @@ with it.
 Yes, it can hold as many sequences as you like. The format uses a `>` character as a delimiter.
 Here's an example:
 
-```text
+```fasta
 >filename00    One line descriptive text
 GATACCATATACCATAGGATTCATTTA
 >filename01    One line of text

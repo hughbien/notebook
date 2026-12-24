@@ -8,7 +8,7 @@ tmux with `C-b ?`.
 
 Install tmux using your OS's package manager.
 
-```text
+```console
 $ sudo apt-get install tmux  # ubuntu
 $ sudo pacman -Ss tmux       # arch
 $ sudo emerge tmux           # gentoo
@@ -16,7 +16,7 @@ $ sudo emerge tmux           # gentoo
 
 Start and quit tmux is easy:
 
-```text
+```console
 $ tmux
 $ exit
 ```
@@ -73,7 +73,7 @@ You can run multiple commands by splitting them with `\;`.
 
 Make sure your session is working with 256 colors. To test it:
 
-```text
+```console
 $ wget http://www.vim.org/scripts/download_script.php?src_id=4568 -O colortest
 $ perl colortest -w
 ```
@@ -81,20 +81,20 @@ $ perl colortest -w
 And validate that each line is a different color. To configure your terminal, add this line to your
 `.bashrc` or `.zshrc`:
 
-```text
+```sh
 [ -z "$TMUX" ] && export TERM=xterm-256-color
 ```
 
 Then add this to `.tmux.conf`:
 
-```text
+```tmux
 set -g default-terminal "screen-256color"
 ```
 
 Tmux lets you configure the UI, from colors to adding to the status bar. Run this script to figure
 out which colors you have:
 
-```text
+```bash
 for i in {0..255} ; do
   printf "\x1b[38;5;${i}mcolour${i}\n"
 done
@@ -102,7 +102,7 @@ done
 
 Some things you can change:
 
-```text
+```tmux
 set -g status-fg color
 set -g status-bg color
 setw -g window-status-fg color
@@ -124,7 +124,7 @@ setw -g visual-activity on/off
 
 You can configure your status lines with:
 
-```text
+```tmux
 set -g status-left "string"
 set -g status-left-length num
 set -g status-right "string"
@@ -150,7 +150,7 @@ For the `"string"` portion, these variables are available:
 
 For example on attributes:
 
-```text
+```tmux
 set -g status-left "#[fg=green]Session: #S #[fg=yellow]#I"
 ```
 
@@ -161,7 +161,7 @@ should be as easy as a single command.
 
 Here's an example script:
 
-```text
+```sh
 tmux has-session -t development
 if [ $? != 0]
 then
@@ -183,14 +183,14 @@ Stick that into an executable file like `~/development` and run it to start your
 Instead of a shell script, you can stick it into a `app.conf` file and have tmux execute it. Just
 remove all the `tmux` prefixes and add `source-file ~/.tmux.conf` at the top. To run it:
 
-```text
+```console
 $ tmux -f app.conf attach
 ```
 
 `tmuxinator` provides a nicer way to do this for each of your projects. Configuration is done in
 YAML and the files are stored in a central location.
 
-```text
+```console
 $ gem install tmuxinator
 $ tmuxinator open development
 # ... edit config ...
@@ -229,13 +229,13 @@ Some handy tmux commands to use:
 
 On Linux, it's useful to get `xclip` which can integrate the command line and system clipboards.
 
-```text
+```console
 $ sudo apt-get install xclip
 ```
 
 Now some bindings to work with xclip:
 
-```text
+```tmux
 bind C-c run "tmux save-buffer - | xclip -i -sel clipboard"
 bind C-v run "tmux set-buffer \"$(xclip -o -sel clipboard)\"; tmux paste-buffer"
 ```
@@ -248,7 +248,7 @@ cheap third party machine to share.
 
 If you create a new user, just create a session and have that user attach it:
 
-```text
+```console
 ted123$ tmux new-session -s pairing
 barney$ tmux attach -t pairing
 ```
@@ -256,14 +256,14 @@ barney$ tmux attach -t pairing
 You can also create grouped sessions so each user can independently create windows and stay on their
 own:
 
-```text
+```console
 ted123$ tmux new-session -s groupedsession
 barney$ tmux new-session -t groupedsession -s mysession
 ```
 
 Tmux works with sockets:
 
-```text
+```console
 ted123$ tmux -S /var/tmux/pairing
 barney$ tmux -S /var/tmux/pairing attach
 ```
@@ -277,7 +277,7 @@ barney$ tmux -S /var/tmux/pairing attach
 
 Some tmux commands lets you execute shell commands also:
 
-```text
+```console
 $ tmux new-sesion -s servers -d "ssh deploy@burns"
 $ tmux split-window -v "ssh dba@smithers"
 $ tmux attach -t editor
@@ -292,20 +292,20 @@ sessions:
 
 When you're done with a session:
 
-```text
+```console
 $ tmux kill-session -t sessionname
 ```
 
 Set the default shell:
 
-```text
+```tmux
 set -g default-command /bin/zsh
 set -g default-shell /bin/zsh
 ```
 
 Or run tmux by default by sticking this at the end of `.bashrc` or `.zshrc`:
 
-```text
+```bash
 if [[ "$TERM" != "screen-256color" ]]
 then
   tmux attach-session -t "$USER" || tmux new-session -s "$USER"

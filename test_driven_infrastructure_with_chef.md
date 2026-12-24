@@ -24,7 +24,7 @@ ownership, code reviews, code standards, refactoring, and testing.
 
 See <http://www.opscode.com/chef/> for latest install instructions or run:
 
-```text
+```sh
 curl -L https://www.opscode.com/chef/install.sh | sudo bash
 ```
 
@@ -391,7 +391,7 @@ This chapter covers the toolset which can be used for TDD and a brief overview o
 Berkshelf is similar to Bundler, except it resolves dependencies for Chef cookbooks. It also aims to
 simplify the workflow required to interact with a Chef server (less knife commands).
 
-```text
+```console
 $ gem install berkshelf
 $ berks help
 $ cd cookbooks/irc
@@ -407,7 +407,7 @@ $ berks apply ENVIRONMENT # apply cookbooks to Chef environment
 
 It isn't for writing tests, but provides a framework for verifying the state of a node.
 
-```text
+```console
 $ gem install test-kitchen
 $ kitchen
 ```
@@ -424,10 +424,13 @@ Use Test Kitchen to:
 
 The purest, fastest, and most lightweight unit testing approach.
 
-```text
+```console
 $ gem install chefspec
 $ knife cookbook create_specs netcat -o .
 $ cat netcat/spec/default_spec.rb
+```
+
+```ruby
 require 'chefspec'
 
 describe 'netcat::default' do
@@ -436,5 +439,8 @@ describe 'netcat::default' do
     pending 'Your recipe examples go here.'
   end
 end
+```
+
+```console
 $ rspec
 ```

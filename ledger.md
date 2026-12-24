@@ -31,7 +31,7 @@ etc.).
 A plain-text file where each entry starts with a date, optional status/code, and payee, followed by
 indented account/amount lines:
 
-```text
+```ledger
 2004/09/29 * (100) Pacific Bell
     Expenses:Utilities:Phone    $23.00
     Assets:Checking             $-23.00

@@ -1014,7 +1014,7 @@ interface. For example, if a Customer constructor takes many arguments: id, name
 order list, etc... You might create a `fromDefaults()` class method that creates a customer. You can
 pull that class method out into another class, whose sole job is to create customers:
 
-```text
+```java
 public class CustomerFactory {
   public Customer fromDefaults() {
     var customer = new Customer(...);
@@ -1034,7 +1034,7 @@ With extremely complex constructors, you may want to use a Builder. Builders are
 factory, that uses method calls to create an object. This works great with immutable objects, since
 a builder can just accumulate attributes and return an immutable object at the end:
 
-```text
+```java
 var naiveBuilder = new NaiveStringBuilder();
 naiveBuilder.append("this");
 naiveBuilder.append("could be");
@@ -1049,7 +1049,7 @@ var result = naiveBuilder.toString();
 A method can return `self` or `this` so that the caller can continue chaining calls. This works well
 with the builder pattern above:
 
-```text
+```java
 class NaiveStringBuilder {
   public NaiveStringBuilder append(String str) {
     // ...
@@ -1068,7 +1068,7 @@ naiveBuilder.append("this")
 A Singleton class only allows one instance of itself. Here's a naive implementation that doesn't
 take into account threading:
 
-```text
+```java
 class SingleThing {
   private static SingleThing _instance;
 

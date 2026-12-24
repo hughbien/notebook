@@ -28,7 +28,7 @@ Features of Backbone:
 
 Here's the boilerplate HTML used for a Backbone application:
 
-```text
+```html
 <!DOCTYPE HTML>
 <html>
 <head>
@@ -48,7 +48,7 @@ Here's the boilerplate HTML used for a Backbone application:
 
 Models extend from Backbone.Model:
 
-```text
+```js
 var Todo = Backbone.Model.extend({
   initialize: function() { ... },
   defaults: {
@@ -81,7 +81,7 @@ initialize: function() {
 Backbone supports validation which are run when `save()` is called or when `validate: true` is
 passed with the `set()` method.
 
-```text
+```js
 // returns nothing if valid, otherwise returns error value
 validate: function(attrs) {
   if (!attrs.name) {
@@ -93,7 +93,7 @@ Person.unset("name", {validate: true}); // false
 
 Collections are an array of models:
 
-```text
+```js
 var TodosCollection = Backbone.Collection.extend({
   model: Todo
 });
@@ -115,7 +115,7 @@ Collections also inherit most of Underscore's methods. See `underscore.js`'s api
 
 To interact with a backend:
 
-```text
+```js
 var TodosCollection = Backbone.Collection.extend({
   model: Todo,
   url: '/todos'
@@ -130,21 +130,21 @@ todo.save({a: 1}, {patch: true}); // sends HTTP PATCH with partial attributes
 This uses Backbone.Sync API which in turn uses jQuery's $.ajax(). If your server doesn't support
 PUT/DELETE methods or application/json requests, you can turn them off:
 
-```text
+```js
 Backbone.emulateHTTP = false;
 Backbone.emulateJSON = false;
 ```
 
 All fetch, save, create, destroy methods delegate to `Backbone.sync`, which can be hooked into:
 
-```text
+```js
 Backbone.sync = function(method, model, options) { ... }
 ```
 
 Views contain presentation logic of model's data to user. Binding `render()` to a model's `change()`
 event is the same as 2-way binding.
 
-```text
+```js
 var TodoView = Backbone.View.extend({
   tagName: 'li',
 
@@ -192,7 +192,7 @@ Backbone Views cache the jQuery element as `$el`. In this case it's `todoView.$e
 `render()` is what gets called when Views render its element. Returning `this` is useful for making
 views re-usable later on:
 
-```text
+```js
 render: function() {
   this.$el.html(this.model.toJSON());
   return this;
@@ -201,7 +201,7 @@ render: function() {
 
 Backbone Routers are used to connect URLs to your application.
 
-```text
+```js
 var TodoRouter = Backbone.Router.extend({
   routes: {
     "about": "showAbout",
@@ -217,7 +217,7 @@ var TodoRouter = Backbone.Router.extend({
 
 Use Backbone.history to handle `hashchange` events:
 
-```text
+```js
 var router = new TodoRouter();
 Backbone.history.start(); // now go to /#about or /#todo/1
 
@@ -228,7 +228,7 @@ router.on('route', ...);
 
 To programmatically trigger route changes:
 
-```text
+```js
 Backbone.navigate("todo/"+id);
 ```
 
@@ -237,7 +237,7 @@ Backbone.navigate("todo/"+id);
 Modules may be arriving via the ES6 modules proposal, but until them there's AMD and RequireJS.
 RequireJS implements the Asynchronous Module Definition Specification. Its format looks like:
 
-```text
+```js
 define(
   module_id
   [dependencies]
@@ -256,9 +256,11 @@ define(['foo', 'bar'],
 
 To use RequireJS:
 
-```text
+```html
 <script data-main="app.js" src="lib/require.js"></script>
+```
 
+```js
 // in app.js you configure how RequireJS loads the rest of your app
 require.config({
   baseUrl: "app",
@@ -277,7 +279,7 @@ require('lib/backbone', function(Backbone) { ... });
 
 So your file containing a model would use:
 
-```text
+```js
 // in models/mymodel.js
 define(['underscore', 'backbone'], function(_, Backbone) {
   var myModel = Backbone.Model.extend({...});
@@ -289,7 +291,7 @@ define(['underscore', 'backbone'], function(_, Backbone) {
 
 Jasmine offers BDD for your front-end code. An example spec:
 
-```text
+```js
 describe('Something', function() {
   var number = 1;
 
@@ -314,7 +316,7 @@ QUnit is another testing framework that is composed of three files:
 
 All can be downloaded via the QUnit website. Here's an example HTML file:
 
-```text
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -336,7 +338,7 @@ All can be downloaded via the QUnit website. Here's an example HTML file:
 
 Assertions in QUnit:
 
-```text
+```js
 ok(state, message) // passes if state is truthy
 equal(actual, expected, message) // comparison assertion
 notEqual(actual, expected, message)
@@ -347,7 +349,7 @@ deepEqual(actual, expected, message) // uses ===
 
 A basic test looks like:
 
-```text
+```js
 module('First module', setup: function() {}, teardown: function() {});
 test('Our first QUnit test', function() {
   ok(true, 'the test succeeds');

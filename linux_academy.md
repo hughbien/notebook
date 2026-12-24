@@ -286,7 +286,7 @@ Take a look at the man page for journal config: `man 5 journald.conf`. Config is
 Nginx comes with a default configuration at `/etc/nginx/nginx.conf`. We'll break these down into
 different sections:
 
-```text
+```nginx
 user nginx;
 worker_processes 1;
 
@@ -298,7 +298,7 @@ The `user` directive specifies which user the worker processes should run under.
 `worker_processes` directive specifies how many worker processes to use. `error_log` sets file where
 errors are logged to. `pid` specifies file that stores the PID of the main process.
 
-```text
+```nginx
 events {
   worker_connections 1024;
 }
@@ -308,7 +308,7 @@ Nginx uses curly braces for contexts, some directives only work in contexts. The
 lets us specify how a worker process should handle connections. The block above specifies maximum
 number of connections a single worker can have open at a time.
 
-```text
+```nginx
 http {
   include      /etc/nginx/mime.types;
   default_type application/octet-stream;
@@ -346,7 +346,7 @@ The last `include` is the directory that will hold all of our virtual host confi
 
 Start by adding the simplest server to `/etc/nginx/conf.d/default.conf`:
 
-```text
+```nginx
 server {
   listen 80 default_server;
   server_name _;
@@ -360,7 +360,7 @@ Use `server_name` to handle multiple virtual hosts. It's common to use `_` as th
 Run the command `nginx -t` to verify that our config is valid. Then try reloading nginx and pinging
 the server:
 
-```text
+```console
 $ systemctl reload nginx
 $ curl localhost
 ```
@@ -369,7 +369,7 @@ You should see the index.html contents.
 
 Add `/etc/nginx/conf.d/example.com.conf`:
 
-```text
+```nginx
 server {
   listen 80;
   server_name example.com www.example.com;
@@ -385,7 +385,7 @@ with a Host header `curl --header "Host: www.example.com" localhost`.
 
 Use the `error_page` directive to set error pages:
 
-```text
+```nginx
 server {
   listen 80 default_server;
   server_name _;
@@ -400,7 +400,7 @@ server {
 
 Use `auth_basic` and `auth_basic_user_file` directives to require basic authentication:
 
-```text
+```nginx
 location = /admin.html {
   auth_basic "Login Required";
   auth_basic_user_file /etc/nginx/.htpasswd;
@@ -409,14 +409,14 @@ location = /admin.html {
 
 Now the admin.html request requires authentication. To generate a password file:
 
-```text
+```console
 $ yum install -y httpd-tools
 $ htpasswd -c /etc/nginx/.htpasswd admin
 ```
 
 Then to test our changes:
 
-```text
+```console
 $ systemctl reload nginx
 $ curl -u admin:password localhost/admin.html
 ```
@@ -425,7 +425,7 @@ $ curl -u admin:password localhost/admin.html
 
 To generate a certificate:
 
-```text
+```console
 $ mkdir /etc/nginx/ssl
 $ openssl req -x509 -nodes -days 365 \
   -newkey rsa:2048 \
@@ -435,7 +435,7 @@ $ openssl req -x509 -nodes -days 365 \
 
 We'll then add these lines to our server context:
 
-```text
+```nginx
 listen 443 ssl;
 
 ssl_certificate /etc/nginx/ssl/public.pem;
@@ -450,7 +450,7 @@ insecure certificates.
 
 Use the `rewrite` rule and `try_files` to clean up URLs in the server context:
 
-```text
+```nginx
 rewrite ^(/.*)\.html(\?.*)?$ $1$2 redirect;
 rewrite ^/(.*)/$ /$1 redirect;
 ```
@@ -459,7 +459,7 @@ The first line redirects any requests such as `/page.html?q=1` to `/page`.
 
 The second line redirects any requests such as `/page/` to `/page`.
 
-```text
+```nginx
 location / {
   try_files $uri/index.html $uri.html $uri/ $uri =404;
 }
@@ -475,7 +475,7 @@ The `try_files` directive tells Nginx how to find the correct file to serve. For
 
 To redirect all traffic to SSL, split the server contexts into two:
 
-```text
+```nginx
 server {
   listen 80 default_server;
   server_name _;
@@ -492,7 +492,7 @@ server {
 
 Setup a reverse proxy with `proxy_pass`. Inside the server context:
 
-```text
+```nginx
 location / {
   proxy_pass http://127.0.0.1:3000;
   proxy_http_version 1.1;
@@ -512,7 +512,7 @@ application, using the modules/directives: `http_upstream` and `upstream`
 
 Example service files 1-3, `/etc/systemd/system/web-client{1-3}.service`:
 
-```text
+```ini
 [Unit]
 Description=S3 Photo App Node.js service
 After=network.target photo-filter.target photo-storage.target
@@ -535,7 +535,7 @@ Start these services with: `systemctl start web-client{1-3}.service`
 
 To load balance traffic between three identical services with Nginx:
 
-```text
+```nginx
 upstream photos {
   server 127.0.0.1:3000;
   server 127.0.0.1:3100;
@@ -572,7 +572,7 @@ group. By default, this uses the round robin approach. Other methods include:
 
 This can be configured in the upstream context:
 
-```text
+```nginx
 upstream photos {
   least_conn;
   # hash $request_uri;
@@ -592,7 +592,7 @@ server. It temporarily removes servers 2/3 from the pool if they suffer 3 failed
 Use the directives: `log_format`, `access_log`, `error_log` to configure logs. The two main types
 of logging are access (for everything in general) and errors.
 
-```text
+```nginx
 log_format main '$remote_addr - $remote_user [$time_local] "$request" '
                 '$status $body_bytes_sent "$http_referer" '
                 '"$http_user_agent" "$http_x_forwarded_for"';
@@ -601,7 +601,7 @@ access_log /var/log/nginx/access.log main;
 
 The log format is just a string of Nginx variables. It's common to use the `combined` format also:
 
-```text
+```nginx
 access_log /var/log/nginx/example.log combined;
 ```
 
@@ -609,7 +609,7 @@ The levels of logging are: debug, info, notice, warn, error, crit, alert, emerg.
 
 Nginx supports syslog, which works well with other logging services:
 
-```text
+```nginx
 access_log syslog:dev/log combined;
 ```
 
@@ -617,7 +617,7 @@ access_log syslog:dev/log combined;
 
 Use compression to speed up responses with the `http_gzip` and `http_gunzip` modules:
 
-```text
+```nginx
 gzip on;
 gzip_disable msie6;
 gzip_proxied no-cache no-store private expired auth;
@@ -638,7 +638,7 @@ If a proxied server sends pre-compressed response, use the `gunzip on;` directiv
 Use the `worker_processes` and `worker_connections` directives to adjust workers/connections for
 optimal performance. Set `worker_processes` to number of CPUs your server has, or use `auto`:
 
-```text
+```nginx
 worker_processes auto;
 ```
 

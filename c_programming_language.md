@@ -8,7 +8,7 @@ experience.
 
 Kernighan and Ritchie start off with a "Hello World" program:
 
-```text
+```c
 #include <stdio.h>
 main() {
   printf("hello, world\n");
@@ -17,7 +17,7 @@ main() {
 
 To actually compile and run it:
 
-```text
+```console
 % cc hello.c
 % ./a.out
 ```
@@ -31,7 +31,7 @@ characters.
 
 This next program prints a Fahrenheit-Celsius conversion table:
 
-```text
+```c
 #include <stdio.h>
 /* print Fahrenheit-Celsius table
    for fahr = 0, 20, ..., 300 */
@@ -69,7 +69,7 @@ types or **pointers** to them.
 To get a more accurate table, the authors switched the program to use floats instead of ints. A
 decimal point is also used to indicate constants are floats and not ints:
 
-```text
+```c
 celsius = (5.0/9.0) * (fahr-32.0);
 ```
 
@@ -87,7 +87,7 @@ Formatting for the `printf` function:
 
 The program can be shortened using a `for` statement instead of the `while`:
 
-```text
+```c
 for (fahr = 0; fahr <= 350; fahr = fahr + 20)
   printf("%3d %6.1f\n", fahr, (5.0/9.0)*(fahr-32));
 ```
@@ -95,13 +95,13 @@ for (fahr = 0; fahr <= 350; fahr = fahr + 20)
 It's bad practice to bury "magic numbers". We deal with this by defining a **symbolic name** or
 **symbolic constant**:
 
-```text
+```c
 #define name replacement text
 ```
 
 Any occurrence of the "name" will be replaced by the "replacement text".
 
-```text
+```c
 #define LOWER 0
 #define UPPER 300
 #define STEP 20
@@ -114,7 +114,7 @@ At its simplest, input/output functions use `getchar()` to get a character from 
 `putchar(c)` to print a character to the string. `getchar` returns a single character typed from the
 keyboard. You can use this to write a program to copy files:
 
-```text
+```c
 int c = getchar();
 while (c != EOF) {
   putchar(c);
@@ -127,7 +127,7 @@ type instead of `char` because EOF might be too big of a value to store into a `
 
 Arrays in C are declared like this:
 
-```text
+```c
 int ndigit[10];  // an array of 10 integers
 ```
 
@@ -135,7 +135,7 @@ Subscripts start with zero, so `ndigit[0]` accesses the first element.
 
 `if/else` statements are formatted like:
 
-```text
+```c
 if (condition1)
   statement1
 else if (condition2)
@@ -148,7 +148,7 @@ Multi-line statements can be surrounded with brackets. The `else if` and `else` 
 
 Let's write a `power` function that computes `x^y`:
 
-```text
+```c
 int power(int m, int n);
 
 // main function goes here
@@ -167,7 +167,7 @@ to match, in fact they're optional. But they're still good for documentation.
 
 A function definition has the following format:
 
-```text
+```c
 return-type function-name(parameter declarations, if any) {
   declarations
   statements
@@ -198,7 +198,7 @@ C also supports **external variables**, globally accessible by any functions. Th
 values even when functions exit. They must be defined outside a function and declared inside each
 function that wants to access it (either implicitly or explicitly).
 
-```text
+```c
 #include <stdio.h>
 int global_counter;
 
@@ -218,7 +218,7 @@ Variable names are made of letters, digits, or hyphens. The first character must
 The data types available are `char`, `int`, `float`, and `double`. There are also `short`, `long`,
 `signed`, and `unsigned` qualifiers. See `<limits.h>` or `<float.h>` for actual sizes and limits.
 
-```text
+```c
 short int sh; // int is optional
 long int counter;
 ```
@@ -234,20 +234,20 @@ It's stored as a numerical value according to the machine's character set.
 
 String constants are concatenated at compile time:
 
-```text
+```c
 "hello, " "world" == "hello, world"
 ```
 
 **Enumeration constants** are lists of constant integers:
 
-```text
+```c
 enum boolean { NO, YES };
 ```
 
 The first element has value 0, following elements are incremented by 1. They can receive explicit
 values:
 
-```text
+```c
 enum escapes { NEWLINE = '\n', TAB = '\t' };
 ```
 
@@ -268,7 +268,7 @@ Longer integers are converted to shorter ones by dropping excess high-order bits
 
 Explicit type conversion can be coerced with a unary **type cast**:
 
-```text
+```c
 (type name) expression
 ```
 
@@ -283,7 +283,7 @@ The **assignment operator** is an abbreviated way to combine binary operators wi
 
 Conditional expressions may also use the **ternary operator** `?:`:
 
-```text
+```c
 expr1 ? expr2 : expr3
 ```
 
@@ -296,7 +296,7 @@ statement or **block**, syntactically equivalent to a single statement.
 We've already seen the if-else statement in earlier examples. Conditional expressions evaluate any
 non-zero values as true.
 
-```text
+```c
 if (condition)
   statements
 else if (condition)
@@ -307,7 +307,7 @@ else
 
 There's also the **switch** statement:
 
-```text
+```c
 switch (expression) {
   case const-expr: statements
   case const-expr: statements
@@ -319,14 +319,14 @@ Constant expressions need to be an integer value (remember that characters are i
 
 C supports while loops:
 
-```text
+```c
 while (expression)
   statement
 ```
 
 And for loops:
 
-```text
+```c
 for (expr; expr; expr)
   statement
 ```
@@ -336,7 +336,7 @@ step expression. Each are optional.
 
 There's also the **do-while loop**:
 
-```text
+```c
 do
   statement
 while (expression)
@@ -349,7 +349,7 @@ block, but continues to the next iteration of the loop.
 For completeness, the authors mention the **goto statement**. It's not normally used in practice,
 but is provided:
 
-```text
+```c
 for ( ... )
   for ( ... ) {
     if (disaster)
@@ -367,7 +367,7 @@ The label follows the same naming convention as variables and has the scope of a
 Functions break a large program into smaller chunks. A function needs to be defined or declared as a
 prototype before being used in a file. We've already seen what a function definition looks like:
 
-```text
+```c
 return-type function-name(argument declarations) {
   declarations and statements
 }
@@ -375,13 +375,13 @@ return-type function-name(argument declarations) {
 
 Many parts are optional, here's the minimal function:
 
-```text
+```c
 dummy() {}
 ```
 
 The **return statement** is used to return a value from a function to its caller:
 
-```text
+```c
 return expression;
 ```
 
@@ -391,7 +391,7 @@ optional.
 Compiling multiple source files will create object files. If you need to, you can recompile a single
 file to produce an executable, just pass along the generated object files:
 
-```text
+```console
 % cc main.c getline.c strindex.c
 % cc main.c getline.o strindex.o
 % ./a.out
@@ -400,7 +400,7 @@ file to produce an executable, just pass along the generated object files:
 The default return type of a function is an integer. If it's something else, it needs to be
 explicitly declared. Function declarations can even be made local to another function:
 
-```text
+```c
 main() {
   double atof(char []);
 }
@@ -413,7 +413,7 @@ The **scope** of a variable is the part of the program in which it may be used. 
 external variable or function is from the point it's declared (or defined) to the end of the file
 being compiled. If it's being used before it's defined, an `extern` declaration is required.
 
-```text
+```c
 extern int sp;
 extern double val[];
 ```
@@ -425,7 +425,7 @@ access it.
 A **header file** uses the file suffix `.h` and usually contains declarations for functions or
 variables for central access. For example, a `calc.h` header file might look like:
 
-```text
+```c
 #define NUMBER '0'
 
 void push(double);
@@ -437,7 +437,7 @@ void ungetch(int);
 
 Whereas the implementation file will look like:
 
-```text
+```c
 #include <stdio.h>
 #include <ctype.h>
 #include "calc.h"
@@ -451,7 +451,7 @@ The **static** declaration limits the scope of the variable to the source file i
 compilation. External static means it's external so multiple functions can access it, but it's still
 limited in scope to a single source file. It can be applied to functions also.
 
-```text
+```c
 static char buf[BUFSIZE];
 static int bufp = 0;
 static ing getch(void) { ... }
@@ -463,14 +463,14 @@ existence after the end of the function.
 The **register** declaration tells the compiler that the variable is in heavy use and should
 consider storing it in the CPU register:
 
-```text
+```c
 register int x;
 ```
 
 The scope of a variable can be limited by any curly brackets, such as following if statements (not
 just functions). You can override a variable name when the program name enters a new scope:
 
-```text
+```c
 int x;
 f(double x) { ... }
 ```
@@ -478,7 +478,7 @@ f(double x) { ... }
 Automatic and register variables have garbage values for implicit initialization. External and
 static variables are initialized to zero. You can initialize an array using curly brackets:
 
-```text
+```c
 int days[] = {31, 28, 31, 30};
 ```
 
@@ -491,7 +491,7 @@ system libraries.
 
 Macros can be defined with arguments:
 
-```text
+```c
 #define max(A, B) ((A) > B) ? (A) : (B))
 ```
 
@@ -501,7 +501,7 @@ text, the preprocessor will use a quoted string.
 Some other useful preprocessor statements are `#if`, `#elif`, `#else`, and `#endif`. This can be
 used for conditional inclusion:
 
-```text
+```c
 #if !defined(HDR)
 #define HDR
 #endif
@@ -512,14 +512,14 @@ used for conditional inclusion:
 A **pointer** is a variable that contains the address of a variable. The unary `&` operator gives
 the address of an object:
 
-```text
+```c
 p = &c;
 ```
 
 The unary `*` operator is the **dereferencing** operator. Applied to a pointer, it accesses the
 object the pointer points to.
 
-```text
+```c
 int x = 1, y = 2, z[10];
 int *ip;      /* ip is a pointer to int */
 ip = &x;      /* ip now points to x */
@@ -533,7 +533,7 @@ Both `*` and `&` have higher precedence than arithmetic operators.
 Since C passes arguments by values in functions, we can use pointers and addresses to implement a
 swap function:
 
-```text
+```c
 void swap(int *px, int *py) {
   int temp;
   temp = *px;
@@ -553,7 +553,7 @@ a: [ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]
 Let's assign a pointer to point to the first element, then assign another variable to the
 dereferenced pointer:
 
-```text
+```c
 int *pa = &a[0];
 int x = *pa;
 ```
@@ -561,7 +561,7 @@ int x = *pa;
 By definition, `pa + 1` points to the next element. So we can iterate along the array using pointer
 arithmetic:
 
-```text
+```c
 *(pa + 1) == a[1]
 *(pa + 2) == a[2]
 ```
@@ -569,7 +569,7 @@ arithmetic:
 In fact, an array is just a pointer to the first element. C just converts the subscript syntax into
 pointer arithmetic for you:
 
-```text
+```c
 a == pa
 a[i] == *(a+i)
 ```
@@ -580,14 +580,14 @@ The only difference is that a pointer is a variable, whereas an array is not. We
 Passing an array to a function is just passing a pointer to the first element, so it's pass by
 reference. You can modify the original contents.
 
-```text
+```c
 f(int *arr) { ... }
 f(int arr[]) { ... }
 ```
 
 It's easy to create subarrays using pointer arithmetic also:
 
-```text
+```c
 f(a + 2)
 f(&a[2])
 ```
@@ -604,7 +604,7 @@ there's a pointer called `allocp` which points to the current position in the st
 incremented and `alloc` returns the pointer. `afree(p)` just sets `alloccp` back to `p` so memory
 can be re-used.
 
-```text
+```c
 #define ALLOCSIZE 10000 /* size of available space */
 static char allocbuf[ALLOCSIZE]; /* storage for alloc */
 static char *allocp = allocbuf;  /* next free position */
@@ -627,7 +627,7 @@ void afree(char *p) { /* free storage pointed to by p */
 Strings are just a null-byte terminated character sequence. A variable holding a string is a `char
 *`.
 
-```text
+```c
 char amessage[] = "now is the time";
 char *pmessage = "now is the time";
 ```
@@ -639,7 +639,7 @@ pointer, it can point somewhere else but you cannot modify the contents (C has u
 The `main` function actually takes two arguments, an argument count and an array of strings.
 `argv[0]` is the name of the program. `argv[argc]` is a null pointer.
 
-```text
+```c
 main (int argc, char *argv[]) {
   int i;
   for (i = 0; i < argc; i++) {
@@ -651,7 +651,7 @@ main (int argc, char *argv[]) {
 You can even have pointers to functions. These can be assigned, passed around, or returned from
 functions.
 
-```text
+```c
 int (*compare)(void *, void *)
 int* comparep(void *, void *)
 ```
@@ -672,7 +672,7 @@ Let's look at some more complicated declarations:
 
 **Structures** are collections of one or more variables grouped together for convenience.
 
-```text
+```c
 struct point {
   int x;
   int y;
@@ -682,14 +682,14 @@ struct point {
 In this case, `point` is the **structure tag** which is an optional name. The variables inside are
 called **members**. A struct declaration defines a type:
 
-```text
+```c
 struct { ... } x, y, z;  // x, y, z are all structures
 ```
 
 If no variables follow, then the declaration reserves no space. It just acts as a template. The tag
 can be used later to declare a variable.
 
-```text
+```c
 /* declaring and using structures */
 struct point pt;
 struxt point maxpt = {320, 200};
@@ -721,7 +721,7 @@ struct rect canonrect(struct rect r) {
 
 If the structure is large, it's more efficient to pass a pointer:
 
-```text
+```c
 struct point *pp = &apoint;
 pointfn(pp);
 (*pp).x; // access a member
@@ -729,7 +729,7 @@ pointfn(pp);
 
 Pointers to structures are frequently used so there's a shorthand notation to access members:
 
-```text
+```c
 pp->x == (*pp).x;
 ```
 
@@ -739,20 +739,20 @@ They're used before arithmetic operators.
 There's a operator `sizeof` which returns a `size_t`. This is just an unsigned integer value that
 represents the size of an object or type:
 
-```text
+```c
 sizeof object
 sizeof typename
 ```
 
 C provides `typedef` for creating new data types:
 
-```text
+```c
 typedef int Length;
 ```
 
 Now `Length` is a synonym for `int`. It can be used in declarations, casts, etc...
 
-```text
+```c
  Length len, maxlen, *lengths[];
 
  typdef char *String;
@@ -762,7 +762,7 @@ Now `Length` is a synonym for `int`. It can be used in declarations, casts, etc.
 This becomes very handy for `structs` so you don't have to type the keyword `struct` when declaring
 new ones:
 
-```text
+```c
 typedef struct tnode {
   char *word;
   int count;
@@ -775,7 +775,7 @@ Treenode node = {"test", 1, &left, &right};
 **Unions** are like structures, but they hold objects of different types/sizes at different times in
 the same storage space:
 
-```text
+```c
 union u_tag {
   int ival;
   float fval;
@@ -789,7 +789,7 @@ If storage is precious, you may want to pack objects into a single machine word 
 most compact way is to use one-bit flags in a single char or int. First, define bit masks in powers
 of 2:
 
-```text
+```c
 #define KEYWORD  01
 #define EXTERNAL 02
 #define STATIC   04
@@ -799,19 +799,19 @@ enum { KEYWORD = 01, EXTERNAL = 02, STATIC = 04 };
 
 To turn on the flags use the OR bit operator:
 
-```text
+```c
 flags |= EXTERNAL | STATIC;
 ```
 
 To turn off the flags:
 
-```text
+```c
 flags &= ~(EXTERNAL | STATIC);
 ```
 
 To check if a flag is on or off:
 
-```text
+```c
 flags & EXTERNAL
 flags & STATIC
 flags & (EXTERNAL | STATIC)  // checks both at once
@@ -819,7 +819,7 @@ flags & (EXTERNAL | STATIC)  // checks both at once
 
 Besides bit flags, you may also want to use **bit fields**:
 
-```text
+```c
 struct {
   unsigned int is_keyword : 1;
   unsigned int is_extern  : 1;
@@ -836,7 +836,7 @@ boundary. Fields are implementation dependent.
 We've already used `getchar(void)` and `putchar(int)`. This works using standard input and output.
 For a Unix environment, a program gets input and puts output in several ways:
 
-```text
+```sh
 prog < infile
 otherprog | prog
 
@@ -861,7 +861,7 @@ basic printf conversions:
 
 Notice that `printf` is a varargs functions. To declare one:
 
-```text
+```c
 void functionname(char *fmt, ...)
 ```
 
@@ -870,7 +870,7 @@ help step through variable argument lists. `va_list` will declare a variable to 
 each argument. `va_arg` returns one argument, a step at a time. `va_end` does cleanup. `va_start`
 will initialize your first argument. Here's an example of our own `printf` style function:
 
-```text
+```c
 void minprintf(char *fmt, ...) {
   va_list ap;
   char *p, *sval;
@@ -911,7 +911,7 @@ stored.
 
 `<stdio.h>` includes a struct called `FILE`. You can use this to read/write file contents.
 
-```text
+```c
 FILE *fp = fopen("filename", "rw");  // the mode can include r, w, b, or a
 getc(fp);      // get a single character
 putc('C', fp); // print a single character
@@ -920,7 +920,7 @@ putc('C', fp); // print a single character
 Standard input/output are actually just file pointers. They can be accessed via `stdin`, `stdout`,
 or `stderr`. Some other useful functions are:
 
-```text
+```c
 int fscanf(FILE *fp, char *format, ...)
 int fprintf(FILE *fp, char *format, ...)
 char *fgets(char *line, int maxline, FILE *fp)
@@ -930,7 +930,7 @@ int fputs(char *line, FILE *fp)
 If an error occurs in your program, you may want to print to `stderr` and then exit the program with
 a status code:
 
-```text
+```c
 fprintf(stderr, "There was an error");
 exit(2);  // 0 signals all is well, non-zero usually means an error
 ```
@@ -942,7 +942,7 @@ Some string functions the authors mention that are useful: `strcat`, `strncat`, 
 
 `malloc` and `calloc` obtain blocks of memory dynamically:
 
-```text
+```c
 void *malloc(size_t n)            // for object of size n
 void *calloc(size_t n, size_t s)  // for array of n objects of size s
 ```
@@ -961,25 +961,25 @@ use this to read/write.
 
 At the lowest level of read/write, there are these two functions:
 
-```text
+```c
 int n_read = read(int fd, char *buf, int n);
 int n_written = write(int fd, char *buf, int n);
 ```
 
 To open a file:
 
-```text
+```c
 int fd = open(char *name, int flags, int perms);
 ```
 
 The flags can be one of: `O_RDONLY`, `O_WRONLY`, or `O_RDWR`. You can create a file with:
 
-```text
+```c
 int fd = create(char *name, int perms);
 ```
 
 To remove a file, you **unlink** it. You can remove a file with:
 
-```text
+```c
 unlink(char *name);
 ```

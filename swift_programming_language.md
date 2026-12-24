@@ -6,7 +6,7 @@ Swift is the new programming language used for iOS and OS X applications. This g
 
 Declare constants/variables with `let`/`var`:
 
-```text
+```swift
 let maxLogin = 10
 var loginAttempts = 0
 var x = 0.0, y = 0.0, z = 0.0
@@ -15,7 +15,7 @@ var x = 0.0, y = 0.0, z = 0.0
 Type annotations can be made with a colon, below reads "welcome message of type string" - although
 Swift can usually infer the type from constant/variable initialization.
 
-```text
+```swift
 var welcomeMessage: String
 welcomeMessage = "Hello!"
 println(welcomeMessage)
@@ -23,7 +23,7 @@ println(welcomeMessage)
 
 Comments are specified with `//` or `/* ... */`, nested multiline comments are enabled:
 
-```text
+```swift
 /* starting comment
 /* nested */
 ending comment*/
@@ -32,7 +32,7 @@ ending comment*/
 Semicolons are optional, most example code is written without it. You can use it to combine multiple
 statements into one line though:
 
-```text
+```swift
 let message = "Hello!"; println(message)
 ```
 
@@ -49,14 +49,14 @@ octal, `0x` for hex. Suffixes can be `e` or `p` meaning `*10^n` or `*2^n`. So `1
 
 Define type aliases with `typealias` keyword:
 
-```text
+```swift
 typealias AudioSample = UInt16
 var maxAmp = AudioSample.min
 ```
 
 Bool types represent boolean values: `true` and `false`. They're useful with `if` statements:
 
-```text
+```swift
 if turnipsAreDelicious {
     // ...
 }
@@ -64,7 +64,7 @@ if turnipsAreDelicious {
 
 Tuples are multiple values grouped together:
 
-```text
+```swift
 let http404Error = (404, 'Not Found')
 let (statusCode, _) = http404Error // underscore can be used to ignore decomposition
 println("The status code is \(statusCode)")
@@ -73,7 +73,7 @@ println("The status code is \(http404Error.0)")
 
 Tuples accept naming too:
 
-```text
+```swift
 let http200Status = (statusCode: 200, description: "OK")
 println("The status code is \(http200Status.statusCode)")
 ```
@@ -82,7 +82,7 @@ Optionals can be used when value may not be present and is specified with a suff
 They can be used in `if` statements like booleans. Use the suffix `!` to force unwrap the optional's
 underlying value. A common pattern is optional binding:
 
-```text
+```swift
 if let actualNum = possibleNum.toInt() {
     // ... use actualNum ..
 }
@@ -125,7 +125,7 @@ escape characters. Use `\()` for string interpolation.
 Strings are value types and are passed as values to methods. Strings/characters can be concatenated
 with `+`. Specify a character like so:
 
-```text
+```swift
 let character1: Character = "!"
 ```
 
@@ -147,7 +147,7 @@ Swift provides two: arrays and dictionaries.
 
 Arrays are specified like: `Array<SomeType>` or `[SomeType]`:
 
-```text
+```swift
 var shoppingList: [String] = ["Eggs", "Milk"]
 var shoppingList = ["Eggs", "Milk"] // type inferred
 ```
@@ -173,7 +173,7 @@ Useful methods, properties, etc:
 
 Dictionaries are specified like: `Dictionary<KeyType, ValueType>` or `[KeyType: ValueType]`:
 
-```text
+```swift
 var airports: [String: String] = ["TYO": "Tokyo", "DUB": "Dublin"]
 ```
 
@@ -198,7 +198,7 @@ basic types are hashable.
 There's the standard `for-condition-increment` loop found in C. There's also the new `for-in` loop
 for iterating over collections:
 
-```text
+```swift
 for index in 1...5 {
     // index only exists within this scope, use `_` in place of index to ignore
 }
@@ -217,7 +217,7 @@ underscore to denote any possible value.
 
 Value binding can be used in switches:
 
-```text
+```swift
 switch point {
 case (let x, 0):
     ...
@@ -238,7 +238,7 @@ Swift has 4x control transfer statements:
 
 Switch and loop statements can be labeled to work with the control transfer statements:
 
-```text
+```swift
 label labelName : while condition {
     // ...
     switch value {
@@ -253,7 +253,7 @@ label labelName : while condition {
 
 Function declarations look like:
 
-```text
+```swift
 func sayHello(firstName: String, lastName) -> String {
     return "Hello, " + firstName + " " + lastName + "!"
 }
@@ -261,7 +261,7 @@ func sayHello(firstName: String, lastName) -> String {
 
 Specify a tuple as the return value to return multiple values. Swift can infer the tuple keys:
 
-```text
+```swift
 func abc() -> (a: Int, b: Int, c: Int) {
     // ...
     return (1, 2, 3)
@@ -270,28 +270,28 @@ func abc() -> (a: Int, b: Int, c: Int) {
 
 External parameter names can be used (eg named parameters):
 
-```text
+```swift
 func someFunction(externalParameterName localParameterName: Int) { }
 someFunction(externalParameterName: 0)
 ```
 
 If the external/local names are the same, use `#`:
 
-```text
+```swift
 func someFunction(#parameterName: Int) { }
 someFunction(parameterName: 0)
 ```
 
 Default values use `=`:
 
-```text
+```swift
 func someFunction(parameterName: Int = 0) { }
 someFunction()
 ```
 
 Variadic parameters can be specified with `...`:
 
-```text
+```swift
 func someFunction(numbers: Double...) -> Double {
   // numbers is a [Double] array
 }
@@ -300,7 +300,7 @@ func someFunction(numbers: Double...) -> Double {
 Parameters are constants by default, use `var` to make them variables. Note that it's still not
 passed by reference. To do that, use `inout` and `&`:
 
-```text
+```swift
 func someFunction(var string: String) { }
 func someFunction(inout a: Int) { }
 someFunction(&a)
@@ -308,7 +308,7 @@ someFunction(&a)
 
 The function type is specified by its parameter types and return type:
 
-```text
+```swift
 func addTwoInts(a: Int, b: Int) -> Int { } // (Int, Int) -> Int
 var mathFunction: (Int, Int) -> Int = addTwoInts
 assert(5 == mathFunction(2, 3))
@@ -327,7 +327,7 @@ Functions can be nested. Scoping follows the same rules as local variables.
 
 Closure syntax looks like:
 
-```text
+```swift
 { (parameters) -> returnType in
     statements
 }
@@ -335,37 +335,37 @@ Closure syntax looks like:
 
 Example sorting of an array looks like:
 
-```text
+```swift
 reversed = sorted(names, { (s1: String, s2: String) -> Bool in return s1 > s2 })
 ```
 
 Actually, the Swift compiler can infer the type:
 
-```text
+```swift
 reversed = sorted(names, { s1, s2 in return s1 > s2 })
 ```
 
 Single expressions can even omit the return, it will be implicit:
 
-```text
+```swift
 reversed = sorted(names, { s1, s2 in s1 > s2 })
 ```
 
 Swift provides shorthand argument names for positions:
 
-```text
+```swift
 reverse = sorted(names, { $0 > $1 })
 ```
 
 Of course the shortest way would be to use String's `>` operator:
 
-```text
+```swift
 reverse = sorted(names, >)
 ```
 
 Swift allows for trailing closures, if the closure is the last argument for the function:
 
-```text
+```swift
 someFunction() {
     // closure defined here
 }
@@ -378,7 +378,7 @@ Closures are reference types in Swift.
 
 Here's an example:
 
-```text
+```swift
 enum CompassPoint {
     case North
     case South
@@ -398,7 +398,7 @@ North, South, East, West are member values or members of the CompassPoint enumer
 
 Here's an example switch statement, note that it must be exhaustive:
 
-```text
+```swift
 switch direction {
     case .North:
         // ...
@@ -413,7 +413,7 @@ switch direction {
 
 Enums can have associated values:
 
-```text
+```swift
 enum Barcode {
     case UPCA(Int, Int, Int, Int)
     case QRCode(String)
@@ -429,7 +429,7 @@ switch barcode {
 
 Enums can also have raw values, note that Int will do auto-increment like in C:
 
-```text
+```swift
 enum ASCIIControlCharacter: Character {
     case Tab = "\t"
     case LineFeed = "\n"
@@ -447,7 +447,7 @@ Classes and structures are very similar: they both have properties, methods, ini
 protocol conformation. Classes have additional capabilities: inheritance, type casting,
 deinitializers, and reference counting.
 
-```text
+```swift
 class SomeClass {
     var someProperty = 0
 }
@@ -472,14 +472,14 @@ was assigned with `let`, those properties cannot be altered.
 Swift supports lazy stored properties marked with `@lazy`, which isn't calculated until after
 initialization:
 
-```text
+```swift
 @lazy var importer = DataImporter()
 // dataImporter.importer isn't initialized until it's first used
 ```
 
 There are also computed properties, which don't store a value but have defined getters/setters:
 
-```text
+```swift
 struct Rect {
     var center: Point {
     get {
@@ -495,7 +495,7 @@ struct Rect {
 
 If you only define a getter, there's a shorthand:
 
-```text
+```swift
 var center: Point {
     return Point(x: centerX, y: centerY)
 }
@@ -503,7 +503,7 @@ var center: Point {
 
 `willSet` and `didSet` are observers called just before/after the value is set:
 
-```text
+```swift
 var totalSteps = 0 {
 willSet(newTotalSteps) { }
 didSet { }
@@ -514,7 +514,7 @@ Computed/observed property capabilities can also be done with global/local varia
 
 Type properties are prefixed with the keyword `static`:
 
-```text
+```swift
 class SomeClass {
   static var someTypeProperty = "test"
 }
@@ -525,7 +525,7 @@ SomeClass.someTypeProperty // "test"
 
 Instance and class methods both exist for classes, structures, and enumerations:
 
-```text
+```swift
 class Counter {
     var count = 0
     func increment() {
@@ -541,7 +541,7 @@ Apple recommends suffixing method names with parameters by a preposition like `w
 `by`. The default behavior of methods are that the first parameter is given a local name but
 remaining parameters are given a local/global parameter name:
 
-```text
+```swift
 class Counter {
     func incrementBy(amount: Int, numberOfTimes: Int) {
         count += amount * numberOfTimes
@@ -558,7 +558,7 @@ must be prefixed with `mutating` if it does modify any stored properties. In a m
 
 Type methods are prefixed with `class` for classes and `static` for structures:
 
-```text
+```swift
 class SomeClass {
     class func someTypeMethod() {
         // ...
@@ -570,7 +570,7 @@ class SomeClass {
 
 Subscripts are called with `[]` and can take any number of parameters. The syntax to declare one is:
 
-```text
+```swift
 subscript(index: Int) -> Int {
     get { }
     set { } // uses `newValue`
@@ -591,7 +591,7 @@ To prevent overrides, use the `@final` prefix keyword.
 
 Initializers are defined with the `init` keyword and work just like method definitions:
 
-```text
+```swift
 init(aProperty: Int) { // Swift automatically creates a global parameter name for every param
     someProperty = aProperty
 }
@@ -615,7 +615,7 @@ initializers are prefixed with `convenience`.
 
 A deinitializer is called immediately after a class instance is deallocated:
 
-```text
+```swift
 deinit {
     // ...
 }
@@ -628,7 +628,7 @@ They're called automatically and you're not allowed to directly call it yourself
 Swift uses ARC for memory management. All references are strong by default, so you'll need to
 explicitly mark weak references to prevent retain cycles. A weak reference is prefixed with `weak`:
 
-```text
+```swift
 class Person {
     var apartment: Apartment?
 }
@@ -644,7 +644,7 @@ There's also unowned references which are assumed to always hold a value. In the
 apartment may or may not have a tenant so it was appropriate to use `weak`. In the below example, a
 credit card must always be associated with a customer, so we'll use `unowned`:
 
-```text
+```swift
 class Customer {
     var card: CreditCard?
 }
@@ -660,7 +660,7 @@ closure captures `self`. Closures are reference types. Swift solves this with cl
 
 Place a capture list before a closure's parameter list:
 
-```text
+```swift
 @lazy var someClosure: (Int, String) -> String = {
     [unowned self] (index: Int, string: String) -> String in
     // ...
@@ -669,7 +669,7 @@ Place a capture list before a closure's parameter list:
 
 If the parameter list and return type are inferred or there's no parameter list:
 
-```text
+```swift
 @lazy var someClosure: () -> String = {
     [unowned self] in
     // ...
@@ -682,7 +682,7 @@ Optional chaining uses `?` between an optional value and its property/method ins
 unwrap. The difference is that optional chaining fails gracefully whereas the forced unwrap triggers
 a runtime error.
 
-```text
+```swift
 class Person {
     var residence: Residence?
 }
@@ -696,7 +696,7 @@ let roomCount = john.residence?.numberOfRooms // nil as inferred Int?
 
 This works for methods and subscripts also. It can be chained:
 
-```text
+```swift
 john.residence?.address?.street
 ```
 
@@ -706,7 +706,7 @@ Type casting is done with `is` and `as` operators. It can be done to make sure t
 certain protocols or inherit from certain parent classes. In these examples, Movie and Song inherit
 from MediaItem.
 
-```text
+```swift
 var mediaItem: MediaItem
 // ...
 if mediaItem is Movie {
@@ -720,7 +720,7 @@ You can downcast types using `as` or `as?`. The question mark form returns an op
 should be used when you're not sure if type conversion will succeed. `as` will trigger a runtime
 error if there's a type mismatch.
 
-```text
+```swift
 if let movie = item as? Movie {
     // ...
 } else if let song = item as? Song {
@@ -736,7 +736,7 @@ will usually use Any/AnyObject since collections in Objective-C don't require a 
 
 Swift lets you nest types. This is common for enumerations, utility classes, etc...
 
-```text
+```swift
 struct BlackJackCard {
     enum Suit: Character {
         case Spades = "S", Hearts = "H", Diamonds = "D", Clubs = "C"
@@ -749,7 +749,7 @@ let heartsSymbol = BlackJackCard.Suit.Hearts.toRaw()
 
 Extensions adds behavior to existing classes like categories in Objective-C.
 
-```text
+```swift
 extension SomeType: SomeProtocol, AnotherProtocol { // protocols are optional
     // ... add properties, initializers, methods, subscripts, nested types, etc...
 }
@@ -759,7 +759,7 @@ extension SomeType: SomeProtocol, AnotherProtocol { // protocols are optional
 
 Protocols are like interfaces in Java. A class is said to adopt or conform to a protocol.
 
-```text
+```swift
 protocol SomeProtocol {
     // ... definitions go here ...
 }
@@ -767,7 +767,7 @@ protocol SomeProtocol {
 
 Protocols only have definitions, no implementations. On the structure/class side:
 
-```text
+```swift
 structure SomeStructure: SomeProtocol, SomeProtocol2 {
     // ...
 }
@@ -776,7 +776,7 @@ structure SomeStructure: SomeProtocol, SomeProtocol2 {
 Protocols can require any number of properties/methods. Getters/setters can also be specified as
 required:
 
-```text
+```swift
 protocol SomeProtocol {
   var someProperty: String
   var mustBeSettable: Int { get set }
@@ -787,7 +787,7 @@ protocol SomeProtocol {
 
 Defined protocols becomes a type that you can use anywhere else a type is expected:
 
-```text
+```swift
 func someFunc(someObj: SomeProtocol) -> SomeProtocol { }
 var someObj : SomeProtocol?
 ```
@@ -802,7 +802,7 @@ entire protocol is marked with `@objc`.
 
 Generics lets you parameterize types to make your code more flexible.
 
-```text
+```swift
 func swap(inout a: Int, inout b: Int) {
     let temporaryA = a
     a = b
@@ -812,7 +812,7 @@ func swap(inout a: Int, inout b: Int) {
 
 The function above can be made more flexible with generics:
 
-```text
+```swift
 func swap<T>(inout a: T, inout b: Int) {
     let temporaryA : T = a // note that type placeholder T can be inferred
     a = b
@@ -823,7 +823,7 @@ func swap<T>(inout a: T, inout b: Int) {
 You can constrain type placeholders like `<T: SomeClass>`. Generics can also be used with class
 definitions.
 
-```text
+```swift
 class SomeClass<T: SomeType, U: SomeProtocol> {
     var item: T?
     var item2: U?
@@ -833,7 +833,7 @@ let someObj = SomeClass<MyClass, MyProtocol>()
 
 Protocols let you define a generic type alias that's not specified until the protocol is adopted:
 
-```text
+```swift
 protocol Container {
     typealias ItemType // makes sure append and subscript use same type
     mutating func append(item: ItemType)
@@ -844,7 +844,7 @@ protocol Container {
 
 `where` can also be used for more constraints:
 
-```text
+```swift
 func someFunc<T1: SomeType, T2: SomeType2 where T1.ItemType == C2.ItemType>(t1: T1, t2: T2)
 ```
 
@@ -859,25 +859,25 @@ Some other operators:
 Swift supports operator overloading using `@infix`, `@prefix`, and `@postfix` - useful for
 overloading the equivalence operator:
 
-```text
+```swift
 @infix func + (left: SomeType, right: SomeType) -> SomeType {}
 ```
 
 You can even overload compound assignment operators (but not assignment itself!):
 
-```text
+```swift
 @assignment func += (inout left: SomeType, right: SomeType) {}
 ```
 
 Declare your own operators with `operator` keyword:
 
-```text
+```swift
 operator prefix +++ {}
 @prefix @assignment func +++ (inout obj: SomeType) -> SomeType {}
 ```
 
 Declared operators can also have a declared precedence or associativity:
 
-```text
+```swift
 operator infix +- { associativity left precedence 140 } // precedence defaults to 100
 ```

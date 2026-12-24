@@ -248,7 +248,7 @@ http://www.joes-hardware.com/tools.html
 
 And inside the document there was an anchor:
 
-```text
+```html
 <a href="./hammers.html">hammers</a>
 ```
 
@@ -358,7 +358,7 @@ HTTP to each other.
 HTTP header fields add additional information to request/response messages, they're name/value
 pairs. For example:
 
-```text
+```http
 Content-length: 19
 ```
 
@@ -375,7 +375,7 @@ field value, followed by CRLF (Carriage Return Line Feed).
 Long header lines can be made readable by breaking them into multiple lines, preceding each extra
 line with at least one space or tab character:
 
-```text
+```http
 HTTP/1.0 200 OK
 Content-Type: image/gif
 Server: Test Server
@@ -785,7 +785,7 @@ along with a Keep-Alive header, which has an estimation of how long the connecti
 (timeout) and an estimate of how many more transactions the server is likely to keep the connection
 alive for
 
-```text
+```http
 Connection: Keep-Alive
 Keep-Alive: max=5, timeout=120
 ```
@@ -924,7 +924,7 @@ The **Via** header lists information about each intermediate node, each time a m
 through a proxy the node must be added to the end of the list. The list is a comma-separated list of
 **waypoints**, each representing an individual proxy server or gateway hop. Example:
 
-```text
+```http
 Via: 1.1 cache.joes-hardware, 1.1 proxy.irenes-isp.net
 ```
 
@@ -940,7 +940,7 @@ The **OPTIONS** method lets you discover supported functionality of a server. Us
 the URI pertains to the entire server's supported functionality, or the request can inquire about a
 particular resource. Example:
 
-```text
+```http
 OPTIONS * HTTP/1.1
 OPTIONS http://www.joes-hardware.com/index.html HTTP/1.1
 ```
@@ -948,7 +948,7 @@ OPTIONS http://www.joes-hardware.com/index.html HTTP/1.1
 The response will include header fields with various optional features, for example the **Allow**
 header which specifies which methods are allowed:
 
-```text
+```http
 Allow: GET, HEAD, PUT
 ```
 
@@ -1019,7 +1019,7 @@ If-Modified-Since was described earlier. **If-None-Match** headers use **entity 
 version name, a checksum, or another fingerprint of the document content. ETags are set using the
 **ETag** header in the response (value in quotes). An example transaction:
 
-```text
+```http
 GET /announce.html HTTP/1.0
 If-None-Match: "v2.6"
 ====
@@ -1030,7 +1030,7 @@ ETag: "v2.6"
 Requests may send several etag values, meaning the client has each copy of the document with those
 specific tags:
 
-```text
+```http
 If-None-Match: "v2.4","v2.5","v2.6"
 ```
 
@@ -1039,7 +1039,7 @@ for a document, it means the resource should be re-downloaded. When a weak valid
 cache hit, it just means the documents are semantically equivalent. There could have been a minor
 change, such as a spelling fix. Weak ETags are prefixed with a W/, example:
 
-```text
+```http
 ETag: W/"v2.6"
 If-None-Match: W/"v2.6"
 ```
@@ -1052,7 +1052,7 @@ response - add Expires date header to response
 
 The no-store and no-cache headers prevent caches from serving unverified cached objects:
 
-```text
+```http
 Cache-Control: no-store
 Cache-Control: no-cache
 Pragma: no-cache
@@ -1079,7 +1079,7 @@ document - Cache-Control: only-if-cached, client wants a copy only if it's cache
 HTML 2.0 defined the `<meta http-equiv>` tag which lets HTML authors define HTTP headers without
 editing server config files, example:
 
-```text
+```html
 <meta http-equiv="Cache-Control" content="no-cache">
 ```
 
@@ -1101,7 +1101,7 @@ Server-side is HTTP/\* and client-side is \*/HTTP.
 
 As an example, take the request:
 
-```text
+```http
 GET ftp://ftp.irs.gov/pub/00-index.txt HTTP/1.0
 Host: ftp.irs.gov
 ```
@@ -1141,7 +1141,7 @@ and blindly relay data.
 
 CONNECT requests' start line contain the hostname and port number instead of a path. Example:
 
-```text
+```http
 CONNECT hone.netscape.com:443 HTTP/1.0
 User-agent: Mozilla/4.0
 ```
@@ -1202,7 +1202,7 @@ until it can retrieve file - 3xx redirect, follow the redirection to find exclus
 robots.txt files have 3 types of lines: comments, blank, and rules. Rule lines are key/value pairs
 just like HTTP headers:
 
-```text
+```robots
 User-Agent: slurp
 User-Agent: webcrawler
 Disallow: /private
@@ -1290,14 +1290,14 @@ expiration date - name - value
 In general, a browser sends to a server only those cookies that the server generated. An example to
 set a cookie with the domain attribute:
 
-```text
+```http
 Set-cookie: user="mary17"; domain="airtravelbargains.com"
 ```
 
 When visiting www.airtravelbargains.com or specials.airtravelbargains.com, the request will have the
 following header:
 
-```text
+```http
 Cookie: user="mary17"
 ```
 
@@ -1308,10 +1308,12 @@ standard:
 
 Version 0 (Netscape) cookies look like this:
 
-```text
+```http
 Set-cookie: name=val [; expires=date] [; path=p] [; domain=d] [; secure]
 Cookie: name1=value1 [; name2=value2] ...
+```
 
+```text
 +------------+--------------------------------------------------------------+
 | Attribute  | Description                                                  |
 +------------+--------------------------------------------------------------+
@@ -1345,14 +1347,14 @@ HTTP provides a native **challenge/response** framework for authentication. The 
 
 1. Request, GET on resource with no authentication.
 
-   ```text
+   ```http
    GET /family/jeff.jpg HTTP/1.0
    ```
 
 2. Challenge, WWW-Authenticate header sent back with 401 Unauthorized response indicated user needs
    to provide username/password.
 
-   ```text
+   ```http
    HTTP/1.0 401 Authorization Required
    WWW-Authenticate: Basic realm="Family"
    ```
@@ -1360,7 +1362,7 @@ HTTP provides a native **challenge/response** framework for authentication. The 
 3. Authorization, client makes a GET request and sends the Authorization header with a hashed
    username/password.
 
-   ```text
+   ```http
     GET /family/jeff.jpg HTTP/1.0
     Authorization: Basic YnJpYW4tdG90dHK6T3ch
    ```
@@ -1368,7 +1370,7 @@ HTTP provides a native **challenge/response** framework for authentication. The 
 4. Success, Authentication-Info header is optionally set with additional info. Original resource
    gets sent back.
 
-   ```text
+   ```http
     HTTP/1.0 200 OK
     Content-type: image/jpeg
    ```
@@ -1572,7 +1574,7 @@ application/vnd.ms-powerpoint - multipart/byteranges - message/http
 
 The Content-Type header also supports optional parameters, ie. charset:
 
-```text
+```http
 Content-Type: text/html; charset=iso-8859-4
 ```
 
@@ -1581,12 +1583,14 @@ Multipart bodies are multiple messages sent as a single one where each component
 For example, a multipart form will allow you to send different content types (useful for file
 upload):
 
-```text
+```html
 <form enctype="multipart/form-data" method="post">
   <input type="text" name"filename" />
   <input type="file" name="filedata" />
 </form>
+```
 
+```http
 Content-Type: multipart/form-data; boundary=AaBo3x
 --AaBo3x
 Content-Disposition: form-data; name="filename"
@@ -1615,7 +1619,7 @@ encoding was done, which can be assumed if Content-Encoding header is missing.
 
 Clients can tell servers which encodings they support with the Accept-Encoding header:
 
-```text
+```http
 GET /logo.gif HTTP/1.1
 Accept-encoding: gzip;q=0.5, compress;q=1.0, *;q=0
 [...]
@@ -1631,7 +1635,7 @@ of each document so the client can properly unpack it. These are set using the C
 Content-Language headers. Clients must also tell servers which languages/encodings to use by sending
 the Accept-Charset and Accept-Language headers. Example:
 
-```text
+```http
 Accept-Language: fr, en;q=0.8
 Accept-Charset: iso-885901, utf-8
 ```
@@ -1791,7 +1795,7 @@ Some headers introduced are:
 WebDAV supports **exclusive write locking** and **shared write locking** of a resource/collection.
 The state is set with LOCK/UNLOCK. Example:
 
-```text
+```http
 LOCK /ch-publish.fm HTTP/1.1 
 Host: minstar 
 Content-Type: text/xml 
@@ -1854,7 +1858,7 @@ Proxy/cache redirection techniques:
 DNS round robin is a common and simple redirection technique. One hostname may represent more than
 one IP address/physical machines for load balancing.
 
-```text
+```console
 % nslookup www.cnn.com
 Name:      cnn.com
 Addresses: 207.25.71.5, 207.25.71.6, ... more ip addresses ...
@@ -1877,7 +1881,7 @@ request/response, timestamp, referrer and user-agent header values.
 There's a **Common Log Format** which logs these fields: remotehost, username, auth-username,
 timestamp, request-line, response-code, response-size. Example:
 
-```text
+```log
 209.1.32.44 - - [03/Oct/1999:14:16:00 -0400] "GET / HTTP/1.0" 200 1024 
 http-guide.com - dg [03/Oct/1999:14:16:32 -0400] "GET / HTTP/1.0" 200 477 
 http-guide.com - dg [03/Oct/1999:14:16:32 -0400] "GET /foo HTTP/1.0" 404 0

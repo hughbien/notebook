@@ -76,20 +76,20 @@ Detection techniques fall in four categories:
 
 The new **doctype** for HTML5 is:
 
-```text
+```html
 <!DOCTYPE html>
 ```
 
 The root element just needs a **lang** attribute set:
 
-```text
+```html
 <html lang="en">
 ```
 
 Inside the **head** element, you'll need to specify the content type and character encoding of your
 document. You may also specify any stylesheets, alternate formats, and general meta data.
 
-```text
+```html
 <head>
   <meta charset="utf-8" />  
   <link rel="stylesheet" href="/path/to/styles.css" />
@@ -146,7 +146,7 @@ Not all browsers support these elements yet. Two important questions to ask when
 
 For non-IE browsers, you can style unknown elements:
 
-```text
+```html
 article { border: 1px solid red; } /* Won't be applied in IE < 9 */
 ```
 
@@ -156,7 +156,7 @@ an empty node with no children. Any actual children will become siblings.
 To solve both problems in IE, just create a dummy element of the same type before you use it in the
 page:
 
-```text
+```html
 <head>
   <!-- Now articles will be recognized! -->
   <script>document.createElement("article");</script>
@@ -166,7 +166,7 @@ page:
 Here is the [HTML5 enabling script](http://html5shiv.googlecode.com/svn/trunk/html5.js) for IE by
 Remy Sharp:
 
-```text
+```html
 <!--[if lt IE 9]> <script>
   var e = ("abbr,article,aside,audio,canvas,datalist,details," + 
            "figure,footer,header,hgroup,mark,menu,meter,nav,output," + 
@@ -182,7 +182,7 @@ Remy Sharp:
 The `<canvas>` element is a "resolution-dependent bitmap canvas which can be used for rendering
 graphs, game graphics, or other visual images on the fly."
 
-```text
+```html
 <canvas id="acanvas" width="300" height="225"></canvas>
 <script>
   var a_canvas = document.getElementById("acanvas");
@@ -193,7 +193,7 @@ graphs, game graphics, or other visual images on the fly."
 
 Canvas support for IE7+ is available via the **excanvas library**. To detect support for canvas:
 
-```text
+```js
 !!document.createElement("canvas").getContext;
 ```
 
@@ -206,7 +206,7 @@ in specified rectangle
 
 To reset the canvas, just set its width:
 
-```text
+```js
 a_canvas.width = a_canvas.width;   // works even if it's the same width
 ```
 
@@ -218,7 +218,7 @@ strokeStyle of the context
 
 Examples:
 
-```text
+```js
 context.beginPath();
 context.moveTo(0, 40);
 context.lineTo(240, 40);
@@ -235,7 +235,7 @@ starting point. Values are: top, hanging, middle, alphabetic, ideographic, and b
 
 Example:
 
-```text
+```js
 context.font = "bold 12px sans-serif";
 context.fillText("Lorem Ipsum", 248, 43);
 ```
@@ -246,7 +246,7 @@ Gradients can be created via:
 
 Example:
 
-```text
+```js
 var gradient = context.createLinearGradient(0, 0, 300, 0);
 gradient.addColorStop(0, "black");
 gradient.addColorStop(1, "white");
@@ -261,7 +261,7 @@ dh) scales it to dw/dh - drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh) to cli
 
 Example:
 
-```text
+```js
 context.drawImage(document.getElementById("id-of-img-element"), 0, 0);
 ```
 
@@ -273,13 +273,13 @@ HTML5 defines a standard way to embed video into a web page using the `<video>` 
 
 To detect whether the browser supports HTML5 video or not:
 
-```text
+```js
 !!document.createElement("video").canPlayType;
 ```
 
 To detect whether or not it can play a certain format:
 
-```text
+```js
 var v = document.createElement("video");
 v.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
 ```
@@ -335,7 +335,7 @@ To encode ogg video, use the **Firefogg** Firefox plugin. To encode H.264, use t
 
 The markup is similar to the `<img>` element:
 
-```text
+```html
 <video src="videofile.mp4" width="320" height="240"></video>
 ```
 
@@ -345,7 +345,7 @@ The `<video>` element does not expose any player controls. You can do that yours
 play(), pause(), and currentTime property. There's also volume/muted properties. If you don't want
 to build your own UI, you can use the browser's default with the **controls** property:
 
-```text
+```html
 <video src="videofile.mp4" width="320" height="240" controls></vide>
 ```
 
@@ -355,7 +355,7 @@ There's also the **preload** property which will begin downloading the video fil
 A `<video>` element may have <source> children. This is useful to have more than one encoding to
 support multiple browsers:
 
-```text
+```html
 <video width="320" height="240" controls> 
   <source src="pr6.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'> 
   <source src="pr6.webm" type='video/webm; codecs="vp8, vorbis"'> 
@@ -380,7 +380,7 @@ agents must not send location information to websites without the express permis
 If your browser supports geolocation, there will be a geolocation property on the global navigator
 object:
 
-```text
+```js
 !!navigator.geolocation
 ```
 
@@ -390,7 +390,7 @@ The first time you ask for a user's location, the end user will decide whether o
 it. The end user gets to know which website wants to know the location, can choose to share or not
 share it, and can tell the browser to remember the choice.
 
-```text
+```js
 navigator.geolocation.getCurrentPosition(function(position) {
   var latitute = position.coords.latitude;
   var longitude = position.coords.longitude;
@@ -407,7 +407,7 @@ coords.speed (double or null, meters/second) - timestamp (DOMTimeStamp, like Dat
 
 You may also include error handling:
 
-```text
+```js
 navigator.geolocation.getCurrentPosition(fn_callback, error_callback);
 function error_callback(code, message) {
   /* code is a short, enumerated value */
@@ -473,7 +473,7 @@ HTML5 storage support:
 
 To detect the feature:
 
-```text
+```js
 ("localStorage" in window) && window["localStorage"] != null;
 ```
 
@@ -482,7 +482,7 @@ To detect the feature:
 Key/values are strings. If you store anything that is not a string, it will be converted to one and
 you'll need to coerce that value when retrieving it.
 
-```text
+```js
 var foo = localStorage.getItem("bar"); /* returns null if empty */
 // ...
 localStorage.setItem("bar", foo);
@@ -490,7 +490,7 @@ localStorage.setItem("bar", foo);
 
 Or you can use the shorter square-bracket syntax:
 
-```text
+```js
 var foo = localStorage["bar"];
 // ...
 localStorage["bar"] = foo;
@@ -498,14 +498,14 @@ localStorage["bar"] = foo;
 
 There are also methods to remove/clear:
 
-```text
+```js
 localStorage.removeItem("bar");
 localStorage.clear();
 ```
 
 And a length property and key method to get the name of a key:
 
-```text
+```js
 localStorage.length;
 localStorage.key(0); /* key name, useful for iterating through all keys */
 ```
@@ -513,7 +513,7 @@ localStorage.key(0); /* key name, useful for iterating through all keys */
 The **storage** event is fired on the window object whenever setItem(), removeItem(), or clear() is
 called and actually changes something. Example:
 
-```text
+```js
 if (window.addEventListener) {
   window.addEventListener("storage", handle_storage, false);
 } else {
@@ -564,7 +564,7 @@ Supported in Firefox, Safari, Chrome, iPhone, and Android.
 
 To detect whether or not it's available in the current browser:
 
-```text
+```js
 !!window.applicationCache;
 ```
 
@@ -572,7 +572,7 @@ To detect whether or not it's available in the current browser:
 
 Point the browser to the cache manifest file using the **manifest** attribute of the root element:
 
-```text
+```html
 <html manifest="/cache.manifest">
 ```
 
@@ -580,7 +580,7 @@ It must be served with the **text/cache-manifest** content type.
 
 The first line of the file is:
 
-```text
+```appcache
 CACHE MANIFEST
 ```
 
@@ -588,7 +588,7 @@ Then the file is divided into three parts: explicit, fallback, and online whitel
 has a header. If no section headers are given, it means that all files listed belong to the
 "explicit" section. Example:
 
-```text
+```appcache
 CACHE MANIFEST
 /clock.css
 /clock.js
@@ -600,7 +600,7 @@ implicitly download the current page it's on.
 
 Here's another example which includes the white list:
 
-```text
+```appcache
 CACHE MANIFEST
 NETWORK:
 /tracking.cgi
@@ -614,7 +614,7 @@ it. `NETWORK:` is a section header.
 The fallback section is used to define substitutions for online resources that weren't cached
 successfully.
 
-```text
+```appcache
 CACHE MANIFEST
 FALLBACK:
 / /offline.html
@@ -674,21 +674,21 @@ input. If an attribute is unrecognized, browsers will simply ignore it.
 **placeholder** is used for placeholder text on a form field. When a user focuses on a field, the
 placeholder text will disappear. Example:
 
-```text
+```html
 <input type="text" placeholder="Search Bookmarks">
 ```
 
 **autofocus** is used to provide focus on a particular input when the page finishes loading. Google
 uses autofocus on its search field. Example:
 
-```text
+```html
 <input type="text" autofocus>
 ```
 
 To detect placeholder/autofocus, create an input element and check whether or not the attribute is
 in the new element:
 
-```text
+```js
 "autofocus" in document.createElement("input");
 "placeholder" in document.createElement("input");
 ```
@@ -701,19 +701,19 @@ browsers may also perform validation or render the input fields differently.
 
 The **email** type is used for email addresses:
 
-```text
+```html
 <input type="email"> 
 ```
 
 The **url** type is used for web addresses:
 
-```text
+```html
 <input type="url">
 ```
 
 Numbers may be inputted via spinboxes and the **number** type:
 
-```text
+```html
 <input type="number" min="0" max="10" step="2" value="6">
 ```
 
@@ -723,7 +723,7 @@ The number type also comes with JavaScript methods:
 
 There are also sliders via the **range** type:
 
-```text
+```html
 <input type="range" min="0" max="10" step="2" value="6">
 ```
 
@@ -733,13 +733,13 @@ HTML5 includes a native datepicker via these types, only supported in Opera:
 
 There is also the **search** type, which Safari renders differently:
 
-```text
+```html
 <input type="search">
 ```
 
 And there's a color picker via the **color** type:
 
-```text
+```html
 <input type="color">
 ```
 
@@ -764,13 +764,13 @@ use src attribute - `<a>`, `<area>`, `<link>` use href attribute - `<object>` us
 To declare a microdata **vocabulary** you use the **itemtype** and **itemscope** attributes.
 Example:
 
-```text
+```html
 <section itemscope itemtype="http://.../Vocab">
 ```
 
 The property key is specified via the **itemprop** attribute:
 
-```text
+```html
 <h1 itemprop="name">Mark Pilgrim</h1>
 ```
 
@@ -780,7 +780,7 @@ found: http://www.data-vocabulary.org/Person/
 To add hidden values, use the `<meta>` tag. This should only be used as a last resort (eg.
 geolocation data):
 
-```text
+```html
 <meta itemprop="latitude" content="37.4149" />
 ```
 

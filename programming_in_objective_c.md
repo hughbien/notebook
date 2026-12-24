@@ -7,7 +7,7 @@ programming.
 
 The first program we'll write:
 
-```text
+```objc
 #import <Foundation/Foundation.h>
 
 int main(int argc, const char * argv[]) {
@@ -21,13 +21,13 @@ int main(int argc, const char * argv[]) {
 Objective-C source code files use the `.m` file extension. You can walk through Xcode to setup a
 "Command Line Tool" and compile and run it. To compile source code from the terminal:
 
-```text
+```console
 % gcc -framework Foundation [files] -o [progname]
 ```
 
 To compile and run our source code:
 
-```text
+```console
 % gcc -framework Foundation main.m -o prog1
 % ./prog1
 2008-06-08 18:48:44:210 prog1[7985:10b] Programming is fun!
@@ -35,7 +35,7 @@ To compile and run our source code:
 
 `NSLog` can display values of variables:
 
-```text
+```objc
 NSLog(@"The sum of 50 and 25 is %i", 50 + 25);
 ```
 
@@ -44,21 +44,21 @@ NSLog(@"The sum of 50 and 25 is %i", 50 + 25);
 Objective-C includes language features for classes, objects, instance methods, and class methods.
 The syntax for message passing is:
 
-```text
+```objc
 [ClassOrInstance method];
 [receiver message];
 ```
 
 Arguments are specified within the method name separated with a colon:
 
-```text
+```objc
 [yourCar setSpeed:55];
 [yourCar setSpeed:55 andSetTopDown:YES];
 ```
 
 Here's an example class for dealing with fractions:
 
-```text
+```objc
 #import <Foundation/Foundation.h>
 
 @interface Fraction : NSObject {
@@ -103,7 +103,7 @@ int main(int argc, char *argv[]) {
 `@interface` describes the class while `@implementation` contains the code that implements it.
 Here's the general syntax for defining a new class:
 
-```text
+```objc
 @interface NewClassName : ParentClassName {
   memberDeclarations;
 }
@@ -121,7 +121,7 @@ The `-` sign as in `- (void) print;` denotes an instance method. Use `+` for a c
 
 The general syntax for the `@implementation` section is:
 
-```text
+```objc
 @implementation NewClassName
   - (returntype) methodName:(argtype)argname {
     methodBody...;
@@ -136,7 +136,7 @@ Whenever you allocate memory for an object, you're responsible for releasing the
 Instance variables are private by default. If you want access to them, you'll have to define getter
 methods. By convention, these methods are named after the variables they access:
 
-```text
+```objc
 - (int) numerator {
   return numerator;
 }
@@ -170,7 +170,7 @@ Objective-C also includes qualifiers from the C language:
 
 The `id` type is a generic object. It's kind of a pointer to anything:
 
-```text
+```objc
 id myObject = [[AnyClass alloc] init];
 ```
 
@@ -184,7 +184,7 @@ Arithmetic operators are the same as other languages:
 
 The type cast operator lets you explicitly convert types. It's a unary operator just like `-`:
 
-```text
+```objc
 f1 = (float) i1 / 100;  // i1 is an int
 ```
 
@@ -201,7 +201,7 @@ Assignment operators can be combined with several arithmetic operators:
 Objective-C includes `for`, `while`, and `do` loops. It's a superset of C, so just use them as you
 would in C.
 
-```text
+```objc
 for(initExpression; loopCondition; loopExpression)
   programStatement;
 ```
@@ -238,7 +238,7 @@ The decision making constructs for Objective-C are from C:
 
 The `if-else` construct lets you combine if statements:
 
-```text
+```objc
 if(expression)
   programStatement
 else if(expression2)
@@ -249,14 +249,14 @@ else
 
 Conditional expressions can be combined to form compound expressions:
 
-```text
+```objc
 condition1 && condition2 // true if both are true
 condition1 || condition2 // true if either are true
 ```
 
 The `switch` statement compares values to form conditions:
 
-```text
+```objc
 switch(expression) {
   case value1:
     programStatement;
@@ -277,7 +277,7 @@ In C, non-zero values are true and zero is false. Objective-C includes a `BOOL` 
 
 The conditional operator or ternary operator can also be used for decision making:
 
-```text
+```objc
 condition ? expression1 : expression2
 ```
 
@@ -289,7 +289,7 @@ Classes usually have separate interface and implementation files. The interface 
 extension `.h` and the implementation file has the file extension `.m`. Your implementation file can
 import the interface:
 
-```text
+```objc
 #import "ClassName.h"
 ```
 
@@ -299,7 +299,7 @@ brackets mean system files.
 Objective-C 2.0 includes a feature to automatically create getters and setters using the
 `@synthesize` directive:
 
-```text
+```objc
 @interface Fraction : NSObject {
   int numerator;
   int denominator;
@@ -314,7 +314,7 @@ Objective-C 2.0 includes a feature to automatically create getters and setters u
 Now you can use the methods `numerator`, `setNumerator`, `denominator`, or `setDenominator`. You can
 also use the dot operator:
 
-```text
+```objc
 [fraction numerator];
 fraction.numerator;
 
@@ -324,7 +324,7 @@ fraction.numerator = 10;
 
 The argument names are actually optional in method declarations/calls. These are equivalent:
 
-```text
+```objc
 - (void) setTo:(int)n over:(int)d;
 [fraction setTo:10 over:10];
 
@@ -347,7 +347,7 @@ class. Methods are inherited from superclasses to subclasses.
 The `@class` directive tells the compiler about a class. It's used in interface files so you don't
 have to import other interface files:
 
-```text
+```objc
 @class XYPoint;
 @interface Rectangle : NSObject {
   XYPoint *origin;
@@ -364,7 +364,7 @@ When you subclass something, be sure to override the `dealloc` method. It's call
 deallocated from memory. You should release any objects that have been retained by your instance
 variables. The `super` keyword gives access to the superclass:
 
-```text
+```objc
 - (void) dealloc {
   if(origin) {
     [origin release];
@@ -382,7 +382,7 @@ delays typing until runtime. Dynamic binding delays the binding of an actual met
 
 Let's look at polymorphism:
 
-```text
+```objc
 @interface Fraction {
   // ...
 }
@@ -408,7 +408,7 @@ it knows to use Complex's add method or Fraction's add method.
 
 Dynamic binding can be done with the `id` type:
 
-```text
+```objc
 id dataValue;
 dataValue = [[Fraction alloc] init];
 [dataValue print];
@@ -433,7 +433,7 @@ instance of a method. It's of `SEL` type. Some methods to work with dynamic typi
 
 For example:
 
-```text
+```objc
 [myFraction isMemberOfClass:[Fraction class]];
 [Fraction instancesRespondToSelector:@selector(setTo:over:)];
 ```
@@ -441,7 +441,7 @@ For example:
 If a message is sent to a receiver which it can't respond to (undefined method), it will throw an
 exception. Objective-C includes exception handling:
 
-```text
+```objc
 @try {
   statement
   ...
@@ -460,7 +460,7 @@ Initializer methods start with **init**. If a class has more than one, one of th
 initializer and all the other initialization methods should use it (usually the most complex one).
 Subclasses only need to override that single initialization method.
 
-```text
+```objc
 initWithArray:
 initWithArray:copyItems:
 initWithContentsOfFile:
@@ -471,7 +471,7 @@ initWithObjects:count:
 
 You can control the scope of instance variables with a few directives:
 
-```text
+```objc
 @protected  // can access in class or in sub classes
 @private    // only access in class
 @public     // always have access
@@ -480,7 +480,7 @@ You can control the scope of instance variables with a few directives:
 
 For example:
 
-```text
+```objc
 @interface Printer : NSObject {
 @private
   int pageCount;
@@ -496,7 +496,7 @@ If a variable is defined outside of a method or class definition, it will be a g
 anything in that file. Use the `extern` keyword in other files to access it as an external variable.
 By convention, a lowercase g is prefixed:
 
-```text
+```objc
 int gMoveNumber = 0;
 // in a different file
 - (void) setgMoveNumber:(int)val {
@@ -508,13 +508,13 @@ int gMoveNumber = 0;
 The `static` keyword can be used to scope global variables to the local file, disabling any external
 use.
 
-```text
+```objc
 static int gCounter = 0;
 ```
 
 The C language includes `enums` for enumerated data types:
 
-```text
+```objc
 enum flag { false, true };
 enum flag endOfData = true;
 endOfData = false;
@@ -523,13 +523,13 @@ endOfData = false;
 Unfortunately, the compiler won't warn you if you try to assign a value other than `true` or
 `false`. You can also assign specific integers to enum values:
 
-```text
+```objc
 enum direction { up, down, left = 10, right }; // 0, 1, 10, 11
 ```
 
 `typedef` lets you assign your own name to a built-in or derived data type.
 
-```text
+```objc
 typedef int Counter;
 Counter j, n;  // equivalent to `int j, n;`
 
@@ -554,7 +554,7 @@ The bitwise operators of the C language:
 Categories let you extend existing classes with new methods without overriding them. It's useful for
 organizing methods or extending a class whose implementation you don't have access to:
 
-```text
+```objc
 #import "ClassName.h"
 
 @interface ClassName (CategoryName)
@@ -576,7 +576,7 @@ said to **conform** or "adopt" the protocol.
 
 To define a protocol:
 
-```text
+```objc
 @protocol ProtocolName
 - (void) methodDeclarations;
 @optional
@@ -586,14 +586,14 @@ To define a protocol:
 
 To adopt a protocol, place its name inside angle brackets:
 
-```text
+```objc
 @interface ClassName : NSObject <ProtocolName, Protocol2>
 @interface ClassName (CategoryName) <ProtocolName>
 ```
 
 Some handy ways to use protocols:
 
-```text
+```objc
 id <ProtocolName> object;  // compiler makes sure object conforms
 NSObject * <ProtocolName> object2;
 [object conformsToProtocol:@protocol(ProtocolName)];
@@ -604,7 +604,7 @@ A common convention is the use of **informal protocols** which are just categori
 methods without implementing them. It's really just a group fo methods under a name to help with
 documentation or modularization:
 
-```text
+```objc
 @interface NSOBject (NScomparisonMethods)
 - (BOOL) isEqualTo:(id)object;
 // ...
@@ -618,7 +618,7 @@ preprocessor is part of the compilation step. Preprocessor statements start with
 
 `#define` assigns symbolic names to program constants and expressions:
 
-```text
+```objc
 #define TRUE 1
 int gameOver = TRUE;  // equivalent to `int gameOver = 1`
 ```
@@ -629,7 +629,7 @@ It's convention to use all capital letters for definitions or prefix with the le
 
 The define expression doesn't have to be valid as long as it's valid in the context that it's used:
 
-```text
+```objc
 #define AND &&
 #define OR ||
 if(x > 0 AND x < 10 OR y > 0)
@@ -638,7 +638,7 @@ if(x > 0 AND x < 10 OR y > 0)
 If the expression uses multiple lines, use the backslash character `\` to do a continuation.
 Definitions can also take arguments:
 
-```text
+```objc
 #define IS_LEAP_YEAR(y) y % 4 == 0 && y % 100 != 0 \
                         || y % 400 == 0
 ```
@@ -646,7 +646,7 @@ Definitions can also take arguments:
 Definitions are often called **macros**. Some interesting bugs can appear from them if you're not
 too careful:
 
-```text
+```objc
 #define SQUARE(x) x * x
 SQUARE(x) // x * x
 SQUARE(x + 1) // x + 1 * x + 1
@@ -657,7 +657,7 @@ The `#import` statement lets you collect definitions in a separate file and incl
 current source file. It's just like C's `#include` except it includes guards so you can't include
 the same file twice.
 
-```text
+```objc
 // in metric.h
 #define INCHES_PER_CENTIMETER 0.394
 #define CENTIMETERS_PER_INCH (1 / INCHES_PER_CENTIMETER - CENTIMETER)
@@ -690,7 +690,7 @@ directories. Importing lets you centralize your definitions.
 
 To define `IPAD`:
 
-```text
+```objc
 #define IPAD 1
 // or even just
 #define IPAD
@@ -698,7 +698,7 @@ To define `IPAD`:
 
 Or you can define it with an option to the compiler:
 
-```text
+```sh
 gcc -framework Foundation -D IPAD program.m
 ```
 
@@ -707,14 +707,14 @@ development.
 
 There's a special `defined` operator that lets you perform the same task:
 
-```text
+```objc
 // if DEBUG is set to non-zero value
 #if defined(DEBUG) && DEBUG
 ```
 
 Sometimes you'll want to undefine a macro:
 
-```text
+```objc
 #undef IPAD
 ```
 
@@ -726,7 +726,7 @@ the underlying language.
 
 **Arrays** are provided and items can be accessed via the `[]` operator:
 
-```text
+```objc
 Fraction *fracts[100];
 fracts[0];
 fracts[2] = [fracts[0] add:fracts[1]];
@@ -741,14 +741,14 @@ You can make multi-dimensional arrays just like any other language.
 If you put a **null character** `'\0'` at the end of a character array, you get a **character
 string**:
 
-```text
+```objc
 char word[] = {'H', 'e', 'l', 'l', 'o', '\0'};
 NSLog(@"%s", word);
 ```
 
 `NSLog` is an example of a C function. They're implemented like this:
 
-```text
+```objc
 returntype functionname(argtype argname) {
   // function body
   return value;
@@ -758,7 +758,7 @@ returntype functionname(argtype argname) {
 If your function requires no arguments, use the type `void`. Otherwise, the compiler will no warn
 you when the function is called with an argument list:
 
-```text
+```objc
 void printMessage(void) {
   NSLog(@"Hello World!");
 }
@@ -769,7 +769,7 @@ If the return type of the function is omitted, it defaults to `int`.
 You can declare the function with its return type, name, and arguments so anyone importing your
 source file can use it. This is known as a **prototype declaration**:
 
-```text
+```objc
 float absoluteValue(float);
 float absoluteValue(float x); // arg name optional
 void NSLog(NSString *format, ...) // varargs declaration
@@ -781,7 +781,7 @@ can only be called in the same file that contains the function's definition.
 
 **Blocks** are a recent feature added by Apple and is not part of the ANSI C standard:
 
-```text
+```objc
 void printMessage(void) {
   NSLog(@"Hello World!");
 }
@@ -792,7 +792,7 @@ void printMessage(void) {
 
 A block starts with a caret `^`. To assign the previous block to a variable:
 
-```text
+```objc
 void (^printMessage)(void) = ^(void) {
   NSLog(@"Hello World!");
 }
@@ -801,7 +801,7 @@ printMessage();
 
 Here's a block with a return value:
 
-```text
+```objc
 int (^gcd)(int, int) = ^(int u, int v) {
   int temp;
   while(v != 0) {
@@ -817,13 +817,13 @@ A block has access to the variables on the stack. Its values are whatever the va
 definition time. These values are readonly, you'll get a compilation error if you try to change it.
 Variables can be defined with a `_ _ block` modifier to be writeable for blocks:
 
-```text
+```objc
 _ _ block int foo = 10;
 ```
 
 You can use **structures** to group together variables:
 
-```text
+```objc
 struct date {
   int month;
   int day;
@@ -841,7 +841,7 @@ struct date tomorrow = {12, 22, 2011};
 
 You can use `typedef` to to conveniently shorten your struct type:
 
-```text
+```objc
 typedef struct {
   int month;
   int day;
@@ -852,7 +852,7 @@ date today = {12, 21, 2011};
 
 You can also declare and define a struct at the same time:
 
-```text
+```objc
 struct {
   int x;
   int y;
@@ -862,7 +862,7 @@ struct {
 You can use bit expressions to pack informations in an int, or you can use **bit fields** in a
 struct:
 
-```text
+```objc
 struct packedStruct {
   unsigned int f1:1;    // occupy 1 bit
   unsigned int f2:1;
@@ -875,7 +875,7 @@ packedData.type = n; // only low-order 4 bits are stored
 
 Objective-C makes heavy use of pointers just like C:
 
-```text
+```objc
 int count = 10;
 int *intPtr = &count;
 int x = *intPtr;
@@ -887,7 +887,7 @@ int count = 10, x, *intPtr; // combining declarations
 You'll often use pointers with structures so you don't have to pass entire structures of data
 around:
 
-```text
+```objc
 struct date *datePtr;
 datePtr = &today;
 (*datePtr).day = 21;  // structure member operator has higher precedence
@@ -896,7 +896,7 @@ datePtr->day = 21;    // shortcut structure pointer -> operator
 
 Pointers to arrays are defined as normal pointers:
 
-```text
+```objc
 Fraction **fractsPtr; // pointer to array of fractions
 int *valuesPtr; // pointer to array of ints
 
@@ -910,20 +910,20 @@ valuesPtr = &values[0]; // equivalent of top
 
 `valuesPtr` is just a memory address that you can increase or decrease:
 
-```text
+```objc
 valuesPtr += 1;
 valuesPtr > &values[99];  // passed 99th element yet?
 ```
 
 Pass arrays to functions using pointers:
 
-```text
+```objc
 int max(int *array, int arraySize)
 ```
 
 Pointers to character strings may also be more convenient:
 
-```text
+```objc
 void copyString(char to[], char from[]) {
   for(int i = 0; from[i] != '\0'; ++i) {
     to[i] = from[i];
@@ -941,20 +941,20 @@ void copyString2(char *to, char*from) {
 You can also have pointers to functions. To declare a pointer to function that returns an int and
 takes no arguments:
 
-```text
+```objc
 int (*fnPtr) (void);
 ```
 
 Functions can be assigned and called without any special operators:
 
-```text
+```objc
 fnPtr = lookup;  // int lookup(void)
 fnPtr();
 ```
 
 **Unions** are a construct to store data types in the same storage space:
 
-```text
+```objc
 union mixed {
   char c;
   float f;
@@ -968,13 +968,13 @@ The three fields coexist in the same place in memory, so you can't store all fie
 
 **Compound literals** is a type name specified in parenthesis followed by an initializer expression:
 
-```text
+```objc
 today = (sturct date) {.month = 7, .day = 2, .year = 2011};
 ```
 
 The **goto** statement branches code to a specified label. Don't abuse it.
 
-```text
+```objc
 goto out_of_data;
 out_of_data: NSLog(@"Unexpected end of data.");
 ```
@@ -982,7 +982,7 @@ out_of_data: NSLog(@"Unexpected end of data.");
 A solitary semicolon wherever a normal statement would go is called a **null statement**. You'll
 find it frequently in for loops:
 
-```text
+```objc
 int i = 0;
 for(; i < 100; i++)
 ```
@@ -990,7 +990,7 @@ for(; i < 100; i++)
 Never make assumptions about the size of a data type. Use the `sizeof` operator to determine
 allocated memory size on different systems:
 
-```text
+```objc
 sizeof(int);     // on macbook air it's `4` as in 4 bytes or 32 bits
 int x[100];
 sizeof(x);       // 400, 100 x 4 bytes
@@ -1023,13 +1023,13 @@ documentation.
 
 Start by importing the foundation framework:
 
-```text
+```objc
 #import <Foundation/Foundation.h>
 ```
 
 These files have been preprocessed by the compiler to reduce compile time.
 
-```text
+```objc
 NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
 NSNumber *myInt = [NSNumber numberWithInteger:100];
 NSLog(@"%i", [myInt integerValue]);
@@ -1055,13 +1055,13 @@ across platforms. Some methods:
 
 Worth noting is the `isEqualToNumber:` method works with different number types:
 
-```text
+```objc
 [intNumber isEqualToNumber:floatNumber]
 ```
 
 Strings are of the `NSString` type and created with an `@""`:
 
-```text
+```objc
 @"Programming is fun"
 ```
 
@@ -1069,7 +1069,7 @@ C-style strings use `char` characters whereas `NSString` uses `unichar`. We've u
 output strings. You can use the `%@` formatting option to display any object, it just sends the
 `description` message to that object:
 
-```text
+```objc
 - (NSString *) description;
 NSlog(@"Description: %@", object);
 ```
@@ -1080,7 +1080,7 @@ Foundation includes immutable and mutable arrays via `NSArray` and `NSMutableArr
 `arrayWithObjects:` varargs method to create one. Use `nil` to denote when the array ends (that's
 how varargs methods work).
 
-```text
+```objc
 NSMutableArray *a = [NSMutableArray arrayWithObjects:
   @"One", @"Two", @"Three", nil];
 [a addObject:@"Four"];
@@ -1089,7 +1089,7 @@ NSMutableArray *a = [NSMutableArray arrayWithObjects:
 
 Arrays let you use **fast enumeration** which has a concise syntax and has mutation guards:
 
-```text
+```objc
 for(NSString *element in stringArray) {
   // ...
 }
@@ -1098,7 +1098,7 @@ for(NSString *element in stringArray) {
 Any object which adopts the `NSFastEnumeration` protocol can be used. You can sort arrays using the
 `sortUsingSelector:` method. Here's an example:
 
-```text
+```objc
 [book sortUsingSelector:@selector(compareNames:)];
 // elsewhere
 - (NSComparisonResult) compareNames:(id)element {
@@ -1108,7 +1108,7 @@ Any object which adopts the `NSFastEnumeration` protocol can be used. You can so
 
 Instead of a selector, you can use an inline block. The definitions look like this:
 
-```text
+```objc
 - (void) sortUsingComparator:(NSComparator)block;
 typedef NSComparisonResult (^NSComparator)(id obj1, id obj2);
 [book sortUsingComparator:^(id obj1, idobj2) {
@@ -1120,7 +1120,7 @@ Arrays and dictionaries can only store `NSObject`s. To store primitive types, yo
 them. `NSValue` is handy to wrap primitives, especially structs. Here's an example wrapping a
 `CGPoint` struct:
 
-```text
+```objc
 CGPoint *myPoint;
 NSValue *pointObj;
 NSArray *touchPoints;
@@ -1131,7 +1131,7 @@ pointObj = [NSValue valueWithPoint:myPoint];
 
 A dictionary is a key-value store implemented by `NSDictionary` and `NSMutableDictionary`:
 
-```text
+```objc
 NSMutableDictionary *glossary = [NSMutableDictionary dictionary];
 [dictionary setObject:@"value" forKey:@"key"];
 [dictionary objectForKey:@"key"];  // = @"value"
@@ -1139,7 +1139,7 @@ NSMutableDictionary *glossary = [NSMutableDictionary dictionary];
 
 Using fast enumeration with a dictionary will return all the keys:
 
-```text
+```objc
 for(NSString *key in dictionary) {
   // ...
 }
@@ -1148,7 +1148,7 @@ for(NSString *key in dictionary) {
 A set is a collection of objects where ordering doesn't matter. It's implemented by `NSSet`,
 `NSMutableSet`, `NSIndexSet`, and `NSCountedSet`:
 
-```text
+```objc
 NSMutableSet *set1 = [NSMutableSet setWithObjects:@"one", @"two", nil];
 NSMutableSet *set2 = [NSMutableSet setWithObjects:@"two", @"four", nil];
 [set1 isEqualToSet:set2]; // false
@@ -1171,7 +1171,7 @@ NSMutableSet *set2 = [NSMutableSet setWithObjects:@"two", @"four", nil];
 
 As well as other operations on directories and symbolic links.
 
-```text
+```objc
 NSFileManager *fm = [NSFileManager defaultManager];
 if(![fm removeItemAtPath:@"todolist" error:nil]) {
   NSLog(@"Unable to remove file.");
@@ -1181,7 +1181,7 @@ if(![fm removeItemAtPath:@"todolist" error:nil]) {
 Use `NSString's stringWithContentsOfFile:encoding:error` to read contents of a file. Sometimes
 you'll have to deal with buffers (temporary storage area) and `NSData`.
 
-```text
+```objc
 NSData *fd = [fm contentsAtPath:@"todolist"];
 [fm createFileAtPath:@"todolist.backup" contents:fd attributes:nil];
 ```
@@ -1214,7 +1214,7 @@ manually manage memory.
 Objective-C uses a **retain/release** memory model which keeps track of the **reference count** for
 each object. `NSAutoreleasePool` keeps track of your objects and their reference count:
 
-```text
+```objc
 NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
 // ...
 [pool drain];
@@ -1224,7 +1224,7 @@ Foundation automatically adds arrays, strings, dictionaries, and other objects t
 program generates a lot of temporary objects, you can use a temporary pool. Use the `autorelease`
 method to tag an object for draining:
 
-```text
+```objc
 NSAutoreleasePool *tempPool;
 for(i = 0; i < 100000; i++) {
   tempPool = [[NSAutoreleasePool alloc] init];
@@ -1241,7 +1241,7 @@ Each time you want an ensure an object is kept around, increment its reference c
 `retain`. Decrease the reference count when you no longer need it with `release`. Some methods
 automatically retain like `addObject:`.
 
-```text
+```objc
 [myFraction retain];
 [myFraction release];
 ```
@@ -1267,7 +1267,7 @@ If you don't use the `@synthesize` directive, you'll have to be careful with ins
 sure to release or autorelease the previous instance object and retain the new one. Overriding
 `dealloc` lets you have a tidy way to deallocate your instance variables.
 
-```text
+```objc
 - (void) dealloc {
   [ivar1 release];
   [super dealloc];
@@ -1278,13 +1278,13 @@ sure to release or autorelease the previous instance object and retain the new o
 
 Regular assignments just create another reference to the same object in memory:
 
-```text
+```objc
 NSMutableArray dataArray2 = dataArray;
 ```
 
 Foundation classes implement `copy` and `mutableCopy` methods from the `<NSCopying>` protocol:
 
-```text
+```objc
 NSMutableArray dataArray2 = [dataArray mutableCopy];
 // ...
 [dataArray2 release];
@@ -1296,7 +1296,7 @@ elements in the original. You'll have to copy each item manually for a **deep co
 To implement copying in your own classes, you'll need to adopt the `<NSCopying>` protocol which has
 one required method:
 
-```text
+```objc
 - (id) copyWithZone:(NSZone *)zone {
   Fraction *newFract = [[Fraction allocWithZone:zone] init];
   [newFract setTo:numerator over:denominator];
@@ -1307,14 +1307,14 @@ one required method:
 `NSZone` has to do with memory zones. Use `allocWithZone` if your application deals with a lot of
 objects in memory to be more efficient. If your class might be subclassed, use this instead:
 
-```text
+```objc
 id newFract = [[[self class] allocWithZone:zone] init];
 ```
 
 You can do a deep copy instead, there's currently no convention. If you want to make a copy in a
 setter method and are using the `@property` directive:
 
-```text
+```objc
 @property (copy) NSString *name;
 ```
 
@@ -1332,7 +1332,7 @@ Some of the limitations of plists for archiving:
 `NSString`, `NSDictionary`, `NSArray`, `NSDate`, `NSData`, and `NSNumber` implements the method
 `writeToFile:atomically` to archive an object:
 
-```text
+```objc
 if(![glossary writeToFile:@"glossary.xml" atomically:YES]) {
   NSLog(@"Saving failed.");
 }
@@ -1340,13 +1340,13 @@ if(![glossary writeToFile:@"glossary.xml" atomically:YES]) {
 
 To read a dictionary back from a file:
 
-```text
+```objc
 [NSDictionary dictionaryWithContentsOfFile:@"glossary.xml"];
 ```
 
 A more flexible method uses `NSKeyedArchiver`, which works on any `NSObject`:
 
-```text
+```objc
 [NSKeyedArchiver archiveRootObject:glossary toFile:@"glossary.archive"];
 [NSKeyedUnarchiver unarchiveObjectWithFile:@"glossary.archive"];
 ```
@@ -1371,7 +1371,7 @@ types and instance fields:
 
 Here's an example for our `AddressBook` class:
 
-```text
+```objc
 - (void) encodeWithCoder:(NSCoder *)encoder {
   [encoder encodeObject:name forKey:@"AddressCardName"];
   [encoder encodeObject:email forKey:@"AddressCardEmail"];
@@ -1385,20 +1385,20 @@ Here's an example for our `AddressBook` class:
 
 Any subclasses should call its superclass:
 
-```text
+```objc
 [super encodeWithCoder:encoder];
 ```
 
 Now you can use `NSKeyedArchiver` and `NSKeyedUnarchiver`:
 
-```text
+```objc
 [NSKeyedArchiver archiveRootObject:addressBook toFile:@"book.archive"];
 [NSKeyedUnarchiver unarchiveObjectWithFile:@"book.archive"];
 ```
 
 You can combine several objects and write all of them to a single file. Use `NSData` as a buffer:
 
-```text
+```objc
 NSMutableData buffer = [NSMutableData data];
 NSKeyedArchiver *archiver = 
   [[NSKeyedArchiver alloc] initForWritingWithMutableData:buffer]

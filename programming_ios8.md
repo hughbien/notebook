@@ -6,7 +6,7 @@ A complete guide to creating iOS8 apps with Swift. By Matt Neuburg.
 
 UIWindow is the top of the view hiearchy:
 
-```text
+```swift
 let w = UIWindow(frame: UIScreen.mainScreen().bounds)
 ```
 
@@ -58,7 +58,7 @@ To access the window:
 If you used storyboard, you can use Interface Builder to create view controllers and other subviews.
 You can also use the view controller's `viewDidLoad` method to add subviews:
 
-```text
+```swift
 override func viewDidLoad() {
   super.viewDidLoad()
   let mainview = self.view
@@ -71,7 +71,7 @@ override func viewDidLoad() {
 If you didn't use storyboard, you can assign `rootViewController` and add subviews in the app
 delegate:
 
-```text
+```swift
 func application(application: UIApplication,
      didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
   // ... create/assign window ...

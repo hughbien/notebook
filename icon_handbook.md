@@ -198,7 +198,7 @@ also Canvas as an alternative. PDF is supported by Quartz and is scalable for Ma
 For the web, you might want to use CSS3 media queries to determine the device resolution. This way,
 you can display different icons depending on the resolution:
 
-```text
+```css
 @media="only screen and (-webkit-min-device-pixel-ratio: 1.5), only screen
         and (-o-min-device-pixel-ratio: 3/2), only screen and 
         (min-device-pixel-ratio: 1.5) {

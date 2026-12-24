@@ -33,7 +33,7 @@ use various techniques to reduce the number of requests.
 An **image map** allows you to associate multiple URLs with a single image using HTML's `<map>` tag.
 Example:
 
-```text
+```html
 <img usemap="#map1" border=0 src="/images/imagemap.gif">
 <map name="map1">
 <area shape="rect" coords="0,0,31,31" href="home.html" title="Home">
@@ -50,7 +50,7 @@ error-prone and it's difficult to work with any shape other than rectangles.
 **CSS Sprites** let you combine images but are much more flexible. An element can use a large
 background image, but only show a portion of it:
 
-```text
+```html
 <div style="background-image: url('a_lot_of_sprites.gif');
             background-position: -260px -90px;
             width: 26px; height: 24px;"></div>
@@ -75,7 +75,7 @@ data:[<mediatype>][;base64],<data>
 
 An example of a red star image would look like:
 
-```text
+```html
 <img alt="Red Star" src="data:image/gif;base64,R0lGODlhDAAMALMLAPN8ffB...=" />
 ```
 
@@ -128,7 +128,7 @@ stylesheets, and video.
 
 The Expires header tells the client the date/time after which the response is considered stale:
 
-```text
+```http
 Expires: Thu, 15 Apr 2010 20:00:00 GMT
 ```
 
@@ -136,7 +136,7 @@ The Cache-Control header was introduced in HTTP/1.1 to overcome limitations in t
 reducing the dependency on clock synchronization of the server and client. Cache-Control uses a
 seconds delta, in this case 10 years:
 
-```text
+```http
 Cache-Control: max-age=315360000
 ```
 
@@ -157,13 +157,13 @@ has the biggest impact.
 Starting with HTTP/1.1, clients indicate support for compressing with the **Accept-Encoding**
 header:
 
-```text
+```http
 Accept-Encoding: gzip, deflate
 ```
 
 If a server sees the header, it can compress its response with one of the methods listed:
 
-```text
+```http
 Content-Encoding: gzip
 ```
 
@@ -181,7 +181,7 @@ It gets complicated when dealing with proxies. Some proxies cache responses, but
 between compressions. So a browser might not accept a gzipped response, but will accidentally get
 one from a proxy. To fix this, the server should send back the header:
 
-```text
+```http
 Vary: Accept-Encoding
 ```
 
@@ -228,14 +228,14 @@ appropriately. Another reason is so that scripts may be executed in proper order
 
 CSS expressions allow dynamic properties and are supported by IE5 and later.
 
-```text
+```css
 background-color: expression((new Date()).gethours()%2 ? "#fff" : "#000");
 ```
 
 It's ignored by other browsers other than IE so developers tend to use it to get IE to behave
 correctly. For example, to get min-width to work correctly in IE6:
 
-```text
+```css
 width: expression(document.body.clientWidth < 600 ? "600px" : "auto");
 min-width: 600px;
 ```
@@ -247,8 +247,11 @@ the window, and even on mouse movement.
 If you must use CSS expressions, you can use **One-Time Expressions** which override themselves on
 load:
 
-```text
+```css
 p { background-color: expression(altBgcolor(this)); }
+```
+
+```js
 function altBgcolor(elem) {
   elem.style.backgroundColor = (new Date()).gethours()%2 ? "#fff" : "#000";
 }
@@ -357,8 +360,11 @@ without far future cache) and wasted JavaScript execution.
 Duplicate scripts occur due to team size and complexity of the site. One way to avoid it is to use
 your server-side language handle generating `<script>` tags.
 
-```text
+```erb
 <%= javascript_include_tag :cookie %>
+```
+
+```ruby
 def javascript_include_tag(script)
   @scripts ||= [] 
   if !@scripts.include?(script)

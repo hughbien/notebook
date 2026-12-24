@@ -13,7 +13,7 @@ Be sure to install thw `ISwR` package which stands for Introductory Statistics w
 
 From the R console, load the `ISwR` package. Then try some commands:
 
-```text
+```r
 > library(ISwR)
 > 2 + 2
 > exp(-2)
@@ -25,13 +25,13 @@ alphanumeric characters and the period symbol. Names cannot start with a digit o
 use single letter names because they might overwrite default functions or variables `c, q, t, C, D,
 F, I, T`.
 
-```text
+```r
 > x <- 2
 ```
 
 **Vectors** can be created with the `c` function:
 
-```text
+```r
 > weight <- c(60, 72, 57, 90, 95, 72)
 > height <- c(1.75, 1.80, 1.65, 1.90, 1.74, 1.91)
 > bmi <- weight/height^2
@@ -42,7 +42,7 @@ You can perform operations on vectors. Usually the vectors have to be the same l
 is shorter, it gets recycled. In the example above, `2` represents a vector of 1 (**scalar**) and
 gets recycled so all elements are divided by 2. Some other functions:
 
-```text
+```r
 > sum(weight)
 > xbar <- sum(weight)/length(weight)
 > stddev <- sqrt(sum((weight - xbar)^2)/(length(weight) - 1))
@@ -52,7 +52,7 @@ gets recycled so all elements are divided by 2. Some other functions:
 
 You can plot vectors or even customize the plotting character (`pch`).
 
-```text
+```r
 > plot(height, weight)
 > plot(height, weight, pch=2)
 ```
@@ -61,7 +61,7 @@ A person's expected BMI should be about 22.5 where `BMI = weight/height^2`. The 
 will add a line to the current plot. The first argument is a vector of x coordinates, the second is
 a vector of y coordinates.
 
-```text
+```r
 > hh <- c(1.65, 1.7, 1.75, 1.8, 1.85, 1.9)
 > lines(hh, 22.5 * hh^2)
 ```
@@ -78,7 +78,7 @@ Some of the basic aspects of the R language:
 Use the `ls()` function to list objects in scope. Use the `args()` function to get the formal
 arguments of a function. A triple ... indicates that the function will accept varargs.
 
-```text
+```r
 > ls()
 > args(plot)
 function (x, y, ...)
@@ -88,7 +88,7 @@ Vectors can contain numbers, characters, boolean, or NA values. You can concaten
 create named/value pairs. Vectors of different types will be coerced into the least "restrictive"
 type:
 
-```text
+```r
 > c('Huey', 'Dewey', 'Louie')
 > c("Huey", "Dewey", "Louie", "\"\n\"")
 > c(T, T, F, T)  # T == TRUE, F == FALSE
@@ -107,7 +107,7 @@ Long vectors can be created using the `seq` function. The first argument is the 
 argument is the end. The third optional argument is the increment count. If the step size is 1, you
 can use the `:` operator. Use the `rep` function to repeat values:
 
-```text
+```r
 > seq(4, 9)
 [1] 4 5 6 7 8 9
 > seq(4, 10, 2)
@@ -123,7 +123,7 @@ can use the `:` operator. Use the `rep` function to repeat values:
 Matrices can be created using the `dim()` assignment function or the convenient `matrix()` function.
 You can set the headers with `rownames` and `colnames`. You can transpose with the `t()` function.
 
-```text
+```r
 > x <- 1:12
 > dim(x) <- c(3,4)  # 3 rows, 4 columns
 > matrix(1:12, nrow=3, byrow=T)  # byrow means fill rows first
@@ -135,7 +135,7 @@ You can set the headers with `rownames` and `colnames`. You can transpose with t
 experiments such as pain. To create one, you'll need numeric values for each **level** and a string
 description:
 
-```text
+```r
 > actualpain <- c(0, 3, 2, 2, 1)
 > fpain <- factor(actualpain, levels=0:3)  # you can also used `ordered`
 > levels(fpain) <- c("none", "mild", "medium", "severe")
@@ -151,7 +151,7 @@ Levels: none mild medium severe
 R has a `list` construct which is more like an object with fields in other languages. Use the
 `list()` function to make one and the `$` operator to access the fields in a list:
 
-```text
+```r
 > mylist <- list(before=1, after=c(2,3))
 > mylist
 $before
@@ -168,7 +168,7 @@ $after
 **Data frames** are made up of vectors of the same length. The individual components can be accessed
 with the `$` operator:
 
-```text
+```r
 > frame <- data.frame(height, weight)
 > frame$height
 > frame$weight
@@ -182,7 +182,7 @@ with the `$` operator:
 
 There are a few ways to grab elements in a vector and assign values:
 
-```text
+```r
 > height[1]
 > height[1] <- 20
 > height[c(1,2,3)]     # grab multiple elements
@@ -197,7 +197,7 @@ function since `x==NA` will return `NA`.
 It's natural to store grouped data in a data frame with one vector and have parallel factors in
 another. With R, you can manually extract the data or use the `split` function.
 
-```text
+```r
 > sature <- factor(c(0, 1, 1, 0), levels=0:1)
 > levels(sature) <- c("lean", "obese")
 > expend <- c(7.5, 9.2, 6.4, 8.8)
@@ -216,7 +216,7 @@ another. With R, you can manually extract the data or use the `split` function.
 The `fapply` and `sapply` functions let you apply a function to a vector and collect the results.
 `sapply` will try to simplify the results if possible:
 
-```text
+```r
 > fapply(vector, fn, na.rm=T)
 > sapply(vector, fn, na.rm=T)
 ```
@@ -224,7 +224,7 @@ The `fapply` and `sapply` functions let you apply a function to a vector and col
 Sorting is done with the `sort` function. There's also an `order` function which returns a
 corresponding vector of indexes. This vector can be used to sort other vectors in parallel:
 
-```text
+```r
 > sort(vector)
 > order(vector)
 [1] 4 1 3 2
@@ -234,7 +234,7 @@ corresponding vector of indexes. This vector can be used to sort other vectors i
 
 Here are some common functions when dealing with your workspace:
 
-```text
+```r
 > ls()           # lists all variables
 > ls(list)       # lists variables in `list`
 > rm(var)        # removes a variable from workspace
@@ -247,7 +247,7 @@ Here are some common functions when dealing with your workspace:
 
 Some useful functions for working with scripts:
 
-```text
+```r
 > source("file")         # runs script
 > source("file", echo=T) # runs script and prints commands
 > savehistory("file")    # save REPL history to file
@@ -257,7 +257,7 @@ Some useful functions for working with scripts:
 
 Some commands to get help or documentation:
 
-```text
+```r
 > help.start()       # opens the R manual
 > help(fn)           # print function's documentation
 > ?fn                # same as above
@@ -268,7 +268,7 @@ Some commands to get help or documentation:
 R packages are centralized on CRAN (Comprehensive R Archive Network) which currently hosts over 1000
 packages. Installed libraries are just directories of code on your filesystem.
 
-```text
+```r
 > library()                 # currently installed packages
 > install.packages("IsWR")  # installs IsWR package
 > library(IsWR)             # loads package into workspace
@@ -282,7 +282,7 @@ present. If files are present with the `.tab` extension, it'll use `read.table`.
 extensions exist for special treatment. You can make R look for variables in a data frame using the
 `attach`, `detach`, and `with` functions.
 
-```text
+```r
 > data(thuesen) # searches for file with basename thuesen
 > thuesen$blood.glucose
 > thuesen$short.velocity
@@ -299,7 +299,7 @@ extensions exist for special treatment. You can make R look for variables in a d
 filter out elements/rows, `transform` can be used to add additional information. `within` is a more
 flexible alternative.
 
-```text
+```r
 > thue2 <- subset(thuesen, blood.glucose < 7)
 > thue3 <- transform(thuesen, log.gluc=log(blood.glucose))
 > thue4 <- within(thuesen, {
@@ -312,7 +312,7 @@ flexible alternative.
 
 Let's try plotting something and adding to the plot:
 
-```text
+```r
 > x <- runif(50, 0, 2)  # random uniform distribution
 > y <- runif(50, 0, 2)
 > plot(x, y, main="Main title", sub="subtitle", 
@@ -326,7 +326,7 @@ Let's try plotting something and adding to the plot:
 
 In the example below, we're building a plot from pieces:
 
-```text
+```r
 > # type="n" means draw no points, axes=F means draw no axes
 > plot(x, y, type="n", xlab="", ylab="", axes=F)
 > points(x, y)
@@ -341,7 +341,7 @@ it's pretty confusing and you should just play around with it to learn.
 
 Let's plot a histogram and add an overlaying curve:
 
-```text
+```r
 > x <- rnorm(100)
 > hist(x, freq=F)         # plot by densities instead of absolute counts
 > curve(dnorm(x), add=T)  # add=T means add to existing plot
@@ -350,7 +350,7 @@ Let's plot a histogram and add an overlaying curve:
 The top of the curve is cut off because the y-axis played no role for the curve. To fix this, we can
 re-use the same y values for both plots and make the plot big enough to hold both:
 
-```text
+```r
 > h <- hist(x, plot=F)
 > ylim <- range(0, h$density, dnorm(0))
 > hist(x, freq=F, ylim=ylim)
@@ -359,7 +359,7 @@ re-use the same y values for both plots and make the plot big enough to hold bot
 
 You can write your own functions in R:
 
-```text
+```r
 functionname <- function(arg1, arg2, arg3=default, ...) {
    # body of function goes here
 }
@@ -367,7 +367,7 @@ functionname <- function(arg1, arg2, arg3=default, ...) {
 
 R also has conditional and looping constructs:
 
-```text
+```r
 while (condition) expression
 repeat {
   if (condition) break
@@ -378,7 +378,7 @@ for (variable in vector) expression
 In R, objects have a `class` attribute. Some functions will change depending on what this attribute
 is, like the `print` function.
 
-```text
+```r
 > print
 function (x, ...)
 UseMethod("print")  # using print on class htest will use print.htest
@@ -397,7 +397,7 @@ the functions `write.table` and `write.csv`. Some notes:
 
 R lets you edit data frames using a spreadsheet-like interface via `edit`:
 
-```text
+```r
 > aq <- edit(airquality)
 > fix(airquality)  # modifies airquality instead of returning new data
 > # start with a new spreadsheet
@@ -409,7 +409,7 @@ R lets you edit data frames using a spreadsheet-like interface via `edit`:
 
 R can pick random samples for you:
 
-```text
+```r
 > sample(1:40, 5)  # pick five numbers randomly from 1 to 40
 > sample(40, 5)    # same as above
 > sample(c("H", "T"), 10, replace=T)                    # simulate coin
@@ -418,7 +418,7 @@ R can pick random samples for you:
 
 You can use it to calculate permutations and combinations:
 
-```text
+```r
 > prod(40:36)   # 40 * 39 * 38 * 37 * 36
 > choose(40, 5) # choose 40 items into 5 slots
 ```
@@ -440,7 +440,7 @@ There are parallel functions for binomial distributions:
 The density for a continuous distribution is a measure of the relative probability of "getting a
 value close to x". It uses `dnorm`. To plot a bell curve:
 
-```text
+```r
 > x <- seq(-4, 4, 0.1)
 > plot(x, dnorm(x), type="l")     # l for line graph
 > curve(dnorm(x), from=-4, to=4)  # alternative plot
@@ -454,7 +454,7 @@ distribution. It uses `pnorm` or `pbinom`.
 Say a biochemical measure in healthy individuals is described by a normal distribution with a mean
 of 132 and standard deviation of 13. What is the probability a patient has a value of 160?
 
-```text
+```r
 > 1 - pnorm(160, mean=132, sd=13)
 ```
 
@@ -470,7 +470,7 @@ of getting a value less than or equal to the p-quantile. It uses the `qnorm` and
 
 Here's how to obtain the mean, standard deviation, variance, median, and quantile:
 
-```text
+```r
 > x <- rnorm(50)
 > mean(x)
 > sd(x)
@@ -483,7 +483,7 @@ Here's how to obtain the mean, standard deviation, variance, median, and quantil
 The `juul` data set from the `ISwR` package contains variables from a insulin study. Let's do some
 operations on it:
 
-```text
+```r
 > attach(juul)
 > mean(igf1)  # means insulin growth factor 1, returns NA
 > mean(igf1, na.rm=T)
@@ -495,7 +495,7 @@ operations on it:
 
 Let's set the correct types on our variables by setting some factors:
 
-```text
+```r
 > juul$sex <- factor(juul$sex, labels=c("M", "F"))
 > juul$menarche <- factor(juul$menarche, labels=c("No", "Yes"))
 > juul$tanner <- factor(juul$tanner,
@@ -506,7 +506,7 @@ Let's set the correct types on our variables by setting some factors:
 
 A shortcut for the factor setting could have been:
 
-```text
+```r
 > juul <- transform(juul,
 +   sex=factor(sex,labels=c("M","F"))
 +   menarche=factor(menarche,labels=c("No","yes"))
@@ -517,7 +517,7 @@ A shortcut for the factor setting could have been:
 A histogram gives a reasonable shape of a distribution with the `hist` function. You can specify
 cutpoints with `breaks=n` where `n` is the number of bars.
 
-```text
+```r
 > mid.age <- c(2.5,7.5,13,16.5,17.5,19,22.5,44.5,70.5)
 > acc.count <- c(28,46,58,20,31,64,149,316,103)
 > age.acc <- rep(mid.age, acc.count)
@@ -528,7 +528,7 @@ cutpoints with `breaks=n` where `n` is the number of bars.
 You can also plot the empirical cumulative distribution or change it to a qqplot with a built-in
 function:
 
-```text
+```r
 > n <- length(x)
 > plot(sort(x), (1:n)/n, type="s", ylim=c(0,1))  # type s is step function
 > qqnorm(x)
@@ -539,7 +539,7 @@ middle are "hinges" and median. The lines ("whiskers") show the largest or small
 falls within a distance of 1.5 times the box size from the nearest hinge. Other "extreme" values are
 shown separately:
 
-```text
+```r
 > par(mfrow=c(1,2)) # specifies layout of plot
 > boxplot(IgM)
 > boxplot(log(IgM))
@@ -549,7 +549,7 @@ shown separately:
 You can get summary statistics within groups, for example a table of means and standard deviations.
 Use the `tapply` function.
 
-```text
+```r
 > attach(red.cell.folate)
 > xbar <- tapply(folate, ventilation, mean)  # split according to ventilation
 > s <- tapply(folate, ventilation, sd)
@@ -563,7 +563,7 @@ takes an entire (sub-) data frame.
 For grouped data, you may want to split it up before plotting. For example, let's split up two
 histograms:
 
-```text
+```r
 > attach(energy)
 > expend.lean <- expend[stature=="lean"]
 > expend.obese <- expend[stature=="obese"]
@@ -576,7 +576,7 @@ histograms:
 
 A stripchart is useful to show variations:
 
-```text
+```r
 > opar <- par(mfrow=c(2,2), mex=0.8, mar=c(3,3,2,1)+.1)
 > stripchart(expend ~ stature)
 > stripchart(expend ~ stature, method="stack")
@@ -587,7 +587,7 @@ A stripchart is useful to show variations:
 
 ASCII tables are useful too and can be assembled via `matrix`.
 
-```text
+```r
 > caff.marital <- matrix(c(652,1537,598,242,36,46,38,21,218,327,106,67),
                          nrow=3, byrow=T)
 > colnames(caff.marital) <- c("0, "1-500", "151-300", ">300")
@@ -598,7 +598,7 @@ ASCII tables are useful too and can be assembled via `matrix`.
 
 You can use the `as.data.frame` and `as.table` functions to convert between tables and data frames:
 
-```text
+```r
 > as.data.frame(as.table(caff.marital))
 > table(sex)
 > table(sex, menarche)
@@ -610,7 +610,7 @@ You can use the `as.data.frame` and `as.table` functions to convert between tabl
 
 For graphical displays of tables, you can try using a `barplot`, `dotchart`, or `pie`:
 
-```text
+```r
 > total.caff < margin.table(caff.marital, 2)
 > barplot(total.caff, col="white")
 > par(mfrow=c(2,2))
@@ -623,13 +623,13 @@ For graphical displays of tables, you can try using a `barplot`, `dotchart`, or 
 
 The `dotchart` looks like a horse race with the big dots representing a horse:
 
-```text
+```r
 > dotchart(t(caff.marital), lcolor="black")
 ```
 
 The `pie` function is used to make piecharts:
 
-```text
+```r
 > opar <- par(mfrow=c(2,2), mex=0.8, mar=c(1,1,2,1))
 > slices <- c("white", "grey80", "grey50", "black")
 > pie(caff.marital["Married",], main="married", col=slices)
@@ -672,7 +672,7 @@ your null hypothesis.
 Let's say you want to investigate a data set whether it deviated from the recommended value of 7725
 kJ.
 
-```text
+```r
 > daily.intake <- c(5260,5470,5640,6180,6390,6515,6805,7515,7515,8230,8770)
 > mean(daily.intake)
 [1] 6753.636
@@ -685,7 +685,7 @@ kJ.
 
 Assuming normal distribution:
 
-```text
+```r
 > t.test(daily.intake,mu=7725)
 
      One Sample t-test
@@ -716,7 +716,7 @@ You can change the confidence intervals with `conf.level=0.99`.
 Whereas the t test assumes normal distribution, the **Wilcoxon test** is useful for data sets that
 aren't normally distributed. The function call works exactly like the t test:
 
-```text
+```r
 > wilcox.test(daily.intake, mu=7725)
 ```
 
@@ -732,7 +732,7 @@ t = ---------------------
 The denominator is the standard error of difference of means. An alternative test is the Welch test
 which can be used when the groups differe significantly in distribution and standard deviations.
 
-```text
+```r
 > energy
 expend stature
 1 9.21 obese
@@ -760,7 +760,7 @@ traditional t test.
 
 The `var.test` function lets you perform an F test, which compares the variances of two data sets:
 
-```text
+```r
 > var.test(expend~stature)
 
      F test to compare two variances
@@ -777,7 +777,7 @@ sample estimates:
 
 The Wilcoxon test also works with two samples:
 
-```text
+```r
 > wilcox.test(expend~stature)
 ```
 
@@ -785,7 +785,7 @@ The paired t test can be used when there are two measurements on the same experi
 exmaple, measuring pre- and postmenstrual energy intake in a group of women. Since measurements are
 taken before and after for the same women, a paired t test makes sense:
 
-```text
+```r
 > attach(intake)
 > intake
     pre post
@@ -810,7 +810,7 @@ a two-sample t test.
 
 The Wilcoxon test also has a pair option:
 
-```text
+```r
 > wilcox.test(pre, post, paired=T)
 ```
 
@@ -833,7 +833,7 @@ SSres = SIG(yi - (alpha + B*xi))^2
 
 Use the function `lm` which stands for linear model for linear regression analysis:
 
-```text
+```r
 > attach(thuesen)
 > lm(short.velocity~blood.glucose)
 Call:
@@ -853,7 +853,7 @@ short.velocity = 1.098 + 0.0220 * blood.glucose
 
 Use the `summary()` function to extract more information:
 
-```text
+```r
 > summary(lm(short.velocity~blood.glucose))
 Call:
 lm(formula = short.velocity ~ blood.glucose)
@@ -897,7 +897,7 @@ The summary includes the F-statistic for the hypothesis that the regression coef
 
 You can also use the extraction functions `fitted` and `resid`:
 
-```text
+```r
 > lm.velo <- lm(short.velocity~blood.glucose)
 > fitted(lm.velo)
        1        2        3        4        5        6        7 
@@ -926,7 +926,7 @@ straight line. The residuals are the difference between the fitted values and th
 
 To get a good plot of the fitted vs residuals (and remove NAs):
 
-```text
+```r
 > plot(blood.glucose, short.velocity)
 > ablines(blood.glucose[!is.na(short.velocity)], fitted(lm.velo))
 ```
@@ -941,7 +941,7 @@ The second part of this chapter deals with correlation. The values given for cor
 -1 to +1, extremes indicate perfect correlation and 0 indicates no correlation. Negative correlation
 means when one is small the other is large (anti-correlated).
 
-```text
+```r
 > cor(blood.glucose,short.velocity,use="complete.obs")
 [1] 0.4167546
 ```
@@ -954,14 +954,14 @@ The output doesn't tell you if the correlation is significant. To get this and m
 
 Spearman's method can be used for nonparametric variants:
 
-```text
+```r
 > cor.test(blood.glucose, short.velocity, method="spearman")
 ```
 
 You can also use Kendall's method based on concordant and discordant pairs. Concordant means the
 difference in the x-coordinate is of the same sign as the difference in the y-coordinate.
 
-```text
+```r
 > cor.test(blood.glucose, short.velocity, method="kendall")
 ```
 
@@ -974,7 +974,7 @@ Academy Statistics".
 The descriptive variable needs to be a factor. The call to `anova` can use the model of a linear
 regression if the predictor variable is a factor:
 
-```text
+```r
 > attach(red.cell.folate)
 > anova(lm(folate~ventilation))
 Analysis of Variance Table
@@ -995,7 +995,7 @@ F = MSb / MSw
 
 `pairwise.t.test` computes possible two-group comparisons
 
-```text
+```r
 > pairwise.t.test(folate, ventilation, p.adj="bonferroni")
        Pairwise comparisons using t tests with pooled SD
 data:  folate and ventilation
@@ -1008,7 +1008,7 @@ P value adjustment method: bonferroni
 The output is a table of p-values. The `oneway.test` is an ANOVA that doesn't assume equal variance
 among groups.
 
-```text
+```r
 > oneway.test(folate~ventilation)
     One-way analysis of means (not assuming equal variances)
 data:  folate and ventilation
@@ -1017,7 +1017,7 @@ F = 2.9704, num df =  2.000, denom df = 11.065, p-value = 0.09277
 
 The Kruskal-Wallis test is a nonparametric counterpart of the one-way ANOVA.
 
-```text
+```r
 > kruskal.test(folate~ventilation)
    Kruskal-Wallis rank sum test
 data:  folate by ventilation
@@ -1026,7 +1026,7 @@ Kruskal-Wallis chi-squared = 4.1852, df = 2, p-value = 0.1234
 
 For a two-way ANOVA, your data needs to be in a vector with two parallel factors.
 
-```text
+```r
 > anova(lm(hr~subj+time))
 Analysis of Variance Table
 Response: hr
@@ -1051,7 +1051,7 @@ Tests of single proportions are based on the binomial distribution. Let's use th
 of 215 randomly chosen patients have asthma. We want to test the hypothesis that the probability of
 a "random patient" having asthma is 0.15:
 
-```text
+```r
 > prop.test(39,215,.15)
    1-sample proportions test with continuity correction
 data:  39 out of 215, null probability 0.15
@@ -1070,7 +1070,7 @@ to test for (50% by default). The function `binom.test` also works for binomial 
 `fisher.test` works on matrices where the first column is positive outcomes and the second column is
 negative outcomes:
 
-```text
+```r
 > matrix(c(9,4,3,9),2)
      [,1] [,2]
 [1,]    9    3
@@ -1101,20 +1101,20 @@ y = B0 + B1*x1 + ... + Bk*xk + error
 
 Use the `pairs` to do pairwise scatterplots of your data set:
 
-```text
+```r
 > par(mex=0.5)
 > pairs(cystfibr, gap=0, cex.labels=0.9)
 ```
 
 Let's with with this data set:
 
-```text
+```r
 > attach(cystfibr)
 ```
 
 Specifying multiple dependencies can be done with `+`.
 
-```text
+```r
 > lm(pemax~age+sex+height+weight+bmp+fav1+rv+frc+tlc)
 ```
 
@@ -1126,7 +1126,7 @@ regression models. Adjusted R^2 values take into account the degrees of freedom.
 
 You can also perform ANOVAs on multiple regressions:
 
-```text
+```r
 > anova(lm(pemax~age+sex+height+weight+bmp+fav1+rv+frc+tlc))
 ```
 
@@ -1141,7 +1141,7 @@ before fitted.
 
 Linear models can still be made for polynomial regressions:
 
-```text
+```r
 > attach(cystfibr)
 > summary(lm(pemax~height+I(height^2)))
 ```
@@ -1152,7 +1152,7 @@ works with interacting predictors.
 Sometimes it makes sense to create a model that goes through the origin. You can use the term `-1`
 in your model which means minus intercept:
 
-```text
+```r
 > summary(lm(y~x-1))
 ```
 
@@ -1161,7 +1161,7 @@ The `model.matrix` function gives the design matrix for a given model. The resul
 Although the function `anova` can take two arguments which are the two groups of data, you can also
 formally create a model for it. The next two lines are equivalent:
 
-```text
+```r
 > anova(lm(trypsin~grp), lm(trypsin~grpf))
 > anova(lm(trypsin~grp+grpf))
 ```
@@ -1174,13 +1174,13 @@ probability.
 Interaction can occur between two factors, one factor and one continuous variable, or two continuous
 variables. Interactions in models are specified with `*` operator:
 
-```text
+```r
 > lm(time~width*temp)
 ```
 
 It's usually good to get a graphic description of your data before trying to fit a model.
 
-```text
+```r
 > plot(conc,diameter,pch=as.numeric(glucose))
 > legend(locator(n=1),legend=c("glucose","no glucose"),pch=1:2)
 ```
@@ -1188,7 +1188,7 @@ It's usually good to get a graphic description of your data before trying to fit
 `locator` returns the coordinates of a point on a plot. In this case, the plot will look much nicer
 for a logarithmic x-axis scale. We can transform our data before trying to fit it.
 
-```text
+```r
 > plot(conc,diameter,pch=as.numeric(glucose),log="x")
 > lm(log10(diameter)~log10(conc),data=tethym.nogluc)
 ```
@@ -1216,7 +1216,7 @@ Logistic regression analysis belongs to the class of **generalized linear models
 function in R. These models are characterized by their binomial distributions. Let's do some
 logistic regression on tabular data:
 
-```text
+```r
 > no.yes <- c("No","Yes")
 > smoking <- gl(2,1,8,no.yes)
 > obesity <- gl(2,2,8,no.yes)
@@ -1238,7 +1238,7 @@ logistic regression on tabular data:
 First, you'll need to specify the response as a matrix where one column is success and the other is
 failure.
 
-```text
+```r
 > hyp.tbl <- cbind(n.hyp,n.tot-n.hyp)
 > hyp.tbl
      n.hyp
@@ -1254,14 +1254,14 @@ failure.
 
 Finally, use the `glm` function to create a logistic regression:
 
-```text
+```r
 > glm(hyp.tbl~smoking+obesity+snoring,family=binomial("logit"))
 ```
 
 Note that "logit" is the default distribution so the family argument could be left off. R also lets
 you specify the proportion of success/total.
 
-```text
+```r
 > prop.hyp <- n.hyp/n.tot
 > glm.hyp <- glm(prop.hyp~smoking+obesity+snoring,
 +                binomial,weights=n.tot)
@@ -1297,7 +1297,7 @@ h(t) = f(t)/S(t)
 
 In R, use the `survival` package for survival analysis. We'll work with the `melanom` data set:
 
-```text
+```r
 > library(survival)
 > attach(melanom)
 > names(melanom)
@@ -1306,7 +1306,7 @@ In R, use the `survival` package for survival analysis. We'll work with the `mel
 
 The `Surv` function is used to create an object used in survival analysis.
 
-```text
+```r
 > Surv(days, status==1)
 ...
 [181] 3476+ 3523+ 3667+ 3695+ 3695+ 3776+ 3776+ 3830+ 3856+ 3872+
@@ -1316,7 +1316,7 @@ The `Surv` function is used to create an object used in survival analysis.
 
 The Kaplan-Meier estimator is implemented with `survfit`.
 
-```text
+```r
 > survfit(Surv(days, status==1))
 Call: survfit(formula = Surv(days, status == 1))
       n  events  median 0.95LCL 0.95UCL
@@ -1325,7 +1325,7 @@ Call: survfit(formula = Surv(days, status == 1))
 
 More information is given with the `summary` function:
 
-```text
+```r
 > summary(survfit(Surv(days, status==1)))
 Call: survfit(formula = Surv(days, status == 1))
  time n.risk n.event survival std.err lower 95% CI upper 95% CI
@@ -1337,7 +1337,7 @@ jump points given in `time` and values right after a jump given the `survival` c
 
 You can plot the `Surv` object to see it graphically. You can even distinguish plots by a factor:
 
-```text
+```r
 > plot(survfit(Surv(days, status==1)))
 > plot(survfit(Surv(days, status==1)~sex))
 ```
@@ -1345,7 +1345,7 @@ You can plot the `Surv` object to see it graphically. You can even distinguish p
 The log-rank test can be used to compare two survival curves. It compares the survival rate and
 survivors at each point in time. It's implemented by the `survdiff` function:
 
-```text
+```r
 > survdiff(Surv(days,status==1)~sex)
 Call:
 survdiff(formula = Surv(days, status == 1) ~ sex)

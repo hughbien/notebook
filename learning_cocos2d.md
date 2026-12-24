@@ -38,7 +38,7 @@ Let's render an image:
 
 Click run to see the space ship. Move the ship around with this code:
 
-```text
+```objc
 id moveAction = [CCMoveTo actionWithDuration:5.0f
                                     position:ccp(0, size.height/2)];
 [spaceCargoShip runAction:moveAction];
@@ -56,7 +56,7 @@ Cocos2D games are made up of a few components:
 
 Cocos2D objects have a shorthand method called `node`:
 
-```text
+```objc
 [CCScene node]
 // equivalent to...
 [[[CCScene alloc] init] autorelease];
@@ -105,7 +105,7 @@ OpenGL ES coordinate system.
 Create a GameplayLayer class that subclasses CCLayer. We're going to add a viking to the scene. Add
 a `CCSprite *vikingSprite` instance variable in the interface:
 
-```text
+```objc
 // GameplayLayer.m
 - (id) init {
   if (self = [super init]) {
@@ -127,7 +127,7 @@ a `CCSprite *vikingSprite` instance variable in the interface:
 Now we have a background and viking layer. We need to connect these layers to a scene and connect
 that scene to the director. Create the GameScene class and have it inherit CCScene:
 
-```text
+```objc
 // GameScene.m
 - (id) init {
   if (self = [super init]) {
@@ -150,7 +150,7 @@ the JoystickClasses directory, and add (make sure "copy items into destination" 
 
 You'll need to add some imports and instance variables to GameplayLayer:
 
-```text
+```objc
 // add to GameplayLayer.h
 #import "SneakyJoystick.h"
 #import "SneakyButton.h"
@@ -164,7 +164,7 @@ SneakyButton *attackButton;
 
 GameplayLayer needs to initialize the joystick and buttons:
 
-```text
+```objc
 // add to GameplayLayer.m
 - (void) initJoystickAndButtons { // call in init
   CGSize screenSize = [CGDirector sharedDirector].winSize;
@@ -234,7 +234,7 @@ GameplayLayer needs to initialize the joystick and buttons:
 Add an `applyJoystick` method which will be called everytime the viking position gets updated for
 the joystick movement:
 
-```text
+```objc
 - (void) applyJoystick:(SneakyJoystick *)aJoystick 
                 toNode:(CCNode *)tempNode 
           forTimeDelta:(float)deltaTime { 
@@ -255,7 +255,7 @@ the joystick movement:
 Cocos2D automatically calls an update method before each time the viking is rendered. At 60fps,
 that's 60 times per second:
 
-```text
+```objc
 - (void) update:(ccTime)deltaTime { 
   [self applyJoystick:leftJoystick 
                toNode:vikingSprite
@@ -266,7 +266,7 @@ that's 60 times per second:
 We'll need to schedule the update method to be called along with initializing the joystick/buttons.
 Do this inside the init method:
 
-```text
+```objc
 [self initJoystickAndButtons];
 [self scheduleUpdate];
 ```
@@ -288,7 +288,7 @@ Use any of the two tools to create a packed PNG image and corresponding plist fi
 plist files to your project, there should be an additional one for retina display with an extra
 "-hd". Here's example code:
 
-```text
+```objc
 CCSpriteBatchNode *chapter2SpriteBatchNode;
 if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) {
   [[CCSpriteFrameCache sharedSpriteFrameCache] 
@@ -311,7 +311,7 @@ vikingSprite = [CCSprite spriteWithSpriteFrameName:@"sv_anim_1.png"];
 Make sure GAME_AUTOROTATION is defined in GameConfig.h to perform better on iPhone 3G and older
 devices:
 
-```text
+```objc
 #define GAME_AUTOROTATION kGameAutorotationCCDirector
 ```
 
@@ -340,7 +340,7 @@ All animations are single image frames being switched in/out. The two steps:
 
 Animating with a CCSpriteBatchNode is a bit different for retrieving the sprites:
 
-```text
+```objc
 CCAnimation *exampleAnim = [CCAnimation animation];
 [exampleAnim addFrame:[[CCSpriteFrameCache sharedSpriteFrameCache]
     spriteFrameByName:@"sv_anim_2.png"]];
@@ -354,7 +354,7 @@ CCAnimationCache lets you store/retrieve sprite animations as needed which is ve
 with a lot of similar animations. It's a cache, so you'll need to check if your animation is present
 or not:
 
-```text
+```objc
 CCAnimationCache cache = [CCAnimationCache sharedAnimationCache];
 [cache addAnimation:animation name:@"AnimationName"];
 [cache animationByName:@"AnimationName"];
@@ -362,7 +362,7 @@ CCAnimationCache cache = [CCAnimationCache sharedAnimationCache];
 
 CCAction lets you move, transform, transition your nodes:
 
-```text
+```objc
 CCAction *moveAction =
   [CCMoveBy actionWithDuration:2.0f position:ccp(200.0f, 0.0f)];
 [vikingSprite runAction:moveAction];  // all CCNodes have this method
@@ -388,7 +388,7 @@ include all of the constants, enums, and common protocols of the game.
 
 GameObject will be our root class for all objects in the game. It inherits from CCSprite:
 
-```text
+```objc
 // GameObject.h
 @interface GameObject : CCSprite {
   BOOL isActive;
@@ -428,7 +428,7 @@ bounding boxes or AABB**.
 The GameCharacter class provides a state machine brain, health, a check to make sure it's on screen,
 and more:
 
-```text
+```objc
 // GameCharacter.h
 @interface GameCharacter : GameObject {
   int characterHealth;
@@ -470,7 +470,7 @@ a point system. On the retina display, 1 point = 2 pixels. On the non-retina, 1 
 Let's make an enemy for the viking and have it do battle. Make a RadarDish class with these
 animation properties:
 
-```text
+```objc
 // RadarDish.h, use @property (nonatomic, retain)
 CCAnimation *tiltingAnim;
 CCAnimation *transmittingAnim;
@@ -481,7 +481,7 @@ GameCharacter *vikingCharacter;
 
 RadarDish should override the changeState method:
 
-```text
+```objc
 - (void) changeState:(CharacterStates)newState {
   [self stopAllActions];
   id action = nil;
@@ -523,7 +523,7 @@ RadarDish should override the changeState method:
 RadarDish can be shown as spawning, idle, taking damage, or dead. Each state has a different
 animation. The method updateStateWithDeltaTime will change the RadarDish state.
 
-```text
+```objc
 - (void) updateStateWithDeltaTime:(ccTime)deltaTime
              andListOfGameObjects:(CCArray*)listOfGameObjects {
   if (characterState == kStateDead) return;
@@ -558,7 +558,7 @@ be stored as a property.
 
 An interesting part of the Viking class is joystick application:
 
-```text
+```objc
 - (void) applyJoystick:(SneakyJoystick *)aJoystick
           forTimeDelta:(float) deltaTime {
   CGPoint scaledVelocity = ccpMult(aJoystick.velocity, 128.0f);
@@ -576,7 +576,7 @@ have to create separate images for each version of an image.
 
 The updateStateWithDeltaTime:andListOfGameObjects: is a bit more complicated:
 
-```text
+```objc
 - (void) updateStateWithDeltaTime:(ccTime)deltaTime
              andListOfGameObjects:(CCArray*)listOfGameObjects {
   if (self.characterState == kStateDead ||
@@ -650,7 +650,7 @@ The updateStateWithDeltaTime:andListOfGameObjects: is a bit more complicated:
 
 The bounding box for the viking:
 
-```text
+```objc
 -(CGRect)adjustedBoundingBox {
   // Adjust the bouding box to the size of the sprite
   // without the transparent space
@@ -694,13 +694,13 @@ stores them in instance variables.
 
 Now GameplayLayer needs to load RadarDish and Viking onto itself. Add an instance variable:
 
-```text
+```objc
 CCSpriteBatchNode *sceneSpriteBatchNode;
 ```
 
 This will hold all of the game layer's nodes. We'll need to delegate the calls to update:
 
-```text
+```objc
 - (void) update:(CCTime)deltaTime {
   CCArray *listOfGameObjects = [sceneSpriteBatchNode children];
   for (GameCharacter *tempChar in listOfGameObjects) {
@@ -712,7 +712,7 @@ This will hold all of the game layer's nodes. We'll need to delegate the calls t
 You can move the creation code into GameplayerLayer's init method or use a helper method. Here's
 what the initialization code looks like:
 
-```text
+```objc
 [[CCSpriteFrameCache sharedSpriteFrameCache]
   addSpriteFramesWithFile:@"scene1atlasiPhone.plist"];
 sceneSpriteBatchNode =
@@ -742,13 +742,13 @@ Viking *viking = [[Viking alloc]
 
 Let's make a Mallet power-up. Make a Mallet class with one instance variable:
 
-```text
+```objc
 @property (nonatomic, retain) CCAnimation *malletAnim;
 ```
 
 It inherits from GameObject. The init method will setup the animation and other instance variables:
 
-```text
+```objc
 - (id) init {
   if (!(self = [super init])) return;
   screenSize = [CCDirector sharedDirector].winSize;
@@ -764,7 +764,7 @@ It inherits from GameObject. The init method will setup the animation and other 
 The changeState: method is pretty simple, it will start animating on spawn or it will remove itself
 when used up:
 
-```text
+```objc
 - (void)changeState:(CharacterStates)newState {
   if (newState == kStateSpawning) {
     [self runAction:[CCRepeatForeveractionWithAction:
@@ -779,7 +779,7 @@ when used up:
 The updateStateWithDeltaTime: method will make sure the mallet is either on the ground or falling
 towards the ground:
 
-```text
+```objc
 - (void)updateStateWithDeltaTime:(ccTime)deltaTime
             andListOfGameObjects:(CCArray *)listOfGameObjects {
   float groundHeight = screenSize.height * 0.065f;
@@ -796,14 +796,14 @@ Now we'll add a SpaceCargoShip which goes back and forth. When it nears the Viki
 power up. There are no animations, it'll use basic move actions. The delegate knows how to create
 the power ups. It will have two instance variables:
 
-```text
+```objc
 BOOL hasDroppedMallet;
 id <GameplayLayerDelegate> delegate;
 ```
 
 The init method starts the action:
 
-```text
+```objc
 - (id) init {
   if (!(self = [super init])) return;
   hasDroppedMallet = NO;
@@ -842,7 +842,7 @@ The init method starts the action:
 This sequence of movements works really well for background objects in your games. The dropCargo
 method does just what it says:
 
-```text
+```objc
 - (void) dropCargo {
   [delegate createObjectOfType:(hasDroppedMallet ? kPowerUpTypeHealth : kPowerUpTypeMallet)
                     withHealth:0.0f
@@ -865,7 +865,7 @@ OpenGL ES frame buffer object (FBO) first before it gets sent to the GPU for pro
 display. You can apply it to a single CCSprite, all of a CCSpriteBatchNode sprites, or to a CCLayer
 (everything on that layer):
 
-```text
+```objc
 id wavesAction = [CCWaves actionWithWaves:5
                                 amplitude:20
                                horizontal:NO
@@ -881,7 +881,7 @@ id wavesAction = [CCWaves actionWithWaves:5
 
 CCLabelTTF lets you display text with minimal setup and code:
 
-```text
+```objc
 CCLabelTTF *label = [CCLabelTTF labelWithString:@"Hello World"
                                        fontName:@"Market Felt"
                                        fontSize:64];
@@ -890,7 +890,7 @@ CCLabelTTF *label = [CCLabelTTF labelWithString:@"Hello World"
 Under the hoods, CCLabelTTF uses CCTexture2D to make an image from text. You can use the CCLabelTTF
 object like any other CCNode.
 
-```text
+```objc
 [label setPosition:ccp(screenSize.width/2, screenSize.height/2)];
 [self addChild:label];
 [label runAction:[CCSpawn actions:
@@ -903,7 +903,7 @@ CCNodes have anchor points for positioning and alignment. The default anchor poi
 The origin (0, 0) is the bottom left corner. Point (1, 1) is the top right corner. Anchoring uses
 the range 0 to 1.
 
-```text
+```objc
 [label setAnchorPoint:ccp(0, 0)]; // bottom left
 [label setAnchorPoint:ccp(0, 1)]; // top left
 [label setAnchorPoint:ccp(1, 0)]; // bottom right
@@ -917,7 +917,7 @@ CCLabelBMFont (BM = bitmapped) can be used to render your own custom fonts. A bi
 is an image containing all characters you want to display. Cocos2D supports the `fnt` file format
 for fonts. You can use the apps Hiero or Glyph Designer to create font files.
 
-```text
+```objc
 CCLabelBMFont *label = [CCLabelBMFont labelWithString:@"Game Start"
                                               fntFile:@"Font.fnt"];
 ```
@@ -935,7 +935,7 @@ A game is made up of scenes. So far, we've made a GameScene. We'll also make:
 
 We'll also make a GameManager singleton which tells the director which scene to display.
 
-```text
+```objc
 @interface GameManager : NSObject {
   BOOL isMusicON;
   BOOL isSoundEffectsON;
@@ -957,7 +957,7 @@ more). The sharedGameManager method just returns a singleton GameManager. alloc 
 prevent more than one game manager being allocated (using NSAssert). init just sets all the initial
 variables.
 
-```text
+```objc
 static GameManager *_sharedGameManager;
 + (id) alloc {
   @synchronized([GameManager class]) {
@@ -972,7 +972,7 @@ static GameManager *_sharedGameManager;
 The runSceneWithID method checks the validity of the sceneID and then tells CCDirector to switch
 scenes:
 
-```text
+```objc
 switch (sceneID) {
   // ...
   case kIntroScene:
@@ -999,14 +999,14 @@ Cocos2D has a built in menu system:
 
 The MainMenuScene should just add MainMenuLayer as a child in its init method:
 
-```text
+```objc
 mainMenuLayer = [MainMenuLayer node];
 [self addChild:mainMenuLayer];
 ```
 
 And MainMenuLayer has two menus:
 
-```text
+```objc
 CCMenu *mainMenu;
 CCMenu *sceneSelectMenu;
 ```
@@ -1014,7 +1014,7 @@ CCMenu *sceneSelectMenu;
 It also includes some private methods: buyBook, showOptions, and playScene:. playScene: takes a
 CCMenuItemFont.
 
-```text
+```objc
 - (void) playScene:(CCMenuItemFont *)itemPassedIn {
   if ([itemPassedIn tag] == 1) {
     [[GameManager sharedGameManager] runSceneWithID:kIntroScene];
@@ -1026,7 +1026,7 @@ CCMenuItemFont.
 
 The methods displayMainMenu and displaySceneSelection are used for rendering.
 
-```text
+```objc
 - (void) displayMainMenu {
   CCSize screenSize = [CCDirector sharedDirector].winSize;
   if (sceneSelectMenu != nil) {
@@ -1058,7 +1058,7 @@ Buttons use a target/selector for their action on click, just like AppKit. The m
 displaySceneSelection does the same thing, it constructs a menu and shows it. The cleanup and
 addChild is similar.
 
-```text
+```objc
 - (void) displaySceneSelection {
   if (mainMenu != nil) {
     [mainMenu removeFromParentAndCleanup:YES];
@@ -1070,7 +1070,7 @@ addChild is similar.
 
 MainMenuLayer should initialize with an image background:
 
-```text
+```objc
 CCSprite *background = [CCSprite spriteWithFile:@"MainMenuBackground.png"];
 [background setPosition:ccp(screenSize.width/2, screenSize.height/2)];
 [self addChild:background];
@@ -1081,7 +1081,7 @@ The intro, credits, level complete, and options menu are setup the same way. Lay
 called `isTouchEnabled`, if it's set to `YES` then they will receive `ccTouchesBegan:withEvent:`
 messages.
 
-```text
+```objc
 self.isTouchEnabled = YES;
 // ...
 - (void) ccTouchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
@@ -1100,7 +1100,7 @@ Be sure to copy sound files into your project.
 
 The Space Viking game has a few constants and macros related to sound.
 
-```text
+```objc
 #define AUDIO_MAX_WAITTIME 150
 typedef enum {
   kAudioManagerUninitialized=0, 
@@ -1133,7 +1133,7 @@ The authors keep their sound effect filenames in a plist file. Music tends to be
 asset to deal with in games. You don't want to tie up the UI thread while loading music into memory.
 Loading it asynchronously helps.
 
-```text
+```objc
 // GameplayLayer.h
 #import "SimpleAudioEngine.h"
 // ... instance variables ...
@@ -1156,7 +1156,7 @@ SimpleAudioEngine *soundEngine;
 
 To load a sound effect, play it, then unload it:
 
-```text
+```objc
 [soundEngine preloadEffect:@"soundname.wav"];
 [soundEngine playEffect:@"soundname.wav"];
 [soundEngine stopEffect:@"soundname.wav"];
@@ -1166,7 +1166,7 @@ To load a sound effect, play it, then unload it:
 Use NSOperationQueue to initialize audio in background threads. CocosDenshion is not designed to be
 thread safe, so don't attempt to load and play audio at the same time.
 
-```text
+```objc
 - (void) setupAudioEngine {
   if (hasAudioBeenInitialized) return;
   hasAudioBeenInitialized = YES;
@@ -1207,7 +1207,7 @@ Whenever you change scenes, be sure the preload the sounds for that scene. Then 
 There are equivalents for background music. Just stopping the background music will release the
 resource.
 
-```text
+```objc
 [soundEngine preloadBackgroundMusic:@"music.wav"];
 [soundEngine playBackgroundMusic:@"music.wav"];
 [soundEngine stopBackgroundMusic];
@@ -1215,13 +1215,13 @@ resource.
 
 A useful method for chaining sounds with actions is using CCCallFunc.
 
-```text
+```objc
 [CCCallFunc actionWithTarget:self selector:@selector(playSound)];
 ```
 
 For easy background threads, use performSelectorInBackground.
 
-```text
+```objc
 [self performSelectorInBackground:@selector(playSound) withObject:self];
 ```
 
@@ -1231,7 +1231,7 @@ For more control, use SimpleAudioEngine's `playEffect:pitch:pan:gain:`.
 
 Add a getDimensionsOfCurrentScene method to GameManager.
 
-```text
+```objc
 - (CGSize) getDimensionsOfCurrentScene {
   CGSize screenSize = [[CCDirector sharedDirector] winSize];
   if (currentScene == kGameLevel2) {
@@ -1255,7 +1255,7 @@ GameControlLayer for the joystick and buttons, since these will never move. The
 GameplayScrollingLayer is where all the action will be. Finally, the StaticBackgroundLayer will just
 be a static background that doens't move for depth.
 
-```text
+```objc
 @interface GameScene2 : CCScene {
   GameControlLayer *controlLayer;
 }
@@ -1288,7 +1288,7 @@ should initialize the joystick and buttons as we've done previously.
 First, let's create a simple scrolling layer with a background that's twice as long as the screen.
 Then we'll add a parallax node and scroll with a TileMap layer.
 
-```text
+```objc
 @interface GameplayScrollingLayer : CCLayer {
   CCSpriteBatchNode *sceneSpriteBatchNode;
   CCTMXTiledMap *tileMapNode;
@@ -1302,7 +1302,7 @@ Then we'll add a parallax node and scroll with a TileMap layer.
 The connection method just connects the various buttons to our viking. We'll add the method
 addScrollingBackground which adds the long background.
 
-```text
+```objc
 - (void)addScrollingBackground {
   CGSize screenSize = [[CCDirector sharedDirector] winSize];
   CGSize levelSize = [[GameManager sharedGameManager] getDmensionsOfCurrentScene];
@@ -1318,7 +1318,7 @@ addScrollingBackground which adds the long background.
 The method was pretty simple, just adding a new sprite as a background. The init method will add a
 sprite to the cache and allocate a new viking.
 
-```text
+```objc
 - (id) init {
   if (!(self = [super init])) return;
   CGSize screenSize = [[CCDirector sharedDirector] winSize];
@@ -1346,7 +1346,7 @@ sprite to the cache and allocate a new viking.
 
 The adjustLayer method will move the background layer appropriately whenever the viking moves.
 
-```text
+```objc
 - (void) adjustLayer {
   Viking *viking = (Viking *) [sceneSpriteBatchNode getChildByTag:kVikingSpriteTagValue];
   float vikingXPosition = viking.position.x;
@@ -1367,7 +1367,7 @@ level, the layer gets scrolled. The update: method for this layer should call ad
 Cocos2D has a built in action called CCFollow which can follow any CCNode and can be used for layer
 scrolling. Unfortunately, it works in both the X and Y axes, so we couldn't use it.
 
-```text
+```objc
 id followAction = [CCFollow actionWithTarget:playerCharacter];
 [layer runAction:followAction];
 ```
@@ -1375,7 +1375,7 @@ id followAction = [CCFollow actionWithTarget:playerCharacter];
 To give more depth to the game, you can have multiple background layers scrolling at different rates
 (known as Parallax Layers). Backgrounds that are closer to the player will scroll faster.
 
-```text
+```objc
 - (void) addScrollingBackgroundWithParallax {
   CGSize screenSize = [[CCDirector sharedDirector] winSize];
   CGSize levelSize = [[GameManager sharedGameManager] getDimensionsOfCurrentScene];
@@ -1411,7 +1411,7 @@ Now we're going to make a cut scene with an infinite scrolling background of clo
 clouds moving right to left at random speeds. When they go offscreen on the left, we'll reposition
 them on the right side.
 
-```text
+```objc
 @interface PlatformScrollingLayer : CCLayer {
   CCSpriteBatchNode *scrollingBatchNode;
 }
@@ -1421,7 +1421,7 @@ them on the right side.
 There will be 6 different clouds in the same texture atlas. CCSpriteBatchNode will include all 25
 clouds, the viking, and the background layer.
 
-```text
+```objc
 @interface PlatformScrollingLayer (Private)
 - (void) resetCloudWithNode:(id)node;
 - (void) createCloud;
@@ -1432,7 +1432,7 @@ clouds, the viking, and the background layer.
 
 The init method initializes the batch node and calls other methods.
 
-```text
+```objc
 - (id) init {
   if (!(self = [super init])) return nil;
   srandom(time(NULL));
@@ -1453,7 +1453,7 @@ The init method initializes the batch node and calls other methods.
 
 The createStaticBackground method is simple and just adds a background node to the screen.
 
-```text
+```objc
 - (void) createStaticBackground {
   CGSize screenSize = [CCDirector sharedDirector].winSize;
   CCSprite *background = [CCSprite spriteWithFile:@"tiles_grad_bkgrndiPhone.png"];
@@ -1464,7 +1464,7 @@ The createStaticBackground method is simple and just adds a background node to t
 
 The createCloud method creates a cloud using a random tile from our sprite.
 
-```text
+```objc
 - (void) createCloud {
   int cloudToDraw = random() % 6;
   NSString *cloudFileName =
@@ -1478,7 +1478,7 @@ The createCloud method creates a cloud using a random tile from our sprite.
 resetCloudWithNode is used to reset the cloud's position to the right and use a CCMove action to
 move it left.
 
-```text
+```objc
 - (void) resetCloudWitihNode:(id)node {
   CGSize screenSize = [CCDirector sharedDirector].winSize;
   CCNode *cloud = (CCNode *) node;
@@ -1505,7 +1505,7 @@ move it left.
 Finally, the createVikingAndPlatform method is used to add the viking and his platform to the
 screen.
 
-```text
+```objc
 - (void) createVikingAndPlatform {
   CGSize screenSize = [CCDirector sharedDirector].winSize;
   int nextZValue = [scrollingBatchNode children].count + 1;
@@ -1527,7 +1527,7 @@ your objects and it does the rest.
 
 For this example, we're going to add a see-saw to the game as a puzzle.
 
-```text
+```objc
 @interface PuzzleLayer : CCLayer {
 }
 + (id) scene;
@@ -1569,26 +1569,26 @@ meters are optimized for. A good conversion between Cocos2D coordinate system an
 meter for our viking game. Each game will have its own good ratio value (it depends on the size of
 your sprites!)
 
-```text
+```objective-c++
 #define PTM_RATIO 100.0
 ```
 
 That's for the iPad. What about iPhone?
 
-```text
+```objective-c++
 #define PTM_RATIO ((UI_USER_INTERFACE_IDIOM() == \
                     UIUserInterfaceIdiomPad) ? 100.0 : 50.0)
 ```
 
 To get access to Box2D's functions and classes:
 
-```text
+```objective-c++
 #import "GLES-Render.h"
 ```
 
 Now add this to PuzzleLayer:
 
-```text
+```objective-c++
 // instance variables
 b2World *world;
 GLESDebugDraw *debugDraw;
@@ -1607,7 +1607,7 @@ acceleration of the real world.
 Since we're using C++, we have to be sure to deallocate our initialized world when we're done with
 it.
 
-```text
+```objective-c++
 - (void) dealloc {
   if (world) {
     delete world;
@@ -1629,7 +1629,7 @@ Box2D's jargon:
 
 Let's create a box in PuzzleLayer.
 
-```text
+```objective-c++
 - (void) createBoxAtLocation:(CGPointlocation)location withSize:(CGSize)size {
   b2BodyDef bodyDef;
   bodyDef.type = b2_dynamicBody;
@@ -1649,7 +1649,7 @@ Let's create a box in PuzzleLayer.
 The Box2D body is there, but nothing actually gets rendered. Use Box2D's debugging capabilities to
 draw something quickly.
 
-```text
+```objective-c++
 - (void) setupDebugDraw {
   debugDraw = new GLESDebugDraw(
     PTM_RATIO * [[CCDirector sharedDirector] contentScaleFactor]);

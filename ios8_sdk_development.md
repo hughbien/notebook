@@ -8,7 +8,7 @@ Notes on the book by Chris Adamson and Janie Clayton-Hasz. See
 Xcode 6 introduces Playground, which is a REPL built into the IDE. On the greeting window, click
 "Get started with a playground" to use it.
 
-```text
+```swift
 import UIKit
 var str = "Hello, playground"
 var myLabel = UILabel(frame: CGRectMake(0.0, 0.0, 200.0, 100.0))
@@ -46,7 +46,7 @@ Next, you'll want to connect your UI elements to code. IB does this with annotat
 
 You'll get a stubbed method which you can fill out:
 
-```text
+```swift
 import Social
 
 @IBAction func handleTweetButtonTapped(sender: UIButton) {
@@ -65,7 +65,7 @@ import Social
 Swift is compiled, strongly typed, automatically reference counting (no need to manually manage
 memory), and name spaced. Classes are defined like:
 
-```text
+```swift
 class AppDelegate: UIResponder, UIApplicationDelegater {
   // first type after colon is the parent class
   // all types after are protocols this class conforms to
@@ -74,7 +74,7 @@ class AppDelegate: UIResponder, UIApplicationDelegater {
 
 Swift methods look like:
 
-```text
+```swift
 @IBAction func handleTweetButtonTapped(sender: UIButton) {
   // @IBAction means this method can be connected to a UI element
   // handleTweetButtonTapped is the method name
@@ -84,7 +84,7 @@ Swift methods look like:
 
 Besides `IBAction`, there's also `IBOutlet` to indicate an instance property that exists in the UI:
 
-```text
+```swift
 class ViewController: UIViewController {
   @IBOutlet var twitterWebView: UIWebView!
   // Control-click dragging a UI element to source code can also produce an IBOutlet
@@ -98,7 +98,7 @@ For more information on Swift, see notes on Swift Programming Language.
 Unit tests are built into Xcode via XCTest. There's already a PragmaticTweetsTest group in the
 navigator (Command-5). Open `PragmaticTweetsTest.swift`:
 
-```text
+```swift
 func testExample() {
   XCTAssert(true, "Pass")
 }
@@ -113,7 +113,7 @@ visiblity: public is visible everywhere, internal (default) is visible within sa
 private is visible only within the class. If you test an IBOutlet, you might want to make it
 public so it's viewable within your test class.
 
-```text
+```swift
 func testAutomaticWebLoad() {
   if let viewController = UIApplication.sharedApplication().windows[0].rootViewController as?
     ViewController {
@@ -131,7 +131,7 @@ But wait, even if your webview loads the contents on application start this test
 It's because the test runs immediately but the webview loads asynchronously. We have to wait for it
 to finish before we can test it. You can utilize `XCTestExpectation` for asynchronous testing:
 
-```text
+```swift
 func testAsynchronously() {
   let expectation = self.expectationWithDescription("a description")
   anAsynchronousMethod(callback: {
@@ -149,7 +149,7 @@ Third-party frameworks to look at: OCMock and UI Automation.
 Tables are implemented with `UITableViewController`, `UITableViewDataSource`, and
 `UITableViewDelegate`. The last two are protocols.
 
-```text
+```swift
 class MyTableViewController: UITableViewController, UITableViewDataSource, UITableViewDelegate {
   override public func numberOfSectionsInTableView(tableView: UITableView) -> Int { }
 
@@ -174,7 +174,7 @@ Data in table views can be reloaded with `tableView.reloadData()`. It's common t
 
 Let's make a request to Twitter's API:
 
-```text
+```swift
 let request = SLRequest(
   forServiceType: SLServiceTypeTwitter, 
   requestMethod: .GET,
@@ -196,7 +196,7 @@ While scrolling through the table, you'll notice that images are loaded synchron
 runs on a single thread (known as the main thread). Since image loading occurs on it, it slows down
 table scrolling. We can fix that with Grand Central Dispatch:
 
-```text
+```swift
 dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0)) {
   let avatarImage = UIImage(data: NSData(contentsOfURL: userAvatarURL))
   dispatch_async(dispatch_get_main_queue()) {
@@ -231,7 +231,7 @@ navigation bar.
 
 In `RootViewController.swift`, override:
 
-```text
+```swift
 override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
   if segue.identifier == "showTweetDetailsSegue" {
     let row = self.tableView!.indexPathForSelectedRow()!.row
@@ -261,7 +261,7 @@ The app lifecycle:
 
 To open any URLs (including a resource for another app):
 
-```text
+```swift
 UIApplication.sharedApplication().openURL(NSURL(string: "http://..."))
 ```
 
