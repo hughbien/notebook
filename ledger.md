@@ -6,42 +6,44 @@ etc.).
 
 ## Double-Entry Accounting
 
-* Every transaction moves money **from** one or more accounts **to** one or more other accounts.
+- Every transaction moves money **from** one or more accounts **to** one or more other accounts.
   Nothing is created or destroyed — it just moves.
-* Each entry must **balance to zero**: the amounts subtracted from source accounts must equal the
+- Each entry must **balance to zero**: the amounts subtracted from source accounts must equal the
   amounts added to target accounts.
-* Conventionally, all accounts fall under five top-level categories:
-  * **Assets** - things you own that have value: cash, checking/savings balances, investments, property.
-  * **Liabilities** - money you owe to others: credit card balances, loans, debts.
-  * **Income** - money coming in from outside (salary, interest, gifts).
-  * **Expenses** - money going out to pay for things (rent, food, bills).
-  * **Equity** - your net worth, essentially "what you're worth." It's mainly used as the balancing entry when you first set up your ledger.
-* Put together: `Assets − Liabilities = Net worth`,
-  and `Income + Expenses = Cash flow`. Everything has to balance to zero across these five categories,
-  since money never appears or disappears - it only moves between accounts.
-* Signs can be confusing at first:
-  * **Income** appears **negative** (money is drawn *from* "society" into your accounts).
-  * **Expenses** appears **positive** (money leaves your accounts back to "society").
-  * **Assets − Liabilities** = your net worth.
-  * **Income + Expenses** = your cash flow (positive means you spent more than you earned).
+- Conventionally, all accounts fall under five top-level categories:
+  - **Assets** - things you own that have value: cash, checking/savings balances, investments,
+    property.
+  - **Liabilities** - money you owe to others: credit card balances, loans, debts.
+  - **Income** - money coming in from outside (salary, interest, gifts).
+  - **Expenses** - money going out to pay for things (rent, food, bills).
+  - **Equity** - your net worth, essentially "what you're worth." It's mainly used as the balancing
+    entry when you first set up your ledger.
+- Put together: `Assets − Liabilities = Net worth`, and `Income + Expenses = Cash flow`. Everything has to balance to zero across these five categories, since money
+  never appears or disappears - it only moves between accounts.
+- Signs can be confusing at first:
+  - **Income** appears **negative** (money is drawn *from* "society" into your accounts).
+  - **Expenses** appears **positive** (money leaves your accounts back to "society").
+  - **Assets − Liabilities** = your net worth.
+  - **Income + Expenses** = your cash flow (positive means you spent more than you earned).
 
 ## The Ledger File Format
 
 A plain-text file where each entry starts with a date, optional status/code, and payee, followed by
 indented account/amount lines:
 
-```
+```text
 2004/09/29 * (100) Pacific Bell
     Expenses:Utilities:Phone    $23.00
     Assets:Checking             $-23.00
 ```
 
-* `*` after the date = cleared; `!` = pending.
-* `(CODE)` in parentheses = check/reference number.
-* The last transaction's amount can be omitted - Ledger infers it so the entry balances.
-* `(Account)` in parentheses = a **virtual** transaction (doesn't need to balance, for tracking money that hasn't moved yet).
-* `[Account]` in brackets = a **balanced virtual** transaction (must balance with other bracketed lines).
-* Other file directives: `= EXPR` (automated entry),
+- `*` after the date = cleared; `!` = pending.
+- `(CODE)` in parentheses = check/reference number.
+- The last transaction's amount can be omitted - Ledger infers it so the entry balances.
+- `(Account)` in parentheses = a **virtual** transaction (doesn't need to balance, for tracking money that
+  hasn't moved yet).
+- `[Account]` in brackets = a **balanced virtual** transaction (must balance with other bracketed lines).
+- Other file directives: `= EXPR` (automated entry),
   `~ PERIOD` (recurring/budget entry),
   `!include`, `!account`/`!end`,
   `;` (comment),
@@ -53,13 +55,13 @@ indented account/amount lines:
 
 ## Basic Usage
 
-```
+```text
 ledger [OPTIONS] COMMAND [REGEXPS...] [-- [REGEXPS...]]
 ```
 
-* Options go before the command.
-* Arguments after the command are regular expressions matched against **account names**.
-* A `--` followed by more regexps matches against **payee names** instead.
+- Options go before the command.
+- Arguments after the command are regular expressions matched against **account names**.
+- A `--` followed by more regexps matches against **payee names** instead.
 
 ### Common Commands
 

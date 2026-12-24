@@ -4,9 +4,9 @@ Notes from Thinking in Systems by Donella H. Meadows.
 
 **Everything is a system -- a set of connected elements with a shared goal.**
 
-Our bodies, communities, world are all functional systems. They're working either for or against you.
-If you want to improve your life, you'll need to dive deeper and think at a systemic level to improve
-inefficiencies.
+Our bodies, communities, world are all functional systems. They're working either for or against
+you. If you want to improve your life, you'll need to dive deeper and think at a systemic level to
+improve inefficiencies.
 
 There are three parts to a system: elements, connections of elements, the shared goal/purpose.
 
@@ -45,7 +45,8 @@ self organized, or less complex.
 System delays can be shortened -- so that changes to a system will immediately impact it. This
 speeds up the feedback loop and introduces leverage.
 
-**Everything is a system -- define systems and mental models to better understand and optimize your world.**
+**Everything is a system -- define systems and mental models to better understand and optimize your
+world.**
 
 Be careful of unforeseen consequences. Increasing an input to a system will not linearly increase
 the output. Observe systems, measure them, make changes, and repeat.

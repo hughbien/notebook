@@ -3,7 +3,7 @@
 By Donald Sull and Kathleen Eisenhardt, Simple Rules is a guide to create a simple framework to
 navigate the world.
 
-# Simple Rules are Easy and Not Too Restrictive
+## Simple Rules are Easy and Not Too Restrictive
 
 An example of good, simple rules are Michael Pollan's diet rules:
 
@@ -17,7 +17,7 @@ Since these rules are easy to follow, they're more likely to be followed.
 
 Since these rules aren't too restrictive, they offer guidance without killing creativity.
 
-# Simple Rules Coordinate Collective Behavior
+## Simple Rules Coordinate Collective Behavior
 
 Simple rules can also guide collective behavior. Think about Zipcar, which could create complex
 rules to handle their car rentals. Instead they have 6 simple rules for their members:
@@ -31,7 +31,7 @@ rules to handle their car rentals. Instead they have 6 simple rules for their me
 
 When all members follow the simple rules, it creates a successful car sharing network.
 
-# How to Make Better Decisions
+## How to Make Better Decisions
 
 Create these three types of rules to make better decisions:
 
@@ -43,7 +43,7 @@ merchandise, one third in hand.
 
 **Stopping Rules** help users know when to stop. Eg stop eating when you're starting to feel full.
 
-# How to Improve Performance
+## How to Improve Performance
 
 Create these three types of rules to improve performance:
 
@@ -56,7 +56,7 @@ everything with "Yes, and..." to continue the show.
 **Timing Rules** advise users when to do things. Eg get up at 6AM every morning or always floss
 immediately after you step out of bed.
 
-# Create Your Own Simple Rules
+## Create Your Own Simple Rules
 
 A great way to create rules is by figuring out a **critical action** (what will help you achieve
 a goal) and then determining a **bottleneck** (what stands in your way).

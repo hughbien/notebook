@@ -2,33 +2,33 @@
 
 Summary of three articles:
 
-* [Journey of an Ecommerce Payment](https://web.archive.org/web/20231010091125/https://paymentshandbook.substack.com/p/journey-of-an-ecommerce-payment-authorization)
-* [Payment Processing in a Nutshell](https://web.archive.org/web/20231010074005/https://paymentshandbook.substack.com/p/payment-processing-in-a-nutshell)
-* [Double Entry Counting Method](https://beancount.github.io/docs/the_double_entry_counting_method.html)
+- [Journey of an Ecommerce Payment](https://web.archive.org/web/20231010091125/https://paymentshandbook.substack.com/p/journey-of-an-ecommerce-payment-authorization)
+- [Payment Processing in a Nutshell](https://web.archive.org/web/20231010074005/https://paymentshandbook.substack.com/p/payment-processing-in-a-nutshell)
+- [Double Entry Counting Method](https://beancount.github.io/docs/the_double_entry_counting_method.html)
 
-# Journey of an Ecommerce Payment
+## Journey of an Ecommerce Payment
 
 The payment flow is divided into 2 main operations:
 
-* authorization - happens at order time. Business checks with customer's bank if customer has enough
+- authorization - happens at order time. Business checks with customer's bank if customer has enough
   to pay for the order. Payment info goes between multiple parties to verify customer presented
   valid card, it is not fraudulent, and they have enough money. An order will be placed and an
-  authorization hold on customer's account occurs (money still in their account but they can't use it).
-  Authorization has an expiration time, it needs to be captured before then.
-* capture - shipment is ready, business asks for money movement from bank when it ships out the order.
-  Bank verifies that request is received, but money movement doesn't occur until settlement. Settlement
-  is when money is actually moved and usually happens as a batch process at the end of the day for
-  the bank.
+  authorization hold on customer's account occurs (money still in their account but they can't use
+  it). Authorization has an expiration time, it needs to be captured before then.
+- capture - shipment is ready, business asks for money movement from bank when it ships out the
+  order. Bank verifies that request is received, but money movement doesn't occur until settlement.
+  Settlement is when money is actually moved and usually happens as a batch process at the end of
+  the day for the bank.
 
 Parties involved:
 
-* customer/cardholder
-* ecommerce store (merchant)
-* payment service provider (payment processor), eg Stripe/Paypal
-* business's bank (acquirer, acquiring bank, merchant acquirer)
-* card network (card scheme), eg Visa/Mastercard/Amex - this is the infrastructure between acquirer/issuer
-  and is often referred to as payment rails
-* customer's bank (issuer, issuing bank)
+- customer/cardholder
+- ecommerce store (merchant)
+- payment service provider (payment processor), eg Stripe/Paypal
+- business's bank (acquirer, acquiring bank, merchant acquirer)
+- card network (card scheme), eg Visa/Mastercard/Amex - this is the infrastructure between
+  acquirer/issuer and is often referred to as payment rails
+- customer's bank (issuer, issuing bank)
 
 ```mmd
 sequenceDiagram
@@ -53,27 +53,27 @@ sequenceDiagram
 
 Capturing can happen in three ways:
 
-* separate authorization/capture, requires an explicit capture request, more complex but allows
+- separate authorization/capture, requires an explicit capture request, more complex but allows
   business to perform fulfillment checks
-* automatic capture, simple but no time to perform additional checks
-* delayed capture, automatic trigger after time interval
+- automatic capture, simple but no time to perform additional checks
+- delayed capture, automatic trigger after time interval
 
 Once the capture occurs, the money is gone, and returning requires a more expensive refund process.
 Selling digital products would prefer automatic capture, while physical products might prefer
 a separate authorization/capture.
 
-# Payment Processing in a Nutshell
+## Payment Processing in a Nutshell
 
-* authorization - acquirer asks issuer if customer has enough funds and runs fraud risk check
-* capture - request from merchant to move funds from customer account to merchant's bank account
-* cancel (authorization release/voiding) - can happen before capture to return money
-* refund - can only happen after capture, more complex/costly operation than cancel
-* preauthorization - type of authorization that allows for changing authorization amount, useful
+- authorization - acquirer asks issuer if customer has enough funds and runs fraud risk check
+- capture - request from merchant to move funds from customer account to merchant's bank account
+- cancel (authorization release/voiding) - can happen before capture to return money
+- refund - can only happen after capture, more complex/costly operation than cancel
+- preauthorization - type of authorization that allows for changing authorization amount, useful
   for services that involve tips like restaurants or Uber/Lyft
-* payment service provider (PSP) - company that accepts/processes payments on behalf of merchant,
+- payment service provider (PSP) - company that accepts/processes payments on behalf of merchant,
   integrates with merchant platform with single API, and has features like fraud protection and
   PCI compliance
-* payment gateway (& payment processor) - service initiating requests, collects payment information.
+- payment gateway (& payment processor) - service initiating requests, collects payment information.
   The payment processor is responsible for processing payment which involves sending it to
   other participants. The PSP is the payment gateway and processor combined.
 
@@ -98,12 +98,12 @@ sequenceDiagram
   Gateway-->>Backend: 11. Server-side webhook with payment status update
 ```
 
-* alternative payment methods - methods like wallets (Apple/Google Pay), BNPL (Buy Now Pay Later)
-* processor tokenization (PCI/vault tokenization) - service offered by PSPs to exchange sensitive
+- alternative payment methods - methods like wallets (Apple/Google Pay), BNPL (Buy Now Pay Later)
+- processor tokenization (PCI/vault tokenization) - service offered by PSPs to exchange sensitive
   information for tokens for security and customer convenience (eg customers can save their card
   info and re-use later without re-entering)
 
-# Double Entry Counting Method
+## Double Entry Counting Method
 
 **Accounts & Postings**
 

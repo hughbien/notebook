@@ -4,7 +4,7 @@ Quiet: The Power of Introverts in a World That Can't Stop Talking by Susan Cain 
 introversion/extroversion scale. It also explains how an introvert can take advantage of his/her
 personality in a world that prefers extroverts.
 
-# Part 1: The Extrovert Ideal
+## Part 1: The Extrovert Ideal
 
 Extroversion is defined by heightened sociability - extroverts tend to be assertive, socially
 dominant, think out loud, prefer talking over listening, more comfortable with conflict than
@@ -27,16 +27,16 @@ else. But is that really the best strategy? An example game was given, where stu
 disaster survival scenario. They're given a list of resources and asked to rate them 1-10. There are
 survival experts which grade their ratings later. Students create individual lists first, then
 discuss with their group to form an optimized list. If any single student scores higher than the
-entire group's list, that group fails. Some groups had survival experts with great ratings, but those
-experts weren't assertive. Instead of the most correct/best ideas winning, the students who were the
-most assertive won (which meant the entire group loss).
+entire group's list, that group fails. Some groups had survival experts with great ratings, but
+those experts weren't assertive. Instead of the most correct/best ideas winning, the students who
+were the most assertive won (which meant the entire group loss).
 
 What about group work vs individual work? Many schools/corporations push brainstorming and
 collaborations. Except it's not always ideal. Many people get their best ideas while working alone.
 Empirical data shows that creative work - from music training to learning a craft - is best done
 alone. Offices pushing open office spaces are hurting their employees.
 
-# Part 2: Your Biology, Your Self?
+## Part 2: Your Biology, Your Self?
 
 Is introversion/extroversion determined by our biological make-up? Can a person change?
 
@@ -56,7 +56,7 @@ the number was "correct", subjects earned money. If wrong, subjects lost money. 
 speed up after making a mistake - seeking the reward. Introverts slowed down - attempting to be more
 careful and lose less.
 
-# Part 3: Do All Cultures Have an Extrovert Ideal?
+## Part 3: Do All Cultures Have an Extrovert Ideal?
 
 Whereas European cultures tend to idealize extroverts, Asian cultures focus more on introverts.
 Asian cultures emphasize calmness, tranquility, listening skills, and thoughtful speaking.
@@ -69,7 +69,7 @@ to add value.
 Cain gives the example of Gandhi, who was often quiet during many minor conflicts. He chose which
 battles to fight, conceding on conflicts that didn't matter and focusing on larger goals.
 
-# Part 4: How to Love, How to Work
+## Part 4: How to Love, How to Work
 
 Introverts can change their persona as the situation requires. It's more important to know when to
 fake extroverted qualities. Faking these traits will add stress, since it's outside an introvert's

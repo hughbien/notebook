@@ -15,6 +15,7 @@ The Pomodoro Technique can be implemented by:
 ## One Activity at a Time
 
 > You can't dance at two weddings with one rear end
+>
 > - Max
 
 You should focus on one activity at a time.
@@ -76,20 +77,20 @@ someone else.
 
 Here are some tips to deal with each. For internal interruptions:
 
-* accept them, you'll get distracted and it's better to accept it
-* record them, the author uses an apostrophe to mark internal interruptions
-* continue and get back to work
-* during your reviews, you'll see how bad your internal interruptions are interfering with your work
+- accept them, you'll get distracted and it's better to accept it
+- record them, the author uses an apostrophe to mark internal interruptions
+- continue and get back to work
+- during your reviews, you'll see how bad your internal interruptions are interfering with your work
   and improve!
-* visualize past interruptions and intensify your focus during Pomodoros
-* if they persist, consider experimenting with shorter Pomodoro lengths
+- visualize past interruptions and intensify your focus during Pomodoros
+- if they persist, consider experimenting with shorter Pomodoro lengths
 
 For external interruptions:
 
-* record them
-* disconnect from notifications (emails, IMs, text messages, etc...)
-* for external requests, ask how long you can defer them when a request is received
-* inform others of your Pomodoros (keep headphones on, have timer on desk, etc...)
+- record them
+- disconnect from notifications (emails, IMs, text messages, etc...)
+- for external requests, ask how long you can defer them when a request is received
+- inform others of your Pomodoros (keep headphones on, have timer on desk, etc...)
 
 ## Estimate
 

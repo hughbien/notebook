@@ -5,7 +5,7 @@ Notes on [Financial Freedom](https://financialfreedombook.com) by Grant Sabatier
 Grant Sabatier went from $2.26 to $1 Million in five years. This book is a roadmap that guides
 readers how to reach their own financial independence.
 
-# Money Is Freedom
+## Money Is Freedom
 
 There are seven levels of financial freedom:
 
@@ -27,25 +27,25 @@ The seven steps to reach financial freedom:
 6. Start a profitable side hustle and diversify income streams
 7. Invest as much money as early and as often as you can
 
-# Time Is More Valuable Than Money
+## Time Is More Valuable Than Money
 
-FIRE stands for financial independence, retire early. But the focus here is on financial independence
-instead of retire early. Focus on time instead of money. Money is a tool that can be used in exchange
-for freedom.
+FIRE stands for financial independence, retire early. But the focus here is on financial
+independence instead of retire early. Focus on time instead of money. Money is a tool that can be
+used in exchange for freedom.
 
 Summarizing this chapter:
 
-* Money is unlimited
-* The traditional retirement approach doesn't work: you spend the most valuable years of your life
+- Money is unlimited
+- The traditional retirement approach doesn't work: you spend the most valuable years of your life
   working for money and it's not designed for you to retire as quickly as possible
-* Compounding exponentially increases your money over time. The earlier and more you invest, the
+- Compounding exponentially increases your money over time. The earlier and more you invest, the
   faster your money will grow. Start now.
-* Inflation hurts your savings
-* Don't defer your dreams
-* Frugality may be important, but don't focus on it by sacrificing earning potential
-* Money and time don't have a linear relationship, you can earn more without sacrificing more time
+- Inflation hurts your savings
+- Don't defer your dreams
+- Frugality may be important, but don't focus on it by sacrificing earning potential
+- Money and time don't have a linear relationship, you can earn more without sacrificing more time
 
-# Step One: What Is Your Number?
+## Step One: What Is Your Number?
 
 The 4% rule states that if you withdraw 4% of your portfolio each year, you should have enough money
 to last the rest of your life; assuming your portfolio is invested.
@@ -74,7 +74,7 @@ This chapter also covers the Rule of 72: to estimate how long it takes for a por
 just divide 72 by expected compounding rate. So at 7%, that's `72/5% = 10.2 years`. Utilize compound
 interest to reach FI earlier by investing early!
 
-# Step Two: Where Are You Now?
+## Step Two: Where Are You Now?
 
 Net worth is the most important number in personal finance. Calculate it by adding your assets and
 subtracting your liabilities.
@@ -89,7 +89,7 @@ Automation is the status quo. It's just the beginning -- automate your investmen
 build daily habits around the automation? Can you get an overview of your finances and challenge
 yourself to increase your savings rate by 1% every month?
 
-# Step Three: Next Level Money
+## Step Three: Next Level Money
 
 You'll need to build a strategy to get to FI. There are three parts:
 
@@ -112,7 +112,7 @@ Four general ways to make money:
 3. Entrepreneurship - scale your side hustles, perhaps into your next full time job.
 4. Investing - invest as much as early as possible, into stock/bond/real estate.
 
-# Step Four (A): Is It Worth It?
+## Step Four (A): Is It Worth It?
 
 Calculate your real hourly rate. It includes all the time you spend dealing with your full time job,
 including: commute, preparation, de-stressing. When you make a purchase, is it worth that time?
@@ -131,7 +131,7 @@ Ask yourself before buying anything:
 10. How much will this money be worth in the future?
 11. How much time/freedom is this buying me in the future?
 
-# Step Four (B): The Only Budget You'll Ever Need
+## Step Four (B): The Only Budget You'll Ever Need
 
 Instead of budgeting, can you save more by cutting back on your three biggest expenses: housing,
 transportation, food.
@@ -146,19 +146,20 @@ Utilize credit card rewards and travel hack to save on plane tickets.
 Save money on food by growing your own, cooking from home, meal prepping, and buying in bulk. Don't
 eat out all the time.
 
-# Step Five: Hack Your 9-to-5
+## Step Five: Hack Your 9-to-5
 
 Use your full-time job as a launching pad to FI.
 
-Maximize your benefits: 401k match, HSA, working remotely, equity, learning opportunities, insurance.
+Maximize your benefits: 401k match, HSA, working remotely, equity, learning opportunities,
+insurance.
 
 Also maximize your salary by determining your market value and negotiating raises. The net impact of
 every single raise will be huge over the entire course of your career.
 
-Optimize your skills and networking. The more valuable and diverse your skill set, the better. Combine
-this with a growing network to find the best job.
+Optimize your skills and networking. The more valuable and diverse your skill set, the better.
+Combine this with a growing network to find the best job.
 
-# Step Six: More Money In Less Time
+## Step Six: More Money In Less Time
 
 Side hustling is a great way to diversify your income streams.
 
@@ -177,22 +178,22 @@ businesses that generates enough money for monthly expenses, your path to FI bec
 
 Grant Sabatier's Side-Hustle Evaluation Framework:
 
-* Analyze passion and skills
-* Can you get paid for any of them? Can you launch a course? Can you sell it?
-* Evaluate earning potential
-* Figure out what to charge based on: your skill level, demand, competition, added value, perceived
+- Analyze passion and skills
+- Can you get paid for any of them? Can you launch a course? Can you sell it?
+- Evaluate earning potential
+- Figure out what to charge based on: your skill level, demand, competition, added value, perceived
   value, how much audience is willing to pay
-* Get your first sale
-* Build a lifestyle business
+- Get your first sale
+- Build a lifestyle business
 
-# Step Seven (A): The Fast-Track Investment Strategy
+## Step Seven (A): The Fast-Track Investment Strategy
 
 The maximize performance of investments:
 
-* minimize risk
-* minimize fees
-* minimize taxes (on contributions and withdrawals)
-* maximize returns
+- minimize risk
+- minimize fees
+- minimize taxes (on contributions and withdrawals)
+- maximize returns
 
 Steps to take:
 
@@ -211,13 +212,13 @@ Steps to take:
    Contribute to 529 if you have children.
 7. Invest in taxable accounts - Any leftover money should be held in taxable investment accounts.
 
-# Step Seven (B): Real Estate Investing
+## Step Seven (B): Real Estate Investing
 
 Grant Sabatier recommends real estate investing as a way to diversify your investment portfolio.
 
-Real estate also has the added bonus of leverage: the appreciation on your stocks grows in proportion
-to your whole portfolio, whereas with real estate it grows on your down payment (due to taking out
-a mortgage). This means you can grow your money faster at a slight risk.
+Real estate also has the added bonus of leverage: the appreciation on your stocks grows in
+proportion to your whole portfolio, whereas with real estate it grows on your down payment (due to
+taking out a mortgage). This means you can grow your money faster at a slight risk.
 
 Your monthly mortgage payment including taxes/fees shouldn't be more than 40% of your monthly
 take home pay.
@@ -225,10 +226,11 @@ take home pay.
 The two primary ways of real estate investing is flipping or buy and hold. Usually when you buy and
 hold, you'll also rent out the property.
 
-# More Than Enough
+## More Than Enough
 
-When you're ready to retire, develop a withdrawal strategy. You need to minimize any early withdrawal
-penalties -- which usually require you to be 59.5 years old to withdraw from tax advantaged accounts.
+When you're ready to retire, develop a withdrawal strategy. You need to minimize any early
+withdrawal penalties -- which usually require you to be 59.5 years old to withdraw from tax
+advantaged accounts.
 
 Live off side hustle income as long as you can before touching investment accounts.
 
@@ -243,24 +245,24 @@ withdrawal penalty. You'll still need to pay taxes on the conversion from Tradit
 
 Remember to keep busy with interests and hobbies!
 
-# The Future-Optimization Framework
+## The Future-Optimization Framework
 
 This chapter includes tips on how to reach FI:
 
-* Just get started!
-* Focus intensely and learn to say no. It's too easy to waste time, but it's our most valuable asset.
-  Make the most of it.
-* Execute consistently. Build habits.
-* Know when to ask for help.
-* Relax.
+- Just get started!
+- Focus intensely and learn to say no. It's too easy to waste time, but it's our most valuable
+  asset. Make the most of it.
+- Execute consistently. Build habits.
+- Know when to ask for help.
+- Relax.
 
 The habits to reach FI:
 
-* daily - check net worth using an app, invest an extra $5, strategize on how to make an extra $50,
+- daily - check net worth using an app, invest an extra $5, strategize on how to make an extra $50,
   review past purchases
-* weekly - check passive income performance, bookkeep
-* monthly - review saving performance, increase saving percentage by 1%, check income performance,
+- weekly - check passive income performance, bookkeep
+- monthly - review saving performance, increase saving percentage by 1%, check income performance,
   pay bills, analyze and adjust cash flow
-* quarterly - check FI number progress, reallocate portfolio, review hourly rate and salary
-* annually - review automated investments/payments, prepare for tax optimization, project cash flow,
+- quarterly - check FI number progress, reallocate portfolio, review hourly rate and salary
+- annually - review automated investments/payments, prepare for tax optimization, project cash flow,
   review investment fees, review annual subscriptions, review annual giving

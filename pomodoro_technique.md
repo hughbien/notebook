@@ -6,13 +6,13 @@ Francesco Cirillo walks us through his Pomodoro Technique in this official guide
 
 The goal of the Pomodoro Technique is to provide a simple process for improving productivity by:
 
-* alleviating anxiety
-* enhancing focus and concentration
-* cutting down interruptions
-* increasing awareness
-* boost motivation and keep it constant
-* refine estimation
-* improve work process
+- alleviating anxiety
+- enhancing focus and concentration
+- cutting down interruptions
+- increasing awareness
+- boost motivation and keep it constant
+- refine estimation
+- improve work process
 
 The main tool used is time-boxing.
 
@@ -26,10 +26,10 @@ There are five stages which usually last one working day/shift:
 
 You'll need the following materials:
 
-* a kitchen timer
-* a To Do Today Sheet
-* an Activity Inventory Sheet (activities are noted here as they come up)
-* a Records Sheet to record raw data
+- a kitchen timer
+- a To Do Today Sheet
+- an Activity Inventory Sheet (activities are noted here as they come up)
+- a Records Sheet to record raw data
 
 There are five objectives:
 

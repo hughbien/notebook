@@ -77,40 +77,44 @@ Aside from virtue itself, Cicero says friendship is the greatest thing life offe
 **Virtue** means **moral excellence of character** - being the kind of person who reliably tries to
 do what is right.
 
-It is not "virtue" in the narrow modern sense of being pure, prudish, or morally superior. It is closer to:
+It is not "virtue" in the narrow modern sense of being pure, prudish, or morally superior. It is
+closer to:
 
 **good judgment + integrity + courage + fairness + self-control + loyalty to what is right.**
 
 For Cicero, a virtuous person is someone who:
 
-* tells the truth rather than flatters
-* keeps promises
-* does not use people merely for advantage
-* acts with justice and fairness
-* has enough self-control not to be ruled by greed, ambition, envy, or fear
-* gives honest advice
-* refuses to do wrong even for a friend
+- tells the truth rather than flatters
+- keeps promises
+- does not use people merely for advantage
+- acts with justice and fairness
+- has enough self-control not to be ruled by greed, ambition, envy, or fear
+- gives honest advice
+- refuses to do wrong even for a friend
 
-So when Cicero says true friendship requires virtue, he means: **deep friendship requires trustworthy character.**
-You can enjoy someone's company without virtue, but you cannot fully entrust your life, judgment, reputation,
-and inner self to someone who is selfish, dishonest, or corrupt.
+So when Cicero says true friendship requires virtue, he means:
+**deep friendship requires trustworthy character.** You can enjoy someone's company without virtue,
+but you cannot fully entrust your life, judgment, reputation, and inner self to someone who is
+selfish, dishonest, or corrupt.
 
 A modern translation might be:
 
-> True friendship is only possible between people who are trying to be good, honest, loyal, and principled.
+> True friendship is only possible between people who are trying to be good, honest, loyal, and
+> principled.
 
-The key point is that Cicero does **not** think friendship is just chemistry, shared hobbies, or emotional closeness.
-Those help, but the foundation is character. A friend should make you better, not drag you into compromise.
+The key point is that Cicero does **not** think friendship is just chemistry, shared hobbies, or
+emotional closeness. Those help, but the foundation is character. A friend should make you better,
+not drag you into compromise.
 
 ## TLDR
 
-* Choose friends for character, not status or utility.
-* Be loyal, but not blindly loyal.
-* Tell the truth, but with kindness.
-* Do not flatter.
-* Do not ask friends to compromise their integrity.
-* Invest in shared life, shared conversation, and shared values.
-* Become the kind of person who is worthy of real friendship.
+- Choose friends for character, not status or utility.
+- Be loyal, but not blindly loyal.
+- Tell the truth, but with kindness.
+- Do not flatter.
+- Do not ask friends to compromise their integrity.
+- Invest in shared life, shared conversation, and shared values.
+- Become the kind of person who is worthy of real friendship.
 
 The strongest idea is that friendship is a moral relationship, not just a social one. Cicero thinks
 good friendship makes you better, while bad friendship can corrupt you. That feels very relevant

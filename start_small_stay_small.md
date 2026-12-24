@@ -3,7 +3,7 @@
 Rob Walling gives tactical advice for developers who want to launch their own software business
 without outside funding.
 
-# Chasm Between Developer and Entrepreneur
+## Chasm Between Developer and Entrepreneur
 
 This book is aimed at:
 
@@ -66,7 +66,7 @@ To transition from developer to entrepreneur, you'll need to realize:
 6. You'll never be finished
 7. Never expect instant gratification, it takes hard work
 
-# Why Niches are the Name of the Game
+## Why Niches are the Name of the Game
 
 The best approach for small businesses is to pick a niche market and cater to them. Online
 accounting system is bad, but aimed at web developers is good.
@@ -90,7 +90,7 @@ Vertical markets are better than horizontals:
 2. They talk to each other and hang out together, so it's easier to reach them
 3. They have similar needs, so it's easier to serve them
 
-# Your Product
+## Your Product
 
 Your product's success depends on the Product Success Triangle:
 
@@ -103,10 +103,10 @@ marketing. It will free up a lot of time, especially if you're doing this as a s
 
 Some guidelines for pricing your product:
 
-* consumer hobby products top out at $29 fixed or $14/month
-* consumer products that save money top out at $49 fixed or $19/month
-* small business products top out at $400 or $99/month
-* larger business products top out at $1,000 or $199/month
+- consumer hobby products top out at $29 fixed or $14/month
+- consumer products that save money top out at $49 fixed or $19/month
+- small business products top out at $400 or $99/month
+- larger business products top out at $1,000 or $199/month
 
 Some advice on pricing:
 
@@ -132,7 +132,7 @@ Some product types that developers can make:
 5. Third party plugins
 6. Community websites
 
-# Building a Killer Sales Website
+## Building a Killer Sales Website
 
 The typical sales funnel looks like this:
 
@@ -213,7 +213,7 @@ The ideal launch looks like this:
 4. Launch day, email your list
 5. ~36 hours after launch, send final email informing that deal is about to end
 
-# Startup Marketing
+## Startup Marketing
 
 There are two tiers of traffic.
 
@@ -252,7 +252,7 @@ You can build links via:
 7. Contact customers for testimonials
 8. Buy links (controversial strategy)
 
-# Virtual Assistants and Outsourcing
+## Virtual Assistants and Outsourcing
 
 In an earlier chapter, you calculated your ideal hourly rate. Now consider the time/money you'll
 save with a virtual assistant who you can pay $6/hour.
@@ -263,7 +263,7 @@ Ease into virtual assistance with:
 2. Part-time VAs ($2-7/hour), via odesk or VA services
 3. Full-time VAs ($1-5/hour), via VA services
 
-# Grow it or Start Over
+## Grow it or Start Over
 
 After you've launched, you have two choices:
 

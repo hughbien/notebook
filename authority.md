@@ -2,14 +2,14 @@
 
 By Nathan Barry, tips and techniques for self publishing.
 
-# On Writing
+## On Writing
 
 Writing is valuable:
 
-* teachers are remembered and publicized - Marco Polo wasn't the first explorer, just the first to
+- teachers are remembered and publicized - Marco Polo wasn't the first explorer, just the first to
   teach about the new regions
-* teaching establishes expertise
-* teaching valuable skills will make you money
+- teaching establishes expertise
+- teaching valuable skills will make you money
 
 Only two factors determine if your book will be successful: does it teach a skill others use to make
 money and do those people gather/communicate online?
@@ -20,72 +20,72 @@ everyday.
 To overcome writer's block, lower your standards. Write like you talk, then go back and refine later
 on.
 
-# Basic Marketing
+## Basic Marketing
 
 Teach everything you know as a form of marketing. People will listen and you'll build an audience.
 
 Other tactics include:
 
-* build a landing page
-* include an opt-in mailing list form on the landing page
-* tell people about your new book (your audience, guest posts, etc...)
-* demonstrate your expertise with epic blog posts (be valuable and show your style)
-* capture leads with an opt-in form at the end of each blog post
-* slowly drip content to your mailing list to build confidence
-* launch to your mailing list
+- build a landing page
+- include an opt-in mailing list form on the landing page
+- tell people about your new book (your audience, guest posts, etc...)
+- demonstrate your expertise with epic blog posts (be valuable and show your style)
+- capture leads with an opt-in form at the end of each blog post
+- slowly drip content to your mailing list to build confidence
+- launch to your mailing list
 
-# Writing, Lots of Writing
+## Writing, Lots of Writing
 
 How much writing goes into a book?
 
-* 25,000-30,000 words for the book itself
-* 7-10 guest posts averaging 1,000 words each
-* 3 launch and update emails at 500 words each
-* ~3 posts on your own site at 3,000+ words
+- 25,000-30,000 words for the book itself
+- 7-10 guest posts averaging 1,000 words each
+- 3 launch and update emails at 500 words each
+- ~3 posts on your own site at 3,000+ words
 
 At the low-end, that's 37,500 words. At 1,000 words non-edited, that's only 37 days (realistically
 you'll want to double that amount for editing.)
 
 Some tips for writing:
 
-* write standing up
-* have fun with research (eg read from other authors while vacationing by the pool)
-* plan the final content (eg length, topics, outline)
-* use editor(s)
+- write standing up
+- have fun with research (eg read from other authors while vacationing by the pool)
+- plan the final content (eg length, topics, outline)
+- use editor(s)
 
-# Pricing & Packaging
+## Pricing & Packaging
 
 It's about value, so price high and use packages.
 
 Nathan Barry used 3x packages for his recent book:
 
-* The Book ($39)
-* The Book + Videos ($79)
-* The Complete Package ($169)
+- The Book ($39)
+- The Book + Videos ($79)
+- The Complete Package ($169)
 
 The last package includes video tutorials, Photoshop files, code samples, and additional training
 materials. Price high and deliver on value.
 
 The same material can be presented in different media for more value. Some examples:
 
-* short video tips
-* video interviews
-* text interviews
-* design resources
-* sample code
-* explanation screencasts
-* video lessons
-* photoshop files
+- short video tips
+- video interviews
+- text interviews
+- design resources
+- sample code
+- explanation screencasts
+- video lessons
+- photoshop files
 
 Labels matter. Guides/courses are perceived to be worth more than books. Use these labels:
 
-* courses
-* guides
-* kits
-* lessons
-* classes
+- courses
+- guides
+- kits
+- lessons
+- classes
 
-# Prepping For Launch
+## Prepping For Launch
 
 Do not take the "write it and sales will come" approach.
 
@@ -100,22 +100,22 @@ helpful messages. Eventually approach them with an offer to guest post.
 
 Other strategies include: affiliates, sending preview copies out, gathering testimonials, giveaways.
 
-# The Sales Page
+## The Sales Page
 
 Some tips/elements for the sales page:
 
-* focus on the reader's pain
-* why should someone care about your book?
-* sample chapter
-* table of contents
-* social proof
-* about the author
-* listing of packages
-* purchase option
-* FAQ to overcome objections
-* another purchase link
+- focus on the reader's pain
+- why should someone care about your book?
+- sample chapter
+- table of contents
+- social proof
+- about the author
+- listing of packages
+- purchase option
+- FAQ to overcome objections
+- another purchase link
 
-# E-Commerce
+## E-Commerce
 
 Nathan Barry advocates self publishing and selling on your own site. That way, you can communicate
 directly with your customers.
@@ -124,7 +124,7 @@ Other alternatives include: Amazon and iBooks Store.
 
 To sell yourself, consider using: Gumroad, PayPal, E-junkie, Space Box.
 
-# The Launch and Beyond
+## The Launch and Beyond
 
 Launch sequence:
 
@@ -145,7 +145,7 @@ Consider adding a drip sequence email to your sales page. Nathan's design email 
 7. Adding style to your application design
 8. Typography basics (soft sell)
 
-# Closing Thoughts
+## Closing Thoughts
 
 **Start before you feel ready.**
 

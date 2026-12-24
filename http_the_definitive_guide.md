@@ -5,10 +5,12 @@ Guide](http://oreilly.com/catalog/9781565925090) is an informative guide on this
 authors are very knowledgeable about HTTP and have covered almost the entire specification (along
 with additional HTTP-related information) in an easy to read format.
 
-# HTTP: The Web's Foundation
+## HTTP: The Web's Foundation
 
-## Overview of HTTP
-### Servers and Clients
+### Overview of HTTP
+
+#### Servers and Clients
+
 Web browsers, servers, and other web apps all talk to each other via the Hypertext Transfer
 Protocol.
 
@@ -30,7 +32,8 @@ Example MIME types:
 
 - text/html - text/plain - image/jpeg - image/gif - video/quicktime - application/vnd.ms-powerpoint
 
-### URIs and URLs
+#### URIs and URLs
+
 A **URL - uniform resource locator** describes a resource's location. It tells precisely where a
 resource is located and how to access it. Most URLs have 3 main parts:
 
@@ -41,11 +44,14 @@ A URL is a kind of **URI - uniform resource identifier**, which act like the pos
 Internet. Another kind of URI is the **URN - uniform resource name**. A URN is a unique name for a
 particular piece of content, independent of where the resource currently resides.
 
-    urn:ietf:rfc:2141
+```text
+urn:ietf:rfc:2141
+```
 
 URNs are still experimental and not yet widely adopted.
 
-### HTTP Messages
+#### HTTP Messages
+
 An **HTTP transaction** consists of a **request** command and a **response** result. The
 communication happens with formatted blocks of data called **HTTP messages**.
 
@@ -67,15 +73,17 @@ descriptive purposes.
 
 HTTP messages are plain text, line-oriented messages. Example request/response:
 
-    +---------------------------------+--------------------------+
-    | Request                         | Response                 |
-    +---------------------------------+--------------------------+
-    | GET /test/hi-there.txt HTTP/1.0 | HTTP/1.0 200 OK          |
-    | Accept: text/*                  | Content-Type: text/plain |
-    | Accept-Language: en,fr          | Content-length: 19       |
-    |                                 |                          |
-    |                                 | Hi!  I'm a message!      |
-    +---------------------------------+--------------------------+
+```text
++---------------------------------+--------------------------+
+| Request                         | Response                 |
++---------------------------------+--------------------------+
+| GET /test/hi-there.txt HTTP/1.0 | HTTP/1.0 200 OK          |
+| Accept: text/*                  | Content-Type: text/plain |
+| Accept-Language: en,fr          | Content-length: 19       |
+|                                 |                          |
+|                                 | Hi!  I'm a message!      |
++---------------------------------+--------------------------+
+```
 
 Messages consist of 3 parts:
 
@@ -88,7 +96,8 @@ is an application layer protocol, it leaves the details of networking to **TCP/I
 
 - error free data transportation - in order delivery - unsegmented data stream
 
-### Behind The Scenes
+#### Behind The Scenes
+
 HTTP is layered over TCP which is in turn layered of IP:
 
 1. HTTP: application layer
@@ -112,7 +121,8 @@ The steps of a typical transaction are:
 6. Server sends HTTP response back to browser
 7. Connection is closed and browser displays the document
 
-### Other Components
+#### Other Components
+
 Some other architectural components of the web include:
 
 - proxies: HTTP intermediaries that sit between clients/servers - caches: HTTP storehouses that keep
@@ -138,8 +148,10 @@ to carry SSL encrypted traffic through an HTTP connection.
 **Agents** are client programs that make HTTP requests on the user's behalf. For example: web
 browsers are a kind of HTTP agent.
 
-## URLs and Resources
-### Syntax and URL components
+### URLs and Resources
+
+#### Syntax and URL components
+
 Breaking down the URL http://www.joes-hardware.com/seasonal/index-fall.html:
 
 - The first part (http) is the URL **scheme** that tells the web client how to access the resource.
@@ -150,38 +162,44 @@ resource on the server is requested.
 
 URLs can point to any resource on the Internet, from an email account:
 
-    mailto:president@whitehouse.gov
+```text
+mailto:president@whitehouse.gov
+```
 
 to files available through FTP:
 
-    ftp://ftp.lots-o-books.com/pub/complete-price-list.xls
+```text
+ftp://ftp.lots-o-books.com/pub/complete-price-list.xls
+```
 
 Most URLs adhere to this nine-part general format:
 
-    <scheme>://<user>:<password>@<host>:<port>/<path>;<params>?<query>#<frag>
+```text
+<scheme>://<user>:<password>@<host>:<port>/<path>;<params>?<query>#<frag>
 
-    +-----------+--------------------------------------------+-----------------+
-    | Component | Description                                | Default         |
-    +-----------+--------------------------------------------+-----------------+
-    | scheme    | which protocol to use                      | none            |
-    +-----------+--------------------------------------------+-----------------+
-    | user      | username some schemes require for auth     | anonymous       |
-    +-----------+--------------------------------------------+-----------------+
-    | password  | password for auth                          | <email address> |
-    +-----------+--------------------------------------------+-----------------+
-    | host      | hostname or dotted IP address of server    | none            |
-    +-----------+--------------------------------------------+-----------------+
-    | port      | port number server is listening on         | scheme-specific |
-    +-----------+--------------------------------------------+-----------------+
-    | path      | local name for resource on server          | none            |
-    +-----------+--------------------------------------------+-----------------+
-    | params    | name/value pairs                           | none            |
-    +-----------+--------------------------------------------+-----------------+
-    | query     | also used to pass params                   | none            |
-    +-----------+--------------------------------------------+-----------------+
-    | frag      | name for piece of the resource, not passed | none            |
-    |           | to the server (only used by client)        |                 |
-    +-----------+--------------------------------------------+-----------------+
++-----------+--------------------------------------------+-----------------+
+| Component | Description                                | Default         |
++-----------+--------------------------------------------+-----------------+
+| scheme    | which protocol to use                      | none            |
++-----------+--------------------------------------------+-----------------+
+| user      | username some schemes require for auth     | anonymous       |
++-----------+--------------------------------------------+-----------------+
+| password  | password for auth                          | <email address> |
++-----------+--------------------------------------------+-----------------+
+| host      | hostname or dotted IP address of server    | none            |
++-----------+--------------------------------------------+-----------------+
+| port      | port number server is listening on         | scheme-specific |
++-----------+--------------------------------------------+-----------------+
+| path      | local name for resource on server          | none            |
++-----------+--------------------------------------------+-----------------+
+| params    | name/value pairs                           | none            |
++-----------+--------------------------------------------+-----------------+
+| query     | also used to pass params                   | none            |
++-----------+--------------------------------------------+-----------------+
+| frag      | name for piece of the resource, not passed | none            |
+|           | to the server (only used by client)        |                 |
++-----------+--------------------------------------------+-----------------+
+```
 
 Some servers require a username/password before you can access data. If none is given a default
 value of 'anonymous' is given for the username. Browsers will also send a default password (IE sends
@@ -191,16 +209,22 @@ URLs also have a **params** component which is a list of name/value pairs. They 
 with any additional info that is needed to access the resource. For example, the FTP protocol allows
 you to define the transfer mode to be text or binary:
 
-    ftp://prep.ai.mit.edu/pub/gnu;type=d
+```text
+ftp://prep.ai.mit.edu/pub/gnu;type=d
+```
 
 The path component may be divided into **path segments** separated by the "/" character. Each
 segment can have its own params component:
 
-    http://www.joes-hardware.com/hammers;sale=false/index.html;graphics=true
+```text
+http://www.joes-hardware.com/hammers;sale=false/index.html;graphics=true
+```
 
 Everything to the right of a '?' character is the **query** component:
 
-    http://www.joes-hardware.com/inventory-check.cgi?item=12731&color=red
+```text
+http://www.joes-hardware.com/inventory-check.cgi?item=12731&color=red
+```
 
 The query string has no required format except that some characters are illegal. By convention, most
 gateways expect the query string to be formatted as name/value pairs separated by the "&" character.
@@ -209,27 +233,39 @@ gateways expect the query string to be formatted as name/value pairs separated b
 HTML document. Clients don't pass fragments to servers, after your browser gets the entire resource
 from the server it will use the fragment to display the part of the resource you're interested in:
 
-    http://www.joes-hardware.com/tools.html#drills
+```text
+http://www.joes-hardware.com/tools.html#drills
+```
 
-### Shortcuts and Relative URLs
+#### Shortcuts and Relative URLs
+
 URLs come in two flavors: **absolute** and **relative**. A relative URL is interpreted relative to
 another URL, called its **base**. For example, if your resource location is:
 
-    http://www.joes-hardware.com/tools.html
+```text
+http://www.joes-hardware.com/tools.html
+```
 
 And inside the document there was an anchor:
 
-    <a href="./hammers.html">hammers</a>
+```text
+<a href="./hammers.html">hammers</a>
+```
 
 It will be interpreted relative to the base "/tools.html" on joes-hardware.com:
 
-    http://www.joes-hardware.com/hammers.html
+```text
+http://www.joes-hardware.com/hammers.html
+```
 
 Relative URLs may also infer the scheme:
 
-    ://www.joes-hardware.com/hammers.html
+```text
+://www.joes-hardware.com/hammers.html
+```
 
-### Encoding and Character Rules
+#### Encoding and Character Rules
+
 URLs are permitted to contain only characters from a relatively small, universally safe alphabet in
 order to be portable and readable. There are also escape mechanisms so that URLs may be complete.
 
@@ -250,7 +286,8 @@ because they often have special meaning - 0x00 to 0x1F, 0x7F restricted non-prin
 
 Once all unsafe characters have been encoded, the URL is in a **canonical form** that can be shared.
 
-### Common Schemes
+#### Common Schemes
+
 Some popular schemes:
 
 - http, conforms to general URL format - https, twin to http scheme but uses SSL to provide
@@ -262,7 +299,8 @@ audio/video media resources via the Real Time Streaming Protocol. - file, denote
 accessible on given host machine by local disk - telnet, access interactive services with the
 general format: `telnet://<user>:<password>@<host>:<port>/`
 
-### Future and URNs
+#### Future and URNs
+
 The **Internet Engineering Task Force (IETF)** have been working on a new standard, **uniform
 resource names (URNs)**. Whereas URLs represent a location, URNs represent a name. So even if a
 given resource moves, if you have its name you should still be able to find it (similar to domain
@@ -271,8 +309,10 @@ names vs IP addresses).
 URNs have been around for a while but have not been heavily adopted yet. URLs are currently the
 standard and will be for a while.
 
-## HTTP Messages
-### How Messages Flow
+### HTTP Messages
+
+#### How Messages Flow
+
 Messages are blocks of data send between HTTP applications. Their direction is described to be
 **inbound**, **outbound**, **upstream**, or **downstream**.
 
@@ -287,19 +327,24 @@ server. Response carries results back to a client.
 
 The format of a request message:
 
-    <method> <request-URL> <version>
-    <headers>
+```text
+<method> <request-URL> <version>
+<headers>
 
-    <entity-body>
+<entity-body>
+```
 
 And the format of a response message:
 
-    <version> <status> <reason-phrase>
-    <headers>
+```text
+<version> <status> <reason-phrase>
+<headers>
 
-    <entity-body>
+<entity-body>
+```
 
-### Start Line
+#### Start Line
+
 All messages begin with a start line which says what to do or what happened. The start line for a
 request is the `<method> <request-URL> and <version>`. Response start lines contain the `<version>
 <status> and <reason-phrase>`.
@@ -308,11 +353,14 @@ Version number appear in both request/response message start lines. They are in 
 where x is the major version and y is the minor version. They're provided to help applications speak
 HTTP to each other.
 
-### Headers
+#### Headers
+
 HTTP header fields add additional information to request/response messages, they're name/value
 pairs. For example:
 
-    Content-length: 19
+```text
+Content-length: 19
+```
 
 The spec defines several header fields, applications are also free to invent their own headers.
 They're classified into:
@@ -327,93 +375,99 @@ field value, followed by CRLF (Carriage Return Line Feed).
 Long header lines can be made readable by breaking them into multiple lines, preceding each extra
 line with at least one space or tab character:
 
-    HTTP/1.0 200 OK
-    Content-Type: image/gif
-    Server: Test Server
-      Version 1.0
-    Content-Length: 8572
+```text
+HTTP/1.0 200 OK
+Content-Type: image/gif
+Server: Test Server
+  Version 1.0
+Content-Length: 8572
+```
 
 For a complete list of headers defined in the spec, see the HTTP/1.1 specification or Appendix C of
 this book. Here's a general overview:
 
-* General Headers
+- General Headers
 - Connection: allows clients/server to specify options about connection - Date: timestamp for
 message - MIME-Version: MIME version sender is using - Trailer: set of headers in trailer of message
 encoded - Transfer-Encoding: what encoding was performed on message for transport - Upgrade: new
 version or protocol that sender would like to upgrade to - Via: shows what intermediaries message
 has gone through
-* General Caching Headers
+- General Caching Headers
 - Cache-Control: pass cache directions with message - Pragma: another way to pass directions not
 specific to caching
-* Request Headers
+- Request Headers
 - Client-IP: IP address of client - From: email address of client's user - Host: hostname and port
 being sent to - Referrer: URL of document that contains current request URI - UA-Color: capabilities
 of client machine's display - UA-CPU: type/manufacturer of client's CPU - UA-Disp: info about
 client's display capabilities - UA-OS: name/version of client's OS - UA-Pixels: pixel information
 about client's display - User-Agent: tells server name of application making request
-* Accept Request Headers
+- Accept Request Headers
 - Accept: what media types are okay to send - Accept-Charset: what charsets are okay -
 Accept-Encoding: what encodings are okay - Accept-Language: what languages are okay - TE: what
 extension transfer codings are okay
-* Conditional Request Headers
+- Conditional Request Headers
 - Expect: list of server behaviors that client requires - If-Match: only get if entity tag matches -
 If-Modified-Since: only get if resource has been modified since - If-None-Match: get if entity tags
 supplied do not match - If-Range: get conditional range of document - If-Unmodified-Since: get if
 not modified since date - Range: request a specific range of resource
-* Security Request Headers
+- Security Request Headers
 - Authorization: client supplied data to authenticate itself - Cookie: used to pass a token to
 server - Cookie2: note version of cookies a requestor supports
-* Proxy Request Headers
+- Proxy Request Headers
 - Max-Forwards: max # of times a request should be forwarded - Proxy-Authorization: auth data for
 proxy - Proxy-Connection: options for proxy connection
-* Response Headers
+- Response Headers
 - Age: how old response is - Public: list of request methods server supports - Retry-After:
 timestamp to try again if resource is unavailable - Server: name/version of server's application
 software - Title: for HTML documents, title of document - Warning: more detailed warning message
 than reason phrase
-* Negotiation Response Headers
+- Negotiation Response Headers
 - Accept-Ranges: type of ranges server will accept - Vary: list of headers server looks at
-* Security Response Headers
+- Security Response Headers
 - Proxy-Authenticate: list of challenges for client from proxy - Set-Cookie: sets cookie on client
 side - Set-Cookie2: similar to Set-Cookie - WWW-Authenticate: list of challenges for the client from
 server
-* Entity Headers
+- Entity Headers
 - Allow: lists of request methods allowed on this resource - Location: tells client where entity is
 really located (redirect)
-* Content Headers
+- Content Headers
 - Content-Base: base URL for resolving relative URLs within body - Content-Encoding: encoding
 performed on body - Content-Language: natural language best used - Content-Length: length or size of
 body - Content-Location: where resource is actually located - Content-MD5: MD5 checksum of body -
 Content-Range: range of bytes entity represents of entire resource - Content-Type: type of object
 that this body is
-* Entity Caching Headers
+- Entity Caching Headers
 - ETag: entity tag associated with this resource - Expires: timestamp for when this resource will no
 longer be valid - Last-Modified: timestamp when this entity changed
 
-### Entity Body
+#### Entity Body
+
 Entity bodies are what HTTP was designed to transport, they can carry many kinds of digital data:
 images, video, plain text, HTML, software apps, etc...
 
-### HTTP Methods
+#### HTTP Methods
+
 Methods help tell the server what to do in an HTTP request:
 
-    +---------+---------------------------------------------------+----------------+
-    | Method  | Description                                       | Body Required? |
-    +---------+---------------------------------------------------+----------------+
-    | GET     | Gets a document from the server                   | No             |
-    +---------+---------------------------------------------------+----------------+
-    | HEAD    | Gets just the headers for a document              | No             |
-    +---------+---------------------------------------------------+----------------+
-    | POST    | Send data to server for processing                | Yes            |
-    +---------+---------------------------------------------------+----------------+
-    | PUT     | Store the body of the request on the server       | Yes            |
-    +---------+---------------------------------------------------+----------------+
-    | TRACE   | Trace the message through proxy servers to server | No             |
-    +---------+---------------------------------------------------+----------------+
-    | OPTIONS | Determine what methods can operate on a server    | No             |
-    +---------+---------------------------------------------------+----------------+
-    | DELETE  | Removes a document from the server                | No             |
-    +---------+---------------------------------------------------+----------------+
+```text
++---------+---------------------------------------------------+----------------+
+| Method  | Description                                       | Body Required? |
++---------+---------------------------------------------------+----------------+
+| GET     | Gets a document from the server                   | No             |
++---------+---------------------------------------------------+----------------+
+| HEAD    | Gets just the headers for a document              | No             |
++---------+---------------------------------------------------+----------------+
+| POST    | Send data to server for processing                | Yes            |
++---------+---------------------------------------------------+----------------+
+| PUT     | Store the body of the request on the server       | Yes            |
++---------+---------------------------------------------------+----------------+
+| TRACE   | Trace the message through proxy servers to server | No             |
++---------+---------------------------------------------------+----------------+
+| OPTIONS | Determine what methods can operate on a server    | No             |
++---------+---------------------------------------------------+----------------+
+| DELETE  | Removes a document from the server                | No             |
++---------+---------------------------------------------------+----------------+
+```
 
 Not all servers implement all seven methods and HTTP was designed to be extensible so servers may
 implement their own request methods called **extension methods**.
@@ -436,22 +490,25 @@ methods that it does not understand. Proxies should forward them and end servers
 with a 501 Not Implemented status code. "Be conservative in what you send, be liberal in what you
 accept."
 
-### Status Codes
+#### Status Codes
+
 Status codes tell the client what happened in HTTP responses:
 
-    +---------------+---------------+---------------+
-    | Overall Range | Defined Range | Category      |
-    +---------------+---------------+---------------+
-    | 100-199       | 100-101       | Informational |
-    +---------------+---------------+---------------+
-    | 200-299       | 200-206       | Successful    |
-    +---------------+---------------+---------------+
-    | 300-399       | 300-305       | Redirection   |
-    +---------------+---------------+---------------+
-    | 400-499       | 400-415       | Client error  |
-    +---------------+---------------+---------------+
-    | 500-599       | 500-505       | Server error  |
-    +---------------+---------------+---------------+
+```text
++---------------+---------------+---------------+
+| Overall Range | Defined Range | Category      |
++---------------+---------------+---------------+
+| 100-199       | 100-101       | Informational |
++---------------+---------------+---------------+
+| 200-299       | 200-206       | Successful    |
++---------------+---------------+---------------+
+| 300-399       | 300-305       | Redirection   |
++---------------+---------------+---------------+
+| 400-499       | 400-415       | Client error  |
++---------------+---------------+---------------+
+| 500-599       | 500-505       | Server error  |
++---------------+---------------+---------------+
+```
 
 Current versions of HTTP define only a few codes for each category. The specification will add more
 status codes in the future, but developers may decide to extend the current protocol with their own
@@ -464,138 +521,150 @@ any hard rules for what reason phrases should look like.
 
 100-199 are informational status codes:
 
-    +------+---------------------+-------------------------------------------------+
-    | Code | Reason              | Meaning                                         |
-    +------+---------------------+-------------------------------------------------+
-    | 100  | Continue            | Initial part of request received, client should |
-    |      |                     | continue sending requests                       |
-    +------+---------------------+-------------------------------------------------+
-    | 101  | Switching Protocols | Server is changing protocols to one             |
-    |      |                     | in "Upgrade" header                             |
-    +------+---------------------+-------------------------------------------------+
+```text
++------+---------------------+-------------------------------------------------+
+| Code | Reason              | Meaning                                         |
++------+---------------------+-------------------------------------------------+
+| 100  | Continue            | Initial part of request received, client should |
+|      |                     | continue sending requests                       |
++------+---------------------+-------------------------------------------------+
+| 101  | Switching Protocols | Server is changing protocols to one             |
+|      |                     | in "Upgrade" header                             |
++------+---------------------+-------------------------------------------------+
+```
 
 For clients to use the 100 status code, it must send a request with an Expect header with the value
 100-continue.
 
 200-299 are successful status codes:
 
-    +------+-----------------+----------------------------------------------------+
-    | Code | Reason          | Meaning                                            |
-    +------+-----------------+----------------------------------------------------+
-    | 200  | OK              | Request is OK, body contains requested resource    |
-    +------+-----------------+----------------------------------------------------+
-    | 201  | Created         | For unsafe requests, ie. PUT has created resource  |
-    |      |                 | with Location header containing specific reference |
-    +------+-----------------+----------------------------------------------------+
-    | 202  | Accepted        | Request accepted, but no action performed yet      |
-    +------+-----------------+----------------------------------------------------+
-    | 203  | Non-Auth        | Headers did not come from origin server            |
-    |      | Information     |                                                    |
-    +------+-----------------+----------------------------------------------------+
-    | 204  | No Content      | Response has start line and status, but no body.   |
-    |      |                 | Eg. update browsers without redirecting/refreshing |
-    +------+-----------------+----------------------------------------------------+
-    | 205  | Reset Content   | Eg. clear any HTML form elements on current page   |
-    +------+-----------------+----------------------------------------------------+
-    | 206  | Partial Content | Partial range successful, expecting more.          |
-    +------+-----------------+----------------------------------------------------+
+```text
++------+-----------------+----------------------------------------------------+
+| Code | Reason          | Meaning                                            |
++------+-----------------+----------------------------------------------------+
+| 200  | OK              | Request is OK, body contains requested resource    |
++------+-----------------+----------------------------------------------------+
+| 201  | Created         | For unsafe requests, ie. PUT has created resource  |
+|      |                 | with Location header containing specific reference |
++------+-----------------+----------------------------------------------------+
+| 202  | Accepted        | Request accepted, but no action performed yet      |
++------+-----------------+----------------------------------------------------+
+| 203  | Non-Auth        | Headers did not come from origin server            |
+|      | Information     |                                                    |
++------+-----------------+----------------------------------------------------+
+| 204  | No Content      | Response has start line and status, but no body.   |
+|      |                 | Eg. update browsers without redirecting/refreshing |
++------+-----------------+----------------------------------------------------+
+| 205  | Reset Content   | Eg. clear any HTML form elements on current page   |
++------+-----------------+----------------------------------------------------+
+| 206  | Partial Content | Partial range successful, expecting more.          |
++------+-----------------+----------------------------------------------------+
+```
 
 300-399 are redirection status codes. They tie heavily with the Location header which should tell
 clients where to go to next:
 
-    +------+--------------------+--------------------------------------------------+
-    | Code | Reason             | Meaning                                          |
-    +------+--------------------+--------------------------------------------------+
-    | 300  | Multiple Choices   | Multiple redirect choices, preferred in          |
-    |      |                    | Location header                                  |
-    +------+--------------------+--------------------------------------------------+
-    | 301  | Moved Permanently  | Resource moved, use new URL                      |
-    +------+--------------------+--------------------------------------------------+
-    | 302  | Found              | Like 301, but is temporarily moved and client    |
-    |      |                    | should continue using the old URL                |
-    +------+--------------------+--------------------------------------------------+
-    | 303  | See Other          | Redirect response for POST for created resource  |
-    +------+--------------------+--------------------------------------------------+
-    | 304  | Not Modified       | If client sends conditional headers, such as the |
-    |      |                    | If-Modified-Since, server responds without body  |
-    +------+--------------------+--------------------------------------------------+
-    | 305  | Use Proxy          | Resource must be accessed through proxy          |
-    +------+--------------------+--------------------------------------------------+
-    | 307  | Temporary Redirect | Like 302, used for backwards compatibility       |
-    +------+--------------------+--------------------------------------------------+
+```text
++------+--------------------+--------------------------------------------------+
+| Code | Reason             | Meaning                                          |
++------+--------------------+--------------------------------------------------+
+| 300  | Multiple Choices   | Multiple redirect choices, preferred in          |
+|      |                    | Location header                                  |
++------+--------------------+--------------------------------------------------+
+| 301  | Moved Permanently  | Resource moved, use new URL                      |
++------+--------------------+--------------------------------------------------+
+| 302  | Found              | Like 301, but is temporarily moved and client    |
+|      |                    | should continue using the old URL                |
++------+--------------------+--------------------------------------------------+
+| 303  | See Other          | Redirect response for POST for created resource  |
++------+--------------------+--------------------------------------------------+
+| 304  | Not Modified       | If client sends conditional headers, such as the |
+|      |                    | If-Modified-Since, server responds without body  |
++------+--------------------+--------------------------------------------------+
+| 305  | Use Proxy          | Resource must be accessed through proxy          |
++------+--------------------+--------------------------------------------------+
+| 307  | Temporary Redirect | Like 302, used for backwards compatibility       |
++------+--------------------+--------------------------------------------------+
+```
 
 400-499 are client error status codes:
 
-    +------+--------------------+-------------------------------------------------+
-    | Code | Reason             | Meaning                                         |
-    +------+--------------------+-------------------------------------------------+
-    | 400  | Bad Request        | Client has send malformed request               |
-    +------+--------------------+-------------------------------------------------+
-    | 401  | Unauthorized       | Client requires authorization                   |
-    +------+--------------------+-------------------------------------------------+
-    | 402  | Payment Required   | Not used                                        |
-    +------+--------------------+-------------------------------------------------+
-    | 403  | Forbidden          | Request refused by server                       |
-    +------+--------------------+-------------------------------------------------+
-    | 404  | Not Found          | Server cannot find requested URL                |
-    +------+--------------------+-------------------------------------------------+
-    | 405  | Method Not         | Request made with unsupported method. Should    |
-    |      | Allowed            | include Allow header with supported methods     |
-    +------+--------------------+-------------------------------------------------+
-    | 406  | Not Acceptable     | Client's "Accept" header has no available       |
-    |      |                    | option for server                               |
-    +------+--------------------+-------------------------------------------------+
-    | 407  | Proxy Auth Req.    | Proxy requires authentication                   |
-    +------+--------------------+-------------------------------------------------+
-    | 408  | Request Timeout    | Client taking too long to send request          |
-    +------+--------------------+-------------------------------------------------+
-    | 409  | Conflict           | Server is afraid conflict of resource may arise |
-    +------+--------------------+-------------------------------------------------+
-    | 410  | Gone               | Similar to 404 but permanent                    |
-    +------+--------------------+-------------------------------------------------+
-    | 411  | Length Required    | Client needs to send Content-Length header      |
-    +------+--------------------+-------------------------------------------------+
-    | 412  | Precondition       | Client included an Expect header and conditions |
-    |      | Failed             | cannot be met by server                         |
-    +------+--------------------+-------------------------------------------------+
-    | 413  | Request Body       | Client's entity body larger than what server    |
-    |      | Too Large          | can or wants to process                         |
-    +------+--------------------+-------------------------------------------------+
-    | 414  | Request URI        | Same as 413, but with request URI               |
-    |      | Too Long           |                                                 |
-    +------+--------------------+-------------------------------------------------+
-    | 415  | Unsupported Media  | Client sends an entity of content type that the |
-    |      | Type               | server does not support                         |
-    +------+--------------------+-------------------------------------------------+
-    | 416  | Requested Range    | Requested range is invalid                      |
-    |      | Not Satisfiable    |                                                 |
-    +------+--------------------+-------------------------------------------------+
-    | 417  | Expectation Failed | Request's Expect header cannot be satisfied     |
-    +------+--------------------+-------------------------------------------------+
+```text
++------+--------------------+-------------------------------------------------+
+| Code | Reason             | Meaning                                         |
++------+--------------------+-------------------------------------------------+
+| 400  | Bad Request        | Client has send malformed request               |
++------+--------------------+-------------------------------------------------+
+| 401  | Unauthorized       | Client requires authorization                   |
++------+--------------------+-------------------------------------------------+
+| 402  | Payment Required   | Not used                                        |
++------+--------------------+-------------------------------------------------+
+| 403  | Forbidden          | Request refused by server                       |
++------+--------------------+-------------------------------------------------+
+| 404  | Not Found          | Server cannot find requested URL                |
++------+--------------------+-------------------------------------------------+
+| 405  | Method Not         | Request made with unsupported method. Should    |
+|      | Allowed            | include Allow header with supported methods     |
++------+--------------------+-------------------------------------------------+
+| 406  | Not Acceptable     | Client's "Accept" header has no available       |
+|      |                    | option for server                               |
++------+--------------------+-------------------------------------------------+
+| 407  | Proxy Auth Req.    | Proxy requires authentication                   |
++------+--------------------+-------------------------------------------------+
+| 408  | Request Timeout    | Client taking too long to send request          |
++------+--------------------+-------------------------------------------------+
+| 409  | Conflict           | Server is afraid conflict of resource may arise |
++------+--------------------+-------------------------------------------------+
+| 410  | Gone               | Similar to 404 but permanent                    |
++------+--------------------+-------------------------------------------------+
+| 411  | Length Required    | Client needs to send Content-Length header      |
++------+--------------------+-------------------------------------------------+
+| 412  | Precondition       | Client included an Expect header and conditions |
+|      | Failed             | cannot be met by server                         |
++------+--------------------+-------------------------------------------------+
+| 413  | Request Body       | Client's entity body larger than what server    |
+|      | Too Large          | can or wants to process                         |
++------+--------------------+-------------------------------------------------+
+| 414  | Request URI        | Same as 413, but with request URI               |
+|      | Too Long           |                                                 |
++------+--------------------+-------------------------------------------------+
+| 415  | Unsupported Media  | Client sends an entity of content type that the |
+|      | Type               | server does not support                         |
++------+--------------------+-------------------------------------------------+
+| 416  | Requested Range    | Requested range is invalid                      |
+|      | Not Satisfiable    |                                                 |
++------+--------------------+-------------------------------------------------+
+| 417  | Expectation Failed | Request's Expect header cannot be satisfied     |
++------+--------------------+-------------------------------------------------+
+```
 
 500-599 are server error status codes. This occurs if the client sends a valid request, but the
 server itself has an error:
 
-    +------+---------------------+-------------------------------------------------+
-    | Code | Reason              | Meaning                                         |
-    +------+---------------------+-------------------------------------------------+
-    | 500  | Internal Server     | Server encounters error                         |
-    |      | Error               |                                                 |
-    +------+---------------------+-------------------------------------------------+
-    | 501  | Not Implemented     | Client makes request beyond server's capability |
-    +------+---------------------+-------------------------------------------------+
-    | 502  | Bad Gateway         | Server acting as proxy/gateway encounters error |
-    +------+---------------------+-------------------------------------------------+
-    | 503  | Service Unavailable | Server temporarily cannot service request       |
-    +------+---------------------+-------------------------------------------------+
-    | 504  | Gateway Timeout     | Similar to 408, except response is from gateway |
-    +------+---------------------+-------------------------------------------------+
-    | 505  | HTTP Version        | Server does not support client's HTTP version   |
-    |      | Not Supported       |                                                 |
-    +------+---------------------+-------------------------------------------------+
+```text
++------+---------------------+-------------------------------------------------+
+| Code | Reason              | Meaning                                         |
++------+---------------------+-------------------------------------------------+
+| 500  | Internal Server     | Server encounters error                         |
+|      | Error               |                                                 |
++------+---------------------+-------------------------------------------------+
+| 501  | Not Implemented     | Client makes request beyond server's capability |
++------+---------------------+-------------------------------------------------+
+| 502  | Bad Gateway         | Server acting as proxy/gateway encounters error |
++------+---------------------+-------------------------------------------------+
+| 503  | Service Unavailable | Server temporarily cannot service request       |
++------+---------------------+-------------------------------------------------+
+| 504  | Gateway Timeout     | Similar to 408, except response is from gateway |
++------+---------------------+-------------------------------------------------+
+| 505  | HTTP Version        | Server does not support client's HTTP version   |
+|      | Not Supported       |                                                 |
++------+---------------------+-------------------------------------------------+
+```
 
-## Connection Management
-### TCP Connections
+### Connection Management
+
+#### TCP Connections
+
 TCP gives HTTP a **reliable bit pipe**. Bytes stuffed in one side will come out the other side
 correctly and in the right order. TCP sends data in little chunks called **IP packets}} or IP
 datagrams. HTTP is a top layer over TCP, HTTPS inserts a TSL/SSL layer over TCP.
@@ -611,9 +680,12 @@ ordering/integrity checking.
 Computers may have multiple TCP connections open concurrently, TCP keeps these connections straight
 through **port numbers**. Four values of a TCP connection define it:
 
-    <source-IP-address, source-port, destination-IP-address, destination-port>
+```text
+<source-IP-address, source-port, destination-IP-address, destination-port>
+```
 
-### Delays, Bottlenecks, and Clogs
+#### Delays, Bottlenecks, and Clogs
+
 Here's an example of an HTTP transaction:
 
 1. DNS lookup
@@ -677,7 +749,8 @@ TCP performance delays can add up if connections are managed naively, ie. in ser
 a web page has 3 embedded images and each transaction requires a new connection, that's 4 connection
 delays.
 
-### Optimizations like Parallel, Keep-Alive, and Pipelined Connections
+#### Optimizations like Parallel, Keep-Alive, and Pipelined Connections
+
 The **Connection** header carries 3 different types of tokens:
 
 - HTTP header field names relevant for only this connection - Arbitrary token values, describing
@@ -712,8 +785,10 @@ along with a Keep-Alive header, which has an estimation of how long the connecti
 (timeout) and an estimate of how many more transactions the server is likely to keep the connection
 alive for
 
-    Connection: Keep-Alive
-    Keep-Alive: max=5, timeout=120
+```text
+Connection: Keep-Alive
+Keep-Alive: max=5, timeout=120
+```
 
 HTTP/1.1 phased out support for keep-alive connections, replacing them with persistent connections.
 HTTP/1.1 assumes all connections are persistent unless otherwise indicated. HTTP/1.1 applications
@@ -728,7 +803,8 @@ distinguish between requests.
 HTTP/1.1 permits optional **request pipelining** over persistent connections, an optimization over
 keep-alive connections. Multiple requests can be enqueued before the response arrives.
 
-### Do's and Don'ts for Managing Connections
+#### Do's and Don'ts for Managing Connections
+
 Any HTTP client, server, or proxy can close a connection at any time. Each HTTP response should have
 an accurate Content-Length header. When a client/proxy receives a response that terminates due to
 connection closing, they can match the Content-Length to determine the correctness of length.
@@ -739,9 +815,10 @@ yields the same results regardless of whether it is executed once or many times.
 assume these methods are idempotent: GET, HEAD, PUT, DELETE, TRACE, and OPTIONS. Clients should not
 pipeline non-idempotent requests (such as POSTs).
 
-# HTTP Architecture
+## HTTP Architecture
 
-## Web Servers
+### Web Servers
+
 Web servers come in all flavors, shapes, and sizes but they all receive HTTP requests for resources
 and serve content back to the clients. They perform several common tasks:
 
@@ -789,7 +866,8 @@ includes a body, it will usually also contain:
 - Content-Type header, describing the MIME type of the body - Content-Length header, size of body -
 actual message body content
 
-## Proxies
+### Proxies
+
 Proxies sit between clients and servers and act as "middlemen," shuffling HTTP messages back and
 forth between the parties. HTTP proxy servers act as both web servers and we clients.
 
@@ -846,7 +924,9 @@ The **Via** header lists information about each intermediate node, each time a m
 through a proxy the node must be added to the end of the list. The list is a comma-separated list of
 **waypoints**, each representing an individual proxy server or gateway hop. Example:
 
-    Via: 1.1 cache.joes-hardware, 1.1 proxy.irenes-isp.net
+```text
+Via: 1.1 cache.joes-hardware, 1.1 proxy.irenes-isp.net
+```
 
 The **Server** response header describes the software of the origin server. Proxies should take
 extra care not to overwrite this header.
@@ -860,15 +940,20 @@ The **OPTIONS** method lets you discover supported functionality of a server. Us
 the URI pertains to the entire server's supported functionality, or the request can inquire about a
 particular resource. Example:
 
-    OPTIONS * HTTP/1.1
-    OPTIONS http://www.joes-hardware.com/index.html HTTP/1.1
+```text
+OPTIONS * HTTP/1.1
+OPTIONS http://www.joes-hardware.com/index.html HTTP/1.1
+```
 
 The response will include header fields with various optional features, for example the **Allow**
 header which specifies which methods are allowed:
 
-    Allow: GET, HEAD, PUT
+```text
+Allow: GET, HEAD, PUT
+```
 
-## Caching
+### Caching
+
 Web caches are HTTP devices that automatically keep copies of popular documents. They have the
 following benefits:
 
@@ -901,17 +986,19 @@ HTTP lets an origin server attach an expiration date using the **Cache-Control**
 header. These headers dictate how long content should be viewed as fresh and eliminate the need for
 freshness or revalidation checks. Example:
 
-    +-----------------------------------------+------------------------------------+
-    | Expires                                 | Cache-Control                      |
-    +-----------------------------------------+------------------------------------+
-    | HTTP/1.0 200 OK                         | HTTP/1.0 200 OK                    |
-    | Date: Sat, 20 Jun 2002, 14:30:00 GMT    | Date: Sat 20 Jun 2002 14:30:00 GMT |
-    | Content-type: text/plain                | Content-type: text/plain           |
-    | Content-length: 11                      | Content-length: 11                 |
-    | Expires: Fri, 05 Jul 2002, 05:00:00 GMT | Cache-Control: max-age=484200      |
-    |                                         |                                    |
-    | Lorem Ipsum                             | Lorem Ipsum                        |
-    +-----------------------------------------+------------------------------------+
+```text
++-----------------------------------------+------------------------------------+
+| Expires                                 | Cache-Control                      |
++-----------------------------------------+------------------------------------+
+| HTTP/1.0 200 OK                         | HTTP/1.0 200 OK                    |
+| Date: Sat, 20 Jun 2002, 14:30:00 GMT    | Date: Sat 20 Jun 2002 14:30:00 GMT |
+| Content-type: text/plain                | Content-type: text/plain           |
+| Content-length: 11                      | Content-length: 11                 |
+| Expires: Fri, 05 Jul 2002, 05:00:00 GMT | Cache-Control: max-age=484200      |
+|                                         |                                    |
+| Lorem Ipsum                             | Lorem Ipsum                        |
++-----------------------------------------+------------------------------------+
+```
 
 HTTP/1.0+'s Expires and HTTP/1.1's Cache-Control do the same thing but Cache-Control is preferred
 because it uses relative time. Absolute dates depend on computer clocks being set correctly.
@@ -924,32 +1011,38 @@ response with a later max-age will be returned.
 body only if the document is different from the copy in the cache. HTTP defines 5 conditional
 request headers, the 2 most useful for cache revalidation are:
 
-* If-Modified-Since: `<date>`
-* If-None-Match: `<tags>`
+- If-Modified-Since: `<date>`
+- If-None-Match: `<tags>`
 
 If-Modified-Since was described earlier. **If-None-Match** headers use **entity tags** also known as
 **ETags**, which are arbitrary labels attached to the document. They might contain a serial number,
 version name, a checksum, or another fingerprint of the document content. ETags are set using the
 **ETag** header in the response (value in quotes). An example transaction:
 
-    GET /announce.html HTTP/1.0
-    If-None-Match: "v2.6"
-    ====
-    HTTP/1.0 304 Not Modified
-    ETag: "v2.6"
+```text
+GET /announce.html HTTP/1.0
+If-None-Match: "v2.6"
+====
+HTTP/1.0 304 Not Modified
+ETag: "v2.6"
+```
 
 Requests may send several etag values, meaning the client has each copy of the document with those
 specific tags:
 
-    If-None-Match: "v2.4","v2.5","v2.6"
+```text
+If-None-Match: "v2.4","v2.5","v2.6"
+```
 
 ETags support **strong validation** and **weak validation**. When a strong validation etag changes
 for a document, it means the resource should be re-downloaded. When a weak validation etag is a
 cache hit, it just means the documents are semantically equivalent. There could have been a minor
 change, such as a spelling fix. Weak ETags are prefixed with a W/, example:
 
-    ETag: W/"v2.6"
-    If-None-Match: W/"v2.6"
+```text
+ETag: W/"v2.6"
+If-None-Match: W/"v2.6"
+```
 
 Caches may be controlled, in decreasing order of priority a server can:
 
@@ -959,9 +1052,11 @@ response - add Expires date header to response
 
 The no-store and no-cache headers prevent caches from serving unverified cached objects:
 
-    Cache-Control: no-store
-    Cache-Control: no-cache
-    Pragma: no-cache
+```text
+Cache-Control: no-store
+Cache-Control: no-cache
+Pragma: no-cache
+```
 
 A response marked "no-store" forbids a cache from making a copy, caches would typically delete its
 object and forward the response to its client. A "no-cache" response can actually be stored in the
@@ -984,30 +1079,38 @@ document - Cache-Control: only-if-cached, client wants a copy only if it's cache
 HTML 2.0 defined the `<meta http-equiv>` tag which lets HTML authors define HTTP headers without
 editing server config files, example:
 
-    <meta http-equiv="Cache-Control" content="no-cache">
+```text
+<meta http-equiv="Cache-Control" content="no-cache">
+```
 
 Unfortunately, servers aren't guaranteed to parse HTML files and send these HTTP headers. Some
 browsers do apply cache headers, but you should not depend on the client.
 
-## Integration Points: Gateways, Tunnels, and Relays
-### Gateways
+### Integration Points: Gateways, Tunnels, and Relays
+
+#### Gateways
+
 **Gateways** speak HTTP on one side and a different protocol on another. They're interpreters and
 are labeled in the format `<client-protocol>/<server-protocol>`.
 
-* HTTP/FTP
-* HTTPS/HTTP
+- HTTP/FTP
+- HTTPS/HTTP
 
 **Server-side gateway** and **client-side gateway** describe what side the conversion is done for.
 Server-side is HTTP/\* and client-side is \*/HTTP.
 
 As an example, take the request:
 
-    GET ftp://ftp.irs.gov/pub/00-index.txt HTTP/1.0
-    Host: ftp.irs.gov
+```text
+GET ftp://ftp.irs.gov/pub/00-index.txt HTTP/1.0
+Host: ftp.irs.gov
+```
 
 The request would follow this timeline:
 
-    client => ..http req.. => HTTP/FTP gateway => ..ftp req.. => FTP server
+```text
+client => ..http req.. => HTTP/FTP gateway => ..ftp req.. => FTP server
+```
 
 The most common form of gateway is the **application server** that combines the destination server
 and gateway into a single server. The first popular API for application gateways was the **Common
@@ -1026,7 +1129,8 @@ The Internet community have also developed a set of standards/protocols to allow
 talk to each other, most often called **web services**. Web services exchange information using XML
 over SOAP or other agreed upon data formats and APIs.
 
-### Tunnels
+#### Tunnels
+
 **Web tunnels** let you send non-HTTP traffic through HTTP connections, allowing other protocols to
 piggyback on top of HTTP. The most common reason to use tunnels are to embed non-HTTP traffic into
 an HTTP connection to send it through firewalls that only allow web traffic.
@@ -1037,17 +1141,21 @@ and blindly relay data.
 
 CONNECT requests' start line contain the hostname and port number instead of a path. Example:
 
-    CONNECT hone.netscape.com:443 HTTP/1.0
-    User-agent: Mozilla/4.0
+```text
+CONNECT hone.netscape.com:443 HTTP/1.0
+User-agent: Mozilla/4.0
+```
 
-### Relays
+#### Relays
+
 **HTTP relays** are simple HTTP proxies that don't fully adhere to the specification but process
 enough HTTP to establish connections and then blindly forward bytes.
 
 They should be deployed with great caution because they don't fully understand HTTP (ie. causing
 keep-alive connections to hang because they don't properly process the Connection header).
 
-## Web Robots
+### Web Robots
+
 **Web robots** are automated user agents that act without human interaction. Some examples include:
 
 - stock-graphic robot that repeatedly issues GETs to get stock data - a web census robot that crawls
@@ -1094,9 +1202,11 @@ until it can retrieve file - 3xx redirect, follow the redirection to find exclus
 robots.txt files have 3 types of lines: comments, blank, and rules. Rule lines are key/value pairs
 just like HTTP headers:
 
-    User-Agent: slurp
-    User-Agent: webcrawler
-    Disallow: /private
+```text
+User-Agent: slurp
+User-Agent: webcrawler
+Disallow: /private
+```
 
 A robot will find the group of rules that match its User-Agent (or * wildcard) and follow those
 rules. Disallow/Allow lines are used for permissions. When a URL is requested, a robot looks for the
@@ -1108,7 +1218,8 @@ every time a request for a resource is made.
 
 Guidelines/etiquette for robots can be found at: http://www.robotstxt.org/wc/guidelines.html
 
-## HTTP-NG
+### HTTP-NG
+
 **HTTP: The Next Generation (HTTP-NG)** was a proposal that addressed:
 
 - complexity - extensibility - performance - transport dependence (use something else besides TCP/IP
@@ -1124,9 +1235,10 @@ content-management logic. All of the HTTP methods/header parameters are defined 
 The HTTP-NG team concluded that it's too early to bring the HTTP-NG proposals to the IETF for
 standardization. At this time, no major HTTP-NG effort is underway.
 
-# Identification, Authorization, Security
+## Identification, Authorization, Security
 
-## Client Identification and Cookies
+### Client Identification and Cookies
+
 HTTP started as an anonymous, stateless, request/response protocol. Client identification was born
 out of necessity. Some mechanisms to identify users:
 
@@ -1178,12 +1290,16 @@ expiration date - name - value
 In general, a browser sends to a server only those cookies that the server generated. An example to
 set a cookie with the domain attribute:
 
-    Set-cookie: user="mary17"; domain="airtravelbargains.com"
+```text
+Set-cookie: user="mary17"; domain="airtravelbargains.com"
+```
 
 When visiting www.airtravelbargains.com or specials.airtravelbargains.com, the request will have the
 following header:
 
-    Cookie: user="mary17"
+```text
+Cookie: user="mary17"
+```
 
 There are two versions of cookies, the most widely used one being Netscape's original cookie
 standard:
@@ -1192,26 +1308,28 @@ standard:
 
 Version 0 (Netscape) cookies look like this:
 
-    Set-cookie: name=val [; expires=date] [; path=p] [; domain=d] [; secure]
-    Cookie: name1=value1 [; name2=value2] ...
+```text
+Set-cookie: name=val [; expires=date] [; path=p] [; domain=d] [; secure]
+Cookie: name1=value1 [; name2=value2] ...
 
-    +------------+--------------------------------------------------------------+
-    | Attribute  | Description                                                  |
-    +------------+--------------------------------------------------------------+
-    | name=value | Mandatory name/value pairs                                   |
-    +------------+--------------------------------------------------------------+
-    | expires    | Expiration date in format: Weekday, DD-Mon-YY HH:MM:SS GMT   |
-    |            | GMT only, if it's not specified then cookie will expire when |
-    |            | user's session ends.                                         |
-    +------------+--------------------------------------------------------------+
-    | domain     | Restrict cookie to only this hostname. Uses current hostname |
-    |            | by default.                                                  |
-    +------------+--------------------------------------------------------------+
-    | path       | Restrict cookie to this particular/other paths that          |
-    |            | starts with this value.  Defaults to current path.           |
-    +------------+--------------------------------------------------------------+
-    | secure     | Whether or not to send this cookie on non-SSL connections.   |
-    +------------+--------------------------------------------------------------+
++------------+--------------------------------------------------------------+
+| Attribute  | Description                                                  |
++------------+--------------------------------------------------------------+
+| name=value | Mandatory name/value pairs                                   |
++------------+--------------------------------------------------------------+
+| expires    | Expiration date in format: Weekday, DD-Mon-YY HH:MM:SS GMT   |
+|            | GMT only, if it's not specified then cookie will expire when |
+|            | user's session ends.                                         |
++------------+--------------------------------------------------------------+
+| domain     | Restrict cookie to only this hostname. Uses current hostname |
+|            | by default.                                                  |
++------------+--------------------------------------------------------------+
+| path       | Restrict cookie to this particular/other paths that          |
+|            | starts with this value.  Defaults to current path.           |
++------------+--------------------------------------------------------------+
+| secure     | Whether or not to send this cookie on non-SSL connections.   |
++------------+--------------------------------------------------------------+
+```
 
 Version 1 (RFC 2965) is an extension that uses the Set-Cookie2 and Cookie2 headers and offers
 backwards compatibility but is not completely supported. Some features:
@@ -1221,30 +1339,39 @@ on browser exit - max-age in relative seconds instead of absolute dates - contro
 number - Cookie header carries back the domain, port, and path filters - version number - $ prefix
 in cookie header distinguishes additional keywords from usernames
 
-## Basic Authentication
+### Basic Authentication
+
 HTTP provides a native **challenge/response** framework for authentication. The four phases are:
 
 1. Request, GET on resource with no authentication.
 
-       GET /family/jeff.jpg HTTP/1.0
+   ```text
+   GET /family/jeff.jpg HTTP/1.0
+   ```
 
 2. Challenge, WWW-Authenticate header sent back with 401 Unauthorized response indicated user needs
    to provide username/password.
 
-       HTTP/1.0 401 Authorization Required
-       WWW-Authenticate: Basic realm="Family"
+   ```text
+   HTTP/1.0 401 Authorization Required
+   WWW-Authenticate: Basic realm="Family"
+   ```
 
 3. Authorization, client makes a GET request and sends the Authorization header with a hashed
    username/password.
 
-        GET /family/jeff.jpg HTTP/1.0
-        Authorization: Basic YnJpYW4tdG90dHK6T3ch
+   ```text
+    GET /family/jeff.jpg HTTP/1.0
+    Authorization: Basic YnJpYW4tdG90dHK6T3ch
+   ```
 
 4. Success, Authentication-Info header is optionally set with additional info. Original resource
    gets sent back.
 
-        HTTP/1.0 200 OK
-        Content-type: image/jpeg
+   ```text
+    HTTP/1.0 200 OK
+    Content-type: image/jpeg
+   ```
 
 Clients will then continue sending the Authorization header on subsequent requests for
 authorization.
@@ -1266,7 +1393,8 @@ spoofing/phishing.
 It can be made secure by combining it with encrypted data transmission (such as SSL) to conceal the
 username/password.
 
-## Digest Authentication
+### Digest Authentication
+
 **Digest authentication** was developed as a compatible, more secure alternative to basic
 authentication. In particular:
 
@@ -1287,13 +1415,17 @@ header.
 
 RFC 2617 suggests this hypothetical nonce formulation:
 
-    BASE64(time-stamp H(time-stamp ":" ETag ":" private-key))
+```text
+BASE64(time-stamp H(time-stamp ":" ETag ":" private-key))
+```
 
 Requests/responses may also digest the message body to prevent man-in-the-middle attacks which take
 the authorization headers and change the message body.
 
-## Secure HTTP
-### Overview
+### Secure HTTP
+
+#### Overview
+
 Previous authentication techniques worked well to identify/authenticate users in a friendly
 community, but they aren't strong enough to protect important transactions from a hostile community.
 For secure transactions, we combine HTTP with digital encryption technology. It needs to provide:
@@ -1313,7 +1445,8 @@ use them:
 - HTTP, application layer - SSL or TLS, security layer &lt;--- layer inserted for HTTPS - TCP,
 transport layer - IP, network layer - Network interfaces, data link layer
 
-### Digital Cryptography Primer
+#### Digital Cryptography Primer
+
 **Ciphers** are algorithms for encoding text to make it unreadable. The original message is called
 **plaintext** or **cleartext**. After the cipher is applied to the message it's often called a
 **ciphertext**.
@@ -1367,7 +1500,8 @@ Basic digital certificates commonly contain:
 - subject's name (person, server, organization, etc.) - expiration date - certificate issuer (who is
 vouching for the certificate) - digital signature from the certificate issuer
 
-### HTTPS Details
+#### HTTPS Details
+
 HTTPS combines the HTTP protocol with a powerful set of symmetric, asymmetric, and certificate-based
 cryptographic techniques, making HTTPS very secure but also very flexible and easy to administer.
 
@@ -1397,8 +1531,10 @@ show the organization's name, address, server DNS domain name, and other informa
 SSL is a complicated binary protocol, thankfully, several commercial/open source libraries exist to
 make it easier to program SSL: OpenSSL http://www.openssl.org
 
-# Entities, Encodings, and Internationalization
-## Entities and Encodings
+## Entities, Encodings, and Internationalization
+
+### Entities and Encodings
+
 HTTP uses headers to ensure that messages can be identified, unpacked, and arrives complete:
 
 - Content-Type and Content-Language to identify - Content-Length and Content-Encoding to unpack -
@@ -1415,18 +1551,18 @@ HTTP messages are crates and entities are cargo:
 
 Entity headers are:
 
-* Content-Type, the kind of object carried by the entity
-* Content-Length, the length/size of the message in bytes
-* Content-Language, language of object
-* Content-Encoding, any transformation performed on object
-* Content-Location, alternate location
-* Content-Range, if partial entity define which pieces included
-* Content-MD5, checksum of contents
-* Last-Modified, date which content was created/modified on server
-* Expires, date/time which entity will become stale
-* Allow, request methods are legal on this resource
-* ETag, unique validator for caching
-* Cache-Control, how this document can be cached
+- Content-Type, the kind of object carried by the entity
+- Content-Length, the length/size of the message in bytes
+- Content-Language, language of object
+- Content-Encoding, any transformation performed on object
+- Content-Location, alternate location
+- Content-Range, if partial entity define which pieces included
+- Content-MD5, checksum of contents
+- Last-Modified, date which content was created/modified on server
+- Expires, date/time which entity will become stale
+- Allow, request methods are legal on this resource
+- ETag, unique validator for caching
+- Cache-Control, how this document can be cached
 
 The Content-Type header field describes the MIME type of the entity body, a standardized name that
 describes the underlying type of media. Common ones are:
@@ -1436,26 +1572,30 @@ application/vnd.ms-powerpoint - multipart/byteranges - message/http
 
 The Content-Type header also supports optional parameters, ie. charset:
 
-    Content-Type: text/html; charset=iso-8859-4
+```text
+Content-Type: text/html; charset=iso-8859-4
+```
 
 HTTP supports **multipart bodies** which are usually used in form submissions and range responses.
 Multipart bodies are multiple messages sent as a single one where each component has headers/body.
 For example, a multipart form will allow you to send different content types (useful for file
 upload):
 
-    <form enctype="multipart/form-data" method="post">
-      <input type="text" name"filename" />
-      <input type="file" name="filedata" />
-    </form>
+```text
+<form enctype="multipart/form-data" method="post">
+  <input type="text" name"filename" />
+  <input type="file" name="filedata" />
+</form>
 
-    Content-Type: multipart/form-data; boundary=AaBo3x
-    --AaBo3x
-    Content-Disposition: form-data; name="filename"
-    Random
-    --AaBo3x
-    Content-Disposition: file; filename="imagefile.gif"
-    Content-Type: image/gif
-    ... binary ..
+Content-Type: multipart/form-data; boundary=AaBo3x
+--AaBo3x
+Content-Disposition: form-data; name="filename"
+Random
+--AaBo3x
+Content-Disposition: file; filename="imagefile.gif"
+Content-Type: image/gif
+... binary ..
+```
 
 The content body may also be encoded, useful for compressing or encrypting:
 
@@ -1463,7 +1603,7 @@ The content body may also be encoded, useful for compressing or encrypting:
 2. Server encodes body, message still has the same Content-Type but changes Content-Length to be the
    new length value. It adds Content-Encoding.
 3. Receiver gets encoded message, decodes it, obtains original.
-  
+
     HTTP/1.1 200 OK
     Content-Length: 6096
     Content-Type: image/gif
@@ -1475,21 +1615,26 @@ encoding was done, which can be assumed if Content-Encoding header is missing.
 
 Clients can tell servers which encodings they support with the Accept-Encoding header:
 
-    GET /logo.gif HTTP/1.1
-    Accept-encoding: gzip;q=0.5, compress;q=1.0, *;q=0
-    [...]
+```text
+GET /logo.gif HTTP/1.1
+Accept-encoding: gzip;q=0.5, compress;q=1.0, *;q=0
+[...]
+```
 
 The Q parameter indicates quality factor, 0 meaning the client does not want and 1 meaning highest
 preference.
 
-## Internationalization
+### Internationalization
+
 HTTP supports many languages and alphabets. Servers need to tell clients the alphabet and languages
 of each document so the client can properly unpack it. These are set using the Content-Type and
 Content-Language headers. Clients must also tell servers which languages/encodings to use by sending
 the Accept-Charset and Accept-Language headers. Example:
 
-    Accept-Language: fr, en;q=0.8
-    Accept-Charset: iso-885901, utf-8
+```text
+Accept-Language: fr, en;q=0.8
+Accept-Charset: iso-885901, utf-8
+```
 
 The charset tells you how to convert from entity content bits into characters in a particular
 alphabet. They're standardized in the MIME character set registry and maintained by IANA
@@ -1511,16 +1656,16 @@ the document, it assumes iso-8859-1.
 
 Character Set Terminology:
 
-* character is an "atom" of writing (letter, numeral, punctuation mark, etc...). The **Universal
+- character is an "atom" of writing (letter, numeral, punctuation mark, etc...). The **Universal
   Character Set** aka **Unicode** has named many characters in many languages, which are often used
   to conveniently/uniquely name them.
-* glyph is a graphical shape to represent a character.
-* coded character is a unique number assigned to a character.
-* coding space is a range of integers used for character code values.
-* code width is the number of bits in each character code.
-* character repertoire is a particular working set of characters
-* coded character set maps numeric character codes to real characters
-* character encoding scheme is an algorithm to encode numeric codes into bits and vice-versa.
+- glyph is a graphical shape to represent a character.
+- coded character is a unique number assigned to a character.
+- coding space is a range of integers used for character code values.
+- code width is the number of bits in each character code.
+- character repertoire is a particular working set of characters
+- coded character set maps numeric character codes to real characters
+- character encoding scheme is an algorithm to encode numeric codes into bits and vice-versa.
 
 Interestingly, HTTP messages (headers, URIs, etc.) use US-ASCII. iso-8859 uses an extra bit and is a
 superset of ASCII. It's not large enough to hold all characters so it uses specialized sets for
@@ -1534,21 +1679,21 @@ The first byte will set as many 1 bits as there are bytes in the character, foll
 
 Examples:
 
-* 0ccccccc (ascii compatible, 7 bits of code value)
-* 110ccccc 10cccccc (110 = 2 bytes)
-* 1110cccc 10cccccc 10cccccc (1110 = 3 bytes)
+- 0ccccccc (ascii compatible, 7 bits of code value)
+- 110ccccc 10cccccc (110 = 2 bytes)
+- 1110cccc 10cccccc 10cccccc (1110 = 3 bytes)
 
 **Language tags** are standardized strings that name languages. Examples:
 
-* fr = French
+- fr = French
 - en = English - de = German - en-US = US English
 
 URIs don't provide much support for internationalization, they're comprised of a subset of US-ASCII
 characters. URI characters have 3 categories:
 
-* unreserved, may be used in any part of the URL
-* reserved, have special meanings in many URIs, shouldn't be used in general
-* escape, safely insert reserved and other unsupported characters
+- unreserved, may be used in any part of the URL
+- reserved, have special meanings in many URIs, shouldn't be used in general
+- escape, safely insert reserved and other unsupported characters
 
 The two hexadecimal digit characters in an escape sequence represent the code for a US-ASCII
 character. HTTP applications should unescape URIs only when the data is needed, otherwise just
@@ -1559,17 +1704,18 @@ HTTP messages may only contain US-ASCII character set, but not all applications 
 Date formats are specified in the spec for legal GMT formats. Once again, applications should be
 aware that not all clients/server follow the spec.
 
-## Content Negotiation and Transcoding
+### Content Negotiation and Transcoding
+
 **Content negotiation** methods allow clients/servers to determine which **variant** of a resource
 to serve/receive (ie. French vs English versions).
 
 There are 3 categories:
 
-* **client-driven** Client makes request, server sends choices back, client chooses. Easy to
+- **client-driven** Client makes request, server sends choices back, client chooses. Easy to
   implement but adds latency.
-* **server-driven** Server examines client's request headers and decides what version to serve. If
+- **server-driven** Server examines client's request headers and decides what version to serve. If
   decision is not obvious though, the server must guess.
-* **transparent** An intermediate device (ie. proxy) does request-negotiation on client's behalf.
+- **transparent** An intermediate device (ie. proxy) does request-negotiation on client's behalf.
   Offloads negotiation from server, no latency, but no formal spec.
 
 An example of client-driven is sending back an HTML document with links to each variant of the
@@ -1588,9 +1734,10 @@ If the server doesn't have a document available that matches the client's reques
 **transcode** its existing document into something the client wants: HTML => WML, high-res =>
 low-res, colored image => black/white image.
 
-# Content Publishing and Distribution
+## Content Publishing and Distribution
 
-## Web Hosting
+### Web Hosting
+
 **Web hosting** is the storing, brokering, and administering content resources. **Dedicated
 hosting** refers to a client having his/her own dedicated web server for their site. **Shared
 hosting** or **virtual hosting** occurs when two or more people share the same physical machine to
@@ -1606,25 +1753,26 @@ Mirrored server farms exist to duplicate/serve content. There is a **master orig
 talking to the switch and the switch delegating between each servers. All together, this is usually
 called a **server farm** and is used to:
 
-* prevent downtime
-* handle traffic spikes
-* provide redundancy for network outages or losses
+- prevent downtime
+- handle traffic spikes
+- provide redundancy for network outages or losses
 
 A **content distribution network** or CDN is a network that distributes specific content so it may
 be served faster or more reliable. Distributing content usually brings it closer to end users,
 reducing latency.
 
-## Publishing Systems
+### Publishing Systems
+
 **Web Distributed Authoring and Versioning (WebDAV)** adds collaboration to web publishing by
 extending HTTP. Some new HTTP methods:
 
-* PROPFIND retrieves the properties of a resource
-* PROPPATCH sets 1+ properties on 1+ resources
-* MKCOL creates collections
-* COPY copies resource/collection
-* MOVE moves resource/collection
-* LOCK locks 1+ resources
-* UNLOCK unlocks 1+ resources
+- PROPFIND retrieves the properties of a resource
+- PROPPATCH sets 1+ properties on 1+ resources
+- MKCOL creates collections
+- COPY copies resource/collection
+- MOVE moves resource/collection
+- LOCK locks 1+ resources
+- UNLOCK unlocks 1+ resources
 
 WebDAV also modifies the existing methods: DELETE, PUT, and OPTIONS. It uses XML to provide extra
 information on how to handle data and formatting complex rules (hierarchies, multiple resources,
@@ -1632,35 +1780,38 @@ selective application, etc...). The schema is defined in the specification RFC 2
 
 Some headers introduced are:
 
-* DAV to communicate WebDav capabilities of the server
-* Depth to specify recursive depth of an action
-* Destination to assist COPY or MOVE
-* If defines a set of conditionals for a locked resource
-* Lock-Token used by UNLOCK method
-* Overwrite option used by COPY/MOVE
-* Timeout request header specified by client
+- DAV to communicate WebDav capabilities of the server
+- Depth to specify recursive depth of an action
+- Destination to assist COPY or MOVE
+- If defines a set of conditionals for a locked resource
+- Lock-Token used by UNLOCK method
+- Overwrite option used by COPY/MOVE
+- Timeout request header specified by client
 
 WebDAV supports **exclusive write locking** and **shared write locking** of a resource/collection.
 The state is set with LOCK/UNLOCK. Example:
 
-    LOCK /ch-publish.fm HTTP/1.1 
-    Host: minstar 
-    Content-Type: text/xml 
-    Content-Length: 201
+```text
+LOCK /ch-publish.fm HTTP/1.1 
+Host: minstar 
+Content-Type: text/xml 
+Content-Length: 201
 
-    <?xml version="1.0"?> 
-    <a:lockinfo xmlns:a="DAV:">
-      <a:lockscope><a:exclusive/></a:lockscope> 
-      <a:locktype><a:write/></a:locktype> 
-      <a:owner><a:href>AuthorA</a:href></a:owner>
-    </a:lockinfo>
+<?xml version="1.0"?> 
+<a:lockinfo xmlns:a="DAV:">
+  <a:lockscope><a:exclusive/></a:lockscope> 
+  <a:locktype><a:write/></a:locktype> 
+  <a:owner><a:href>AuthorA</a:href></a:owner>
+</a:lockinfo>
+```
 
 For more information about WebDav, refer to:
 
-* http://www.ietf.org/rfc/rfc2518.txt?number=2518
-* http://www.ietf.org/rfc/rfc3253.txt?number=3253
+- http://www.ietf.org/rfc/rfc2518.txt?number=2518
+- http://www.ietf.org/rfc/rfc3253.txt?number=3253
 
-## Redirection and Load Balancing
+### Redirection and Load Balancing
+
 HTTP messages often travel through many different network tools, including: HTTP redirection, DNS
 redirection, anycast routing, policy routing, IP MAC forwarding, IP address forwarding, the Web
 Cache Coordination Protocol (WCCP), Intercache Communication Protocol (ICP), Hyper Text Caching
@@ -1669,44 +1820,46 @@ Web Proxy Autodiscovery Protocol (WPAD).
 
 Redirections occur to:
 
-* perform HTTP transactions reliably
-* minimize delay
-* conserve network bandwidth
+- perform HTTP transactions reliably
+- minimize delay
+- conserve network bandwidth
 
 Most redirection setups work together with load balancing to deliver content faster and spread
 incoming messages across multiple servers.
 
 General redirection methods are:
 
-* HTTP redirection, initial request goes to 1st server which sends back a redirect response to
+- HTTP redirection, initial request goes to 1st server which sends back a redirect response to
   chosen server
-* DNS redirection, DNS server decides which IP address to send back for hostname
-* Anycast addressing, several servers use same IP address and masquerades as a backbone router.
-* IP Mac forwarding, a network element reads packet's destination and perhaps re-routes it
-* IP Address forwarding, layer-4 switch evaluates a packet's destination port and perhaps changes
+- DNS redirection, DNS server decides which IP address to send back for hostname
+- Anycast addressing, several servers use same IP address and masquerades as a backbone router.
+- IP Mac forwarding, a network element reads packet's destination and perhaps re-routes it
+- IP Address forwarding, layer-4 switch evaluates a packet's destination port and perhaps changes
   the IP address to proxy or mirrored server
 
 Proxy/cache redirection techniques:
 
-* Explicit browser config, client is configured to talk to a nearby proxy/cache
-* Proxy auto-configuration (PAC), client retrieves a PAC file which will configure it to talk to a
+- Explicit browser config, client is configured to talk to a nearby proxy/cache
+- Proxy auto-configuration (PAC), client retrieves a PAC file which will configure it to talk to a
   nearby proxy/cache
-* Web Proxy Autodiscovery Protocol (WPAD), asks config server for PAC file
-* Web Cache Coordination Protocol (WCCP), router evaluates packet's destination and redirects them
+- Web Proxy Autodiscovery Protocol (WPAD), asks config server for PAC file
+- Web Cache Coordination Protocol (WCCP), router evaluates packet's destination and redirects them
   as necessary
-* Internet Cache Protocol (ICP), proxy cache query group of sibling caches for requested content
-* Cache Array Routing Protocol (CARP), protocol that allows caches to forward a request to a parent
+- Internet Cache Protocol (ICP), proxy cache query group of sibling caches for requested content
+- Cache Array Routing Protocol (CARP), protocol that allows caches to forward a request to a parent
   cache
-* Hyper Text Caching Protocol (HTCP), proxy caches can query a group of sibling caches for requested
+- Hyper Text Caching Protocol (HTCP), proxy caches can query a group of sibling caches for requested
   content
 
 DNS round robin is a common and simple redirection technique. One hostname may represent more than
 one IP address/physical machines for load balancing.
 
-    % nslookup www.cnn.com
-    Name:      cnn.com
-    Addresses: 207.25.71.5, 207.25.71.6, ... more ip addresses ...
-    Aliases:   www.cnn.com
+```text
+% nslookup www.cnn.com
+Name:      cnn.com
+Addresses: 207.25.71.5, 207.25.71.6, ... more ip addresses ...
+Aliases:   www.cnn.com
+```
 
 Most clients just use the first address, so servers usually rotate addresses. Most clients will also
 cache the DNS lookup, so it doesn't work well for a single client. It does a good job for multiple
@@ -1715,7 +1868,8 @@ clients.
 Browsers can be configured to talk to a proxy instead of the server. The proxy can them determine
 which server to send the request to.
 
-## Logging and Usage Tracking
+### Logging and Usage Tracking
+
 Logging is useful for tracking errors and/or to generate statistics. Most commonly logged fields of
 requests/responses are: HTTP method, version, URL, status code of response, size of
 request/response, timestamp, referrer and user-agent header values.
@@ -1723,8 +1877,10 @@ request/response, timestamp, referrer and user-agent header values.
 There's a **Common Log Format** which logs these fields: remotehost, username, auth-username,
 timestamp, request-line, response-code, response-size. Example:
 
-    209.1.32.44 - - [03/Oct/1999:14:16:00 -0400] "GET / HTTP/1.0" 200 1024 
-    http-guide.com - dg [03/Oct/1999:14:16:32 -0400] "GET / HTTP/1.0" 200 477 
-    http-guide.com - dg [03/Oct/1999:14:16:32 -0400] "GET /foo HTTP/1.0" 404 0
+```text
+209.1.32.44 - - [03/Oct/1999:14:16:00 -0400] "GET / HTTP/1.0" 200 1024 
+http-guide.com - dg [03/Oct/1999:14:16:32 -0400] "GET / HTTP/1.0" 200 477 
+http-guide.com - dg [03/Oct/1999:14:16:32 -0400] "GET /foo HTTP/1.0" 404 0
+```
 
 The **Combined Log Format** adds two additional fields: Referrer and User-Agent header values.

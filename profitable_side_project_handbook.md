@@ -2,13 +2,13 @@
 
 Practice advice and inspiration to help build a profitable side project, by Rachel Andrew.
 
-# Why Side Projects?
+## Why Side Projects?
 
 Side projects are about more than just the money:
 
-* opportunities to learn/develop skills as business person
-* have total control on a project
-* possibility of growing and freeing you from your main gig (freelancing, consulting, FTE)
+- opportunities to learn/develop skills as business person
+- have total control on a project
+- possibility of growing and freeing you from your main gig (freelancing, consulting, FTE)
 
 Dreaming small is underrated. Develop something small, launch it, and grow it slowly. If it provides
 real value, it will generate revenue. Develop something small means developing an MVP that people
@@ -22,7 +22,7 @@ Action steps:
 1. Imagine it's one year from launch, how do you define a successful one year mark for your product?
 2. What features can your remove to make it simpler/quicker to launch?
 
-# Your Product
+## Your Product
 
 Some labels that can apply to your product:
 
@@ -32,24 +32,24 @@ Some labels that can apply to your product:
 
 Pros and cons of SAAS:
 
-+ recurring revenue (the biggest pro)
-+ control the environment (easier to debug problems when you run the server)
-+ easier customer support (since you have the customer's data on hand)
-+ control of the customer (you've got their email/info, easier to market and run A/B tests)
+- recurring revenue (the biggest pro)
+- control the environment (easier to debug problems when you run the server)
+- easier customer support (since you have the customer's data on hand)
+- control of the customer (you've got their email/info, easier to market and run A/B tests)
 - you're in charge of uptime - costs more to maintain
 
 Pros and cons of one-off purchases:
 
-+ far less infrastructure is required to sell product
-+ usually faster to launch
-+ can be sold for large up-front price
-+ if your site is down, customers won't hate you
+- far less infrastructure is required to sell product
+- usually faster to launch
+- can be sold for large up-front price
+- if your site is down, customers won't hate you
 - life-time-value of customer may be low
 
 Pros and cons of plugins, themes, and add-ons:
 
-+ marketing is easier since there's usually already an established channel or marketplace
-+ great first step towards product portfolio
+- marketing is easier since there's usually already an established channel or marketplace
+- great first step towards product portfolio
 - usually sold at a smaller price - marketplace competition can be tough
 
 Andrew brings up putting your main product on hold and developing a small product first. A small
@@ -73,7 +73,7 @@ Action steps:
 2. Find 5 people who would be ideal customers
 3. Setup meetings and find out more about the problems and run ideas past them
 
-# Productivity
+## Productivity
 
 It's tough working on side projects since most of your time is already focused on your job. This
 chapter is filled with some tips.
@@ -87,9 +87,9 @@ The Cascading To Do List by Brian Casel:
 
 Some other tools/techniques mentioned are:
 
-* Getting Things Done (GTD) by David Allen
-* Productivity software like Basecamp and OmniFocus
-* Pomodoro Technique
+- Getting Things Done (GTD) by David Allen
+- Productivity software like Basecamp and OmniFocus
+- Pomodoro Technique
 
 Pomodoro Technique happens to be my favorite productivity tool. See my notes in this same directory.
 
@@ -107,7 +107,7 @@ Action steps:
 4. List areas where you can outsource to bring in skills you don't have
 5. List areas where you can outsource to gain more time (like bookkeeping)
 
-# Pricing
+## Pricing
 
 Andrew discusses how they determined the pricing for their own product, Perch:
 
@@ -139,7 +139,7 @@ Action steps:
    about their pricing on Facebook/Twitter
 4. Begin a spreadsheet with the costs of selling your product
 
-# The Practicalities of Selling Products Online
+## The Practicalities of Selling Products Online
 
 Some different options for selling your products online:
 
@@ -173,7 +173,7 @@ Action steps:
 3. Research hosting options
 4. Sign up for analytics service and add to your landing page
 
-# Identity and Brand
+## Identity and Brand
 
 Andrew's product, Perch, has a strong visual identity using an illustrated bird as its mascot. They
 wanted Perch to be fun and the illustration reflects that.
@@ -199,8 +199,8 @@ You can also achieve a strong identity through voice - via copywriting. Advice f
 
 Check out Brian's and Joana's respective books:
 
-* http://casjam.com/design-for-conversions/
-* http://copyhackers.com/
+- http://casjam.com/design-for-conversions/
+- http://copyhackers.com/
 
 Action steps:
 
@@ -209,7 +209,7 @@ Action steps:
 3. Put together a document detailing your identity and tone
 4. Talk to potential customers and take note in their interests/problems, reflect it in headlines
 
-# Setting Up for Support
+## Setting Up for Support
 
 Use support as a form of marketing. Make customers happy and they'll tell their friends.
 
@@ -236,7 +236,7 @@ Action steps:
 2. Find a 3rd party help desk
 3. Check out how your competition is handling support
 
-# Planning a Launch
+## Planning a Launch
 
 Always setup a pre-launch page where potential customers can sign up with their emails for more
 information. Do this before you start developing. Joanna Wiebe has some tips for copy:
@@ -267,7 +267,7 @@ Action steps:
 4. Ask your list and other followers to help spread the word
 5. Decide whether product is best suited for big launch or slow launch
 
-# We Launched! Now What?
+## We Launched! Now What?
 
 After launching, your customers will have plenty of feature requests. Here are some tips:
 

@@ -1,4 +1,5 @@
 # Triple Your Reading Speed
+
 Wade E. Cutler teaches techniques to read faster with the same comprehension. This book includes eye
 exercises to control/expand vision, various drills to improve techniques, tactics/strategies for
 overall better comprehension.
@@ -9,13 +10,15 @@ the drills in this book.
 He references the "10% of your brain" usage (incorrect) to try to convince the non-believers. Let's
 try this book out anyway.
 
-# Part 1: Learn About Reading Yourself
+## Part 1: Learn About Reading Yourself
 
-## Current Reading Rate/Comprehension
+### Current Reading Rate/Comprehension
+
 Cutler has the reader determine his reading rate and comprehension with two short narratives
 followed by multiple choice tests. My rate is 228 WPM with a comprehension of 85%.
 
-## How You Learned to Read Slowly
+### How You Learned to Read Slowly
+
 Reading is taught by having children speak the words out loud. Eventually, teachers tell children to
 read to themselves - but the vocalization still occurs within their heads. Our reading rate becomes
 limited to our speech rate.
@@ -23,7 +26,8 @@ limited to our speech rate.
 We can understand words visually instead of sounding them out in our minds. By doing this, we lift
 the restriction of our reading rate being maxed out by our speech.
 
-## Visual "Bite"
+### Visual "Bite"
+
 **Fixations** occur when we read - our eyes are fixated along certain points. Our vision then reads
 the words around those fixations. The less fixations we have, the faster we can read.
 
@@ -31,7 +35,8 @@ the words around those fixations. The less fixations we have, the faster we can 
 Edgar Allan Poe to determine how many we have per line. He encourages us to come back to this
 exercise frequently as we practice accelerated reading to see its effects.
 
-## Rewards of Accelerated Reading
+### Rewards of Accelerated Reading
+
 Reading faster actually improves comprehension because we can read an entire novel/book within one
 sitting. Since the entire text is absorbed in a shorter amount of time, we tend to understand it
 better.
@@ -41,7 +46,7 @@ your 3rd or 4th visit to the theaters. The same happens with books - we can't de
 a single sitting throughout a novel. With "Accelerated Reading", we'll be able to read an entire
 text at once.
 
-# Part 2: Identify and Overcome Your Blocks to Better Reading
+## Part 2: Identify and Overcome Your Blocks to Better Reading
 
 The five "blocks" which slows down reading speed is:
 
@@ -51,15 +56,16 @@ The five "blocks" which slows down reading speed is:
 4. Vocalization and Subvocalization
 5. Miscallaneous (point-making, hand scanning, slow page turning)
 
-## Failure to Preview
+### Failure to Preview
+
 Previewing has many benefits:
 
-* avoid wasted reading time on something you don't need
-* estimating how long it will take by knowing length of text
-* knowing the conclusion before reading
-* knowing which material you need to absorb while reading
-* knowing which material you can safely ignore
-* knowing whether the material is new knowledge or a review
+- avoid wasted reading time on something you don't need
+- estimating how long it will take by knowing length of text
+- knowing the conclusion before reading
+- knowing which material you need to absorb while reading
+- knowing which material you can safely ignore
+- knowing whether the material is new knowledge or a review
 
 To preview a nonfiction book:
 
@@ -88,7 +94,8 @@ To preview a chapter:
 9. Reflect on what you've learned by this preview and what you expect to gain by reading this
    chapter
 
-## Wasted Eye Movement
+### Wasted Eye Movement
+
 Wasted eye movement occurs through regressions, progressions, and distractions.
 
 **Regressions** happen when you re-read a section or previous lines. **Progressions** occur when you
@@ -104,21 +111,24 @@ comfortable/quiet spot which allows you to concentrate.
 When you get tired, designate a time to take breaks. Get away both physically and mentally to
 recoup. By batch processing reading, you can finish quickly instead of getting distracted.
 
-## Poor Vision Span
+### Poor Vision Span
+
 WPM is determined by the number of fixations a reader has. To reduce that number, you'll have to
 train your eyes to see a larger area around each fixation.
 
 Cutler compares this to a basketball player who practices and develops a peripheral vision to see
 other players around him.
 
-## Vocalization and Subvocalization
+### Vocalization and Subvocalization
+
 Vocalization is reading out loud. Subvocalization occurs when the reader silently reads to himself.
 This is easy to spot for people with lip, throat, or diaphragm movements.
 
 Comprehension should be done visually. Cutler explains how we visually understand words everyday -
 from shopping for items to driving.
 
-## Miscallaneous
+### Miscallaneous
+
 Do not cover the book with anything as you read. It was common to teach children to read by guiding
 them with a ruler or index card and moving it down as the reader progresses. This slows reading down
 because it prevents any vision expansion.
@@ -126,9 +136,10 @@ because it prevents any vision expansion.
 Page turning might seem minor, but can add up to 13 minutes to a novel. It's best to read the book
 flat on a table and feel out the corner of the right page while reading the left page.
 
-# Part 3: Become an Accelerated Reader
+## Part 3: Become an Accelerated Reader
 
-## Develop Eye Control and Expand Vision
+### Develop Eye Control and Expand Vision
+
 This chapter includes various drills to develop your eye control and expand vision. The drills
 involve columns of letters, we're supposed to focus on the middle column only and read inside-out.
 
@@ -138,11 +149,13 @@ and practice more. While doing this, you should be expanding your peripheral vis
 It's a bit ironic that one of the reading blocks is vocalization and sub-vocalization and that's
 what these drills encourage (reading letters out loud or to yourself).
 
-## Read Wider and Deeper
+### Read Wider and Deeper
+
 These drills are meant to expand your peripheral vision as well as learning to use one fixation per
 two lines.
 
-## Learn Pacing and Block Reading
+### Learn Pacing and Block Reading
+
 Reading with a single fixation per multiple lines can get tiresome. These drills are meant for your
 to develop a pace and keep it for your reading. This way, you can calculate your targeted WPM and
 read at a steady rate.
@@ -150,7 +163,8 @@ read at a steady rate.
 Cutler also mentions that you should stop sub-vocalization now. While doing the drills, count the
 number for each line and learn to read by sight instead.
 
-## Master the Two-Stop Method
+### Master the Two-Stop Method
+
 The two-stop method works by having two fixations per line, one at the quarter mark and the next at
 the 3rd-quarter mark. It's important to come to a complete stop, if blurring occurs it's because
 you're no fixating at two stops.
@@ -161,9 +175,10 @@ of the text.
 Cutler recommends that the two-stop method should become natural when reading any text. After
 mastering it, you should practice with one fixation per two lines.
 
-# Part 4: Develop Your Skills Further
+## Part 4: Develop Your Skills Further
 
-## Estimating Number of Words
+### Estimating Number of Words
+
 Estimating the number of words is important so you can determine how long it should take you to read
 it and set your pace.
 
@@ -175,11 +190,14 @@ Now see how many pages there are and calculate the total number of words.
 Before you begin reading, use this estimation to determine your pace. So if a document is ~5000
 words in 5 pages and you wish to read it in 10 minutes:
 
-    5000 / 10 = 500 WPM
-    5000 / 5 = ~1000 words per page
-    ~2 minutes per page allotted
+```text
+5000 / 10 = 500 WPM
+5000 / 5 = ~1000 words per page
+~2 minutes per page allotted
+```
 
-## Quarter and Mark
+### Quarter and Mark
+
 Cutler recommends dividing a book into quarters and setting your pace accordingly instead of on a
 per-page basis. Note how many pages are in each quarter and determine your time-limit to finish
 reading them.

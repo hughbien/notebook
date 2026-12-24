@@ -8,36 +8,36 @@ thinking and clarity. An authentic voice will connect you with interesting peopl
 
 It's not just limited to writing either.
 
-> The Shakespeares, Twains, and Austens of the future won't emerge from the book publishing industry.
-> They'll come from YouTube, podcasts, and blogs.
+> The Shakespeares, Twains, and Austens of the future won't emerge from the book publishing
+> industry. They'll come from YouTube, podcasts, and blogs.
 
-# Introductions: Identify What You Should Write About
+## Introductions: Identify What You Should Write About
 
 Choose an *objective* for your article. Then pair it with a *motivation*.
 
 Example objectives:
 
-* teach people how the status quo is wrong
-* identify key trends and make a prediction
-* contribute original insights
-* distill an overwhelming topic into something more approachable
-* share a solution
-* tell a story (that maybe teaches a lesson too)
+- teach people how the status quo is wrong
+- identify key trends and make a prediction
+- contribute original insights
+- distill an overwhelming topic into something more approachable
+- share a solution
+- tell a story (that maybe teaches a lesson too)
 
 Example motivations:
 
-* get something off your chest
-* help yourself reason through an unsolved problem
-* persuade others to do something you believe is important
-* you're obsessed about the topic and just want to share it to others
+- get something off your chest
+- help yourself reason through an unsolved problem
+- persuade others to do something you believe is important
+- you're obsessed about the topic and just want to share it to others
 
 **A good introduction will hook readers into reading more.** It buys goodwill with your audience
 and generates momentum. A hook is a half-told story that teases your talking points. Examples:
 
-* questions - pose an intriguing question
-* narratives - share the beginning on a narrative but withhold the conclusion
-* discoveries - highlight portions of new findings
-* arguments - present your case (but not how you arrived at it just yet)
+- questions - pose an intriguing question
+- narratives - share the beginning on a narrative but withhold the conclusion
+- discoveries - highlight portions of new findings
+- arguments - present your case (but not how you arrived at it just yet)
 
 To generate a hook: ask yourself questions that would make you excited to read it, write those
 questions down, rank them by interest. Your hook can simply be the answer to these questions.
@@ -53,27 +53,29 @@ famine, and war -- through no choice of their own?"
 
 The pros of hooks:
 
-* it becomes a talking point. You're forced to write an interesting article to fulfill it.
-* it saves your reader time. If they're not interested in the hook, they can safely skip the article.
-* you can get feedback immediately by just telling people your hook -- without writing the whole
+- it becomes a talking point. You're forced to write an interesting article to fulfill it.
+- it saves your reader time. If they're not interested in the hook, they can safely skip the
+  article.
+- you can get feedback immediately by just telling people your hook -- without writing the whole
   article
 
 Combat skepticism of readers by:
 
-* teasing original insights in your intro (if readers are worried about reading unoriginal ideas)
-* list points you'll cover (if readers worry about wasting time)
-* rewrite your hook to be clear (if readers believe you have bad writing)
-* don't over-sell your hook (if readers won't believe you'll answer them)
+- teasing original insights in your intro (if readers are worried about reading unoriginal ideas)
+- list points you'll cover (if readers worry about wasting time)
+- rewrite your hook to be clear (if readers believe you have bad writing)
+- don't over-sell your hook (if readers won't believe you'll answer them)
 
 Ask for feedback and constantly re-write your hooks.
 
-# Writing Process: Generate Insights On Your Topic and Write Your First Draft
+## Writing Process: Generate Insights On Your Topic and Write Your First Draft
 
 **The goal of the first draft is to generate ideas.** Brainstorm talking points. Connect the dots
 to learn what you're trying to say.
 
 > When you write a first draft, you write it for yourself. When you rewrite it, you write it
 > for everyone else.
+>
 > - Stephen King
 
 Work backwards from your objective to identify talking points. Find supporting points (points needed
@@ -84,7 +86,8 @@ The first draft process:
 1. choose an objective
 2. write messy braindump of half-formed thoughts, ideas coming from
    hooks/experience/research/experiments/mental-models
-3. transfer best talking points to an outline, especially the ones that are interesting or surprising
+3. transfer best talking points to an outline, especially the ones that are interesting or
+   surprising
 4. write first draft using that outline, in your own voice, filling in the gaps of the outline
 
 When filling in the gaps, ask yourself what's needed to convincingly and logically tie your points
@@ -93,7 +96,7 @@ together? Your outline will change as you write, go with the flow.
 Outros are optional. They can be used to share a poignant takeaway. Or include a relevant quote.
 Or provide next steps.
 
-# Rewriting: For Clarity, Succinctness, and Intrigue
+## Rewriting: For Clarity, Succinctness, and Intrigue
 
 **Rewrite in pursuit of three objectives: clarity, succinctness, and intrigue.**
 
@@ -115,7 +118,7 @@ felt at the most intense part and its end, not the average emotion. So:
 2. Have at least one peak of insight or surprise
 3. Have an ending that satisfyingly justifies why the piece was worth reading
 
-# Building the Habit: Improving as a Writer
+## Building the Habit: Improving as a Writer
 
 The writing process:
 

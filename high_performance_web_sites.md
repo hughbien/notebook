@@ -22,25 +22,27 @@ HTML document. The other 80-90% is spent downloading all the components in the p
 
 The rest of the book offers guidelines and techniques to reduce that 80-90%.
 
-# Make Fewer HTTP Requests
+## Make Fewer HTTP Requests
 
 The Performance Golden Rule reveals that 80-90% of response time is spent making additional HTTP
 requests for all the components of a web page. Each request has overhead associated with it. We can
 use various techniques to reduce the number of requests.
 
-## Image Maps and CSS Sprites
+### Image Maps and CSS Sprites
 
 An **image map** allows you to associate multiple URLs with a single image using HTML's `<map>` tag.
 Example:
 
-    <img usemap="#map1" border=0 src="/images/imagemap.gif">
-    <map name="map1">
-    <area shape="rect" coords="0,0,31,31" href="home.html" title="Home">
-    <area shape="rect" coords="36,0,66,31" href="gifts.html" title="Gifts">
-    <area shape="rect" coords="71,0,101,31" href="cart.html" title="Cart">
-    <area shape="rect" coords="106,0,136,31" href="settings.html" title="Setting">
-    <area shape="rect" coords="141,0,171,31" href="help.html" title="Help">
-    </map>
+```text
+<img usemap="#map1" border=0 src="/images/imagemap.gif">
+<map name="map1">
+<area shape="rect" coords="0,0,31,31" href="home.html" title="Home">
+<area shape="rect" coords="36,0,66,31" href="gifts.html" title="Gifts">
+<area shape="rect" coords="71,0,101,31" href="cart.html" title="Cart">
+<area shape="rect" coords="106,0,136,31" href="settings.html" title="Setting">
+<area shape="rect" coords="141,0,171,31" href="help.html" title="Help">
+</map>
+```
 
 There are some drawbacks to using image maps: defining area coordinates manually is tedious and
 error-prone and it's difficult to work with any shape other than rectangles.
@@ -48,9 +50,11 @@ error-prone and it's difficult to work with any shape other than rectangles.
 **CSS Sprites** let you combine images but are much more flexible. An element can use a large
 background image, but only show a portion of it:
 
-    <div style="background-image: url('a_lot_of_sprites.gif');
-                background-position: -260px -90px;
-                width: 26px; height: 24px;"></div>
+```text
+<div style="background-image: url('a_lot_of_sprites.gif');
+            background-position: -260px -90px;
+            width: 26px; height: 24px;"></div>
+```
 
 For a navigation menu, each nav item could be its own element. Each element would use the same
 background image but have different background positions.
@@ -58,18 +62,22 @@ background image but have different background positions.
 An additional benefit of combined images are they tend to be smaller as a result of reducing image
 overhead (color tables, formatting info, etc...).
 
-## Inline Images
+### Inline Images
 
 You can inline image data via the **data:** URL scheme, see
 [RFC2397](http://tools.ietf.org/html/rfc2397).
 
 The data is in the URL itself following the format:
 
-    data:[<mediatype>][;base64],<data>
+```text
+data:[<mediatype>][;base64],<data>
+```
 
 An example of a red star image would look like:
 
-    <img alt="Red Star" src="data:image/gif;base64,R0lGODlhDAAMALMLAPN8ffB...=" />
+```text
+<img alt="Red Star" src="data:image/gif;base64,R0lGODlhDAAMALMLAPN8ffB...=" />
+```
 
 It can be used anywhere a URL is specified including `<script>` and `<a>` tags. There are some major
 drawbacks:
@@ -82,7 +90,7 @@ drawbacks:
 A clever way to get around the caching drawback is to inline the image in an external CSS file and
 then cache that CSS file. Since the stylesheet is cached, the inline image will also be cached.
 
-## Combined Scripts/Stylesheets
+### Combined Scripts/Stylesheets
 
 In general, external scripts/stylesheets are better for performance. If you modularize your code,
 however, you increase the number of HTTP requests due to separated files. To reduce load time, you
@@ -91,7 +99,7 @@ can combine your scripts and stylesheets as a build process.
 Don't force every page to include script/stylesheets it doesn't need. It's worth the time to analyze
 and benchmark to see which combinations of code has the best performance.
 
-# Use a Content Delivery Network
+## Use a Content Delivery Network
 
 An end user's proximity to the server affects the page's response time. Remember the golden rule, if
 the application web server is closer to the user then 10-20% of the response time is reduced. If the
@@ -103,15 +111,15 @@ locations to deliver content to users more efficiently.
 It's most cost effective to use a CDN provider instead of owning your own CDN. Akamai is the
 industry leader, CDN services include:
 
-* Akamai
-* Mirror Image
-* SAVVIS
-* Limelight
-* Globule, CoDeeN (free)
+- Akamai
+- Mirror Image
+- SAVVIS
+- Limelight
+- Globule, CoDeeN (free)
 
 In addition to improved response times, CDNs offer back ups, extended storage capacity, and caching.
 
-# Add an Expires Header
+## Add an Expires Header
 
 Using an **Expires** header will make your components cacheable, reducing the number of HTTP
 requests on subsequent page views. For HTTP 1.1, caching can be done via the **Cache-Control**
@@ -120,13 +128,17 @@ stylesheets, and video.
 
 The Expires header tells the client the date/time after which the response is considered stale:
 
-    Expires: Thu, 15 Apr 2010 20:00:00 GMT
+```text
+Expires: Thu, 15 Apr 2010 20:00:00 GMT
+```
 
 The Cache-Control header was introduced in HTTP/1.1 to overcome limitations in the Expires header,
 reducing the dependency on clock synchronization of the server and client. Cache-Control uses a
 seconds delta, in this case 10 years:
 
-    Cache-Control: max-age=315360000
+```text
+Cache-Control: max-age=315360000
+```
 
 This technique is known as using a **far future** expires header so clients will never have to
 request the same component again. If you wish to update an image, you'll have to change its URI so
@@ -136,7 +148,7 @@ revision numbers in the filenames.
 You still want to use Expires for browsers that don't support HTTP/1.1, which is probably less than
 1% of your traffic.
 
-# Gzip Components
+## Gzip Components
 
 This rule reduces response times by reducing the size of the response itself. The transfer time
 decreases when fewer packets must travel. This is the easiest technique for reducing page weight and
@@ -145,11 +157,15 @@ has the biggest impact.
 Starting with HTTP/1.1, clients indicate support for compressing with the **Accept-Encoding**
 header:
 
-    Accept-Encoding: gzip, deflate
+```text
+Accept-Encoding: gzip, deflate
+```
 
 If a server sees the header, it can compress its response with one of the methods listed:
 
-    Content-Encoding: gzip
+```text
+Content-Encoding: gzip
+```
 
 Gzip is the most popular/effective compression method that's made freely available by the GNU
 project and standardized by RFC 1952. It's worthwhile to compress your HTML documents, scripts,
@@ -165,11 +181,13 @@ It gets complicated when dealing with proxies. Some proxies cache responses, but
 between compressions. So a browser might not accept a gzipped response, but will accidentally get
 one from a proxy. To fix this, the server should send back the header:
 
-    Vary: Accept-Encoding
+```text
+Vary: Accept-Encoding
+```
 
 Which means distinguish between caches by the Accept-Encoding header.
 
-# Put Stylesheets at the Top
+## Put Stylesheets at the Top
 
 **Progressive rendering** is when a page loads content progressively; it displays whatever if has as
 soon as possible to give users visual feedback. The HTML page is the progress indicator for users.
@@ -187,7 +205,7 @@ Besides a blank white screen, there's also the **flash of unstyled content** whi
 browsers load the relevant CSS. Whereas IE sometimes uses the BWS, FF will tend to render with the
 FOUC.
 
-# Put Scripts at the Bottom
+## Put Scripts at the Bottom
 
 Whereas with stylesheets, progressive rendering is blocked until all stylesheets have been
 downloaded - scripts are the opposite. Moving JavaScript to the bottom enables progressive rendering
@@ -206,17 +224,21 @@ Parallel downloading is disabled while a script is downloading, even on differen
 may use document.write to alter page content, so the browser waits to make sure the page is laid out
 appropriately. Another reason is so that scripts may be executed in proper order.
 
-# Avoid CSS Expressions
+## Avoid CSS Expressions
 
 CSS expressions allow dynamic properties and are supported by IE5 and later.
 
-    background-color: expression((new Date()).gethours()%2 ? "#fff" : "#000");
+```text
+background-color: expression((new Date()).gethours()%2 ? "#fff" : "#000");
+```
 
 It's ignored by other browsers other than IE so developers tend to use it to get IE to behave
 correctly. For example, to get min-width to work correctly in IE6:
 
-    width: expression(document.body.clientWidth < 600 ? "600px" : "auto");
-    min-width: 600px;
+```text
+width: expression(document.body.clientWidth < 600 ? "600px" : "auto");
+min-width: 600px;
+```
 
 The frequency at which CSS expressions are evaluated make them work, but it's also why they often
 have performance issues. They're evaluated when the page is rendered, when the user scrolls, resizes
@@ -225,15 +247,17 @@ the window, and even on mouse movement.
 If you must use CSS expressions, you can use **One-Time Expressions** which override themselves on
 load:
 
-    p { background-color: expression(altBgcolor(this)); }
-    function altBgcolor(elem) {
-      elem.style.backgroundColor = (new Date()).gethours()%2 ? "#fff" : "#000";
-    }
+```text
+p { background-color: expression(altBgcolor(this)); }
+function altBgcolor(elem) {
+  elem.style.backgroundColor = (new Date()).gethours()%2 ? "#fff" : "#000";
+}
+```
 
 In most cases, it's usually easier to just drop the CSS expression completely. For min-width, we can
 just add a JavaScript event handler to window.onresize.
 
-# Make JavaScript and CSS External
+## Make JavaScript and CSS External
 
 In raw terms, inline is faster. External script/css suffer from the overhead of multiple HTTP
 requests (even taking parallel downloading into consideration). External files have the benefit of
@@ -260,7 +284,7 @@ duplicated script in this case, which just means it can only define functions bu
 There's also the **dynamic inline** technique which uses JavaScript to check the cache before
 inlining script/css.
 
-# Reduce DNS Lookups
+## Reduce DNS Lookups
 
 When you type www.yahoo.com into a browser, a DNS resolver is contacted and returns that server's IP
 address. It typically takes 20-120 milliseconds for browsers to look up an IP address. No downloads
@@ -273,7 +297,7 @@ no more than four hostnames.
 Making sure your servers support Keep-Alive also reduces DNS lookups, since browsers won't do a DNS
 lookup if it already has a connection to the server.
 
-# Minify JavaScript
+## Minify JavaScript
 
 **Minification** is the practice of removing unnecessary characters from code to reduce its size,
 thereby improving load times. **Obfuscation** is an alternative which minifies, but also renames
@@ -292,21 +316,21 @@ Minifying CSS typically has less savings than JavaScript, as it usually has fewe
 whitespace. The greatest saving is merging identical rules and removing unused rules, but that may
 be complicated.
 
-# Avoid Redirects
+## Avoid Redirects
 
 A **redirect** reroutes users from one URL to another. They're usually done for HTML pages, but can
 be used for assets in a page. Redirects make your page slower.
 
 Some 3xx status codes are:
 
-* 300 Multiple Choices (based on Content-Type)
-* 301 Moved Permanently
-* 302 Moved Temporarily (aka Found)
-* 303 See Other (clarification of 302)
-* 304 Not Modified (not really a redirect, used for conditional GETs)
-* 305 Use Proxy
-* 306 (no longer used)
-* 307 Temporary Redirect (clarification of 302)
+- 300 Multiple Choices (based on Content-Type)
+- 301 Moved Permanently
+- 302 Moved Temporarily (aka Found)
+- 303 See Other (clarification of 302)
+- 304 Not Modified (not really a redirect, used for conditional GETs)
+- 305 Use Proxy
+- 306 (no longer used)
+- 307 Temporary Redirect (clarification of 302)
 
 301 and 302 are used most often. The URL to redirect to is specified in the **Location** header.
 Despite their names, typically 301 and 302 response is not cached in practice unless additional
@@ -317,15 +341,15 @@ request/response cycle.
 
 Sounders offers some alternatives to redirects:
 
-* redirect for trailing slash => configure your server/app to automatically add it for you on
+- redirect for trailing slash => configure your server/app to automatically add it for you on
   incoming requests
-* permanent redirect to new URLs => support the old URLs via Alias or mod\_rewrite
-* tracking inbound traffic => use the Referrer header
-* tracking outbound traffic => use JavaScript event handlers or **Beacon**
-* prettier URLs => just host your entire site on the "prettier" URL instead of redirecting to the
+- permanent redirect to new URLs => support the old URLs via Alias or mod\_rewrite
+- tracking inbound traffic => use the Referrer header
+- tracking outbound traffic => use JavaScript event handlers or **Beacon**
+- prettier URLs => just host your entire site on the "prettier" URL instead of redirecting to the
   "ugly" URL
 
-# Remove Duplicate Scripts
+## Remove Duplicate Scripts
 
 Including the same external script twice hurts performance with unnecessary HTTP requests (IE only,
 without far future cache) and wasted JavaScript execution.
@@ -333,18 +357,20 @@ without far future cache) and wasted JavaScript execution.
 Duplicate scripts occur due to team size and complexity of the site. One way to avoid it is to use
 your server-side language handle generating `<script>` tags.
 
-    <%= javascript_include_tag :cookie %>
-    def javascript_include_tag(script)
-      @scripts ||= [] 
-      if !@scripts.include?(script)
-        "<script src=\"#{script}.js\">".html_safe
-      end
-    end
+```text
+<%= javascript_include_tag :cookie %>
+def javascript_include_tag(script)
+  @scripts ||= [] 
+  if !@scripts.include?(script)
+    "<script src=\"#{script}.js\">".html_safe
+  end
+end
+```
 
 You could even let your routine handle dependencies between scripts and versioning for far future
 Expires header.
 
-# Configure ETags
+## Configure ETags
 
 **Entity tags (ETags)** are a mechanism that servers/browsers use to validate cached components,
 usually using the resource's checksum and conditional GETs.
@@ -360,7 +386,7 @@ whenever the user clicks Reload or Refresh.
 If-None-Match and If-Modified-Since both need to be satisfied for a 304 response so an incorrect
 ETag ruins caching. It's better to use them correctly or not at all.
 
-# Make Ajax Cacheable
+## Make Ajax Cacheable
 
 Ajax requests can be passive or active. **Passive requests** occur in anticipation of a user's
 future needs, like an email client getting the user's address book before any composition is made.

@@ -4,13 +4,13 @@ By Dale Carnegie, this book teaches you how to maneuver in social settings.
 
 Rules taken from <https://en.wikipedia.org/wiki/How_to_Win_Friends_and_Influence_People>
 
-# Foundation
+## Foundation
 
 1. Don't criticize, condemn, or complain.
 2. Give honest and sincere appreciation.
 3. Arouse in the other person an eager want (make it clear how it will benefit them.)
 
-# How to Win Friends
+## How to Win Friends
 
 1. Become genuinely interested in other people.
 2. Smile.
@@ -20,7 +20,7 @@ Rules taken from <https://en.wikipedia.org/wiki/How_to_Win_Friends_and_Influence
 5. Talk in terms of the other person's interest.
 6. Make the other person feel important – and do it sincerely.
 
-# How to Influence People
+## How to Influence People
 
 1. The only way to get the best of an argument is to avoid it.
 2. Show respect for the other person's opinions. Never say "You're wrong." Think about their

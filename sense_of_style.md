@@ -7,14 +7,14 @@ of phrase are among life's greatest pleasures.
 
 A quick overview:
 
-* the goal of clear writing is to ensure the reader doesn't stumble through prose.
-* words and grammar evolve over time, refer to latest edition of any guide but be doubtful
-* eliminate cliche from writing
-* eliminate jargon and minimize modifiers: adjectives, adverbs, etc... (use more verbs!)
-* write like how you speak
-* English syntax is usually: subject, verb, object - in that order.
+- the goal of clear writing is to ensure the reader doesn't stumble through prose.
+- words and grammar evolve over time, refer to latest edition of any guide but be doubtful
+- eliminate cliche from writing
+- eliminate jargon and minimize modifiers: adjectives, adverbs, etc... (use more verbs!)
+- write like how you speak
+- English syntax is usually: subject, verb, object - in that order.
 
-# Good Writing
+## Good Writing
 
 A good writer deliberately uses surprising transitions: colons, dashes, block quotations - these are
 all hallmarks of lively prose.
@@ -22,11 +22,11 @@ all hallmarks of lively prose.
 A writer controls the reader's perspective on an ongoing story; much like how a cinematographer
 uses camera angles and quick cuts for a film.
 
-* use fresh wording instead of familiar verbiage
-* use concrete images over abstract ones
-* once in a while, use an uncommon word or idiom. But keep most prose simple.
+- use fresh wording instead of familiar verbiage
+- use concrete images over abstract ones
+- once in a while, use an uncommon word or idiom. But keep most prose simple.
 
-# A Window Onto The World
+## A Window Onto The World
 
 The purpose of writing is presentation. The writer orients the reader's gaze to see into a window
 of his world.
@@ -45,7 +45,7 @@ Minimize abstractions. Don't write about what cannot be seen with the eye unless
 Use classic style. As the writer, you know something about the world. The reader is your equal, but
 does not notice what you notice yet. Point it out to them.
 
-# The Curse Of Knowledge
+## The Curse Of Knowledge
 
 As a writer, you're writing for someone else who does not know something that you know.
 
@@ -57,7 +57,7 @@ Remove abstraction. Most of our brains is dedicated to vision.
 It's best to re-read your material after enough time has passed that the text is no longer familiar.
 Make edits from here.
 
-# The Web, The Tree, And The String
+## The Web, The Tree, And The String
 
 Understanding syntax helps a writer avoid bad grammar, convolution, and misleading prose.
 
@@ -65,34 +65,35 @@ Syntax is made up of a tree of phrases to translate a web of thoughts into a str
 
 Parts of speech:
 
-* nouns (including pronouns) - man, play, Sophocles, she, my
-* verbs - marry, write, think, see, imply
-* prepositions - in, around, underneath, before, until
-* adjectives - big, red, wonderful, interesting, demented
-* adverbs - merrily, frankly, impressively, very, almost
-* articles and other determinatives - the, a, some, this, that, many, one, two, three
-* coordinators - and, or, nor, but, yet, so
-* subordinators - that, whether, if, to
+- nouns (including pronouns) - man, play, Sophocles, she, my
+- verbs - marry, write, think, see, imply
+- prepositions - in, around, underneath, before, until
+- adjectives - big, red, wonderful, interesting, demented
+- adverbs - merrily, frankly, impressively, very, almost
+- articles and other determinatives - the, a, some, this, that, many, one, two, three
+- coordinators - and, or, nor, but, yet, so
+- subordinators - that, whether, if, to
 
 Replace obese phrases with learner alternatives:
 
-* "make an appearance with" vs "appear with"
-* "is capable of being" vs "can be"
-* "is dedicated to providing" vs "provides"
-* "in the event that" vs "if"
-* "it is imperative that we" vs "we must"
-* "brought about the organization of" vs "organized"
-* "significantly expedite the process of" vs "speed up"
-* "only a daily basis" vs "daily"
-* "for the purpose of" vs "to"
-* "in the matter of" vs "about"
-* "in view of the fact that" vs "since"
-* "it is widely observed that ..." vs "..."
+- "make an appearance with" vs "appear with"
+- "is capable of being" vs "can be"
+- "is dedicated to providing" vs "provides"
+- "in the event that" vs "if"
+- "it is imperative that we" vs "we must"
+- "brought about the organization of" vs "organized"
+- "significantly expedite the process of" vs "speed up"
+- "only a daily basis" vs "daily"
+- "for the purpose of" vs "to"
+- "in the matter of" vs "about"
+- "in view of the fact that" vs "since"
+- "it is widely observed that ..." vs "..."
 
 Employ some elements of poetry. Establish rhythm in your prose. Consider using parallel structure -
-two almost identical sentence except one key difference, which highlights the difference even more so.
+two almost identical sentence except one key difference, which highlights the difference even more
+so.
 
-# Arcs Of Coherence
+## Arcs Of Coherence
 
 Ensure that the reader will grasp the topic, get the point, keep track of the players, and see
 how one idea follows from another.
@@ -108,4 +109,5 @@ Similar to topics and comments, always write given knowledge before introducing 
 Start strong. "We're going to die, and that makes us the lucky ones." is a terrific leading
 sentence. It's an unpleasant fact followed by paradox.
 
-Always write light before heavy. If you have a complicated phrase, move it to the end of a paragraph.
+Always write light before heavy. If you have a complicated phrase, move it to the end of a
+paragraph.

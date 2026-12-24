@@ -3,19 +3,19 @@
 Notes on [Programming Crystal](https://pragprog.com/book/crystal/programming-crystal)
 by Ivo Balbaert and Simon St. Laurent.
 
-# Diving into Crystal
+## Diving into Crystal
 
 Crystal comes with:
 
-* a static type system with automatically inferred types
-* garbage collection and memory safety
-* compilation to machine code through LLVM
-* macro system
-* full OOP
-* generics and method/operator overloading
-* scalability and concurrency via fibers
+- a static type system with automatically inferred types
+- garbage collection and memory safety
+- compilation to machine code through LLVM
+- macro system
+- full OOP
+- generics and method/operator overloading
+- scalability and concurrency via fibers
 
-# Crystal Foundations
+## Crystal Foundations
 
 Variables are assigned with `=`. Crystal can infer the type, but you can also be explicit.
 
@@ -128,7 +128,8 @@ Ranges are specified with `..` for inclusive or `...` for exclusive.
 You can also specify a `loop` for an infinite loop. Use the `break` keyword to stop it. `while` can
 be used as a traditional while loop. `until` is the equivalent of `while !condition`.
 
-Methods are defined just like Ruby. Crystal can usually infer the type, but you can be explicit also:
+Methods are defined just like Ruby. Crystal can usually infer the type, but you can be explicit
+also:
 
 ```cr
 def double(num)
@@ -202,7 +203,7 @@ num.times do |i|
 end
 ```
 
-# Typing Variables and Controlling the Flow
+## Typing Variables and Controlling the Flow
 
 Crystal is strongly typed. You can try to convert between types using `to_*` methods:
 
@@ -270,17 +271,17 @@ Direction::South # South
 Direction::South.value # => 2
 ```
 
-Regular expressions use the PCRE syntax via the C library. Patterns are created with the `/pattern`
-syntax or `%r(pattern)`. Use `=~` to determine if a string matches, which will returning the starting
-position of the match or nil. If parenthesis are in your pattern, `$1, $2, ...` will return the
-matched part. Or you can use `String#match` to return a MatchData object.
+Regular expressions use the PCRE syntax via the C library. Patterns are created with the `/pattern` syntax or
+`%r(pattern)`. Use `=~` to determine if a string matches, which will returning the starting position of the match or
+nil. If parenthesis are in your pattern, `$1, $2, ...` will return the matched part. Or you can use `String#match` to return a
+MatchData object.
 
 Other composite types:
 
-* Tuples group related values: `{42, "silver", 'C'}` or `Tuple.new(42, "silver", 'C')`
-* NamedTuples are fixed size hashes with keys known at compile time:
+- Tuples group related values: `{42, "silver", 'C'}` or `Tuple.new(42, "silver", 'C')`
+- NamedTuples are fixed size hashes with keys known at compile time:
   `{name: "Crystal", year: 2017}`
-* Sets don't have any order but store unique values: `Set{41, 42, 43}`
+- Sets don't have any order but store unique values: `Set{41, 42, 43}`
 
 Nilable types can be declared like so: `n: Int32 | Nil` or `a : Int32?`. The method `#try` can be
 used to use the variable, the block will return nil if no value exists.
@@ -311,7 +312,7 @@ when 2
 end
 ```
 
-# Using Classes and Structs
+## Using Classes and Structs
 
 Here's an example Crystal program:
 
@@ -478,7 +479,7 @@ matching: `rescue ex : CoolException | KeyError`.
 
 Define a list of procs like `@callbacks = [] of ->`. Then call them like `@callbacks.each &.call`.
 
-# Working with Modules
+## Working with Modules
 
 `require` will search for files on the current path. Subsequent requires for a previously required
 file will do nothing. `require "./part"` searches for part.cr or part/part.cr. Use ".." for the
@@ -505,17 +506,17 @@ Crystals::Rhomic.new
 typeof(Crystals) # => Class
 ```
 
-If you don't want to write `def self.` repeatedly, you can use `extend self` in the module
-definition. It's a common idiom. `include` a module to include all of its definitions in the current
-namespace -- also known as mixing in. Modules can include abstract methods, every class that includes
-it must have a specific implementation. Modules are prepended into the ancestor list.
+If you don't want to write `def self.` repeatedly, you can use `extend self` in the module definition. It's a common idiom. `include`
+a module to include all of its definitions in the current namespace -- also known as mixing in.
+Modules can include abstract methods, every class that includes it must have a specific
+implementation. Modules are prepended into the ancestor list.
 
 Some built-in modules that are useful:
 
-* Comparable: for `<=>` and `==`
-* Enumerable: for working with `#each` and iterators
+- Comparable: for `<=>` and `==`
+- Enumerable: for working with `#each` and iterators
 
-# Managing Projects
+## Managing Projects
 
 Use the Crystal tool chain to manage projects, also called shards.
 
@@ -554,7 +555,7 @@ installed with `shards list`.
 
 Use the `--release` flag when you're ready to deploy your code. You'll get a single binary.
 
-# Advanced Features
+## Advanced Features
 
 Macros can be used for metaprogramming. It looks like:
 
@@ -578,9 +579,9 @@ end
 There's also {% if %} and {% else %}. Similar to Ruby's method_missing, there's a macro:
 `macro method_missing(call); # ...; end`. Other macros invoked at compile time include:
 
-* inherited - when a subclass is defined
-* included - when a module is included
-* extended - when a module is extended
+- inherited - when a subclass is defined
+- included - when a module is included
+- extended - when a module is extended
 
 When a Crystal program starts, a main fiber executes top level code. A Runtime Fiber Scheduler
 takes care of executing all fibers in the queue. A non-blocking Event Loop fiber is in charge of

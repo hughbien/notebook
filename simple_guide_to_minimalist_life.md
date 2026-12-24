@@ -2,17 +2,17 @@
 
 A reference guide by Leo Babauta on leading a simple life.
 
-# What Is A Minimalist Life & How To Become A Minimalist
+## What Is A Minimalist Life & How To Become A Minimalist
 
 **Figure out what makes you happy - get rid of the rest, make room for important.**
 
 Some common goals:
 
-* have more freedom and time
-* have more room for what's important
-* have less worry
-* be more frugal
-* be healthier
+- have more freedom and time
+- have more room for what's important
+- have less worry
+- be more frugal
+- be healthier
 
 The principles to achieve these goals are are:
 
@@ -29,7 +29,7 @@ The steps to take to reach these goals are:
 3. Start simplifying your schedule
 4. Slowly edit everything you do with principles in mind
 
-# Contentedness & Simplifying What You Do
+## Contentedness & Simplifying What You Do
 
 It's not enough to strip clutter - it will come back unless you're content. You must realize that
 **you already have enough**: food, water, basic clothing, shelter, and loved ones. That's all you
@@ -39,15 +39,16 @@ content.
 Everyone has their own limit to what's a non-necessity. Examples of what you can might be able to
 get rid of:
 
-* cars - can you share one car, use public transportation, bike, or walk?
-* meat - can you be a vegetarian, vegan, weekday vegetarian/vegan?
-* excessive clothes - can you make do with a basic wardrobe?
-* big house - less stuff means less house
+- cars - can you share one car, use public transportation, bike, or walk?
+- meat - can you be a vegetarian, vegan, weekday vegetarian/vegan?
+- excessive clothes - can you make do with a basic wardrobe?
+- big house - less stuff means less house
 
 It's not just about what you own, **it's also about what you do**. Get rid of commitments you don't
 enjoy. Only do what's necessary and what you do enjoy.
 
 > Sometimes I do what I want to do. The rest of the time, I do what I have to do.
+>
 > - Cicero in Gladiator
 
 Reduce your commitments by:
@@ -57,7 +58,7 @@ Reduce your commitments by:
 3. Slowly remove the ones that didn't make the cut
 4. If a new one pops up, only say yes if it's a "Hell Yes!" - otherwise say no
 
-# Clearing Clutter: Home & Workspace
+## Clearing Clutter: Home & Workspace
 
 Stuff weighs you down, stresses you out, is expensive (to buy, store, maintain), and creates
 clutter. Clutter is poison. Some simple rules to remove clutter:
@@ -72,31 +73,31 @@ once.
 
 Tips for your workspace:
 
-* have one inbox
-* clear out the inbox every day
-* clear your desk
-* get rid of knick-knacks
-* clear your computer desktop
-* consider going paperless
-* eliminate unnecessary tools
-* simplify filing
+- have one inbox
+- clear out the inbox every day
+- clear your desk
+- get rid of knick-knacks
+- clear your computer desktop
+- consider going paperless
+- eliminate unnecessary tools
+- simplify filing
 
-# Minimalist Travel, Wardrobe, Grooming
+## Minimalist Travel, Wardrobe, Grooming
 
 The minimalist travels with a light bag, itinerary, and attitude. Pack as lightly as possible and
 keep your itinerary loose. Can you make do with just a carry-on bag?
 
 Leo's travel bag:
 
-* travel docs (passport, credit card, ID)
-* toiletries (deodorant, toothbrush)
-* 2 pairs of shorts/jeans
-* 2 tshirts
-* 2 pairs underwear
-* swim trunks or hoodie
-* 1 book
-* journal/pen
-* camera, charger
+- travel docs (passport, credit card, ID)
+- toiletries (deodorant, toothbrush)
+- 2 pairs of shorts/jeans
+- 2 tshirts
+- 2 pairs underwear
+- swim trunks or hoodie
+- 1 book
+- journal/pen
+- camera, charger
 
 You can buy what you need at the destination. You can wash your clothes at night in the sink or
 shower. This is all packed in a light backpack. Use high tech fabrics, which dry over night and lets
@@ -111,7 +112,7 @@ clothes you haven't worn in the past 6 months.
 
 For grooming Leo just uses soap, toothbrush, toothpaste, razor, shaving cream, and deodorant.
 
-# Minimalist Food, Fitness, Finances
+## Minimalist Food, Fitness, Finances
 
 **Eat less.** Eat food in as natural a state as possible. Prepare simply so you don't have to spend
 all day in the kitchen.
@@ -130,13 +131,13 @@ whole grains, and lean proteins. Shoot for 90% of the time.
 
 **Cook for yourself to save money and be healthier!** Some simple recipes:
 
-* dress up an Amy's Kitchen frozen pizza with veggies
-* rolled oats with berries, nuts, fruits, flaxseed, cinnamon, etc...
-* veggie chilli
-* black bean tacos with lettuce, tomatoes, corn, salsa
-* yogurt, fruit, berries, and nuts
-* whole grain pita, hummus, olives, tomatoes, spinach
-* whole grain pasta with veggies
+- dress up an Amy's Kitchen frozen pizza with veggies
+- rolled oats with berries, nuts, fruits, flaxseed, cinnamon, etc...
+- veggie chilli
+- black bean tacos with lettuce, tomatoes, corn, salsa
+- yogurt, fruit, berries, and nuts
+- whole grain pita, hummus, olives, tomatoes, spinach
+- whole grain pasta with veggies
 
 Note to self: check out the longevity diet (restricted caloric intake) and fast 5 diet.
 
@@ -144,16 +145,16 @@ Minimalist fitness focuses on working out less with less equipment. Start out wi
 been inactive. Slowly upgrade to a walk-run or jog-run. The key is to get active. Use your
 bodyweight instead of gym equipment:
 
-* pull-ups
-* push-ups
-* jump squats
-* bicycle crunches
-* jumping lunges
-* burpees
-* hanging knee raises
-* diamond push-ups
-* planks
-* chin-ups
+- pull-ups
+- push-ups
+- jump squats
+- bicycle crunches
+- jumping lunges
+- burpees
+- hanging knee raises
+- diamond push-ups
+- planks
+- chin-ups
 
 You can also mix in some biking, dumbbells, bar bells, kettlebells, jump rope, martial arts, or
 crossfit.
@@ -167,7 +168,7 @@ Minimalist finances means:
 5. Automate finances (savings, bill paying)
 6. Don't buy unless you need it and have the money
 
-# Dealing With Non-Minimalist Loved Ones
+## Dealing With Non-Minimalist Loved Ones
 
 Some tips from Leo:
 
@@ -179,7 +180,7 @@ Some tips from Leo:
 6. Find compromises
 7. Find acceptance
 
-# Minimalism Is The End Of Organizing And The Start Of Sustainability
+## Minimalism Is The End Of Organizing And The Start Of Sustainability
 
 When you have less stuff, you don't have to organize. Closets without too much clothes don't need to
 be organized. Tasks don't need a complicated system if you've a few commitments. The need to

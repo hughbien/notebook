@@ -2,7 +2,7 @@
 
 Notes on [Jest documentation](https://jestjs.io/docs/en/getting-started).
 
-# Getting Started
+## Getting Started
 
 Install with yard or npm:
 
@@ -41,7 +41,7 @@ Then `yarn test` or `npm run test` to run tests.
 You can run jest directly by installing it first: `yarn global add jest` or
 `npm install jest --global`.
 
-# Using Matchers
+## Using Matchers
 
 Common matchers:
 
@@ -110,7 +110,7 @@ expect(fetchData()).resolves.toBe(val);
 expect(fetchData()).rejects.toMatch("error");
 ```
 
-# Testing Asynchronous Code
+## Testing Asynchronous Code
 
 Async code needs to be specifically handled with Jest. Tests pass a `done` argument, when called
 it will signal to Jest that the test has finished execution. This is useful for callbacks:
@@ -164,7 +164,7 @@ test("the data is peanut butter", async () => {
 });
 ```
 
-# Setup and Teardown
+## Setup and Teardown
 
 Use `beforeEach` and `afterEach` for setup/teardown per test. Use `beforeAll` and `afterAll` for
 one-time setup/teardown. You can group them together via `describe` blocks.
@@ -185,7 +185,7 @@ describe(() => {
 });
 ```
 
-# Mock Functions
+## Mock Functions
 
 Use `jest.fn` to create a mock function.
 

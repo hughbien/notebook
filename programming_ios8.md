@@ -2,17 +2,19 @@
 
 A complete guide to creating iOS8 apps with Swift. By Matt Neuburg.
 
-# Views
+## Views
 
 UIWindow is the top of the view hiearchy:
 
-    let w = UIWindow(frame: UIScreen.mainScreen().bounds)
+```text
+let w = UIWindow(frame: UIScreen.mainScreen().bounds)
+```
 
 The application lifecycle handles creating and retaining the window. UIApplicationMain creates an
 app delegate, whose window property is assigned and remains for the lifetime of an app. You
-typically don't add views manually, instead you obtain a view controller and assign it to the window's
-`rootViewController` property. If you're using the main storyboard, this will be done automatically
-for it and is the storyboard's initial view controller.
+typically don't add views manually, instead you obtain a view controller and assign it to the
+window's `rootViewController` property. If you're using the main storyboard, this will be done automatically for it and
+is the storyboard's initial view controller.
 
 The window has a root view which is the `rootViewController`'s `view` property. There's only one.
 The window's `makeKeyAndVisible` method makes the app's interface visible.
@@ -48,97 +50,102 @@ The creation of window for an app without main storyboard:
 
 To access the window:
 
-* all UIView instances have a `window` property, this is nil if it's not in the interface though
-* UIApplication.sharedApplication().delegate!.window!
-* UIApplication.sharedApplication().keyWindow is more voalitile because the app creates temporary
+- all UIView instances have a `window` property, this is nil if it's not in the interface though
+- UIApplication.sharedApplication().delegate!.window!
+- UIApplication.sharedApplication().keyWindow is more voalitile because the app creates temporary
   windows, so the previous line is preferred
 
 If you used storyboard, you can use Interface Builder to create view controllers and other subviews.
 You can also use the view controller's `viewDidLoad` method to add subviews:
 
-    override func viewDidLoad() {
-      super.viewDidLoad()
-      let mainview = self.view
-      let v = UIView(frame: CGRectMake(100,100,50,50))
-      v.backgroundColor = UIColor.redColor()
-      mainview.addSubview(v)
-    }
+```text
+override func viewDidLoad() {
+  super.viewDidLoad()
+  let mainview = self.view
+  let v = UIView(frame: CGRectMake(100,100,50,50))
+  v.backgroundColor = UIColor.redColor()
+  mainview.addSubview(v)
+}
+```
 
 If you didn't use storyboard, you can assign `rootViewController` and add subviews in the app
 delegate:
 
-    func application(application: UIApplication,
-         didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-      // ... create/assign window ...
-      self.window!.rootViewController = UIViewController()
-      let mainview = self.window!.rootViewController!.view
-      v = UIView(frame: CGRectMake(100,100,50,50))
-      v.backgroundColor = UIColor.redColor()
-      mainview.addSubview(v)
-      self.window!.makeKeyAndVisible()
-      return true
-    }
+```text
+func application(application: UIApplication,
+     didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+  // ... create/assign window ...
+  self.window!.rootViewController = UIViewController()
+  let mainview = self.window!.rootViewController!.view
+  v = UIView(frame: CGRectMake(100,100,50,50))
+  v.backgroundColor = UIColor.redColor()
+  mainview.addSubview(v)
+  self.window!.makeKeyAndVisible()
+  return true
+}
+```
 
 View hierarchies are similar to layout in HTML/CSS. Subviews are drawn above their superviews. Later
 siblings are also drawn above their earlier siblings. Interface Builder has "Send to Front/Back" and
-"Send Forward/Backward" to manipulate ordering. Or it can be done in code. Properties/methods to know:
+"Send Forward/Backward" to manipulate ordering. Or it can be done in code. Properties/methods to
+know:
 
-* `clipsToBounds` property should be set if you want to clip a child's views to its parent's bounds
-* `superview` to access the parent
-* `isDescendantOfView:`
-* `tag` numeric value
-* `viewWithTag:` to access it by numeric value
-* `addSubview:`
-* `removeFromSuperview`
-* `didAddSubview:`, `willRemoveSubview:`, `didMoveToSuperview:`, `willMoveToSuperview:`,
+- `clipsToBounds` property should be set if you want to clip a child's views to its parent's bounds
+- `superview` to access the parent
+- `isDescendantOfView:`
+- `tag` numeric value
+- `viewWithTag:` to access it by numeric value
+- `addSubview:`
+- `removeFromSuperview`
+- `didAddSubview:`, `willRemoveSubview:`, `didMoveToSuperview:`, `willMoveToSuperview:`,
   `didMoveToWindow:`, `willMoveToWindow:`
-* `insertSubview:atIndex:`, `insertSubview:belowSubview:`, `insertSubview:aboveSubview:`,
+- `insertSubview:atIndex:`, `insertSubview:belowSubview:`, `insertSubview:aboveSubview:`,
   `exchangeSubviewAtIndex:withSubviewAtIndex:`, `bringSubviewToFront:`, `sendSubviewToBack:`
-* remove all subviews: `for v in view.subviews as [UIView] { v.removeFromSuperview() }`
-* `hidden` property to make visible/invisible
-* `backgroundColor` property
-* `alpha` property for transparency
-* `opaque` property hints to the drawing system for optimizations, set to true if it will always be
+- remove all subviews: `for v in view.subviews as [UIView] { v.removeFromSuperview() }`
+- `hidden` property to make visible/invisible
+- `backgroundColor` property
+- `alpha` property for transparency
+- `opaque` property hints to the drawing system for optimizations, set to true if it will always be
   opaque for more efficient drawing (not handled automatically, your job to set it)
 
-# Drawing
+## Drawing
 
-# Layers
+## Layers
 
-# Animation
+## Animation
 
-# Touches
+## Touches
 
-# View Controllers
+## View Controllers
 
-# Scroll Views
+## Scroll Views
 
-# Table Views
+## Table Views
 
-# iPad Views
+## iPad Views
 
-# Text Controls and Views
+## Text Controls and Views
 
-# Web Views
+## Web Views
 
-# Other UIKit Views
+## Other UIKit Views
 
-# Modal Dialogs
+## Modal Dialogs
 
-# Audio
+## Audio
 
-# Video and AV Foundation
+## Video and AV Foundation
 
-# Music Library
+## Music Library
 
-# Photo Library
+## Photo Library
 
-# Address Book
+## Address Book
 
-# Calendars
+## Calendars
 
-# Email, SMS, and Social
+## Email, SMS, and Social
 
-# Maps
+## Maps
 
-# GPS
+## GPS

@@ -2,7 +2,7 @@
 
 Notes on [Epicurus And The Pleasant Life](https://epicurusphilosophy.com) by Haris Dimitriadis.
 
-# Pleasure: The Guide To Life
+## Pleasure: The Guide To Life
 
 > Pleasure is the beginning and the end of the happy life.
 
@@ -12,36 +12,36 @@ than pure -- it's mixed with pain. An activity is pleasurable if it provides mor
 pain it involves. Epicurus wants us to pursue pure pleasure, without being carried away with
 pleasure that requires pain.
 
-* pure pleasure -- without pain
-* mixed pleasure -- requires pain to achieve
-* natural desires -- hard-wired into human beings by nature, meant for good/healthy purposes
-* unnatural desires -- destructive towards our natural state
-* necessary -- foundational needs of life like health, food, shelter
-* unnecessary -- mixed pleasure but are not necessary for continuation of life or painlessness,
+- pure pleasure -- without pain
+- mixed pleasure -- requires pain to achieve
+- natural desires -- hard-wired into human beings by nature, meant for good/healthy purposes
+- unnatural desires -- destructive towards our natural state
+- necessary -- foundational needs of life like health, food, shelter
+- unnecessary -- mixed pleasure but are not necessary for continuation of life or painlessness,
   we can live without it
 
 Pursue the natural and necessary pleasures. Enjoy (in moderation) the natural and unnecessary.
 Avoid unnecessary pain.
 
-# Natural And Necessary
+## Natural And Necessary
 
-## Health
+### Health
 
 Physical and mental health should be pursued as a foundational natural/necessary pleasure. The
 highest pleasure is survival. A healthy human needs: food, shelter, safety, friends, altruism, and
 knowledge.
 
-## Food
+### Food
 
 Food for sustaining our lives is sufficient to drive the value of pleasure to its peak level.
 Epicurus does not suggest you should confine yourself to a frugal diet when circumstances allow for:
 
-* healthy
-* tasteful
-* consumed in a pleasant environment
-* in the company of friends
+- healthy
+- tasteful
+- consumed in a pleasant environment
+- in the company of friends
 
-## Housing
+### Housing
 
 We have a natural desire to shield ourselves from extremities of nature (cold/rain/heat/sun). We
 need shelter to survive. Housing produces one of the highest pleasures.
@@ -59,16 +59,16 @@ be better to avoid the extreme stress of mortgages.
 Location and neighborhood is of primary importance in regards to safety, health, and friendship. But
 not so much for luxury and status.
 
-## Safety
+### Safety
 
 Safety is an essential need for humans. Safety can be found in a just government, through laws
 and social contracts. It can be found in the acquisition of friends. It can be found in the
 avoidance of insecurity due to uncertainty of the future.
 
 The vast majority of people avoid risk and prefer safety. Safety refers to physical, psychological,
-and financial safety. 
+and financial safety.
 
-## Friendship
+### Friendship
 
 > Of all that wisdom for the fullest happiness of one's entire life, by far the greatest is the
 > acquisition of friendship.
@@ -85,9 +85,10 @@ enjoyment. Epicurus considers friendship a natural/necessary desire.
 
 Friendships have both quantitative (number of friends, frequency of interaction, duration of
 meetings) and qualitative traits. Frequent contact with friends is connected to more social trust,
-less stress, and better health. Qualitative relates to the satisfaction provided by the relationship.
+less stress, and better health. Qualitative relates to the satisfaction provided by the
+relationship.
 
-## Altruism
+### Altruism
 
 The Epicurean view is that people originally create friendships for reciprocal benefit, but
 eventually come to appreciate friends for their own sake, irrespective of utility. This development
@@ -106,7 +107,7 @@ Humans make altruistic acts not just for the benefit of another, or because of a
 but to improve the well-being of the self. There is no such thing as selfless altruism. It is
 concealed egoism, a source of natural and necessary pleasure to feel impactful and have purpose.
 
-## Knowledge
+### Knowledge
 
 Epicurus valued reason to evaluate the soundness of the natural desires that emerge from
 sensations/emotions/preconceptions/perceptions. Even if one is healthy, surrounded by friends, they
@@ -115,14 +116,14 @@ cannot be happy without knowledge. Information is an innate component of human n
 > So vehement a love, then, of knowledge and science is innate in us, that no one can doubt that
 > the nature of man is drawn to them without being attracted to any external gain.
 
-# Natural And Non-Necessary
+## Natural And Non-Necessary
 
 These pursuits are not necessary desires, but does add value through variety. Whereas the absence
 of necessary desires will result in pain, the absence of non-necessary desires will not. These
 items are luxuries, albeit natural. Epicurus suggests we pursue them, in moderation, as long as it
 does not create more pain than the pleasure derived from it.
 
-## Sex
+### Sex
 
 Sexuality is the most enjoyable experience after water and food. The desire is so powerful, that it
 can absorb energy from other necessary human needs. It can be enjoyable if we are willing to take
@@ -142,7 +143,7 @@ Multiple pieces of research correlate health and sexual activity. It lowers dang
 cancer in men. Regular sex boosts the immune system, lowers blood pressure, increases tolerance
 to colds/flu, and relieves stress.
 
-## Family
+### Family
 
 Epicurus' view on family reflects the circumstances of his era, that having a family was difficult.
 If conditions were favorable, he might have concluded otherwise.
@@ -155,7 +156,7 @@ loving and caring for the children of his friends.
 In contemporary views, children are the source of our greatest joys and sorrows. Parents often talk
 about how children provide meaning in their lives, rather than happiness.
 
-## Exercise
+### Exercise
 
 > Eating healthily by itself will not keep a man well; he must also have physical exercise.
 
@@ -170,7 +171,7 @@ a cheerful/active mood. It improves the quality of sleep. It reduces accumulated
 
 Exercise -- just do it.
 
-## The Senses
+### The Senses
 
 Epicurus appreciated the senses and recognized they had two roles: ultimate means of truth and
 source of intense pleasure. All of our knowledge comes from the senses.
@@ -199,7 +200,7 @@ Hearing - enjoy the voice of a loved one and making conversation. Enjoy music in
 Smell - smells easily trigger memories in our life. Use them to remember the pleasant moments of
 the past. Smell a freshly baked apple pie, homemade bread, freshly cut grass.
 
-## Nature
+### Nature
 
 Activities in nature offer pleasures, especially combined with exercise and the senses. Enjoy the
 emotions that will range from peace to enthusiasm. Experiencing the wilderness creates a sense of
@@ -208,37 +209,37 @@ enchantment, being alive, community, and meaningfulness.
 There is a positive link between nature and physical/mental health. It's so strong, it's considered
 an effective strategy for better public health.
 
-## Humor, Arts, Aesthetics
+### Humor, Arts, Aesthetics
 
 Humor/laughter increases the pleasure of being alive. It fulfills a vital function in lives. It
 belongs to the field of positive psychology.
 
-## Enjoyment And Flow
+### Enjoyment And Flow
 
-# Existential Fears
+## Existential Fears
 
-## Death
+### Death
 
-## God(s)
+### God(s)
 
-## Natural Phenomena
-
-# Human Nature
+### Natural Phenomena
 
 ## Human Nature
 
-## Who Am I?
+### Human Nature
 
-# Epicurean Philosophical Themes
+### Who Am I?
 
-## Meaning In Life
+## Epicurean Philosophical Themes
 
-## Free Will
+### Meaning In Life
 
-## Money And Happiness
+### Free Will
 
-## Politics
+### Money And Happiness
 
-## Decision-Making
+### Politics
 
-## Pursuit of Happiness In Moderation
+### Decision-Making
+
+### Pursuit of Happiness In Moderation

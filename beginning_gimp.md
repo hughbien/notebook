@@ -2,7 +2,7 @@
 
 An introduction to the GNU Image Manipulation Program or GIMP by Guillermo S. Romero.
 
-# Getting to Know GIMP
+## Getting to Know GIMP
 
 The Toolbox window is GIMP's main window and includes most of the functions you'll be using. Its
 menu bar isn't tied to any particular image. When you activate a tool, its options will be displayed
@@ -24,7 +24,7 @@ have higher quality.
 
 You can customize your keyboard shortcuts with `Edit -> Keyboard Shortcuts...`.
 
-# Improving Digital Photos
+## Improving Digital Photos
 
 This chapter covers some basics like opening files, scaling, cropping, and saving files. I'll note
 them very quickly:
@@ -38,14 +38,14 @@ You've got a lot of options for formats. For JPEGs, there are a few quality sett
 trade-offs. Make sure you have `Show Preview` checked. Remember JPEG has lossy compression so it
 loses quality every time you save. Some of the advanced options are:
 
-* Optimize reduces file size without reducing quality, no reason not to use it
-* Progressive lets users see a poor quality version when downloading the image before the high
+- Optimize reduces file size without reducing quality, no reason not to use it
+- Progressive lets users see a poor quality version when downloading the image before the high
   quality replaces it
-* Smoothing, use restart markers, subsampling, and DCT method have good defaults that you shouldn't
+- Smoothing, use restart markers, subsampling, and DCT method have good defaults that you shouldn't
   need to adjust
-* Save EXIF data will save metadata about the image like camera information
-* XMP is Adobe's metadata just like EXIF
-* Comment is where you can include plaintext like your name
+- Save EXIF data will save metadata about the image like camera information
+- XMP is Adobe's metadata just like EXIF
+- Comment is where you can include plaintext like your name
 
 The Crop tool is relatively straightforward to use. Just select it from the toolbox and drag the
 area to keep. There are also some additional options like cropping the current layer only, fixed
@@ -63,11 +63,11 @@ Some other adjustments you can make are Threshold (turns image into two tones wi
 threshold), Posterize (turns into an artistic poster), Desaturate (removes color), Invert, and Auto
 (automated tools for photos). The Auto dialog can be broken down further:
 
-* Equalize spreads the image colors out
-* White Balance corrects color casts
-* Color Enhance makes the colors more intense
-* Normalize adjusts the exposure on underexposed images
-* Stretch Contrast and Stretch HSV are like Normalize, but operate on the three color channels
+- Equalize spreads the image colors out
+- White Balance corrects color casts
+- Color Enhance makes the colors more intense
+- Normalize adjusts the exposure on underexposed images
+- Stretch Contrast and Stretch HSV are like Normalize, but operate on the three color channels
   independently
 
 The `Image -> Transform` menu lets you rotate or flip your image.
@@ -75,13 +75,13 @@ The `Image -> Transform` menu lets you rotate or flip your image.
 Sharpening can be done via the Sharpen or Unsharp Mask actions, both under `Filters -> Enhance`.
 Unsharp Mask is very simple to use:
 
-* Radius effects distance that sharpening works
-* Amount is how strong it is
-* Threshold controls smoothness
+- Radius effects distance that sharpening works
+- Amount is how strong it is
+- Threshold controls smoothness
 
 Use `Filters -> Enhance -> Red Eye Removal` to remove red eyes.
 
-# Introduction to Layers
+## Introduction to Layers
 
 An image is made up of multiple layers, each on top of another. If a layer is completely opaque, it
 will cover all layers underneath it. Use the Layers Dialog at `File -> Dialogs -> Layers` or
@@ -107,20 +107,20 @@ to align multiple layers.
 
 The Layer Dialog has many useful features:
 
-* Layer Mode - the blending mode for the current layer
-* Opacity - what % is transparent
-* Keep Transparent - lock transparency so you can't draw on transparent portions of the layer
-* Layers List - contains each layer
-* Visibility Eye - toggles visibility
-* Chain Link - locks two layers together
-* Preview - preview of each layer
-* Masks - hide portions of the layer
+- Layer Mode - the blending mode for the current layer
+- Opacity - what % is transparent
+- Keep Transparent - lock transparency so you can't draw on transparent portions of the layer
+- Layers List - contains each layer
+- Visibility Eye - toggles visibility
+- Chain Link - locks two layers together
+- Preview - preview of each layer
+- Masks - hide portions of the layer
 
 You can even right-click a layer for a context menu and more actions. For example, a useful one is
 "Add Alpha Channel" which adds a transparency channel to the current layer. That way, erasing leaves
 transparency instead of just plain white.
 
-# Drawing
+## Drawing
 
 The first rule of drawing is to create a new layer. Add one with a name, width/height, and
 transparent fill type.
@@ -145,7 +145,7 @@ Resynthesizer does an even better job.
 
 You can also fill with gradients using the Gradient Fill tool.
 
-# Selection
+## Selection
 
 To toggle your selection, use `View -> Show/Hide Selection` or `Ctrl-T`. The Select menu has a lot
 of actions, like All or None (`Ctrl-A` and `Shift-Ctrl-A`) that are useful. `Select -> Invert` to
@@ -154,15 +154,15 @@ keeps the pasted layer in the exact same location.
 
 Also in the Select menu, you can:
 
-* By Color - create a selection by color matching
-* From Path - turn a vector path into a selection
-* Selection Editor - edits your current selection
-* Feather - makes edges fuzzier
-* Sharpen - does the reverse
-* Shrink and Grow
-* Border - replaces a selection with a new one that follows the border
-* Rounded Rectangle - to round off selections
-* To Path - converts a selection to a path
+- By Color - create a selection by color matching
+- From Path - turn a vector path into a selection
+- Selection Editor - edits your current selection
+- Feather - makes edges fuzzier
+- Sharpen - does the reverse
+- Shrink and Grow
+- Border - replaces a selection with a new one that follows the border
+- Rounded Rectangle - to round off selections
+- To Path - converts a selection to a path
 
 Moving from the center of a selection will move the selection boundaries. Moving from the edge will
 change the boundaries. Dragging with Ctrl and Alt pressed will float and move the selection.
@@ -175,6 +175,7 @@ point to close the path. Hit Enter to create a selection. When you're creating a
 drag a point to create a curve.
 
 There are three modes with the Bezier Path tool: Design, Edit, and Move. By default you're in Design
+
 - which is for adding new nodes. Switch to Edit to add/delete points. Check the Polygonal box if you
 want to toggle the handles on new points. Remove a point by Shift-clicking on it in Edit mode.
 
@@ -205,7 +206,7 @@ SIOX or Simple Interactive Object Extraction is a new tool for automated foregro
 First, draw an outline around the object. Next, draw on the object you want to extract. Stay away
 from the parts you don't want. The tool will create a selection for you, hit Enter to accept.
 
-# Erasing and Touching Up
+## Erasing and Touching Up
 
 Dodge/burn are terms from film photography. By exposing certain parts for a shorter/longer time, you
 can get better details in light/dark areas.
@@ -233,7 +234,7 @@ color/lighting of the destination.
 
 The Blur/Sharpen tool is like a mini blur/sharpen filter via brush.
 
-# Filters and Effects
+## Filters and Effects
 
 GIMP's effects are located in the image window's `Filter` menu or the Toolbox window's `Xtns` menu.
 Filters operate on the existing image and Xtns will create new images.
@@ -247,29 +248,29 @@ Filters` will reset all dialogs.
 
 Here's a quick overview of some filters:
 
-* Gaussian Blur - simplest blur
-* Motion Blur - blurs in a single direction
-* Selective Gaussian Blur - gaussian blur that keeps edges sharp
-* Tileable Blur - blur that can later be combined for tiles
-* Sharpen - for sharpening images
-* Unsharp Mask - advanced sharpening
-* Antialias - makes jagged edges smoother
-* Despeckle - removes noise from images
-* Destripe - removes vertical lines left by scanners
-* NL Filter - combination of smoothing, despeckle, and destripe
-* Distort - category of filters creating fun effects
-* Light Effects - category of filters dealing with light and shadows
-* Noise - adds noise to image
-* Edge Detection - creates outlines from images
-* Aristic - category which turns photos into artworks
-* GIMPressionist - crown jewel of filters, includes large amount of options for many artistic
+- Gaussian Blur - simplest blur
+- Motion Blur - blurs in a single direction
+- Selective Gaussian Blur - gaussian blur that keeps edges sharp
+- Tileable Blur - blur that can later be combined for tiles
+- Sharpen - for sharpening images
+- Unsharp Mask - advanced sharpening
+- Antialias - makes jagged edges smoother
+- Despeckle - removes noise from images
+- Destripe - removes vertical lines left by scanners
+- NL Filter - combination of smoothing, despeckle, and destripe
+- Distort - category of filters creating fun effects
+- Light Effects - category of filters dealing with light and shadows
+- Noise - adds noise to image
+- Edge Detection - creates outlines from images
+- Aristic - category which turns photos into artworks
+- GIMPressionist - crown jewel of filters, includes large amount of options for many artistic
   effects
-* Cloud - adds cloud pattern
+- Cloud - adds cloud pattern
 
 The Xtns menu has many scripts to create new images. This is especially useful for creating
 ready-to-use buttons, logos, and images.
 
-# Color
+## Color
 
 This chapter includes a review on color (RGB, CYMK, additive vs subtractive) and color depth (8-bit
 or 256 colors, 24-bit or 8-bit per channel, 32-bit includes alpha channel).
@@ -293,38 +294,38 @@ QuickMask to select it.
 
 Some popular effects for photos:
 
-* "old style" via `Filters -> Decor -> Old Photo` or `Script-Fu -> Decor -> Old Photo`
-* `Colors -> Colorize` then choose a Sepia tone
-* Add a new layer with fill color #a28a65, change its mode to Color
+- "old style" via `Filters -> Decor -> Old Photo` or `Script-Fu -> Decor -> Old Photo`
+- `Colors -> Colorize` then choose a Sepia tone
+- Add a new layer with fill color #a28a65, change its mode to Color
 
 If you need to set thresholds (for example, make a picture completely black and white), use `Colors
 -> Threshold`. This works great for scanned books where there's usually a shadow near the binding.
 
-# Advanced Drawing
+## Advanced Drawing
 
 Some Layer Mask tricks:
 
-* you can use a gradient from white to black to fade out a layer
-* make a selection, feather it, change to a layer mask to get a faded out mask
-* make it fuzzier with a Gaussian Blur on the mask
+- you can use a gradient from white to black to fade out a layer
+- make a selection, feather it, change to a layer mask to get a faded out mask
+- make it fuzzier with a Gaussian Blur on the mask
 
 GIMP has several blend modes for layers:
 
-* addition - adds color of both pixels
-* subtract - removes color of front pixel from back pixel
-* difference - absolute value of subtraction
-* multiply - generally makes the image darker
-* divide - generally makes the image white out
-* burn/overlay - similar to multiply
-* dodge/screen - similar to divide
-* hard light - combination of multiply and screen
-* soft light - tends to soften edges and dim colors
-* darken/lighten - shows only the darker/lighter of two pixels
-* grain extract - gives desaturated look
-* grain merge - adds texture to the image
-* hue/saturation/value - only takes one of the HSV from the front pixel, the other two are taken
+- addition - adds color of both pixels
+- subtract - removes color of front pixel from back pixel
+- difference - absolute value of subtraction
+- multiply - generally makes the image darker
+- divide - generally makes the image white out
+- burn/overlay - similar to multiply
+- dodge/screen - similar to divide
+- hard light - combination of multiply and screen
+- soft light - tends to soften edges and dim colors
+- darken/lighten - shows only the darker/lighter of two pixels
+- grain extract - gives desaturated look
+- grain merge - adds texture to the image
+- hue/saturation/value - only takes one of the HSV from the front pixel, the other two are taken
   from the back pixel
-* color - takes hue/saturation from front, keeps brightness from back
+- color - takes hue/saturation from front, keeps brightness from back
 
 The easiest way to create a brush in GIMP is to copy the image and access it via "Clipboard brush"
 in the Brush dialog. Brushes can be grayscale or colored. A brush is saved with the .GBR file
@@ -335,7 +336,7 @@ GIMP comes with its own built-in patterns. You can create your own patterns the 
 create a brush. The easiest is to create a "Clipboard Pattern". `Filters -> Map -> Make Seamless` is
 a useful filter for creating your own patterns.
 
-# Advanced Composition
+## Advanced Composition
 
 Romero shows us how to change the color of a car:
 
@@ -361,7 +362,7 @@ Overlay is good if the bottom layer is dark. Use Screen for a lighter effect.
 
 Grain Merge is great for adding texture to an image.
 
-# Plug-ins and Scripting
+## Plug-ins and Scripting
 
 GIMP's architecture makes it easy to add plug-ins and scripts. A plug-in uses the C language and
 compiles with GIMP whereas scripts don't need to be compiled in.

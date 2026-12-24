@@ -2,16 +2,16 @@
 
 Notes for UCSC Extension's Cell Biology course taught by Professor Goldberg.
 
-# Lecture #1: Basics and Techniques
+## Lecture #1: Basics and Techniques
 
-## Domains of life - prokes vs euks
+### Domains of life - prokes vs euks
 
 What's required to be considered life?
 
-* metabolism (respiration)
-* reproduction
-* response to environmental stimuli
-* subject to evolutionary adaptations
+- metabolism (respiration)
+- reproduction
+- response to environmental stimuli
+- subject to evolutionary adaptations
 
 Cells adhere to all four qualities. Cells can be divided into two categories: **prokaryotes** and
 **eukaryotes**. Prokaryotes are made up of bacteria and archaebacteria. Archaebacteria can grow in
@@ -23,34 +23,34 @@ of eukaryotic.
 
 Let's do a comparison:
 
-* phospholipids membrane - both have it
-* cytoplasm/ribosome - both have it, prokes have smaller ribosomes
-* genetic material/code - both have it (DNA/RNA)
-* size - prokes are 1-10 micrometers, euks are 10x larger at 30-50 micrometers. The largest
+- phospholipids membrane - both have it
+- cytoplasm/ribosome - both have it, prokes have smaller ribosomes
+- genetic material/code - both have it (DNA/RNA)
+- size - prokes are 1-10 micrometers, euks are 10x larger at 30-50 micrometers. The largest
   eukaryote is the human egg at 100 micrometers.
-* single vs multi - prokes are mostly single cell communities. Eukes are multicellular mostly.
-* cell wall - prokes have a peptidoglycan cell wall. Eukes don't, except for plants which have
+- single vs multi - prokes are mostly single cell communities. Eukes are multicellular mostly.
+- cell wall - prokes have a peptidoglycan cell wall. Eukes don't, except for plants which have
   cellulose fungi.
-* organelles - prokes don't have them, eukes do.
-* cytoskeleton - prokes don't have them, eukes do.
-* genome organization/structure - prokes have a single circular chromosome. Eukes have a linear DNA
+- organelles - prokes don't have them, eukes do.
+- cytoskeleton - prokes don't have them, eukes do.
+- genome organization/structure - prokes have a single circular chromosome. Eukes have a linear DNA
   complex wrapped around histones.
-* division - prokes do binary fission and eukes do mitosis.
+- division - prokes do binary fission and eukes do mitosis.
 
-## Eukaryotic organelles
+### Eukaryotic organelles
 
-* nucleus - houses chromosomes, handles gene expression
-* nucleolus - ribosomal RNA transcribed here
-* endoplasmic reticulum - abbreviated ER. There's smooth an drough. Continguous with nuclear
+- nucleus - houses chromosomes, handles gene expression
+- nucleolus - ribosomal RNA transcribed here
+- endoplasmic reticulum - abbreviated ER. There's smooth an drough. Continguous with nuclear
   membrane. Rough region studded with ribosomes. Proteins destined for secretion are made here at
   RER.
-* golgi - proteins get tagged by molecules and sorted for delivery
-* lysosome - digestive organelle
-* mitochondria - metabolic powerhouse, ATP synthesized here. Plants have chloroplasts
-* cytoskeleton - structural integrity, organization of organelles, movement of organelles and whole
+- golgi - proteins get tagged by molecules and sorted for delivery
+- lysosome - digestive organelle
+- mitochondria - metabolic powerhouse, ATP synthesized here. Plants have chloroplasts
+- cytoskeleton - structural integrity, organization of organelles, movement of organelles and whole
   cells
 
-## Evolutionary origins
+### Evolutionary origins
 
 The origin of earth is about 4.6 billion years ago. The first known cell based on fossil is about
 3.5 billion years ago and was a prokaryote.
@@ -62,13 +62,13 @@ evidence found to be 2.1 billion years ago in fossils.
 
 Mitochondria/chloroplasts could have originally been prokaryotes. Evidence:
 
-* both mitochondria and chloroplasts have their own DNA
-* their DNA is circular genome
-* both encased by double membranes
-* they replicate independently of the cell by binary fission
-* they have their own ribosomes (about same size as bacteria's)
+- both mitochondria and chloroplasts have their own DNA
+- their DNA is circular genome
+- both encased by double membranes
+- they replicate independently of the cell by binary fission
+- they have their own ribosomes (about same size as bacteria's)
 
-## Cell culture and fractination
+### Cell culture and fractination
 
 Let's go through how to retrieve cells:
 
@@ -93,26 +93,26 @@ cells:
 3. velocity sedimentation for more separation
 4. equilibrium sedimentation (plasmid vs chromosonal DNA)
 
-## Overview of protein purification
+### Overview of protein purification
 
 Some techniques are:
 
-* column chromotography via ion-exchange, gel-filtration, or affinity
-* SDS gel electrophoresis
-* x-ray crystallography, figure protein structure requires biophysicist expert
+- column chromotography via ion-exchange, gel-filtration, or affinity
+- SDS gel electrophoresis
+- x-ray crystallography, figure protein structure requires biophysicist expert
 
-## Microscopy
+### Microscopy
 
 **Microscopy** is a power means for studying cells. With the naked eye, we can see 1cm to
 7100micrometers (largest single cell). With a light microscope, we can see 1mm to 100nm (nucleus,
 bacteria, no organelles). With an electron microscope, we can see 1nm to 0.1nm (an atom).
 
-* details are enhanced when you stain cells via bright-field microscopy, but the cells die after
+- details are enhanced when you stain cells via bright-field microscopy, but the cells die after
   being stained
-* dark-field microscopy requires no staining but has less details
-* phase contrast gets details without staining, takes advantage of waves in contrast to brighten up
+- dark-field microscopy requires no staining but has less details
+- phase contrast gets details without staining, takes advantage of waves in contrast to brighten up
   image
-* differential-interference contrast allows 3d images, useful to study cells in real-time
+- differential-interference contrast allows 3d images, useful to study cells in real-time
 
 **Fluorescent Microscopy** involves tagging cells with fluorescent marker either outside or inside
 the cell. USually requires activation. Immunofluorescence uses antibodies.
@@ -132,9 +132,9 @@ Electron microscope introduced in 1950's, specimen has to be very thin, dead, st
 chemical. It's very expensive and requires a highly skilled technician. The scanning electron
 microscope shoots electrons from the side.
 
-# Lecture #2: Membranes
+## Lecture #2: Membranes
 
-## Overview: Functions & Fluid Mosaic Model
+### Overview: Functions & Fluid Mosaic Model
 
 Why are membranes important?
 
@@ -150,7 +150,7 @@ mobile (think olive oil). It's highly likely to have lateral diffusion of lipids
 energy wise for the lipds to flip-flop vertically - it happens but very rarely. The fatty acid tails
 of the lipids is what gives it the oily feel.
 
-## Phospholipids
+### Phospholipids
 
 Membrane is made of phospholipid bilayer. Head is hydrophillic, attracted to H20. Tail is
 hydrophobic, repelled by water. Each layer is called a **leaflet**. The lipid bilayer is 5nm thick.
@@ -178,7 +178,7 @@ cream mixed with light cream.
 Glycolipids are scattered on the outer leaflet, carbohydrates are on the outer membrane. The
 negatively charged heads point inwards towards the cell.
 
-## Membrane Proteins
+### Membrane Proteins
 
 There are **transmembrane proteins** that traverse through the membrane. Some coil through th
 emembrane one time (single pass membrane protein or integral membrane protein). Some coil multiple
@@ -222,18 +222,18 @@ diffuses.
 **FLIP** - fluorescent lost in photo-bleaching. Continuous radiation in one area. Keep bleaching it,
 see how long it takes for all fluorescence to go away.
 
-## Traffic of Small Molecules Across Membranes
+### Traffic of Small Molecules Across Membranes
 
 Keep in mind that the bulk of the membrane is hydrophobic (at top and bottom). This has a big impact
 of movements of small molecules in/out of cell. Creates a hierarchy of molecules - some can easily
 move across, others need assitance.
 
-* small hydrophobic molecules, non-polar, electrons shared equally like oxygen, carbon dioxide,
+- small hydrophobic molecules, non-polar, electrons shared equally like oxygen, carbon dioxide,
   nitrogen, steroid hormones. Easily moves in/out without assitance.
-* small uncharged polar molecules like water, urea, glycerol. They have an easy time moving in but
+- small uncharged polar molecules like water, urea, glycerol. They have an easy time moving in but
   sometimes require assistance. **Aquaporins** are channels that the water can move through.
-* large uncharged polar molecules require assistance like glucose/sucrose
-* ions are heavily repelled by membrane
+- large uncharged polar molecules require assistance like glucose/sucrose
+- ions are heavily repelled by membrane
 
 This property of membrane is called **differential permeability** - not all things can penetrate the
 membrane equally.
@@ -249,10 +249,10 @@ could bind to a integral protein, the protein will fold, and then release it acr
 
 Some different forms of transport:
 
-* simple diffusion
-* passive transport/facilitated diffusion => channel mediated or transporter mediated. Passive means
+- simple diffusion
+- passive transport/facilitated diffusion => channel mediated or transporter mediated. Passive means
   the solute is moving down its concentration
-* active transport requires energy since it's moving against diffusion
+- active transport requires energy since it's moving against diffusion
 
 In addition to concentration gradient, we have to consider the electric gradient if the solute is
 charged. For a typical cell, the inside is negatively charged compared to the outside.
@@ -264,10 +264,10 @@ moving out against its gradient.
 
 There are different types of ATP driven transports:
 
-* ABC transporter (biggest family), have two ATP binding sites. 50 members that exist in prokaryotes
+- ABC transporter (biggest family), have two ATP binding sites. 50 members that exist in prokaryotes
   and eukaryotes.
-* F-type (and V-type) proton pump
-* P-type pump
+- F-type (and V-type) proton pump
+- P-type pump
 
 Cystic fibrosis is caused because the ABC transporter protein mis-folds causing a lot of muccus
 build up in the lungs.
@@ -294,14 +294,14 @@ The three main reasons the sodium-potassium pump is important:
 
 Besides pumps, there are also channels:
 
-* voltage-gated, a change in polarity signals opening of gate
-* ligand-gated (extracellular ligand), opens in response to binding of a factor like
+- voltage-gated, a change in polarity signals opening of gate
+- ligand-gated (extracellular ligand), opens in response to binding of a factor like
   neuro-transmitter
-* ligand-gated (intracellular ligand), the factor comes from inside the cell as opposed to outside
+- ligand-gated (intracellular ligand), the factor comes from inside the cell as opposed to outside
   of the cell
-* mechanically gated, based on changes in cytoskeleton that can alter conformation
+- mechanically gated, based on changes in cytoskeleton that can alter conformation
 
-## Action Potentials and Nerve Impulses
+### Action Potentials and Nerve Impulses
 
 If there's equal charges on both sides of the membrane, the membrane potential is said to be equal
 to zero. If there's a charge differential, we say there is a **membrane potential** that occurs.
@@ -324,22 +324,22 @@ cells. It's layered on top of the axon and used for insulation so action potenti
 Ranvier** (where the sheath doesn't wrap), these places have action potential occuring. Each sheath
 wraps about ~1mm in width. Damage to myelin sheath could cause paralysis.
 
-# Lecture #3: Intracellular Compartments/Traffic
+## Lecture #3: Intracellular Compartments/Traffic
 
-## Overview of Intracellular Compartments
+### Overview of Intracellular Compartments
 
 Oragnelles of a eukaryotic cell:
 
-* nucleus
-* endoplasmic reticulum rough/smooth
-* golgi apparatus
-* mitiochondrion
-* lysosome
-* cytosol
-* endosome
-* perixosome
-* free polyribosomes
-* ribosomes
+- nucleus
+- endoplasmic reticulum rough/smooth
+- golgi apparatus
+- mitiochondrion
+- lysosome
+- cytosol
+- endosome
+- perixosome
+- free polyribosomes
+- ribosomes
 
 Cell needs efficient way of shuttling proteins around. Eukaryotes need an efficient way to pack the
 organelles (it's 1000x size of prokaryotes).
@@ -348,7 +348,7 @@ Some proteins are translated in the free riding ribosomes in the cytoplasm, othe
 lysosome. Proteins destined for secretion or placement into plasma membrane go through RER (rough
 endoplasmic reticulum).
 
-## Nuclear Transport
+### Nuclear Transport
 
 Let's look into movement of proteins between cytosol/cytoplasm and nucleus. This occurs via a "gated
 transport" mechanism. The nuclear pores act as the gates.
@@ -369,7 +369,7 @@ receptors move in and out of the nucleus, transporting molecules and recyclying 
 
 Some example proteins: DNA polymerase, RNA polymerase, histones, transcription factors.
 
-## Protein Translocation
+### Protein Translocation
 
 Movement of cytoplasm to mitochondria/ER/plastids/peroxisomes occur by **protein translocation**.
 Signal sequences are consensus amino acid sequences that tell the protein where to go (import into
@@ -394,7 +394,7 @@ with a free ribosome. The SRP protein pulls it down to the ER where it binds to 
 protein (essentially "docking" the ribosome onto the ER). A protein translocator on the ER will help
 translate the protein and let it through the ER membrane. The SRP leaves and gets recycled.
 
-## Vesicular Transport
+### Vesicular Transport
 
 Movement between ER and golgi (and golgi with everything else) occurs via **vesicular transport**.
 Think of a lava lamp except proteins that pull the vesicles around - giving direction.
@@ -463,9 +463,9 @@ and wait for a signal (from hormones or nerves for example).
 Let's look at the converse of the secretory pathway - cell brining large molecules in. Collectively,
 the process is called **endocytosis**. The subsets are:
 
-* phagocytosis - bringing in of largest molecules
-* pinocytosis - bringing in smaller substances
-* receptor mediated endocytosis
+- phagocytosis - bringing in of largest molecules
+- pinocytosis - bringing in smaller substances
+- receptor mediated endocytosis
 
 They all involve vesicle formation, degredation in lysosomes. Ultimately the substances pulled in
 will fuse with the lysosome and get digested.
@@ -499,23 +499,23 @@ other proteins like caveolin which create structures called caveolae.
 Viruses usually enter cells by endocytosis. We learn a lot about endocytosis through virology. An
 example that uses receptor mediated endocytosis is HIV.
 
-# Lecture #4: Cytoskeleton, Cellular Adhesion and ECM
+## Lecture #4: Cytoskeleton, Cellular Adhesion and ECM
 
-## Cytoskeleton Overview
+### Cytoskeleton Overview
 
 The overall function of the cytoskeleton:
 
-* stability
-* shape
-* framework, enables organization internally
-* enables movement (whole cell movement, muscular contractions, vesicular transport)
+- stability
+- shape
+- framework, enables organization internally
+- enables movement (whole cell movement, muscular contractions, vesicular transport)
 
 Microtubules emanate out of the nucleus. Microfilaments are disperesed all around the microtubulues.
 Microfilaments are composed of actin/ATP. Microtubules are composed of an alphabeta-Tubulin dimer.
 They're slightly larger but also flexible. Intermediate filaments are made up of various different
 proteins. These are the most rigid of the cytoskeletal elements and form a rope-like structure.
 
-## Microfilament
+### Microfilament
 
 Microfilaments are made of actin, the most abundant protein in the cell. It's flexible, linear
 bundles, forms 2d networks. Dispersed throughout the cell, concentrated in the cortext. Highly
@@ -561,24 +561,24 @@ gets pulled together, it contracts creating movement.
 
 Let's look through the basic anatomy of a cellular muscle:
 
-* muscle made up of bundle of muscle fibers
-* each muscle fiber is a single cell (multi-nucleated where it did not split apart during mitosis)
-* inside a single muslce fiber are myofibrils (kind of compartments)
-* also inside are cytoplasm, mitochondria, and a specialized ER called the sarcoplasmic reticulum.
-* all of them surround a single myofibril
+- muscle made up of bundle of muscle fibers
+- each muscle fiber is a single cell (multi-nucleated where it did not split apart during mitosis)
+- inside a single muslce fiber are myofibrils (kind of compartments)
+- also inside are cytoplasm, mitochondria, and a specialized ER called the sarcoplasmic reticulum.
+- all of them surround a single myofibril
 
 Let's look inside the myofibril:
 
-* composed of single filament that's capped
-* in between each set is a myosin filament
-* the subunit of a myofibril is called a single sarcomere
-* sacromere acts as the contracting unit of the muscle
+- composed of single filament that's capped
+- in between each set is a myosin filament
+- the subunit of a myofibril is called a single sarcomere
+- sacromere acts as the contracting unit of the muscle
 
 Action potential depolarizes T-tubule membrane and allows calcium to flow through cytosol of muscle
 fiber and bind to gated channel sensitive to calcium ions. The gate opens and the calcium stored in
 sarcoplasmic reticulum flows out into the cytosol of muscle cell.
 
-## Microtubules
+### Microtubules
 
 Microtubules made of alphabeta-tubulin/GTP. More rigid than actin filaments, single long straight
 tubes. Less dispersed; emanate from central region of cell. Highly dynamic, polarized, associated
@@ -618,7 +618,7 @@ creatures walking, similar to atlas holding a globe. It's important for movement
 vesicles along the rafters provided by the microtubules. A kinesin can hand off a vesicle to a
 myosin motor protein on the microfilament as it gets toward the cytoplasm.
 
-## Intermediate Filaments
+### Intermediate Filaments
 
 Intermediate filaments are made of various proteins. They're rope-like and most rigid of them all.
 They're found in the nucleus and across cytoplasm. Less dynamic and unpolarized. Not associated with
@@ -644,16 +644,16 @@ rupturing.
 
 The nucleus has a nuclear lamina which is a meshed like basket of intermediate filaments.
 
-## Extra Cellular Matrix, Junctions, Adhesion Molecules
+### Extra Cellular Matrix, Junctions, Adhesion Molecules
 
 Let's think about the various types of tissues that exist in the vertebrate body. Now we're thinking
 about multicellular organisms:
 
-* muscular tissue => movement
-* nervous tissue => signal transmission of nervous system
-* epithelial => body surfaces; cavities of body tissue (eg gastral intestinal tract, respiratory
+- muscular tissue => movement
+- nervous tissue => signal transmission of nervous system
+- epithelial => body surfaces; cavities of body tissue (eg gastral intestinal tract, respiratory
   tract, urogenital tracts, glands of organs)
-* connective => bind and support others, fibroblast cells
+- connective => bind and support others, fibroblast cells
 
 The epithelial cells are sitting on top of a basal lamina (extracellular matrix that supports it).
 Underneath is connective tissue composed of collagen fibers and variety of other proteins and
@@ -661,22 +661,22 @@ carbohydrate structures giving great strength to the organism.
 
 There are four major interactions between cells:
 
-* anchoring junctions - placement and stability
-* occluding junctions - prevent movement of substances from on side of cell down to another side
+- anchoring junctions - placement and stability
+- occluding junctions - prevent movement of substances from on side of cell down to another side
   (important for gastrointestinal tract cells)
-* channel-forming junctions - pores allow for free diffusion of substances between two neighboring
+- channel-forming junctions - pores allow for free diffusion of substances between two neighboring
   cells
-* signal relaying junctions - looks like synapse
+- signal relaying junctions - looks like synapse
 
 We're going to focus on anchoring junctions. There are different classifications based on whether or
 not junction is associated with basal lamina and also depends on which cytoskeletal elements are
 involved. Does it involve microfilament or intermediate filament. Is it cell to cell or cell to
 matrix:
 
-* desmosome
-* adherens
-* hemidesmosome
-* actin-linked cell-matrix adhesion
+- desmosome
+- adherens
+- hemidesmosome
+- actin-linked cell-matrix adhesion
 
 [See cell junction/classifications table in slides.]
 
@@ -700,9 +700,9 @@ The **extracellular matrix** is a mesh of various proteins and carbohydrates. Po
 membranes are the integrins anchoring the cell. Adherins contributes to signaling into the cell to
 let it know it's in a stable place.
 
-# Lecture #5: Cell-Cell Communication
+## Lecture #5: Cell-Cell Communication
 
-## Overview: Receptors and Signal Transducers
+### Overview: Receptors and Signal Transducers
 
 There are 32 trillion cells in the average adult human. They live in dynamic association with each
 other. It's important to know when to grow, when not to grow, when to die, when to differentiate.
@@ -711,16 +711,18 @@ It's the state of **homeostasis** where you maintain your body's environment.
 The cells need to communicate with each other: is it time to survive, grow and divide,
 differentiate, or die? This is done with **signaling ligands** and **receptors** on cells.
 
-         receptor
-    (CELL)-( o <-- signaling ligand
+```text
+     receptor
+(CELL)-( o <-- signaling ligand
+```
 
 You can group ligand/receptor interactions into four classes:
 
-* contact-dependent - direct contact of cells, ligand is membrane-bound
-* paracrine - one signaling cell secreting the ligand, having an effect on nearby cells. There's no
+- contact-dependent - direct contact of cells, ligand is membrane-bound
+- paracrine - one signaling cell secreting the ligand, having an effect on nearby cells. There's no
   direct contact (synaptic usually involves adhesion)
-* synaptic - transmission of nerve signal, secretion of neurotransmitter to nearby cell
-* endocrine - endocrine cell secretes hormones that move great distances (eg bloodstream) and
+- synaptic - transmission of nerve signal, secretion of neurotransmitter to nearby cell
+- endocrine - endocrine cell secretes hormones that move great distances (eg bloodstream) and
   activate on far away target cells
 
 Any individual cell can express a variety of receptors. Estimated human cell expressed 10 to
@@ -745,13 +747,13 @@ respond.
 
 The cell surface receptors have different families:
 
-* ion-channel-coupled receptors - eg movement across membranes. Sensitive to action potential or ion
+- ion-channel-coupled receptors - eg movement across membranes. Sensitive to action potential or ion
   changes.
-* g-protein-coupled receptors - largest class of receptors ~700 different types in humans. Receptor
+- g-protein-coupled receptors - largest class of receptors ~700 different types in humans. Receptor
   is a multipass transmembrane protein and couples with membrane bound G protein (complexes with GDP
   or GTP). G protein is inactive without bound receptor, bound receptor will activate the G protein
   and activate an enzyme that leads to cascade of effects.
-* enzyme-coupled receptors - cytoplasmic domains have enzymatic activity, usually kinase.
+- enzyme-coupled receptors - cytoplasmic domains have enzymatic activity, usually kinase.
 
 Most pathways aren't simply linear. Most branch and reconnect, you get a very complicated web with
 all sorts of opportunities to amplify/modulating signals.
@@ -759,9 +761,9 @@ all sorts of opportunities to amplify/modulating signals.
 Let's go through some themes for the hand-off steps in the relay process. What mechanisms are
 invokved during the relay race?
 
-* signaling by phosphorylation - signal transducing molecule, adding a phosphate group changes the
+- signaling by phosphorylation - signal transducing molecule, adding a phosphate group changes the
   protein into an active conformation. 34% of cellular responses involve phosphorylation. ATP -> ADP
-* signaling by gtp-binding - inactive when associated with GDP, active when bound to GTP. Hydrolysis
+- signaling by gtp-binding - inactive when associated with GDP, active when bound to GTP. Hydrolysis
   removes the phosphate. GEF = guanine exchange factors.
 
 Specialized type of phospholipid are phosphatidylinositol (PI). Specialized kinase PI kinase can add
@@ -773,7 +775,7 @@ cGMP), Diacylglyceral (DAG). cAMP derived from ATP depends on active form of enz
 cyclase. It's involved in a variety of signaling mechanisms like thryoid hormone synthesis and
 secretion.
 
-## G Protein Coupled Receptors
+### G Protein Coupled Receptors
 
 It's a 7 pass transmembrane protein. Inactive when not bound to hormone. Trimeric G protein is
 composed of three units and associates with GDP (alpha, beta, gamme subunits). There's an inactive
@@ -786,7 +788,7 @@ An example of an activated effector is an adenylyl cyclase which contributes to 
 contributes to activated PKA. The PKA moves into nucleus and phsophorylates transcription factors
 previously inactive.
 
-## RTK Receptor Tyrosine Kinases
+### RTK Receptor Tyrosine Kinases
 
 Well studied class of signaling receptors. Humans have about ~60 different RTKs: eg EGF receptor,
 IGF1, NGF, PDGF, MCSF, FGF, VEGF, Eph receptors. What they all have in common is that their
@@ -824,7 +826,7 @@ nucleus and contribute to activation of transcription factors. This is often cal
 factor that induces mitosis. RAS has a tangential pathway also, activating a PI3K [see slide 18b].
 There's a lot of redundancy built in, different ways to get to the same effect.
 
-## JAK/STAT Receptors
+### JAK/STAT Receptors
 
 It's a much simpler signaling pathway to consider. Cytokine are communication signals important for
 immune system, many of which invoke the JAK receptor. The receptors are dimers associated with a
@@ -834,7 +836,7 @@ leads to activation of JAKs, phosphorylate each other and add phosphates on tail
 Enables binding of STATs proteins (STAT = signal transducer activator transcription). STATs
 disassociate and dimerize. Downstream leads to activation of transcription factors.
 
-## Notch Receptors
+### Notch Receptors
 
 Mutant that had a notch in its wing. Notch encodes an important receptor that's important for
 development in wing and nerve cell in fruit flies. In humans, it's one of the most widely used
@@ -850,7 +852,7 @@ ligand that binds to the notch. Cell swallows it up via endocytosis. Protease on
 of membrane cleaves off extra cellular portion of notch. Intra cellular protease cuts of cytoplasmic
 domain of notch. The tail goes into nucleus and contributes to activation of gene transcription.
 
-## Wnt Receptors (Wingless)
+### Wnt Receptors (Wingless)
 
 Wingless and hedgehog receptors are **morphogens**. They act during early stages of embryotic
 development. This is accomplished via secreted proteins that diffuse constantly throughout the
@@ -866,7 +868,7 @@ out to be homologous to the wingless gene. They named it WNT for "Wingless Integ
 Wnt is equally important for stem cell proliferation. Mutations in the Wnt pathway have been found
 in 90% of colon cancer cases.
 
-## Hedgehog and NF.kB. Receptors
+### Hedgehog and NF.kB. Receptors
 
 The fruit fly with the hedgehog mutation looked like a hedgehog, so the scientist decided to name it
 hedgehog. There are three different types: sonic, desert, and indian.
@@ -880,23 +882,23 @@ In the presence of hedgehog, it binds to the outside protein that gets internali
 lysosome. Smoothened protein gets phosphorylated and enables the Ci on the microtubules. Enables
 transcription of hedgehog genes.
 
-## NFkB (cappa B)
+### NFkB (cappa B)
 
 NFkB is released with cytosine TNFa that binds to its receptor, leads to activation of IKK complex.
 That phosphorylates the inhibitor of NFkB and triggers ubiquitylation and degradation of IkB. NFkB
 translocates into the nucleus and triggers transcription of other genes.
 
-# Lecture #6: Cell Division and Apoptosis
+## Lecture #6: Cell Division and Apoptosis
 
-## Cell Division, Mitosis
+### Cell Division, Mitosis
 
 Fundamental cell trait: cells come from other cells. Cells must faithfully replicate genetic
 material to daughter cells. Important to think about on multicellular level. Several key processes
 for homeostasis of organism in terms of number of cells:
 
-* cell division
-* cell death
-* terminal differentiation - cells enter a state where they neither divide or die called G0
+- cell division
+- cell death
+- terminal differentiation - cells enter a state where they neither divide or die called G0
 
 Cell cycle is (1) cell growth and chromosome replication, (2) chromosome segregation, (3) cell
 division into two daughter cells.
@@ -935,10 +937,10 @@ chromosomes. There's two genetically identical daughter cells.
 
 Interphase can be split into different steps:
 
-* G1 phase (gap 1 phase), the cell prepares itself for division. Protein modifications, organelle
+- G1 phase (gap 1 phase), the cell prepares itself for division. Protein modifications, organelle
   growth, etc...
-* S phase (synthesis) - DNA replication
-* G2 phase (gap 2 phase)
+- S phase (synthesis) - DNA replication
+- G2 phase (gap 2 phase)
 
 M Phase is split into two steps: mitosis (nuclear division) and cytokinesis (cytoplasmic division).
 
@@ -950,7 +952,7 @@ Cells are responding to signals to determine if they should divide or not. For e
 epitheliol track is exposed to EGF (growth factor) which signals the cell, goes through signal
 transduction pathway, induces the cell to go into G1 phase.
 
-## Cell Cycle Regulation, cyclins/CDK's
+### Cell Cycle Regulation, cyclins/CDK's
 
 The heart of regulation of cell cycle comes down to cyclins and Cdk (cyclin dependent kinase).
 
@@ -972,10 +974,12 @@ cycling occurs as G1 cyclin degrades. Due to activation events of S phase, there
 cyclins activating another set of CDKs. This drives the cell through mitosis. That cyclin then gets
 degraded.
 
-     Connect ends to form circle diagram:
-     -------------------------==========-----------===
-               G1                 S         G2      M
-                        ^ restriction point
+```text
+ Connect ends to form circle diagram:
+ -------------------------==========-----------===
+           G1                 S         G2      M
+                    ^ restriction point
+```
 
 During G1, there's a build up of G1/S-cyclin. In humans this is called cyclinD and the CDK is called
 CDK4 or CDK5. Ending G1 and starting S, there's cyclinE and CDK2. Through S, there's cyclinA and
@@ -1045,7 +1049,7 @@ transcription factor that is normally upregulated downstream of standard signali
 normally contributes to activation of G1-CDK. P53 is sensitive to the level of Myc, high level of
 Myc will lead to p53 degradation which then leads to cell cycle arrest of apoptosis.
 
-## Meiosis
+### Meiosis
 
 Most eukaryotes are diploid (two copies of chromosomes). There are some examples of haploid
 eukaryotes (yeast can go back and forth). To maintain a constant number of chromosomes, the gametes
@@ -1079,12 +1083,13 @@ cycle. At ovulation, a cell completes meiosis 1. It doesn't release two daughter
 homologues are still associated via a polar body, the egg is hogging all the cytoplasm. It doesn't
 break into two even cells, it just spits out the random set of chromosomes. It's then arrested in
 meiosis
+
 1. If it's not fertilized, it's left in that state. If it's fertilized with
 a sperm, this signals the developing oocyte to continue into meiosis 2 which yields a second polar
 body. There's ultimately a merging of chromosome of sperm and egg. The extra chromosoes (polar
 bodies) eventually break down.
 
-## Apoptosis, Overview of Cellular Events
+### Apoptosis, Overview of Cellular Events
 
 Cell death is an important part of life for multicellular organisms. It's needed to regulate cell
 numbers, organization of organism, and regulating aging tissue.
@@ -1104,7 +1109,7 @@ Apoptosis is also important during embryonic development. The paw of a mouse fet
 cell death allowing separation of appendenges. If there's an error in apoptosis, humans will get
 connected fingers.
 
-## Caspases
+### Caspases
 
 The heart of regulation comes down to controlling **caspase**, which are rich in cysteine amino
 acid. They are aspartate protease. They cut other proteins at aspartate residues. They're generally
@@ -1116,7 +1121,7 @@ One molecule of active caspase will initiate activation of many other caspases. 
 Eventually, you'll get many molecules of executioner caspases that can cleave cytosolic protein and
 nuclear lamin.
 
-## Extrinsic vs Intrinsic Activation
+### Extrinsic vs Intrinsic Activation
 
 What are the triggers of apoptosis? They can come from the outside or inside, extrinsic vs
 intrinsic.
@@ -1145,9 +1150,9 @@ about series of events that lead to apoptosis. FADD stands for fas associated de
 
 Some extrinsic ligands/receptors:
 
-* Fas ligand and Fas (or CD95L and CD95)
-* TNF and TNF receptor
-* TRAIL family of proteins which stands for TNF related apoptosis inducing ligand. Their associated
+- Fas ligand and Fas (or CD95L and CD95)
+- TNF and TNF receptor
+- TRAIL family of proteins which stands for TNF related apoptosis inducing ligand. Their associated
   receptors are TRAIL receptors or TRAIL-R1, TRAIL-R2. They have other names DR4 and DR5 for death
   receptor.
 
@@ -1172,9 +1177,9 @@ apoptosis.
 Cells also have survival factors which blocks apoptosis. These facators tip the cell on the side of
 being anti-apoptosis.
 
-# Lecture #7: Stem Cells
+## Lecture #7: Stem Cells
 
-## Embyology (Early Human Development)
+### Embyology (Early Human Development)
 
 Let's talk about fertilization briefly. The egg doesn't finish meiosis until after it's fertilized.
 The egg is surrounded by very dense extracellular matrix called the zona pellucida. For the sperm to
@@ -1202,13 +1207,13 @@ The inner cell mass of the blastocyst are called **pluripotent**, they contribut
 person but on their own they could not support the growth of the whole infant. These cells are the
 embryonic stem cells.
 
-## Stem Cell Basics
+### Stem Cell Basics
 
 What are stem cells?
 
-* capable of replicating itself forever, self renewing
-* unspecialized "blank" cells
-* capable of giving rise to specialized cell types by differentiation
+- capable of replicating itself forever, self renewing
+- unspecialized "blank" cells
+- capable of giving rise to specialized cell types by differentiation
 
 Embryonic stem cells are pluripotent, capable of giving rise to virtually all cell types, capable of
 sustained self renewal in culture, derived from 5 day old embryos. Stem cells can be cultured for
@@ -1221,17 +1226,17 @@ renewal of tissues that age. Skin cells need to regularly repelenish themselves.
 
 Adult stem cells are:
 
-* multipotent
-* somewhat already committed to a specific cell type
-* capable of giving rise to a variety of cell types
-* capable of sustaining limited self renewal in culture, but not as easily as embryonic stem cells
-* present in adult tissues (e.g. bone marrow, skin, small intestines)
+- multipotent
+- somewhat already committed to a specific cell type
+- capable of giving rise to a variety of cell types
+- capable of sustaining limited self renewal in culture, but not as easily as embryonic stem cells
+- present in adult tissues (e.g. bone marrow, skin, small intestines)
 
 The top layer of the skin is dead. As you go underneath, there are living cells which are terminally
 differentiated to be epidermis. Keep going underneath and there's stem cells at the dermis layer.
 Stem cells provide source for renewing the structure.
 
-## Therapeutic Potential
+### Therapeutic Potential
 
 In theory, we should be able to transplant stem cells into tissue just like we transplant whole
 organs. Stem cell research could give us clues into prevention and treatment of birth defects in
@@ -1262,7 +1267,7 @@ called teratomas. It's not like a cancer in that it's invasive, but if they're n
 differentiated before transplanted they could form tumors that have different cell types. Another
 con is no autologous transfer. The bottom line is there's still a lot we don't know.
 
-## Challenges (Scientific and Other)
+### Challenges (Scientific and Other)
 
 One way to get around autologous transfer is cloining. This hasn't worked in human stem cells yet.
 You have an egg cell and donor cell, remove the nucleus from the donor cell, transplant it into the
@@ -1281,11 +1286,11 @@ There are four key transcription factors that's transfected into the cell and re
 (shown to work in mice). You have pluripotent stem cells and you inject them into blastocyst of
 different genetic background. The organism that comes out are chimeric.
 
-# Lecture #8: Cancer Biology
+## Lecture #8: Cancer Biology
 
 Textbook: "Biology of Cancer" by Albert Weinberg Documentary: Fork over Knives
 
-## Cellular Nature of Cancer
+### Cellular Nature of Cancer
 
 Predicted 40% of Americans will get a form of cancer. 20% will die because of cancer. It's because
 we're living longer - it used to be infectious diseases that was a primary form of death. Heart
@@ -1320,7 +1325,7 @@ other (pile is called a focus), and forms a multi-layer.
 
 Transformed cells also tend to look different - called **dysplasia**.
 
-## Tumor Formation
+### Tumor Formation
 
 Tumors mean a growth mass. Not all tumors are cancerous, there are benign and malignant. There are
 two important characteristics of a cancerous tumors:
@@ -1341,6 +1346,7 @@ most cells are starved and you get necrotic death. A successful tumor gets angio
 
 An important angiogenesis factor is VEGF for vascular endothelial growth factor. It's becoming a
 high target factor for cancer therapies. Some tumors that have vascularized can no longer be removed
+
 - it would cause the patient to bleed to death. Single cells that escaped from its tumor could
 travel via the blood channels and become resident in other organs - we call it metastatic
 development. Once a patient reaches this stage (stage #4) it becomes difficult to treat. Testicular
@@ -1359,18 +1365,18 @@ figures. Metastasis possible.
 
 What causes cancerous tumors to happen? There are numerous possibilities:
 
-* abnormality in production of hormone/growth factor
-* defect in hormone/growth factor receptor
-* errors in signal transduction pathway
-* errors in cell cycle regulatione
-* error in checkpoint control
-* error in DNA repair
-* error in apoptosis
+- abnormality in production of hormone/growth factor
+- defect in hormone/growth factor receptor
+- errors in signal transduction pathway
+- errors in cell cycle regulatione
+- error in checkpoint control
+- error in DNA repair
+- error in apoptosis
 
 In cancer tumors, it's usually a combination of those elements above. There continues to be debates
 about how many different defects in cancer cells.
 
-## Carcinogens
+### Carcinogens
 
 What causes cancer? We describe substances/circumstances that causes cancer as carcinogens. They
 come in two forms: initiators and promoters. Initiators generally are mutagens - things that cause
@@ -1390,16 +1396,16 @@ cultures. (Classic Aimes Test?)
 
 Some other example carcinogens:
 
-* mutagenizing chemicals like cigarette substances (initiators)
-* radiation: UV, X-rays, radioactive substances (initiators)
-* microbes: infectious micro-organisms, viruses (promoters, 10-15% of cancers)
-* metabolites: role of food (initiators)
-* hormones/growth factors (promoters)
+- mutagenizing chemicals like cigarette substances (initiators)
+- radiation: UV, X-rays, radioactive substances (initiators)
+- microbes: infectious micro-organisms, viruses (promoters, 10-15% of cancers)
+- metabolites: role of food (initiators)
+- hormones/growth factors (promoters)
 
 A by product of metabolism are mutagens - free radical oxidants. Food with anti-oxidants are said to
 be cancer preventing.
 
-## Genetic Basis of Cancer
+### Genetic Basis of Cancer
 
 What are the genes that are the targets of these carcinogens?
 
@@ -1429,26 +1435,26 @@ hypoxia lack of oxygen). Rb is another one - it's critical to cell division. It 
 Example of DNA repair genes is XP gene - used to repair dimers in skin. Patients with mutated XP
 gene have skin cancer.
 
-## Treatments
+### Treatments
 
 Standard treatments:
 
-* surgery if tumor is small and in safe place
-* radiation therapy - target tumor, causes double strand breaks in chromosome, hopefully tumor cells
+- surgery if tumor is small and in safe place
+- radiation therapy - target tumor, causes double strand breaks in chromosome, hopefully tumor cells
   undergo apoptosis (some tumors are immune to this, for example cells with mutated p53).
-* chemotherapy - came out by accident after WW1 studies, soldiers came back after experiencing
+- chemotherapy - came out by accident after WW1 studies, soldiers came back after experiencing
   chemical warfare and experienced shriveled lymph nodes. Scientists figured they can use it to
   fight cancer. Highly toxic, cytotoxic agents kills all rapidly growing cells. Nonselective, kills
   normal tissues also (bone marrow, GI tract, hair follicles, tissues undergoing repair).
-* bone marrow transplantation for leukemia
+- bone marrow transplantation for leukemia
 
 Novel and future therapies:
 
-* chemoprevention - involves avoiding carcinogens via agents that you ingest that blocks certain
+- chemoprevention - involves avoiding carcinogens via agents that you ingest that blocks certain
   promoters
-* immunotherapies
-* small molecule targeted therapies
-* anti-angiogenesis agents
+- immunotherapies
+- small molecule targeted therapies
+- anti-angiogenesis agents
 
 Quick overview of immunotherapies - they come in different categories. Some are antibodies
 specifically targeting cell surface structures like receptors that are over-expressed or molecules
@@ -1474,15 +1480,15 @@ specifically for your genetic defects (ie which oncogenes are overactive?).
 
 What does the future hold?
 
-* improved diagnostics - microarray technology + genomics + scans. We're very behing right now, we
+- improved diagnostics - microarray technology + genomics + scans. We're very behing right now, we
   just look for lumps/bumps and go in for screens.
-* humanized mabs
-* cancer vaccines
-* arsenal of specific small molecule agents
-* selection of anti-angiogenesis agents
-* combination therapies - cancer cells are highly mutagenic. You treat with one drug, you're fine
+- humanized mabs
+- cancer vaccines
+- arsenal of specific small molecule agents
+- selection of anti-angiogenesis agents
+- combination therapies - cancer cells are highly mutagenic. You treat with one drug, you're fine
   for a while, then tumor grows back that's more resistant to the original drug. You need to attack
   from many different angles.
-* pharmacogenetics - individualized therapy
-* invasion/metastasis inhibitors
-* prevention
+- pharmacogenetics - individualized therapy
+- invasion/metastasis inhibitors
+- prevention

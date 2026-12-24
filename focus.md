@@ -146,12 +146,13 @@ followed by a brisk walk. Repeat throughout the day.
 
 Creativity killers include:
 
-* distractions - we've talked about how to clear these
-* intimidation - too large of a task may scare us, break it up into smaller tasks
-* pressure - deadlines and managers prevent relaxation and focus, solitude helps
-* lack of use - it's difficult if you haven't created in a while, habits help
+- distractions - we've talked about how to clear these
+- intimidation - too large of a task may scare us, break it up into smaller tasks
+- pressure - deadlines and managers prevent relaxation and focus, solitude helps
+- lack of use - it's difficult if you haven't created in a while, habits help
 
 > The mind is sharper and keener in seclusion and uninterrupted solitude.
+>
 > - Nikola Tesla
 
 Give solitude a chance! It will help you find focus. Try using relaxing music with earbuds if you
@@ -159,11 +160,11 @@ can't get your own office space.
 
 To achieve your creativity peak:
 
-* find deep focus in isolation and freedom of distractions
-* do small tasks instead of intimidating huge tasks
-* constantly practice each day as a habit
-* enjoy what you're doing
-* relax when you feel too pressured, take a break
-* get inspired by what you're doing
-* shake things up and change your routine once in a while
-* become an early riser and work before the rest of the world is up
+- find deep focus in isolation and freedom of distractions
+- do small tasks instead of intimidating huge tasks
+- constantly practice each day as a habit
+- enjoy what you're doing
+- relax when you feel too pressured, take a break
+- get inspired by what you're doing
+- shake things up and change your routine once in a while
+- become an early riser and work before the rest of the world is up

@@ -2,7 +2,7 @@
 
 Notes for Atomic Habits by James Clear.
 
-# Fundamentals: Tiny Changes Make a Big Difference
+## Fundamentals: Tiny Changes Make a Big Difference
 
 Atomic habits are tiny (like atoms), the fundamental units that combine to form our lives,
 but can become a source of immense energy/power.
@@ -35,7 +35,7 @@ Inverted for bad habits:
 3. make it difficult
 4. make it unsatisfying
 
-# The 1st Law: Make It Obvious
+## The 1st Law: Make It Obvious
 
 Start with awareness. You have existing habits already, but they're so ingrained in day to day life
 that they're invisible (eg remote next to couch or phone in pocket).
@@ -50,10 +50,10 @@ To form a new habit, try habit stacking. You can add a new habit after an existi
 after I use the restroom I'll do a pull up.
 
 If you're suffering from willpower, it's easier if you don't have to practice self-restraint at all.
-Do this by adjusting your environment. It's easier to quit snacking if you don't have snacks at home.
-It's easier to floss if you have it laying out on the counter next to your toothbrush.
+Do this by adjusting your environment. It's easier to quit snacking if you don't have snacks at
+home. It's easier to floss if you have it laying out on the counter next to your toothbrush.
 
-# The 2nd Law: Make It Attractive
+## The 2nd Law: Make It Attractive
 
 Make habits attractive with temptation bundling - link an action you want to do with an action you
 need to do. For example, you can only watch Game of Thrones when you're at the gym working out.
@@ -65,11 +65,12 @@ and post your gym session up on social media. Or join a group of athletes.
 **Reframe habits to highlight benefits.** Instead of "I need to run" think "I'm going to build some
 endurance". Instead of "I need to save money" think "I'm investing for the future".
 
-# The 3rd Law: Make It Easy
+## The 3rd Law: Make It Easy
 
 Don't fall into analysis paralysis. We feel like we're in motion when we're planning/learning, but
 it doesn't produce results. Take action to deliver success. We tend to prefer motion over action
-because it feels like we're progressing without the risk of failure/criticism. You need to take action.
+because it feels like we're progressing without the risk of failure/criticism. You need to take
+action.
 
 Repetition is better than perfection. Don't worry about perfecting your habit. Just start the reps.
 
@@ -79,7 +80,7 @@ establish that habit, extend the time. Build out a habit step by step. For examp
 vegan: start eating vegetables at each meal, stop eating animals with four legs, stop eating
 animals with two legs, stop eating animals with no legs, then stop eating all animal products.
 
-# The 4th Law: Make It Satisfying
+## The 4th Law: Make It Satisfying
 
 Rewarded actions will be repeated. Punished actions will be avoided.
 

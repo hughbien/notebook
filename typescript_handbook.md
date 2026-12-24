@@ -2,7 +2,7 @@
 
 Notes for the [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/basic-types.html).
 
-# Basic Types
+## Basic Types
 
 TypeScript supports the same primitives as JavaScript. It adds a few like Tuple and Enum.
 
@@ -42,7 +42,7 @@ let strLength: number = (<string>someValue).length;
 let strLength2: number = (someValue as string).length;
 ```
 
-# Variable Declarations
+## Variable Declarations
 
 `let`, `const` are block scoped just like JavaScript. Use them whenever possible as opposed to `var`.
 
@@ -63,7 +63,7 @@ f(); // ok, default to { a: "" }, which then defaults to b = 0
 f({}); // error, "a" is required
 ```
 
-# Interfaces
+## Interfaces
 
 TypeScript focuses on the shape that values have. It's similar to duck typing, values that adhere
 to an interface will work fine -- it doesn't need to be a specific type.
@@ -234,7 +234,7 @@ class Location {
 }
 ```
 
-# Classes
+## Classes
 
 Syntax is very similar to JavaScript, with some additional type annotation in function declaration
 and instance variables:
@@ -297,7 +297,7 @@ abstract class Animal {
 }
 ```
 
-# Functions
+## Functions
 
 TypeScript supports named/anonymous functions just like JavaScript. Scoping rules (closures) also
 work the same. Parameters and return values can have type annotation:
@@ -341,7 +341,7 @@ function (this: Deck) { // callee must be of type Deck
 A function name may be re-used with different type annotations. This is fine, TypeScript supports
 function overloading or dynamic dispatch.
 
-# Generics
+## Generics
 
 TypeScript supports generics or type parameterization.
 
@@ -384,7 +384,7 @@ getProperty({ a: 1 }, "a"); // okay
 getProperty({ a: 1 }, "m"); // error
 ```
 
-# Enums
+## Enums
 
 Enums have number values:
 
@@ -435,7 +435,7 @@ let a = Enum.A;
 let nameOfA = Enum[a];
 ```
 
-# Type Compatibility
+## Type Compatibility
 
 TypeScript uses structural typing instead of nominal typing. If two different types have the same
 properties/definitions, they're considered compatible.
@@ -455,7 +455,7 @@ This works for functions too, even if the argument list is a subset of another a
 is because it's a common pattern in JavaScript to leave off arguments in function calls, such
 as optional callbacks.
 
-# Advanced Types
+## Advanced Types
 
 Use `&` to intersect two types: `Person & Serializable`
 
@@ -514,7 +514,7 @@ type T1 = TypeName<"a">; // "string"
 type T2 = TypeName<true>; // "boolean"
 ```
 
-# Symbols, Iterators, Generators
+## Symbols, Iterators, Generators
 
 `symbol` is another primitive type and works just like in JavaScript.
 
@@ -532,7 +532,7 @@ console.log(obj[sym]); // "value"
 Iteration and generation work just like in JavaScript. It looks like type inference works well
 here, so you can mostly leave off type annotations.
 
-# Modules
+## Modules
 
 `import` and `export` work just like in JavaScript. Any declaration can be exported/imported,
 including type aliases or interfaces.
@@ -550,7 +550,7 @@ import { StringValidator } from "./StringValidator";
 You can explicitly import a type with `import type`, although just `import` works too. Using the
 former helps compilers remove it from your production code.
 
-# Namespaces
+## Namespaces
 
 TypeScript supports namespaces:
 
@@ -580,7 +580,7 @@ import * as shapes from "./shapes";
 let t = new shapes.Shapes.Triangle(); // repeating shapes
 ```
 
-# Declaration Merging
+## Declaration Merging
 
 Repeated interfaces/namespaces will be merged into one interface/namespace.
 
@@ -596,13 +596,13 @@ import { Observable } from "./observable";
 Observable.prototype.map = function (f) { ... }
 ```
 
-# Utility Types
+## Utility Types
 
 Some useful utility types, available globally:
 
-* `Partial<T>` - wraps a type and sets all properties to optional
-* `Readonly<T>` - sets all properties to readonly
-* `Pick<T,K>` - pick a set of properties K from T
-* `Omit<T,K>` - omit a set of properties K from T
-* `NonNullable<T>` - removes all null and undefined definitions from properties
-* `Required<T>` - makes all properties of T required
+- `Partial<T>` - wraps a type and sets all properties to optional
+- `Readonly<T>` - sets all properties to readonly
+- `Pick<T,K>` - pick a set of properties K from T
+- `Omit<T,K>` - omit a set of properties K from T
+- `NonNullable<T>` - removes all null and undefined definitions from properties
+- `Required<T>` - makes all properties of T required

@@ -3,16 +3,16 @@
 Jean-Michel Claverie and Cedric Notredame walks us through the tools and techniques of
 bioinformatics.
 
-# Finding Out What Bioinformatics Can Do For You
+## Finding Out What Bioinformatics Can Do For You
 
 This chapter explained some biology basics such as nucleotides and amino acids. It also glosses over
 sub-fields of bioinformatics:
 
-* analyzing protein sequences (amino acids)
-* analyzing DNA sequences (nucleotides)
-* analyzing RNA sequences
-* coding DNA to protein
-* genomics
+- analyzing protein sequences (amino acids)
+- analyzing DNA sequences (nucleotides)
+- analyzing RNA sequences
+- coding DNA to protein
+- genomics
 
 Some keywords and ideas are explained in this chapter that will be used throughout the rest of the
 book.
@@ -32,24 +32,28 @@ There will be an unused `NH2` and `COOH` on the first and last amino acid of the
 called the `N-terminus` and `C-terminus` of the protein chain. We typically read amino acid
 sequences from N-terminus to C-terminus. Here's an example sequence:
 
-    MAVLD
-    Met-Ala-Val-Leu-Asp
-    Methionine-Alanine-Valine-Leucine-Aspartic
+```text
+MAVLD
+Met-Ala-Val-Leu-Asp
+Methionine-Alanine-Valine-Leucine-Aspartic
+```
 
 Amino acid chains or proteins form 3D structures in our cells. The structure is dependent on the
 sequence (some residues are hydrophobic and want to stay inside, others are hydrophillic and want to
 be outside). The electrical charges of the amino acids also affect the structure. The function of a
 protein is a consequence of its 3D structure:
 
-    SEQUENCE => STRUCTURE => FUNCTION
+```text
+SEQUENCE => STRUCTURE => FUNCTION
+```
 
 **DNA or deoxyribonucleic acid** is another macromolecule in our cells. They're made up of
 **nucleotides** which are represented by a set of four letters:
 
-* A for Adenine
-* C for Cytosine
-* T for Thymine
-* G for Guanine
+- A for Adenine
+- C for Cytosine
+- T for Thymine
+- G for Guanine
 
 DNA has "hooks" like amino acids known as the 5' phosphoryl and 3' hydroxyl. We read DNA from the 5'
 to 3' positions. DNA takes the shape of a double helix. It has two complementary strands. For more
@@ -63,12 +67,12 @@ and stems (paired regions).
 
 Some keywords for nucleotides:
 
-* base, base pair, nucleoside, and nucleotides all slightly differ in definition but usually
+- base, base pair, nucleoside, and nucleotides all slightly differ in definition but usually
   indicate the length of a sequence (ie 5 base pairs in length)
-* nt stands for nucleotide
-* bp stands for base pair
-* kb (kilo-base) stands for 1000 bp
-* Mb (mega-base) stands for 1 million bp
+- nt stands for nucleotide
+- bp stands for base pair
+- kb (kilo-base) stands for 1000 bp
+- Mb (mega-base) stands for 1 million bp
 
 A DNA sequence can be translated to a protein sequence. Each three nucleotides (**triplet** or
 **codon**) will be translated into one amino acid. There are three different ways to translate them
@@ -80,13 +84,13 @@ We used to sequence DNA by concentrating on individual genes. Now, we sequence t
 of an organism. Studying the genome as a whole is called **genomics**. We sequence and discover what
 genes do at the same time.
 
-# How Most People Use Bioinformatics
+## How Most People Use Bioinformatics
 
 In this chapter, the author shows us bioinformatics tools to find information like:
 
-* medical information on any biological subject
-* protein/DNA sequences
-* sequence comparison and alignment
+- medical information on any biological subject
+- protein/DNA sequences
+- sequence comparison and alignment
 
 **PubMed** is a database of medical related articles. It's useful for references and bibliographic
 resources. We'll start off by searching PubMed for the `dUTPase` protein:
@@ -105,7 +109,9 @@ your search results using fields:
 You can use fields in the main search box by placing the field abbreviation in square brackets.
 Here's how to search for the topic `duTPase` with the lab address in Chicago:
 
-    dUTPase [TIAB] Chiago [AD]
+```text
+dUTPase [TIAB] Chiago [AD]
+```
 
 You can also specify ranges or **limits** to your search fields. A good example is limiting your
 search to recently review articles:
@@ -147,10 +153,10 @@ Not all DNA codes for proteins. It also includes regulatory regions and untransl
 Expressed regions are called **exons** and interrupts are called **introns**. There are different
 types of DNA sequences:
 
-* primary transcript includes exons and introns
-* mature transcript discards the introns
-* protein-coding region is the open reading frame
-* partial sequences
+- primary transcript includes exons and introns
+- mature transcript discards the introns
+- protein-coding region is the open reading frame
+- partial sequences
 
 Let's get a DNA sequence for the coding region of a protein:
 
@@ -185,9 +191,9 @@ on a database of the same size by chance. The lower the E-Value, the more signif
 You can also do multiple protein sequence alignments with ClustalW. Multiple alignments are used
 for:
 
-* identifying sequence positions for structural integrity or function
-* define sequence signatures for protein families
-* classify sequences and build evolutionary trees
+- identifying sequence positions for structural integrity or function
+- define sequence signatures for protein families
+- classify sequences and build evolutionary trees
 
 Here's an example using the **Protein Information Resource (PIR)**:
 
@@ -199,14 +205,14 @@ Here's an example using the **Protein Information Resource (PIR)**:
 The results page will include a diagram of matched amino acids, functional signatures, and
 phylogenetic trees.
 
-# Using Nucleotide Sequence Databases
+## Using Nucleotide Sequence Databases
 
 This chapter explores the DNA/genome databases available on the internet. The database to use is
 GenBank which is maintained by:
 
-* US National Center for Biotechnology Information (NCBI)
-* European Molecular Biology Laboratory (EMBL)
-* DNA Data Bank of Japan (DDBJ)
+- US National Center for Biotechnology Information (NCBI)
+- European Molecular Biology Laboratory (EMBL)
+- DNA Data Bank of Japan (DDBJ)
 
 Prokaryotic gene DNA sequence are relatively easy to read. Here are the steps to find `E Coli
 dUTPase gene`:
@@ -217,61 +223,63 @@ dUTPase gene`:
 
 The various sections of the resulting page:
 
-* LOCUS is the locus name (arbitrary name), sequence size, molecule type, and its shape (linear or
+- LOCUS is the locus name (arbitrary name), sequence size, molecule type, and its shape (linear or
   circular)
-* DEFINITION is a short definition of the gene
-* ACCESSION is a unique identifier
-* VERSION has past IDs
-* KEYWORDS are terms used for searching
-* SOURCE is the common name of the organism
-* ORGANISM is the organism host of this gene
-* REFERENCE includes credits/links to relevant articles
-* COMMENT is free formed miscellaneous text
-* ORIGIN is the beginning of the raw sequence (ending with //)
+- DEFINITION is a short definition of the gene
+- ACCESSION is a unique identifier
+- VERSION has past IDs
+- KEYWORDS are terms used for searching
+- SOURCE is the common name of the organism
+- ORGANISM is the organism host of this gene
+- REFERENCE includes credits/links to relevant articles
+- COMMENT is free formed miscellaneous text
+- ORIGIN is the beginning of the raw sequence (ending with //)
 
 The FEATURES table describes biological properties:
 
-* source - specific regions of sequence
-* promoter - coordinates of promoter element in sequence
-* misc feature - misc coordinates
-* RBS (Ribosome Binding Site) - location of last upstream element
-* CDS (CoDing Segment) - location of gene's open reading frame
+- source - specific regions of sequence
+- promoter - coordinates of promoter element in sequence
+- misc feature - misc coordinates
+- RBS (Ribosome Binding Site) - location of last upstream element
+- CDS (CoDing Segment) - location of gene's open reading frame
 
 You can save the sequence data into FASTA format by using the menu at the top of the page.
 
 Try searching for `AF018430`, a human gene. Some additional sections for eukaryotic genes are:
 
-* DEFINITION includes the exon number now
-* SEGMENT indicates that this particular gene is broken into segments and this particular segment is
+- DEFINITION includes the exon number now
+- SEGMENT indicates that this particular gene is broken into segments and this particular segment is
   2 out of 4
-* FEATURES this includes additional entries. The source now tells you which chromosome it comes
+- FEATURES this includes additional entries. The source now tells you which chromosome it comes
   from. Gene is a splicing recipe on how to reconstruct the mRNA sequence.
 
 To find a gene without an accession number you can search for it using fields. To find the gene
 above, search for:
 
-    human [organism] AND dUTPase [Protein name]
+```text
+human [organism] AND dUTPase [Protein name]
+```
 
-# Using Protein and Specialized Sequence Databases
+## Using Protein and Specialized Sequence Databases
 
-# Working with a Single DNA Sequence
+## Working with a Single DNA Sequence
 
-# Working with a Single Protein Sequence
+## Working with a Single Protein Sequence
 
-# Similarity Searches on Sequence Databases
+## Similarity Searches on Sequence Databases
 
-# Comparing Two Sequences
+## Comparing Two Sequences
 
-# Building a Multiple Sequence Alignment
+## Building a Multiple Sequence Alignment
 
-# Editing and Publishing Alignments
+## Editing and Publishing Alignments
 
-# Working with Protein 3D Structures
+## Working with Protein 3D Structures
 
-# Working with RNA
+## Working with RNA
 
-# Building Phylogenetic Trees
+## Building Phylogenetic Trees
 
-# Twelve Commandments for Using Servers
+## Twelve Commandments for Using Servers
 
-# Useful Bioinformatics Resources
+## Useful Bioinformatics Resources

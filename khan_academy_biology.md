@@ -3,7 +3,7 @@
 These are my notes from Salman Khan's Biology videos. For the full videos, see
 <http://www.khanacademy.org>.
 
-# Introduction to Evolution and Natural Selection
+## Introduction to Evolution and Natural Selection
 
 **Evolution** and natural selection are tightly integrated. Most people think of a giraffe, who
 started out with a short neck which got longer at each generation for utility. That's not the case.
@@ -14,29 +14,31 @@ revolution, trees got polluted with soot. Predators had a harder time hunting mo
 colors. This is called **natural selection**, the variation with the best chance of survival becomes
 popular.
 
-# Intelligent Design and Evolution
+## Intelligent Design and Evolution
 
 **Intelligent Design** argues that some species/organs are so complex and awe inspiring that there's
 no way it was an act of random natural selection.
 
-# Deoxyribonucleic Acid
+## Deoxyribonucleic Acid
 
 **DNA** stands for **deoxyribonucleic acid**. It's what codes all of our genetic information.
 
 DNA is structured as a double-helix. There are two helixes, intertwined with each other that are
 connected by bridges. The helixes are made up of Phosphate- deoxyribose. The brides are made up of:
 
-* Adenine
-* Thymine
-* Guanine
-* Cytosine
+- Adenine
+- Thymine
+- Guanine
+- Cytosine
 
 The bridge is always made up of two molecules. Adenine always pairs with thymine. Guanine always
 pairs with cytosine. When DNA strands are written, we usually just use the first letters of each
 molecule.
 
-    ACTG  // example strand
-    TGAC  // example pairing
+```text
+ACTG  // example strand
+TGAC  // example pairing
+```
 
 There **human genome** has 3 billion base pairs.
 
@@ -44,9 +46,11 @@ A strand of DNA will go through **transcription** and transcribe a pairing **RNA
 acid**. In RNA, instead of a Thymine there's a **Uracil**. The transcribed RNA is actually called
 mRNA or messenger RNA.
 
-    ATGCACGTA  // example DNA strand
-    UACGUGCAU  // example transcribed RNA strand
- 
+```text
+ATGCACGTA  // example DNA strand
+UACGUGCAU  // example transcribed RNA strand
+```
+
 The mRNA leaves the nucleus, goes into the cell's cytoplasm and to ribosomes. At the ribosomes, it's
 **translated** to proteins.
 
@@ -54,10 +58,12 @@ The mRNA bonds with tRNA molecules or **Transfer RNA**. The tRNA themselves are 
 different amino acids. **Amino Acids** are the building blocks of protein and can be coded by 3
 different bases (4^3). The tRNA molecules act like trucks for the amino acids.
 
-      UAC CUG   <-- mRNA
-      AUG GAC   <-- tRNA, 3 base pairs is also called a Codon
-      ||| |||
-    AMINO-ACIDS <-- form protein
+```text
+  UAC CUG   <-- mRNA
+  AUG GAC   <-- tRNA, 3 base pairs is also called a Codon
+  ||| |||
+AMINO-ACIDS <-- form protein
+```
 
 The amino acids start to bond with each other when they're close. Once they bond the tRNA detaches.
 The amino acids form a chain and start folding into complex patterns to form proteins.
@@ -72,18 +78,22 @@ DNA winds around on itself. When it's all bundled up into a large portion, it's 
 **chromosome**. We have 23 pairs of chromosomes. Each cell in your body have copies of your
 DNA/chromosomes. The largest chromosome (chromosome 1) has 220 million base pairs.
 
-# Variation in a Species
+## Variation in a Species
 
 Natural selection is dependent on the idea of **variation** - any population within a species will
 have some genetic variation. What leads to variation?
 
 There's this notion of random mutations within someone's DNA:
 
-    AGTTTAGCG
+```text
+AGTTTAGCG
+```
 
 What could happen is one letter is changed or a strand is missing:
 
-    AG   AGCC
+```text
+AG   AGCC
+```
 
 Most of the time, it will either have no effect or kill the organism. Sometime, it'll make the cell
 run amok like cancer.
@@ -113,13 +123,14 @@ combinations.
 
 Every couple can produce 2^46 possible combinations. There's also a possibility of DNA recombination
 via **crossover**. Chromosome pairs can switch strands of DNA with one another. So for a single pair
+
 - one for your dad and one for your mother - genes may be traded among the individual chromosomes.
 This creates even more possibilities for variations.
 
 Sexual reproduction is a useful trait, it allows for quicker evolution and adaptability for a
 species. It may be harder to reproduce, but the offspring are more likely to survive.
 
-# Chromosomes, Chromatids, Chromatin, etc.
+## Chromosomes, Chromatids, Chromatin, etc.
 
 Khan starts with DNA replication. Both strands of DNA separate and a complementary strand begins to
 synthesize for each. Transcription is similar, except the complementary strand is mRNA (uracil and
@@ -144,4 +155,4 @@ attached together at a **centrome** point forming an 'X' shape. The entire struc
 a chromosome, but each duplicate is called a sister **chromatid**. The chromatid eventually separate
 and each becomes its own chromosome.
 
-# Mitosis, Meiosis, and Sexual Reproduction
+## Mitosis, Meiosis, and Sexual Reproduction

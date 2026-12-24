@@ -4,7 +4,7 @@
 guide to select features from the HTML5 Specification. It's available at
 @link(http://diveintohtml5.org/)
 
-# History
+## History
 
 Every element, attribute, feature of HTML was created by someone who decided how it should work and
 wrote it all down. For example the `<img>` element:
@@ -34,14 +34,14 @@ use an XHTML syntax but keep serving it in a forgiving environment.
 In 2004, the W3C branched off the What Working Group. What WG wanted to work on an evolution of the
 existing HTML 4 standard to include features for modern web application developers:
 
-* backward compatibility based on existing tech: HTML, CSS, DOM, and JavaScript
-* well defined error handling (as opposed to the draconian error handling or inconsistent error
+- backward compatibility based on existing tech: HTML, CSS, DOM, and JavaScript
+- well defined error handling (as opposed to the draconian error handling or inconsistent error
   handling implementations between browsers)
-* users should not be exposed to author errors
-* practical useful features
-* embrace scripting
-* avoidance of device specific profiling
-* web forms
+- users should not be exposed to author errors
+- practical useful features
+- embrace scripting
+- avoidance of device specific profiling
+- web forms
 
 WHAT Working Group = **Web Hypertext Applications Technology Working Group** They called their
 specification **Web Applications 1.0**
@@ -56,7 +56,7 @@ Group.
 
 "The ones that win are the ones that ship." - Mark Pilgrim
 
-# Feature Detection
+## Feature Detection
 
 You can start using HTML5 now, it's a collection of individual features. You can do this using
 feature detection. If the current browser has a certain feature - use it, otherwise fallback.
@@ -70,66 +70,74 @@ Detection techniques fall in four categories:
 
 [Modenizr](http://www.modernizr.com/) is an HTML5 detection library.
 
-# Updated and New Elements
+## Updated and New Elements
 
-## Doctype, Html, and Head
+### Doctype, Html, and Head
 
 The new **doctype** for HTML5 is:
 
-    <!DOCTYPE html>
+```text
+<!DOCTYPE html>
+```
 
 The root element just needs a **lang** attribute set:
 
-    <html lang="en">
+```text
+<html lang="en">
+```
 
 Inside the **head** element, you'll need to specify the content type and character encoding of your
 document. You may also specify any stylesheets, alternate formats, and general meta data.
 
-    <head>
-      <meta charset="utf-8" />  
-      <link rel="stylesheet" href="/path/to/styles.css" />
-      <link rel="alternate" type="application/atom+xml" href="/feed.xml" />
-    </head>
+```text
+<head>
+  <meta charset="utf-8" />  
+  <link rel="stylesheet" href="/path/to/styles.css" />
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" />
+</head>
+```
 
 Many of the mandatory HTML4 attributes were dropped in favor of defaults. IE, you no longer have to
 specify the type="text/css" for stylesheets.
 
-## New Semantic Elements
+### New Semantic Elements
 
 From the specification available at
 http://www.whatwg.org/specs/web-apps/current-work/multipage/sections.html.
 
 New elements include:
 
-    +-----------+-----------------------------------------------------------------+
-    | <section> | Represents a generic section of a document, provides thematic   |
-    |           | grouping, typically with a header.                              |
-    +-----------+-----------------------------------------------------------------+
-    | <nav>     | Represents a section that links to other pages or parts.        |
-    |           | Only major navigations are appropriate for <nav>, for example a |
-    |           | footer with many links is not appropriate.                      |
-    +-----------+-----------------------------------------------------------------+
-    | <article> | A self-contained composition in a document, which can be        |
-    |           | independently distributed.  Eg: newspaper article, blog entry,  |
-    |           | user comment, or interactive widget                             |
-    +-----------+-----------------------------------------------------------------+
-    | <aside>   | Sections which are only tangentially related to the main        |
-    |           | content of the page.  Eg: sidebars, ads, or featured quotes.    |
-    +-----------+-----------------------------------------------------------------+
-    | <hgroup>  | The heading of a section which groups h1-h6 elements when       |
-    |           | headings have multiple levels.  Eg: subheading or taglines.     |
-    +-----------+-----------------------------------------------------------------+
-    | <header>  | Introductory or navigational aids.  Usually contains h1-h6 and  |
-    |           | hgroup elements.  May also contain table of contents, search    |
-    |           | form, or relevant logos.                                        |
-    +-----------+-----------------------------------------------------------------+
-    | <footer>  | Typically contains information about its ancestor such as the   |
-    |           | author, links to related documents, or copyright.               |
-    +-----------+-----------------------------------------------------------------+
-    | <time>    | Either a time on a 24-hour clock or precise date.               |
-    +-----------+-----------------------------------------------------------------+
-    | <mark>    | Run of text in one document highlighted for reference.          |
-    +-----------+-----------------------------------------------------------------+
+```text
++-----------+-----------------------------------------------------------------+
+| <section> | Represents a generic section of a document, provides thematic   |
+|           | grouping, typically with a header.                              |
++-----------+-----------------------------------------------------------------+
+| <nav>     | Represents a section that links to other pages or parts.        |
+|           | Only major navigations are appropriate for <nav>, for example a |
+|           | footer with many links is not appropriate.                      |
++-----------+-----------------------------------------------------------------+
+| <article> | A self-contained composition in a document, which can be        |
+|           | independently distributed.  Eg: newspaper article, blog entry,  |
+|           | user comment, or interactive widget                             |
++-----------+-----------------------------------------------------------------+
+| <aside>   | Sections which are only tangentially related to the main        |
+|           | content of the page.  Eg: sidebars, ads, or featured quotes.    |
++-----------+-----------------------------------------------------------------+
+| <hgroup>  | The heading of a section which groups h1-h6 elements when       |
+|           | headings have multiple levels.  Eg: subheading or taglines.     |
++-----------+-----------------------------------------------------------------+
+| <header>  | Introductory or navigational aids.  Usually contains h1-h6 and  |
+|           | hgroup elements.  May also contain table of contents, search    |
+|           | form, or relevant logos.                                        |
++-----------+-----------------------------------------------------------------+
+| <footer>  | Typically contains information about its ancestor such as the   |
+|           | author, links to related documents, or copyright.               |
++-----------+-----------------------------------------------------------------+
+| <time>    | Either a time on a 24-hour clock or precise date.               |
++-----------+-----------------------------------------------------------------+
+| <mark>    | Run of text in one document highlighted for reference.          |
++-----------+-----------------------------------------------------------------+
+```
 
 Not all browsers support these elements yet. Two important questions to ask when a browser finds an
 **unknown element**:
@@ -138,7 +146,9 @@ Not all browsers support these elements yet. Two important questions to ask when
 
 For non-IE browsers, you can style unknown elements:
 
-    article { border: 1px solid red; } /* Won't be applied in IE < 9 */
+```text
+article { border: 1px solid red; } /* Won't be applied in IE < 9 */
+```
 
 Unfortunately, if IE doesn't recognize the element name, it will insert the element into the DOM as
 an empty node with no children. Any actual children will become siblings.
@@ -146,38 +156,46 @@ an empty node with no children. Any actual children will become siblings.
 To solve both problems in IE, just create a dummy element of the same type before you use it in the
 page:
 
-    <head>
-      <!-- Now articles will be recognized! -->
-      <script>document.createElement("article");</script>
-    </head>
+```text
+<head>
+  <!-- Now articles will be recognized! -->
+  <script>document.createElement("article");</script>
+</head>
+```
 
 Here is the [HTML5 enabling script](http://html5shiv.googlecode.com/svn/trunk/html5.js) for IE by
 Remy Sharp:
-  
-    <!--[if lt IE 9]> <script>
-      var e = ("abbr,article,aside,audio,canvas,datalist,details," + 
-               "figure,footer,header,hgroup,mark,menu,meter,nav,output," + 
-               "progress,section,time,video").split(',');
-      for (var i = 0; i < e.length; i++) {
-        document.createElement(e[i]);
-      } 
-    </script> <![endif]-->
 
-# Canvas
+```text
+<!--[if lt IE 9]> <script>
+  var e = ("abbr,article,aside,audio,canvas,datalist,details," + 
+           "figure,footer,header,hgroup,mark,menu,meter,nav,output," + 
+           "progress,section,time,video").split(',');
+  for (var i = 0; i < e.length; i++) {
+    document.createElement(e[i]);
+  } 
+</script> <![endif]-->
+```
+
+## Canvas
 
 The `<canvas>` element is a "resolution-dependent bitmap canvas which can be used for rendering
 graphs, game graphics, or other visual images on the fly."
 
-    <canvas id="acanvas" width="300" height="225"></canvas>
-    <script>
-      var a_canvas = document.getElementById("acanvas");
-      a_canvas.getContext("2d");  /* only supported context right now */
-      a_canvas.fillRect(50, 25, 150, 100)
-    </script>
+```text
+<canvas id="acanvas" width="300" height="225"></canvas>
+<script>
+  var a_canvas = document.getElementById("acanvas");
+  a_canvas.getContext("2d");  /* only supported context right now */
+  a_canvas.fillRect(50, 25, 150, 100)
+</script>
+```
 
 Canvas support for IE7+ is available via the **excanvas library**. To detect support for canvas:
 
-    !!document.createElement("canvas").getContext;
+```text
+!!document.createElement("canvas").getContext;
+```
 
 A sample of the API for drawing shapes:
 
@@ -188,7 +206,9 @@ in specified rectangle
 
 To reset the canvas, just set its width:
 
-    a_canvas.width = a_canvas.width;   // works even if it's the same width
+```text
+a_canvas.width = a_canvas.width;   // works even if it's the same width
+```
 
 Lines are drawn using **paths**:
 
@@ -198,11 +218,13 @@ strokeStyle of the context
 
 Examples:
 
-    context.beginPath();
-    context.moveTo(0, 40);
-    context.lineTo(240, 40);
-    context.strokeStyle = "#000";
-    context.stroke();
+```text
+context.beginPath();
+context.moveTo(0, 40);
+context.lineTo(240, 40);
+context.strokeStyle = "#000";
+context.stroke();
+```
 
 Text may also be drawn onto the canvas:
 
@@ -213,8 +235,10 @@ starting point. Values are: top, hanging, middle, alphabetic, ideographic, and b
 
 Example:
 
-    context.font = "bold 12px sans-serif";
-    context.fillText("Lorem Ipsum", 248, 43);
+```text
+context.font = "bold 12px sans-serif";
+context.fillText("Lorem Ipsum", 248, 43);
+```
 
 Gradients can be created via:
 
@@ -222,11 +246,13 @@ Gradients can be created via:
 
 Example:
 
-    var gradient = context.createLinearGradient(0, 0, 300, 0);
-    gradient.addColorStop(0, "black");
-    gradient.addColorStop(1, "white");
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, 300, 225);
+```text
+var gradient = context.createLinearGradient(0, 0, 300, 0);
+gradient.addColorStop(0, "black");
+gradient.addColorStop(1, "white");
+context.fillStyle = gradient;
+context.fillRect(0, 0, 300, 225);
+```
 
 To draw an image onto the canvas:
 
@@ -235,29 +261,35 @@ dh) scales it to dw/dh - drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh) to cli
 
 Example:
 
-    context.drawImage(document.getElementById("id-of-img-element"), 0, 0);
+```text
+context.drawImage(document.getElementById("id-of-img-element"), 0, 0);
+```
 
-# Video
+## Video
 
 HTML5 defines a standard way to embed video into a web page using the `<video>` element.
 
-## Feature Detection
+### Feature Detection
 
 To detect whether the browser supports HTML5 video or not:
 
-    !!document.createElement("video").canPlayType;
+```text
+!!document.createElement("video").canPlayType;
+```
 
 To detect whether or not it can play a certain format:
 
-    var v = document.createElement("video");
-    v.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
+```text
+var v = document.createElement("video");
+v.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
+```
 
 This will return one of 3 values:
 
 - "probably" if the browser is confident it can play it - "maybe" if the browser thinks it can play
 it - "" if the browser is certain it cannot play it
 
-## Video Containers
+### Video Containers
 
 "AVI" and "MP4" are just container formats like how a ZIP file can contain any sort of file within
 it. Container formats define how to store things in them and what kind of data is stored. Some of
@@ -265,7 +297,8 @@ the most popular formats are:
 
 - MPEG-4 (mp4, m4v) - Flash Video (flv) - Ogg (ogv)
 
-## Video Codecs
+### Video Codecs
+
 When you watch a video, your player is:
 
 - interpreting the container format to find out which video/audio tracks are available and how they
@@ -298,11 +331,13 @@ you'll need to fallback to flash.
 To encode ogg video, use the **Firefogg** Firefox plugin. To encode H.264, use the open source
 **HandBrake** application.
 
-## The Markup
+### The Markup
 
 The markup is similar to the `<img>` element:
 
-    <video src="videofile.mp4" width="320" height="240"></video>
+```text
+<video src="videofile.mp4" width="320" height="240"></video>
+```
 
 Your browser will center the video inside the box. It won't be scaled out of proportion.
 
@@ -310,7 +345,9 @@ The `<video>` element does not expose any player controls. You can do that yours
 play(), pause(), and currentTime property. There's also volume/muted properties. If you don't want
 to build your own UI, you can use the browser's default with the **controls** property:
 
-    <video src="videofile.mp4" width="320" height="240" controls></vide>
+```text
+<video src="videofile.mp4" width="320" height="240" controls></vide>
+```
 
 There's also the **preload** property which will begin downloading the video file and the
 **autoplay** property.
@@ -318,11 +355,13 @@ There's also the **preload** property which will begin downloading the video fil
 A `<video>` element may have <source> children. This is useful to have more than one encoding to
 support multiple browsers:
 
-    <video width="320" height="240" controls> 
-      <source src="pr6.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'> 
-      <source src="pr6.webm" type='video/webm; codecs="vp8, vorbis"'> 
-      <source src="pr6.ogv" type='video/ogg; codecs="theora, vorbis"'>
-    </video>
+```text
+<video width="320" height="240" controls> 
+  <source src="pr6.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'> 
+  <source src="pr6.webm" type='video/webm; codecs="vp8, vorbis"'> 
+  <source src="pr6.ogv" type='video/ogg; codecs="theora, vorbis"'>
+</video>
+```
 
 The **type** attribute is important so the browser won't have to download an entire video file just
 to check to see if it can play it.
@@ -331,29 +370,33 @@ Important: VIDEO FILES MUST BE SERVED WITH THE PROPER MIME TYPE!
 
 For IE, you'll need to fallback using Flash. A recommended library to use is **FlowPlayer**.
 
-# Geolocation
+## Geolocation
 
 Geolocation lets you figure out where in the world the user is. Privacy is a strong concern and user
 agents must not send location information to websites without the express permission of the user.
 
-## Feature Detection
+### Feature Detection
 
 If your browser supports geolocation, there will be a geolocation property on the global navigator
 object:
 
-    !!navigator.geolocation
+```text
+!!navigator.geolocation
+```
 
-## Usage
+### Usage
 
 The first time you ask for a user's location, the end user will decide whether or not to disclose
 it. The end user gets to know which website wants to know the location, can choose to share or not
 share it, and can tell the browser to remember the choice.
 
-    navigator.geolocation.getCurrentPosition(function(position) {
-      var latitute = position.coords.latitude;
-      var longitude = position.coords.longitude;
-      var timestamp = position.timestamp;
-    });
+```text
+navigator.geolocation.getCurrentPosition(function(position) {
+  var latitute = position.coords.latitude;
+  var longitude = position.coords.longitude;
+  var timestamp = position.timestamp;
+});
+```
 
 Properties are:
 
@@ -364,11 +407,13 @@ coords.speed (double or null, meters/second) - timestamp (DOMTimeStamp, like Dat
 
 You may also include error handling:
 
-    navigator.geolocation.getCurrentPosition(fn_callback, error_callback);
-    function error_callback(code, message) {
-      /* code is a short, enumerated value */
-      /* message is a string, not intended for end users */
-    }
+```text
+navigator.geolocation.getCurrentPosition(fn_callback, error_callback);
+function error_callback(code, message) {
+  /* code is a short, enumerated value */
+  /* message is a string, not intended for end users */
+}
+```
 
 Possible error codes are:
 
@@ -379,14 +424,14 @@ properties:
 
 - enableHighAccuracy (boolean) - timeout (long in milliseconds) - maximumAge (long in milliseconds)
 
-## IE Support
+### IE Support
 
 IE does not support the geolocation API, but you can fallback onto the Gears library. **geo.js** is
 an abstraction above the standards HTML5 geolocation and Gears.
 
-# Local Storage
+## Local Storage
 
-## Goal of Local Storage
+### Goal of Local Storage
 
 What we want is a lot of local storage space, on the client, that persists beyond a page refresh,
 and is not transmitted to the server.
@@ -396,7 +441,7 @@ Cookies were invented in the early days but it has several downsides:
 - included in every HTTP request (waste of bandwidth) - could be sent unencrypted - limited to about
 4KB of data
 
-## History
+### History
 
 IE invented "userData" to store up to 64KB of data per domain. Adobe invented the "Local Shared
 Objects, or LSOs". It became known as the Flash cookie.
@@ -420,7 +465,7 @@ browsers also call it "Local Storage" or "DOM Storage".
 
 HTML5 Storage is a way for web pages to store named key/value pairs on the client web browser.
 
-## Feature Detection
+### Feature Detection
 
 HTML5 storage support:
 
@@ -428,57 +473,69 @@ HTML5 storage support:
 
 To detect the feature:
 
-    ("localStorage" in window) && window["localStorage"] != null;
+```text
+("localStorage" in window) && window["localStorage"] != null;
+```
 
-## Usage
+### Usage
 
 Key/values are strings. If you store anything that is not a string, it will be converted to one and
 you'll need to coerce that value when retrieving it.
 
-    var foo = localStorage.getItem("bar"); /* returns null if empty */
-    // ...
-    localStorage.setItem("bar", foo);
+```text
+var foo = localStorage.getItem("bar"); /* returns null if empty */
+// ...
+localStorage.setItem("bar", foo);
+```
 
 Or you can use the shorter square-bracket syntax:
 
-    var foo = localStorage["bar"];
-    // ...
-    localStorage["bar"] = foo;
+```text
+var foo = localStorage["bar"];
+// ...
+localStorage["bar"] = foo;
+```
 
 There are also methods to remove/clear:
 
-    localStorage.removeItem("bar");
-    localStorage.clear();
+```text
+localStorage.removeItem("bar");
+localStorage.clear();
+```
 
 And a length property and key method to get the name of a key:
 
-    localStorage.length;
-    localStorage.key(0); /* key name, useful for iterating through all keys */
+```text
+localStorage.length;
+localStorage.key(0); /* key name, useful for iterating through all keys */
+```
 
 The **storage** event is fired on the window object whenever setItem(), removeItem(), or clear() is
 called and actually changes something. Example:
 
-    if (window.addEventListener) {
-      window.addEventListener("storage", handle_storage, false);
-    } else {
-      window.attachEvent("onstorage", handle_storage);
-    }
+```text
+if (window.addEventListener) {
+  window.addEventListener("storage", handle_storage, false);
+} else {
+  window.attachEvent("onstorage", handle_storage);
+}
 
-    function handle_storage(e) { /* StorageEvent object */
-      if (!e) { e = window.event; }
-      e.key; /* String, key that was added, removed, or modified */
-      e.oldValue; /* previous value or null */
-      e.newValue; /* new value or null if item was removed */
-      e.url; /* String, page that called the method */
-    }
+function handle_storage(e) { /* StorageEvent object */
+  if (!e) { e = window.event; }
+  e.key; /* String, key that was added, removed, or modified */
+  e.oldValue; /* previous value or null */
+  e.newValue; /* new value or null if item was removed */
+  e.url; /* String, page that called the method */
+}
+```
 
-## Limitations
+### Limitations
 
 The specification suggested (should vs must) that browsers implement a 5MB limit of storage space
 per origin. Although just a suggestion, most browsers implemented local storage with a 5MB limit. If
 you exceed the quota, a QUOTA\_EXCEEDED\_ERR exception will be thrown.
 
-## Beyond Key/Value
+### Beyond Key/Value
 
 Google Gears influenced the creation of the **Web SQL Database** spec. It provides a thin wrapper
 around a SQL database.
@@ -487,9 +544,9 @@ Another API that's popping up is the "Indexed Database API" aka "IndexedDB". Thi
 client-side ORM. At the moment it's currently not implemented in any major browsers ... but maybe
 one day it will be.
 
-# Offline Web Apps
+## Offline Web Apps
 
-## What is it?
+### What is it?
 
 An offline web application is just a list of URLs pointing to HTML, CSS, JavaScript files, images,
 or any other resources that may be present. The list is called a **manifest file** which is just a
@@ -501,45 +558,55 @@ resources locally. It will keep the local copies up to date as they change.
 There's a flag in the DOM which will tell you if the user is online/offline. There are also events
 that fire whenever the status changes.
 
-## Feature Detection
+### Feature Detection
 
 Supported in Firefox, Safari, Chrome, iPhone, and Android.
 
 To detect whether or not it's available in the current browser:
 
-    !!window.applicationCache;
+```text
+!!window.applicationCache;
+```
 
-## Cache Manifest
+### Cache Manifest
 
 Point the browser to the cache manifest file using the **manifest** attribute of the root element:
 
-    <html manifest="/cache.manifest">
+```text
+<html manifest="/cache.manifest">
+```
 
 It must be served with the **text/cache-manifest** content type.
 
 The first line of the file is:
 
-    CACHE MANIFEST
+```text
+CACHE MANIFEST
+```
 
 Then the file is divided into three parts: explicit, fallback, and online whitelist. Each section
 has a header. If no section headers are given, it means that all files listed belong to the
 "explicit" section. Example:
 
-    CACHE MANIFEST
-    /clock.css
-    /clock.js
-    /clock-face.jpg
+```text
+CACHE MANIFEST
+/clock.css
+/clock.js
+/clock-face.jpg
+```
 
 The web browser will download all 3 resources when it loads the cache manifest file. It will also
 implicitly download the current page it's on.
 
 Here's another example which includes the white list:
 
-    CACHE MANIFEST
-    NETWORK:
-    /tracking.cgi
-    CACHE:
-    /clock.css
+```text
+CACHE MANIFEST
+NETWORK:
+/tracking.cgi
+CACHE:
+/clock.css
+```
 
 In this case, we're white listing the /tracking.cgi file so the browser never downloads and caches
 it. `NETWORK:` is a section header.
@@ -547,11 +614,13 @@ it. `NETWORK:` is a section header.
 The fallback section is used to define substitutions for online resources that weren't cached
 successfully.
 
-    CACHE MANIFEST
-    FALLBACK:
-    / /offline.html
-    NETWORK:
-    *
+```text
+CACHE MANIFEST
+FALLBACK:
+/ /offline.html
+NETWORK:
+*
+```
 
 This cache manifest file works well for large sites like Wikipedia. When you visit any page that
 points to a manifest, it will automatically include that page in the application cache.
@@ -567,7 +636,7 @@ browser will fetch images/videos and other embedded resources normally.
 Without the wildcard, an offline-enabled app would behave strangely. It would not load any
 externally hosted images or videos.
 
-## Events
+### Events
 
 Events are fired on the window.applicationCache object:
 
@@ -587,37 +656,44 @@ If anything goes wrong, the browser will fire an **error** event. Examples:
 - 404 or 410 on one of the resources - HTML page pointing to cache manifest file fails to download
 correctly - failure to download one of the resources
 
-## Browser State (from HTML5 Specification)
+### Browser State (from HTML5 Specification)
 
 The **navigator.onLine** attribute will return false if the user agent is definitely offline. It
 returns true if the user agent might be online.
 
 The events **online** and **offline** are fired on the Window object when the browser changes state.
 
-# Forms
+## Forms
 
 HTML5 offers a dozen new input types and other new features for forms. All of these degrade
 gracefully in older browsers. If an input type is unrecognized, browsers will treat it as a "text"
 input. If an attribute is unrecognized, browsers will simply ignore it.
 
-## New Attributes
+### New Attributes
+
 **placeholder** is used for placeholder text on a form field. When a user focuses on a field, the
 placeholder text will disappear. Example:
 
-    <input type="text" placeholder="Search Bookmarks">
+```text
+<input type="text" placeholder="Search Bookmarks">
+```
 
 **autofocus** is used to provide focus on a particular input when the page finishes loading. Google
 uses autofocus on its search field. Example:
 
-    <input type="text" autofocus>
+```text
+<input type="text" autofocus>
+```
 
 To detect placeholder/autofocus, create an input element and check whether or not the attribute is
 in the new element:
 
-    "autofocus" in document.createElement("input");
-    "placeholder" in document.createElement("input");
+```text
+"autofocus" in document.createElement("input");
+"placeholder" in document.createElement("input");
+```
 
-## New Input Types
+### New Input Types
 
 Having more input types is great for validation and iPhone keyboards. When the iPhone recognizes a
 type, it will display the correct keyboard making it easier for users to type into the field. Some
@@ -625,15 +701,21 @@ browsers may also perform validation or render the input fields differently.
 
 The **email** type is used for email addresses:
 
-    <input type="email"> 
+```text
+<input type="email"> 
+```
 
 The **url** type is used for web addresses:
 
-    <input type="url">
+```text
+<input type="url">
+```
 
 Numbers may be inputted via spinboxes and the **number** type:
 
-    <input type="number" min="0" max="10" step="2" value="6">
+```text
+<input type="number" min="0" max="10" step="2" value="6">
+```
 
 The number type also comes with JavaScript methods:
 
@@ -641,7 +723,9 @@ The number type also comes with JavaScript methods:
 
 There are also sliders via the **range** type:
 
-    <input type="range" min="0" max="10" step="2" value="6">
+```text
+<input type="range" min="0" max="10" step="2" value="6">
+```
 
 HTML5 includes a native datepicker via these types, only supported in Opera:
 
@@ -649,16 +733,20 @@ HTML5 includes a native datepicker via these types, only supported in Opera:
 
 There is also the **search** type, which Safari renders differently:
 
-    <input type="search">
+```text
+<input type="search">
+```
 
 And there's a color picker via the **color** type:
 
-    <input type="color">
+```text
+<input type="color">
+```
 
 As of now, only Opera 10 takes steps to include validation with these new inputs. It's part of the
 specification, but no browsers have implemented validations yet.
 
-# Microdata
+## Microdata
 
 Microdata is a way to extend the HTML language with additional semantics. It's tightly integrated
 into the specification itself.
@@ -676,11 +764,15 @@ use src attribute - `<a>`, `<area>`, `<link>` use href attribute - `<object>` us
 To declare a microdata **vocabulary** you use the **itemtype** and **itemscope** attributes.
 Example:
 
-    <section itemscope itemtype="http://.../Vocab">
+```text
+<section itemscope itemtype="http://.../Vocab">
+```
 
 The property key is specified via the **itemprop** attribute:
 
-    <h1 itemprop="name">Mark Pilgrim</h1>
+```text
+<h1 itemprop="name">Mark Pilgrim</h1>
+```
 
 You can add microdata properties to any HTML markup. An example of microdata vocabulary can be
 found: http://www.data-vocabulary.org/Person/
@@ -688,7 +780,9 @@ found: http://www.data-vocabulary.org/Person/
 To add hidden values, use the `<meta>` tag. This should only be used as a last resort (eg.
 geolocation data):
 
-    <meta itemprop="latitude" content="37.4149" />
+```text
+<meta itemprop="latitude" content="37.4149" />
+```
 
 Microdata is useful to tell search engines extra information on the page. Google picks up certain
 vocabularies and displays additional information in its search results: such as annotated

@@ -3,7 +3,7 @@
 Charles Duhigg explains what habits are and how to create/change them. First four chapters explain
 habits in individuals, last chapters explain habits in organizations.
 
-# Habit Loop
+## Habit Loop
 
 A habit is made up of: a cue, routine, and reward. To create a habit:
 
@@ -26,12 +26,14 @@ episode of Game of Thrones! That's a new habit loop that will stick with me.
 
 Step 4: I'll write down this new habit (studies show writing it down will help make it sticky).
 
-    Every day at 7PM, I'll go to the gym. When finished, I'll watch one Game of Thrones episode.
+```text
+Every day at 7PM, I'll go to the gym. When finished, I'll watch one Game of Thrones episode.
+```
 
 Research suggests 5 most popular cues are: location, time, emotional state, other people, and event.
 Start with those when picking a cue.
 
-# Keystone Habits
+## Keystone Habits
 
 A **keystone habit** is an initial habit you create which causes a domino effect of establishing
 other habits.
@@ -44,7 +46,7 @@ keystone habit: safety. He focused the entire company on the same goal. Having e
 page improved teamwork, which improved communication, which improved autonomy. By the next year,
 profits were soaring high.
 
-# "Quitting" a Habit
+## "Quitting" a Habit
 
 How to break an existing habit: you can't. But you can replace the routine.
 
@@ -55,7 +57,7 @@ will become automatic.
 Often times, only the routine is known. You'll have to figure out what the cue/rewards are before
 you replace the routine.
 
-# Willpower and Habits
+## Willpower and Habits
 
 Willpower is the ability to control yourself and the strong determination that allows you to do
 something difficult.
@@ -64,7 +66,7 @@ Willpower is a muscle that can be strengthened or overused. Making many decision
 willpower - hence automatic habits helps by making decisions automatically. Don't waste your
 willpower on small choices - think Steve Jobs and how he wears the same outfit everyday.
 
-# Power of a Crisis
+## Power of a Crisis
 
 A crisis can be used to catalyze change and create new habits.
 
@@ -73,7 +75,7 @@ transportation system worked. The disaster catalyzed an entire system overhaul. 
 system of independent groups, each feared treading on the other one's territory. Now, each group can
 offer suggestions and feedback with greater communication.
 
-# How Target Knows What You Want Before You Do
+## How Target Knows What You Want Before You Do
 
 Consumers form habits around which products they buy: they stick to the same brand, same store, same
 products.
@@ -82,7 +84,7 @@ Companies try to get consumers to pick their brand. Data mining is used to predi
 want before they need it. Target knows which customers will be pregnant before they're even
 pregnant, then advertisements for pregnancy products are sent to them.
 
-# Social Connections and Habits
+## Social Connections and Habits
 
 Social groups can be used to create/change habits with great success.
 
@@ -90,7 +92,7 @@ Alcoholics Anonymous replaces the routine of drinking with other activities. Cue
 lonely still occur but the activity of drinking is replaced with calling your sponsor. Social
 gatherings with alcohol present are replaced with AA meetings.
 
-# Neurology of Free Will
+## Neurology of Free Will
 
 Habits are weak: a small change to the cue might collapse the habit. Habits are strong: if the cue
 persists - the activity will always persist even against free will.

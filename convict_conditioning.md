@@ -3,7 +3,7 @@
 By Paul "Coach" Wade, a bodyweight fitness book that introduces six exercises to work out the entire
 body. These notes are best accompanied with photos of each exercise.
 
-# Preliminaries
+## Preliminaries
 
 The benefits of bodyweight training:
 
@@ -29,9 +29,9 @@ For warm ups, Wade recommends doing the previous two steps and their recommended
 if you're at One-arm Push-ups, do 1/2 One-Arm Push-ups and Lever Push-ups for 2x20 each as a warm
 up.
 
-# The Big Six
+## The Big Six
 
-## Push-up
+### Push-up
 
 Works pectorals, anterior deltoid, and triceps.
 
@@ -52,7 +52,7 @@ Progression:
 9. Lever Push-ups -> 2x20
 10. One-arm Push-ups -> 1x100
 
-## Squat
+### Squat
 
 Works quadriceps, gluteal muscles, hamstrings, inner thighs, hips, calves, and feet.
 
@@ -73,7 +73,7 @@ Progression:
 9. Assisted One-Leg Squats -> 2x20
 10. One-Leg Squats -> 2x50
 
-## Pull-up
+### Pull-up
 
 Works latissimus dorsi (wings) teres, rhomboid and trapezius, biceps, forearms, and hands.
 
@@ -93,7 +93,7 @@ Progression:
 9. Assisted One-Arm Pull-ups -> 2x7
 10. One-Arm Pull-ups -> 2x6
 
-## Leg Raise
+### Leg Raise
 
 Works abdomens, obliques, outer/inner rib muscles, diaphragm, grip, quadriceps, and frontal hip.
 
@@ -111,7 +111,7 @@ second until you start lowering them back.
 9. Partial Straight Leg Raises -> 2x15
 10. Straight Leg Raises -> 2x30
 
-## Bridge
+### Bridge
 
 Works all spine muscles, lower back, rear hips, and leg biceps.
 
@@ -129,7 +129,7 @@ standing straight, bending over backwards into a bridge, and smoothly reversing 
 9. Closing Bridges -> 2x6
 10. Stand-to-Stand Bridges -> 2x30
 
-## Handstand Push-up
+### Handstand Push-up
 
 Works triceps, shoulder muscles, trapezius muscles, hands, fingers, and forearms.
 

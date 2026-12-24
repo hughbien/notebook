@@ -24,22 +24,24 @@ ownership, code reviews, code standards, refactoring, and testing.
 
 See <http://www.opscode.com/chef/> for latest install instructions or run:
 
-    curl -L https://www.opscode.com/chef/install.sh | sudo bash
+```text
+curl -L https://www.opscode.com/chef/install.sh | sudo bash
+```
 
 This will install the programs:
 
-* `Ohai` - system profiling
-* `chef-apply` - lightweight config tool to perform single command
-* `chef-shell` - an interactive REPL
-* `chef-solo` - standalone config management tool to be used without the server, for simple deploys
-* `chef-client` - agent that runs on systems managed by Chef to communicate with the server
-* `knife` - multipurpose tool to faciliate system automation, deployment, and integration
+- `Ohai` - system profiling
+- `chef-apply` - lightweight config tool to perform single command
+- `chef-shell` - an interactive REPL
+- `chef-solo` - standalone config management tool to be used without the server, for simple deploys
+- `chef-client` - agent that runs on systems managed by Chef to communicate with the server
+- `knife` - multipurpose tool to faciliate system automation, deployment, and integration
 
 Chef is a framework, tool, and API:
 
-* framework - provides libraries for managing almost every resource there is
-* tool - see the program list above for more details about installed tools
-* API - Chef is a client/server web services that is driven via a RESTful API (knife is the client)
+- framework - provides libraries for managing almost every resource there is
+- tool - see the program list above for more details about installed tools
+- API - Chef is a client/server web services that is driven via a RESTful API (knife is the client)
 
 **Chef is simply an API, an index, and a dependency resolver.**
 
@@ -127,7 +129,8 @@ that can do the heavy lifting for you.
       group 'tdi'
     end
 
-    # files/default/irssi-config
+   ## files/default/irssi-config
+
     servers = (
       {
         address = "irc.freenode.net";
@@ -190,7 +193,8 @@ for cookbook and runlist locations. Think of a cookbook as a collection of recip
 
 5. Search docs for `dna.json` and create it with run list
 
-    # ~/.chef/dna.json
+   ## ~/.chef/dna.json
+
     {
       "run_list": ["recipe[irc]", "recipe[git]"]
     }
@@ -206,16 +210,17 @@ for cookbook and runlist locations. Think of a cookbook as a collection of recip
     $ git remote set-url origin git@github.com:atlanta-cookbooks/tdi-example
     $ git push -u origin master
 
-## Using Chef with Tools
+### Using Chef with Tools
 
 This chapter covers on how to aid your infrastructure code using common tools: Ruby, VirtualBox,
 Vagrant. Along the way, you'll learn about `chef-client`, roles, nodes, and running chef server.
 
-### Ruby
+#### Ruby
 
 1. Create Opscode community login and setup account: <http://community.opscode.com/>
 
-    # will give you 3 files: example.pem, validation.pem, knife.rb
+   ## will give you 3 files: example.pem, validation.pem, knife.rb
+
     $ mv *.pem knife.rb chef-repo/.chef/
 
 2. Download `knife.rb` configuration file and setup local environment
@@ -240,7 +245,8 @@ Vagrant. Along the way, you'll learn about `chef-client`, roles, nodes, and runn
 
 5. Create a `role` and upload to Hosted Chef
 
-    # in developer.rb
+   ## in developer.rb
+
     name "developer"
     description "For Developer machines"
     run_list(
@@ -289,7 +295,8 @@ Vagrant. Along the way, you'll learn about `chef-client`, roles, nodes, and runn
 
 4. Update `developer.rb` to add VirtualBox, upload role to Chef server
 
-    # added to developer.rb run_list
+   ## added to developer.rb run_list
+
     "recipe[virtualbox]"
 
     $ knife role from file roles/developer.rb
@@ -307,7 +314,8 @@ Vagrant. Along the way, you'll learn about `chef-client`, roles, nodes, and runn
 
 2. Create a role for platform and configure download URL
 
-    # in roles/debian.rb
+   ## in roles/debian.rb
+
     name "debian"
     description "Attributes specific to Debian platform family"
     run_list()
@@ -320,7 +328,8 @@ Vagrant. Along the way, you'll learn about `chef-client`, roles, nodes, and runn
 
 3. Add `vagrant` recipe to run list for developer role, upload to Chef server
 
-    # added to developer.rb run_list
+   ## added to developer.rb run_list
+
     "recipe[vagrant]"
 
     $ knife role show developer
@@ -332,10 +341,8 @@ Vagrant. Along the way, you'll learn about `chef-client`, roles, nodes, and runn
 4. Run `chef-client`
 5. Add Vagrant box called `opscode-centos-6.4-yourarch`, initialize it
 
-    $ vagrant box add opscode-centos-6.4-x86_64 https://opscode-vm.s3.amazonaws.com/vagrant/opscode_centos-6.4_provisionerless.box
-    $ mkdir /tmp/vagrant-example
-    $ cd /tmp/vagrant-examle
-    $ vagrant init opscode-centos-6.4-x86_64
+   $ vagrant box add opscode-centos-6.4-x86_64 https://opscode-vm.s3.amazonaws.com/vagrant/opscode_centos-6.4_provisionerless.box $
+   mkdir /tmp/vagrant-example $ cd /tmp/vagrant-examle $ vagrant init opscode-centos-6.4-x86_64
 
 6. Launch Vagrant box and connect to it
 
@@ -344,7 +351,7 @@ Vagrant. Along the way, you'll learn about `chef-client`, roles, nodes, and runn
 
 7. Destroy, recreate, and reconnect
 
-## An Introduction to TDD and BDD
+### An Introduction to TDD and BDD
 
 This chapter convinces you to use TDD/BDD for your code. TDD is based on the cycle: Red, Green,
 Refactor. Its benefits include:
@@ -357,71 +364,77 @@ Refactor. Its benefits include:
 Whereas TDD helps programmers write correct code, BDD helps developers solve business problems. It
 helps to write code that matters.
 
-## A Test-Driven Infrastructure Framework
+### A Test-Driven Infrastructure Framework
 
 Test-driven infrastructure should be MASCOT:
 
-* Mainstream
-* Automated
-* Side effect aware
-* Continuously integrated
-* Outside-in
-* Test-first
+- Mainstream
+- Automated
+- Side effect aware
+- Continuously integrated
+- Outside-in
+- Test-first
 
 The loop for developing infrastructure code becomes:
 
-* writing tests
-* running tests
-* provisioning machines
-* feedback
+- writing tests
+- running tests
+- provisioning machines
+- feedback
 
-## Test-Driven Infrastructure: A Recommended Toolchain
+### Test-Driven Infrastructure: A Recommended Toolchain
 
 This chapter covers the toolset which can be used for TDD and a brief overview of each.
 
-### Berkshelf
+#### Berkshelf
 
 Berkshelf is similar to Bundler, except it resolves dependencies for Chef cookbooks. It also aims to
 simplify the workflow required to interact with a Chef server (less knife commands).
 
-    $ gem install berkshelf
-    $ berks help
-    $ cd cookbooks/irc
-    $ berks init
-    $ berks install
+```text
+$ gem install berkshelf
+$ berks help
+$ cd cookbooks/irc
+$ berks init
+$ berks install
 
-    $ berks configure # create a new Berkshelf configuration file
-    $ berks upload [COOKBOOKS] # upload cookbook to Chef Server
-    $ berks apply ENVIRONMENT # apply cookbooks to Chef environment
+$ berks configure # create a new Berkshelf configuration file
+$ berks upload [COOKBOOKS] # upload cookbook to Chef Server
+$ berks apply ENVIRONMENT # apply cookbooks to Chef environment
+```
 
-### Test Kitchen
+#### Test Kitchen
 
 It isn't for writing tests, but provides a framework for verifying the state of a node.
 
-    $ gem install test-kitchen
-    $ kitchen
+```text
+$ gem install test-kitchen
+$ kitchen
+```
 
 Use Test Kitchen to:
 
-* create - brings instance into existence and boots it
-* converge - installs Chef and sandbox for testing
-* setup - sets up for test harnesses
-* verify - runs any test suites that have been written
-* destroy - destroys instance and returns host into clean state
+- create - brings instance into existence and boots it
+- converge - installs Chef and sandbox for testing
+- setup - sets up for test harnesses
+- verify - runs any test suites that have been written
+- destroy - destroys instance and returns host into clean state
 
-### Chefspec
+#### Chefspec
 
 The purest, fastest, and most lightweight unit testing approach.
 
-    $ gem install chefspec
-    $ knife cookbook create_specs netcat -o .
-    $ cat netcat/spec/default_spec.rb
-    require 'chefspec'
-    
-    describe 'netcat::default' do
-      let(:chef_run) { ChefSpec::ChefRunner.new.converge 'netcat::default' }
-      it 'should do something' do
-        pending 'Your recipe examples go here.'
-      end
-    end
-    $ rspec
+```text
+$ gem install chefspec
+$ knife cookbook create_specs netcat -o .
+$ cat netcat/spec/default_spec.rb
+require 'chefspec'
+
+describe 'netcat::default' do
+  let(:chef_run) { ChefSpec::ChefRunner.new.converge 'netcat::default' }
+  it 'should do something' do
+    pending 'Your recipe examples go here.'
+  end
+end
+$ rspec
+```

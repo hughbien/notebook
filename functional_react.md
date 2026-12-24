@@ -2,7 +2,7 @@
 
 Notes on Functional React by Cristian Salcescu.
 
-# Functional JavaScript
+## Functional JavaScript
 
 Functions in JavaScript are treated as first class values:
 
@@ -39,9 +39,9 @@ const newProduct = Object.freeze({
 JavaScript includes functional method calls on arrays, so you don't have to use a for loop. This
 includes:
 
-* filter - selects values from list using predicate function
-* map - transforms list of values
-* reduce - reduces list to single value
+- filter - selects values from list using predicate function
+- map - transforms list of values
+- reduce - reduces list to single value
 
 Functional methods are useful with method chaining.
 
@@ -50,10 +50,10 @@ outer function has executed.
 
 A high order function takes another function as input, returns a function, or does both.
 
-Currying is the process of transforming a function with several parameters into a series of functions,
-each taking a single parameter.
+Currying is the process of transforming a function with several parameters into a series of
+functions, each taking a single parameter.
 
-# Functional Components
+## Functional Components
 
 React lets you express UI using functions:
 
@@ -87,7 +87,7 @@ updates are expensive, React uses a Virtual DOM and a diff algorithm to identify
 It only applies them to the real DOM when necessary. Use the React Developer Tools for access to
 the virtual DOM.
 
-# Brief Introduction to JSX
+## Brief Introduction to JSX
 
 JSX stands for JavaScript XML. It's transpiled to JavaScript:
 
@@ -113,7 +113,7 @@ expressions. Function components can return a single tag. All tags need to be cl
 is XML. Lower-cased tag names are considered HTML tags, not React components. Attributes use
 camelCase. Some HTML attributes have different names: `class` is `className` and `for` is `htmlFor`.
 
-# List Components
+## List Components
 
 While a functional component transforms a value into a React element, a list component transforms
 a list of values into a list of React elements, usually using `map()`.
@@ -149,7 +149,7 @@ Use the spread attribute to help pass all props to child elements:
 />
 ```
 
-# Communication between Components
+## Communication between Components
 
 Components are organized in a tree-like structure. Communication happens from parent to children and
 child to parent. We see this already with props. Functions can also be a prop. This works well for
@@ -180,14 +180,14 @@ have a callback that needs to know the specific item it was performed on:
 So communication from parent to child happens via plain data objects through the props property.
 Communication from child to parent happens through callbacks.
 
-# Presentation Components
+## Presentation Components
 
 Presentation components transform data into visual representation, communicating only through their
 own props. Every component so far has been a presentation component. They're best implemented
 via pure functions. They take two kinds of inputs: plain data objects and function callbacks. The
 plain objects are transformed into the UI. The callback functions are event handlers.
 
-# Styling Components
+## Styling Components
 
 Create React App uses Webpack for assets. One CSS file per component is a good standard to use.
 You can import the CSS file via:
@@ -198,7 +198,7 @@ import "./ProductItem.css";
 
 Then you can set the `className` attribute on HTML tags to style your components.
 
-# Stateful Functional Components
+## Stateful Functional Components
 
 State is data that is stored and can be changed. React Hooks enables functional components that
 store state. It's a collection of hook functions that all start with the word `use`. The first
@@ -253,7 +253,7 @@ function removeProductFromMap(product, map) [
 
 These pure functions can be extracted out from the component and exported to be test.
 
-# Custom Store
+## Custom Store
 
 A store is an object whose main purpose is to store and manage data. The store emits events every
 time its state changes. Components can subscribe to these events to update the UI. For this chapter,
@@ -341,15 +341,16 @@ function reload() {
 ```
 
 The `useEffect` hook performs side effects in function components. Any communication with the outside
-environment is a side effect. The effect is a function that runs after DOM updates. It has access
-to the state variables. It runs after every render. There's a second optional argument, which can
-be used to skip running an effect if values haven't changed between re-renders. If you want to run
-the effect only once, pass an empty array as a second argument.
+environment is a side effect. The effect is a function that runs after DOM updates. It has access to
+the state variables. It runs after every render. There's a second optional argument, which can be
+used to skip running an effect if values haven't changed between re-renders. If you want to run the
+effect only once, pass an empty array as a second argument.
 
-If the effect function returns another function, that function is run at clean up time. If the effect
-runs more than once, React cleans up the effects from previous renders before running the next effect.
+If the effect function returns another function, that function is run at clean up time. If the
+effect runs more than once, React cleans up the effects from previous renders before running the
+next effect.
 
-# Redux Store
+## Redux Store
 
 Redux does state management following functional principles:
 
@@ -361,9 +362,9 @@ npm install react-redux --save
 Redux has a single store that manages all state in an application state tree. The store has a
 few methods:
 
-* `getState()` for reading all state as a read-only immutable value
-* `dispatch()` for dispatching actions
-* `subscribe()` for listening to state changes
+- `getState()` for reading all state as a read-only immutable value
+- `dispatch()` for dispatching actions
+- `subscribe()` for listening to state changes
 
 You can only change state by dispatching actions. There are no setters. Actions are plain immutable
 objects, for example:
@@ -458,10 +459,10 @@ ReactDOM.render(
 );
 ```
 
-Components using state will need to use the `connect()` utility from `react-redux`. It connects a
-component to the Redux store. The component takes state from the store, processes it with a selector,
-then sends the result to the presentation component as props. `mapStateToProps()` does that. It also
-defines actions to be dispatched when events are triggered via `mapDispatchToProps()`.
+Components using state will need to use the `connect()` utility from `react-redux`. It connects a component to the Redux
+store. The component takes state from the store, processes it with a selector, then sends the result
+to the presentation component as props. `mapStateToProps()` does that. It also defines actions to be dispatched when
+events are triggered via `mapDispatchToProps()`.
 
 ```js
 import { connect } from "react-redux";
@@ -484,10 +485,10 @@ export default connect(
 
 The data flow looks like this:
 
-* read from store: store -> container component -> selector -> presentation component
-* writes to store: presentation component -> container component -> action creator -> reducers
+- read from store: store -> container component -> selector -> presentation component
+- writes to store: presentation component -> container component -> action creator -> reducers
 
-# Redux Actions and Immutable.Js
+## Redux Actions and Immutable.Js
 
 This chapter will do a bit of refactoring and introducing immutable data structures. First, we'll
 refactor the action creators using Redux Actions:
@@ -515,9 +516,8 @@ export default handleActions({
 );
 ```
 
-Immutable.js provides immutable data structures like `Map` and `List`. `Map()` creates an immutable
-map, `set(key, value)` can be used to set new key/value pairs and `remove(key)` can be used to remove
-pairs.
+Immutable.js provides immutable data structures like `Map` and `List`. `Map()` creates an immutable map, `set(key, value)` can be used
+to set new key/value pairs and `remove(key)` can be used to remove pairs.
 
 ```js
 function addToCart(map, action) {
@@ -540,7 +540,7 @@ export default handleActions({
 });
 ```
 
-# Fetching with Redux Thunk
+## Fetching with Redux Thunk
 
 Redux Thunk middleware lets you write action creators that return a function instead of a plain
 action object. Middlware lets you write async logic that interacts with a store, which is ideal
@@ -585,7 +585,7 @@ export default handleActions({
 
 Redux Observable is another middleware option to orchestrate asynchronous actions in Redux.
 
-# Form Components
+## Form Components
 
 Form components are made up of input form elements inside a form element.
 
@@ -651,7 +651,7 @@ function ProductSearch({ onSearch }) {
 }
 ```
 
-# UI State in Redux Store
+## UI State in Redux Store
 
 Let's implement the search functionality in Redux.
 

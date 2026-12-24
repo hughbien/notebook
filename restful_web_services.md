@@ -10,12 +10,12 @@ This book introduces the **Resource-Oriented Architecture**, which is a set of b
 developing RESTful web services. Along the way, it also describes what REST means to
 clients/services and how to implement it.
 
-# Programmable Web
+## Programmable Web
 
 Some qualities of RESTful web services are:
 
-* they use the HTTP method to distinguish between actions
-* they use the URI to distinguish between resources and components (ie. scoping information for a
+- they use the HTTP method to distinguish between actions
+- they use the URI to distinguish between resources and components (ie. scoping information for a
   list of resources)
 
 The web is full of data, but instead of downloading all the data at once you get a web browser and
@@ -34,9 +34,9 @@ Delicious' API. Web services are also commonly used internally in distributed ar
 
 This book splits web services into 3 categories:
 
-* RESTful resource-oriented
-* RPC-style
-* REST-RPC hybrid
+- RESTful resource-oriented
+- RPC-style
+- REST-RPC hybrid
 
 RESTful resource-oriented architectures use HTTP verbs to distinguish actions and will have URIs
 designed around **resources**. A URI represents a thing and the HTTP verb that the client sends will
@@ -45,13 +45,15 @@ tell the server what to do with that particular thing.
 RPC style architectures tend to convey action information in other ways than the standard HTTP
 verbs. Ie. they might use the query portion of the URI:
 
-    GET http://api.example.com/?q=DeleteUser&id=1
+```text
+GET http://api.example.com/?q=DeleteUser&id=1
+```
 
 They may also define their own **envelope** standard instead of using HTTP. For example, all
 requests may be POSTs with XML entity bodies. The server determines what to do by parsing the entity
 body.
 
-# Writing Web Service Clients
+## Writing Web Service Clients
 
 A web service client is just a specialized HTTP client that's programmed for a specific web service.
 It's built to make a request and parse the response. You can use your language's standard library to
@@ -85,30 +87,32 @@ the author recommends using **hpricot** available http://code.whytheluckystiff.n
 
 Here's a sample Delicious client written in Ruby:
 
-    #!/usr/bin/ruby -w 
-    require 'rubygems' 
-    require 'open-uri' 
-    require 'rexml/document'
+```text
+#!/usr/bin/ruby -w 
+require 'rubygems' 
+require 'open-uri' 
+require 'rexml/document'
 
-    def print_my_recent_bookmarks(username, password)
-      response = open('https://api.del.icio.us/v1/posts/recent', 
-                      :http_basic_authentication => [username, password])
-      xml = response.read  
-      document = REXML::Document.new(xml)
-      REXML::XPath.each(document, "/posts/post") do |e|
-        # Print the bookmark's description and URI
-        puts "#{e.attributes['description']}: #{e.attributes['href']}" 
-      end
-    end
+def print_my_recent_bookmarks(username, password)
+  response = open('https://api.del.icio.us/v1/posts/recent', 
+                  :http_basic_authentication => [username, password])
+  xml = response.read  
+  document = REXML::Document.new(xml)
+  REXML::XPath.each(document, "/posts/post") do |e|
+    # Print the bookmark's description and URI
+    puts "#{e.attributes['description']}: #{e.attributes['href']}" 
+  end
+end
 
-    username, password = ARGV 
-    unless username and password
-      puts "Usage: #{$0} [username] [password]"
-      exit 
-    end
-    print_my_recent_bookmarks(username, password)
+username, password = ARGV 
+unless username and password
+  puts "Usage: #{$0} [username] [password]"
+  exit 
+end
+print_my_recent_bookmarks(username, password)
+```
 
-# What Makes RESTful Services Different
+## What Makes RESTful Services Different
 
 Amazon's Simple Storage Service (S3) is an example of a popular RESTful service. S3 has an
 object-oriented design. There are two concepts: buckets and objects. An object is a file and
@@ -118,35 +122,37 @@ S3 has a simple RESTful API. The developer has access to two types of resources 
 objects mentioned above). To perform actions on those resources, developers just need to issue plain
 HTTP requests. The HTTP method used will distinguish between which action:
 
-    +-----------------+-----------------+--------------+---------------+--------+
-    |                 | GET             | HEAD         | PUT           | DELETE |
-    +-----------------+-----------------+--------------+---------------+--------+
-    | /               | List buckets    | -            | -             | -      |
-    +-----------------+-----------------+--------------+---------------+--------+
-    | /{bucket}       | List bucket's   | -            | Create bucket | Delete |
-    |                 | objects         |              |               | bucket |
-    +-----------------+-----------------+--------------+---------------+--------+
-    | /{bucket}/{obj} | Download object | Get metadata | Set value     | Delete |
-    |                 |                 |              | and metadata  | object |
-    +-----------------+-----------------+--------------+---------------+--------+
+```text
++-----------------+-----------------+--------------+---------------+--------+
+|                 | GET             | HEAD         | PUT           | DELETE |
++-----------------+-----------------+--------------+---------------+--------+
+| /               | List buckets    | -            | -             | -      |
++-----------------+-----------------+--------------+---------------+--------+
+| /{bucket}       | List bucket's   | -            | Create bucket | Delete |
+|                 | objects         |              |               | bucket |
++-----------------+-----------------+--------------+---------------+--------+
+| /{bucket}/{obj} | Download object | Get metadata | Set value     | Delete |
+|                 |                 |              | and metadata  | object |
++-----------------+-----------------+--------------+---------------+--------+
+```
 
 Some examples:
 
-* GET / => get the list of available buckets
-* PUT /nantucket => creates a new bucket named "nantucket"
-* PUT /nantucket/file1 => uploads a new file named "file1"
+- GET / => get the list of available buckets
+- PUT /nantucket => creates a new bucket named "nantucket"
+- PUT /nantucket/file1 => uploads a new file named "file1"
 
 RESTful services have obvious APIs because it follows the HTTP specs. URIs map to resources (instead
 of actions) and the HTTP actions are used to distinguish between verbs (ie. create vs delete).
 
-# Resource-Oriented Architecture
+## Resource-Oriented Architecture
 
 The properties of a Resource-Oriented Architecture are:
 
-* addressability - scoping information should be kept in the URI
-* statelessness - keeping application state on the client and resource state on the server
-* connectedness - "Hypermedia as the engine of application state", linking resources together
-* uniform interface - using the HTTP methods as they are defined in the spec
+- addressability - scoping information should be kept in the URI
+- statelessness - keeping application state on the client and resource state on the server
+- connectedness - "Hypermedia as the engine of application state", linking resources together
+- uniform interface - using the HTTP methods as they are defined in the spec
 
 The components that make up ROA are resources, their names/URIs, their representations, and the
 links between them.
@@ -158,11 +164,11 @@ structure (vary in predictable ways) and should contain scoping information (aka
 
 Some example URIs are:
 
-* http://www.example.com/software/releases/1.0.3.tar.gz
-* http://www.example.com/software/releases/latest.tar.gz
-* http://www.example.com/search/Jellyfish
-* http://www.example.com/sales/2004/Q4
-* http://www.example.com/bugs/by-state/open
+- http://www.example.com/software/releases/1.0.3.tar.gz
+- http://www.example.com/software/releases/latest.tar.gz
+- http://www.example.com/search/Jellyfish
+- http://www.example.com/sales/2004/Q4
+- http://www.example.com/bugs/by-state/open
 
 **Statelessness** means every HTTP request happens in complete isolation. Possible states of a
 resource should be given their own URI. For example, Google handles the state of pagination in its
@@ -180,7 +186,9 @@ different encodings or different languages. A client can tell the service what s
 representation it expects using **content negotiation** (via the Accepts header), or the service
 designer may place the content information within the URI. For example:
 
-    http://www.example.com/en/search/Jellyfish.json
+```text
+http://www.example.com/en/search/Jellyfish.json
+```
 
 In most RESTful services, representations of resources are hypermedia documents which contain links
 to other documents. The server guides the client's path by serving "hypermedia": links and forms
@@ -191,13 +199,13 @@ back full of links to explore the web.
 **Uniform interface** means using the HTTP methods as they were defined in the HTTP specification.
 This makes RESTful APIs, like S3's, more obvious because they all follow the same interface:
 
-* GET to retrieve a representation of a resource
-* PUT to a new URI to create a new resource
-* POST to an existing URI to create a new resource
-* PUT to an existing URI to modify an existing resource
-* DELETE to delete an existing resource
-* HEAD to retrieve only the metadata of a resource
-* OPTIONS to check which HTTP methods are supported on a URI
+- GET to retrieve a representation of a resource
+- PUT to a new URI to create a new resource
+- POST to an existing URI to create a new resource
+- PUT to an existing URI to modify an existing resource
+- DELETE to delete an existing resource
+- HEAD to retrieve only the metadata of a resource
+- OPTIONS to check which HTTP methods are supported on a URI
 
 The difference between **POST vs PUT** is subtle. GET, HEAD, PUT, and DELETE actions are supposed to
 be **idempotent**. This means there's no difference between making one request vs making many. They
@@ -209,8 +217,8 @@ POST is not idempotent. If your request changes state and is not idempotent, tha
 that it should be using POST. Another subtle difference between PUT and POST can be seen from the
 HTTP specification:
 
-* PUT - used to upload data from the client to the server at a named resource
-* POST - various reasons to use including uploading data from a form to be processed by some gateway
+- PUT - used to upload data from the client to the server at a named resource
+- POST - various reasons to use including uploading data from a form to be processed by some gateway
   application
 
 Rails applications tend to map POST/GET/PUT/DELETE to Create/Read/Update/Delete, which mostly works.
@@ -225,7 +233,7 @@ links (using GET) to speed up a user's experience on the web. It was a disaster 
 used links and GET requests to perform non-safe actions. So the product ended up changing server
 state, such as deleted resources in the database.
 
-# Read-Only Resource-Oriented Services
+## Read-Only Resource-Oriented Services
 
 The author shows us how he would design a read-only ROA web service. His particular service is for
 retrieving maps of locations around the universe (including other planets!).
@@ -241,9 +249,9 @@ The steps he goes through are:
 
 A resource is anything interesting enough to be the target of a hypermedia link. Some examples are:
 
-* Predefined one-off resources (like homepage or S3's home bucket)
-* A resource for every object exposed through the service
-* Resources representing the results of algorithms applied to the data set, such as a collection of
+- Predefined one-off resources (like homepage or S3's home bucket)
+- A resource for every object exposed through the service
+- Resources representing the results of algorithms applied to the data set, such as a collection of
   objects from a search result or pagination
 
 Representing and naming resources is similar to OOP. Whereas procedural code is split into
@@ -265,13 +273,15 @@ The 3 basic rules for URI design:
 You can represent your resources with a wide variety of formats ranging from XML to JSON. The author
 settles on using plain old XHTML. Linked anchors are also provided in documents for connectedness:
 
-    <!-- doctype & head -->
-    <body>
-      <ul class="planets">
-        <li><a href="/Earth">Earth</a></li>
-        <li><a href="/Venus">Venus</a></li>
-      </ul>
-    </body>
+```text
+<!-- doctype & head -->
+<body>
+  <ul class="planets">
+    <li><a href="/Earth">Earth</a></li>
+    <li><a href="/Venus">Venus</a></li>
+  </ul>
+</body>
+```
 
 Using request headers to distinguish between resource representations aren't recommended. Instead,
 clients can just tweak the URI to get a different representation. Conditional GETs are recommended.
@@ -280,7 +290,7 @@ When an error occurs, your service should return something in the 3xx-5xx range.
 useful to provide an alternate location. 4xx should tell the clients their error. 5xx for server
 errors that clients cannot fix themselves.
 
-# Read/Write Resource-Oriented Services
+## Read/Write Resource-Oriented Services
 
 User accounts are going to be implemented as resources which you'll be able to
 create/read/update/delete via the API. This will allow clients to create new user accounts straight
@@ -302,7 +312,9 @@ along with Ruby.
 Since clients determine the named resource of a user account, PUTs are used instead of POSTs. To
 create a new user:
 
-    PUT /users/{username} with a x-www-form-urlencoded body of attributes
+```text
+PUT /users/{username} with a x-www-form-urlencoded body of attributes
+```
 
 If the user is created successfully, a 201 code can be returned with the Location header set. If the
 user already exists and was updated, a 200 OK response is sent back.
@@ -312,7 +324,7 @@ Unsupported Media Type. If the client tells the service to put a resource in an 
 the service will respond with a 400 Bad Request or 409 Conflict. If authentication or authorization
 fails, the service will send back a 401 Unauthorized.
 
-# Service Implementation
+## Service Implementation
 
 In this chapter, the author shows us how to go from an existing RPC-style service to a RESTful one.
 He mentions the trade-offs of doing so and shows us how to implement a ROA service using Rails. The
@@ -320,9 +332,9 @@ code in this book is using an older version of Rails (v1.2.x).
 
 Ruby and Rails both have a large base to work on. For implementation, we'll be using:
 
-* acts\_as\_taggable plugin
-* http\_authentication plugin
-* atom-tools gem
+- acts\_as\_taggable plugin
+- http\_authentication plugin
+- atom-tools gem
 
 The delicious API was chosen as the RPC-style service and documentation can be found here:
 http://del.icio.us/help/api/
@@ -330,18 +342,18 @@ http://del.icio.us/help/api/
 The service is available at https://api.del.icio.us/v1/ and exposes various RPCs via HTTP GET calls.
 Some example functions are:
 
-* /posts/get to search your posts by tag or date
-* /posts/add to create a new bookmark for a URI
-* /posts/delete to remove a bookmark
+- /posts/get to search your posts by tag or date
+- /posts/add to create a new bookmark for a URI
+- /posts/delete to remove a bookmark
 
 A RESTful service can be built into Rails controllers. A blog example:
 
-* POST to /weblog would initiate a WeblogController#create Since Rails is in charge of creating the
+- POST to /weblog would initiate a WeblogController#create Since Rails is in charge of creating the
   URI (which uses the id), a POST is used instead of a PUT. This falls inline with using POST to do
   a database append operation.
-* GET to /weblog/1 to retrieve a blog post via WeblogController#read
-* PUT to /weblog/1 to update a blog post via WeblogController#update
-* DELETE to /weblog/1 to delete a blog post via WeblogController#destroy
+- GET to /weblog/1 to retrieve a blog post via WeblogController#read
+- PUT to /weblog/1 to update a blog post via WeblogController#update
+- DELETE to /weblog/1 to delete a blog post via WeblogController#destroy
 
 RESTful controlls follow a uniform interface that fits with HTTP's already defined spec. Browsers
 only support GET/POST methods, but Rails gets passed this by passing a special "\_method=PUT" or
@@ -349,15 +361,15 @@ only support GET/POST methods, but Rails gets passed this by passing a special "
 
 The author takes the existing delicious API and starts mapping them to Rails controller/actions:
 
-* /posts/get becomes:
+- /posts/get becomes:
 
     GET /users/{username}/bookmarks via BookmarksController#index
 
-* /posts/add becomes:
+- /posts/add becomes:
 
     POST /users/{username}/bookmarks via BookmarksController#create
 
-* /posts/delete becomes:
+- /posts/delete becomes:
 
     DELETE /users/{username}/bookmarks/{md5} via BookmarksController#delete
 
@@ -367,27 +379,33 @@ the username.
 The implemented service will accept multiple representations of resources from the client. A common
 one being XML:
 
-    <user>
-      <name>Leonard</name>
-      <email>leonard@gmail.com</email>
-    </user>
+```text
+<user>
+  <name>Leonard</name>
+  <email>leonard@gmail.com</email>
+</user>
+```
 
 There's also a form-encoded representation which works well with Rails:
 
-    user[name]=Leonard&user[email]=leonard%40example.com
+```text
+user[name]=Leonard&user[email]=leonard%40example.com
+```
 
 Serving representations to the client is also easy due to `ActiveRecord#to_xml and
 ActiveRecord#to_json`. The only problem is there's no "connectedness", there's no concept of linking
 between representations of resources. This is an easy problem to get around, just override your
 method to include links to relevant resources:
 
-    <users>
-      <user>
-        <name>Leonard</name>
-        <bookmarks>http://example.com/users/leonard/bookmarks</bookmarks>
-      </user>
-      ....
-     </users>
+```text
+<users>
+  <user>
+    <name>Leonard</name>
+    <bookmarks>http://example.com/users/leonard/bookmarks</bookmarks>
+  </user>
+  ....
+ </users>
+```
 
 When a resource is created, the response code should be 201 Created and the Location header should
 specify the URI of the resource. If a resource is updated, the response should be 200 OK (or 301 if
@@ -399,17 +417,17 @@ Conflict can occur if a client attempts to create an already existing username. 
 client error codes are 400 and 404 (if a bookmark resource cannot be found). The the client sends an
 incorrect representation of the resource, a 415 Unsupported Media Type will occur.
 
-# REST/ROA Best Practices
+## REST/ROA Best Practices
 
 This chapter reviews all of the previous ones and adds some advice on how to implement certain
 patterns with a RESTful web service, including:
 
-* Asynchronous Operations
-* Batch Operations
-* Transactions
-* URI Design
-* Standard features of HTTP
-* Faking PUT and DELETE
+- Asynchronous Operations
+- Batch Operations
+- Transactions
+- URI Design
+- Standard features of HTTP
+- Faking PUT and DELETE
 
 HTTP has a synchronous request/response cycle, but a service can implement an **asynchronous**
 operation and use standard HTTP requests/responses. Example:
@@ -424,7 +442,9 @@ Many of the URIs/actions we designed earlier were operations on a single resourc
 expose **batch operations**. Instead of a client sending issuing a DELETE to multiple URIs, a client
 can just:
 
-    DELETE /bookmarks/sha1;sha2;sha3;sha4
+```text
+DELETE /bookmarks/sha1;sha2;sha3;sha4
+```
 
 Or you can expose a new resource which is a "set of bookmarks", similar to S3's notion of a bucket
 containing objects. The client can just DELETE the set to delete all resources within it.
@@ -463,8 +483,10 @@ Note the hierarchy in the paths, the accounts are rooted in the transaction path
 transaction, if the accounts are accessed they'll probably have their new balances. Outside of the
 transaction, they should continue having their old balances. This is done with the rooted paths:
 
-    * /accounts/checking/11 => old balance
-    * /transactions/account-transfer/11a5/accounts/checking/11 => new balance
+```text
+* /accounts/checking/11 => old balance
+* /transactions/account-transfer/11a5/accounts/checking/11 => new balance
+```
 
 When in doubt, make it a resource.
 
@@ -504,9 +526,9 @@ and the **Content-Encoding** to determine encoding type. This goes without sayin
 Services should use **HTTP caching, conditional gets, and etags** whenever possible. HTTP supports
 these features via the headers:
 
-* Last-Modified and If-Modified-Since
-* ETag and If-None-Match
-* Expires and Cache-Control (max-age or no-cache)
+- Last-Modified and If-Modified-Since
+- ETag and If-None-Match
+- Expires and Cache-Control (max-age or no-cache)
 
 ETag can be as simple as an MD5 checksum of your representation. You might save bandwidth that way,
 but you won't save any server-side processing. You can also just checksum the important data fields
@@ -516,9 +538,11 @@ An interesting feature of HTTP is the opposite of conditional gets, instead of s
 from sending data back - it saves the client from sending data to the server. This is done via the
 **Expect** header:
 
-    PUT /filestore/file.txt
-    Content-length: 524288000
-    Expect: 100-continue
+```text
+PUT /filestore/file.txt
+Content-length: 524288000
+Expect: 100-continue
+```
 
 The client is asking if the server will allow it to PUT a new representation. The server makes it
 decision based on headers, in this case rejecting the the request because 5MB would be too large. If
@@ -531,18 +555,18 @@ x-www-form-urlencoded POST body. You can also fake it by using a header like
 "X-HTTP-Method-Override". The author suggests using the query string/entity body method because if a
 client doesn't support other HTTP methods, it probably doesn't support headers.
 
-# Building Blocks of Services
+## Building Blocks of Services
 
 The author has various suggestions for representation formats:
 
-* XHTML, because it's hypermedia that's easily parsed
-* XHTML w/ Microformats for more semantics
-* Atom, for resources related to publishing articles/authors
-* SVG for graphics
-* Form-Encoded Key-Value Pairs (application/x-www-form-urlencoded)
-* JSON as a lightweight serialization format (application/json)
-* RDF and RDFa
-* Plain old XML specific to your application (application/xml)
+- XHTML, because it's hypermedia that's easily parsed
+- XHTML w/ Microformats for more semantics
+- Atom, for resources related to publishing articles/authors
+- SVG for graphics
+- Form-Encoded Key-Value Pairs (application/x-www-form-urlencoded)
+- JSON as a lightweight serialization format (application/json)
+- RDF and RDFa
+- Plain old XML specific to your application (application/xml)
 
 The uniform interface of HTTP is also re-iterated here. GET should be used as a safe way to retrieve
 a resource and services should always attempt to support conditional GETs. The most common response
@@ -565,7 +589,9 @@ state".
 
 **URI Templates** are currently a draft that makes simple resource forms look like links:
 
-    https://s3.amazonaws.com/{name-of-bucket}/{name-of-object}
+```text
+https://s3.amazonaws.com/{name-of-bucket}/{name-of-object}
+```
 
 That's currently not a valid URI due to the curly brackets, but it is a URI template. URI templates
 gives us a price way to fill in the blank portions of a URI to form new ones.

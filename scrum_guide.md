@@ -2,7 +2,7 @@
 
 Notes for <https://scrumguides.org/scrum-guide.html>.
 
-# Definition
+## Definition
 
 Lightweight framework that helps teams generate value through adaptive solutions. TLDR:
 
@@ -11,7 +11,7 @@ Lightweight framework that helps teams generate value through adaptive solutions
 3. Scrum Team and its stakeholders inspect results and adjust for next Sprint
 4. Repeat
 
-# Theory
+## Theory
 
 It's founded on empiricism and lean thinking. Knowledge comes from experience and making decisions
 based on what's observed. Employ an iterative, incremental approach to optimize predictability and
@@ -28,13 +28,13 @@ diligently to detect potentially undesired variances/problems.
 Adaptation - if aspects of process deviate outside acceptable limits, or results are unacceptable,
 process must be adjusted. Make the adjustment as soon as possible.
 
-# Values
+## Values
 
 Five values of Scrum are: Commitment, Focus, Openness, Respect, Courage
 
 Team members respect each other to be capable, independent people.
 
-# Team
+## Team
 
 The team consists of: one Scrum Master, one Product Owner, and Developers. No sub-teams or
 hierarchies. Focused on one objective at a time, Product Goal.
@@ -60,7 +60,7 @@ high-value Increments that meet the Definition of Done, remove impediments, ensu
 are positive/productive. They also help the Product Owner by finding techniques for effective
 Product Goal definition and Product Backlog management.
 
-# Events
+## Events
 
 Sprint - all the necessary work to achieve Product Goal (including planning/scrums/reviews/retros)
 happen within the Sprint. During a Sprint: no changes are made that would endanger the goal,
@@ -88,16 +88,16 @@ results of their work to key stakeholders and progress toward the Product Goal i
 Team and stakeholders review what was accomplished and what has changed. Attendees collaborate on
 what to do next.
 
-Sprint Retrospective - plan ways to increase quality and effectiveness. Scrum Team inspects how
-the last Sprint went with regards to individuals, interactions, processes, tools, and Definition of
-Done. Scrum Team discusses what went well, what problems were encountered, and how these problems were
-or were not solved. The team identifies most helpful changes to improve its effectiveness.
+Sprint Retrospective - plan ways to increase quality and effectiveness. Scrum Team inspects how the
+last Sprint went with regards to individuals, interactions, processes, tools, and Definition of
+Done. Scrum Team discusses what went well, what problems were encountered, and how these problems
+were or were not solved. The team identifies most helpful changes to improve its effectiveness.
 
-# Artifacts
+## Artifacts
 
-Product Backlog - backlog for the Product Goal. Ordered list of what is needed to improve the product.
-Refinement is the act of breaking down and further defining items into smaller more precise items.
-There is an ongoing activity to add details like description, order, and size.
+Product Backlog - backlog for the Product Goal. Ordered list of what is needed to improve the
+product. Refinement is the act of breaking down and further defining items into smaller more precise
+items. There is an ongoing activity to add details like description, order, and size.
 
 Sprint Backlog - backlog for the Sprint Goal. Composed of the Sprint Goal (why), set of items
 selected for the Sprint (what), and an actionable plan for delivering the Increment (how). It's

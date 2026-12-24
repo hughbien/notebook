@@ -1,29 +1,28 @@
 # Pragmatic Programmer
 
-Notes on [The Pragmatic Programmer](https://pragprog.com/book/tpp20/the-pragmatic-programmer-20th-anniversary-edition)
-by David Thomas and Andy Hunt.
+Notes on [The Pragmatic Programmer](https://pragprog.com/book/tpp20/the-pragmatic-programmer-20th-anniversary-edition) by David Thomas and Andy Hunt.
 
 This book is for programmers who want to be more effective and productive. A Pragmatic Programmer
 has a few characteristics:
 
-* early/fast adopter
-* inquisitive
-* critical thinker
-* realistic
-* jack of all trades
-* cares about your craft
-* may work in large teams, but realizes there's room for individuality and craftsmanship
-* realizes it's a continuous process - "Kaizen"
+- early/fast adopter
+- inquisitive
+- critical thinker
+- realistic
+- jack of all trades
+- cares about your craft
+- may work in large teams, but realizes there's room for individuality and craftsmanship
+- realizes it's a continuous process - "Kaizen"
 
-# Pragmatic Philosophy
+## Pragmatic Philosophy
 
 *It's your life. You own it, you run it, you create it.* If your work environment sucks, your job
 is boring, fix it! Either fix what's wrong with your job or change jobs. The industry has plenty
 of opportunities. Be proactive and take them.
 
-*Take responsibility.* Provide options and don't make excuses. Be upfront about your own shortcomings,
-whether it's ignorance or mistakes. Figure out what actions you can take to learn or to not repeat
-bad issues.
+*Take responsibility.* Provide options and don't make excuses. Be upfront about your own
+shortcomings, whether it's ignorance or mistakes. Figure out what actions you can take to learn or
+to not repeat bad issues.
 
 *Don't live with software rot.* Entropy refers to the amount of disorder in a system and the law
 of physics guarantees that entropy in the universe grows towards a maximum, unless energy is spent
@@ -46,10 +45,10 @@ this a problem.
 choose a style, make it look good, involve your audience, be a listener. Build documentation in
 instead of bolting it on.
 
-# Pragmatic Approach
+## Pragmatic Approach
 
-*Code is well designed when it's ETC (Easier to Change).* That's why decoupling, single responsibility,
-and naming are so important. It makes things easier to change.
+*Code is well designed when it's ETC (Easier to Change).* That's why decoupling, single
+responsibility, and naming are so important. It makes things easier to change.
 
 *DRY - Don't Repeat Yourself.* Don't duplicate knowledge or intent. When a single fact of code has
 to change, do you need to change it in multiple places? Don't duplicate in documentation either.
@@ -69,8 +68,8 @@ Soldiers use them to refine their aim in the dark. It's a real-time feedback sys
 conditions. We can do that for production systems too. A software tracer bullet is as simple as
 printing "Hello World" to make sure it compiles and run.
 
-*Prototype to learn.* When building a prototype, you can ignore: correctness, completeness, robustness,
-and style. Prototypes are made for learning and then throwing away.
+*Prototype to learn.* When building a prototype, you can ignore: correctness, completeness,
+robustness, and style. Prototypes are made for learning and then throwing away.
 
 *Program close to the problem domain by using domain languages.* Programming languages influence how
 you think about a problem. Writing code using the vocabulary of the domain makes things easier.
@@ -90,7 +89,7 @@ into components to help with estimates. Keep track of your estimates and their a
 Hedge your estimates with qualifiers and risk. When asked for an estimate you're not prepared to
 give, just say "I'll get back to you."
 
-# Basic Tools
+## Basic Tools
 
 *Keep knowledge in plain text.* Binary formats artificially divorces data from its meaning, it
 may as well be encrypted. Plain text -- which can be structured such as HTML, JSON, or YAML -- is
@@ -110,44 +109,45 @@ In the same way a woodworker customizes their workspace, a developer should cust
 Make it your own by: setting color themes, configuring a prompt, setting aliases/functions, and
 adding command completions.
 
-*Achieve editor fluency.* The main benefit is that you'll no longer have to think about the mechanics
-of editing. Examples of tasks you should be able to do without a mouse:
+*Achieve editor fluency.* The main benefit is that you'll no longer have to think about the
+mechanics of editing. Examples of tasks you should be able to do without a mouse:
 
-* move/make selections by character/word/line/paragraphs
-* move by syntactic units (delimiters, functions, modules, ...)
-* move to specific line number
-* re-indent code following changes
-* comment/uncomment blocks of code
-* undo/redo changes
-* split editor window into multiple panels and navigate them
-* search a string or by regular expression
-* temporarily create multiple cursors based on a selection pattern match, edit text in parallel
-* display compilation errors
-* run project's tests
+- move/make selections by character/word/line/paragraphs
+- move by syntactic units (delimiters, functions, modules, ...)
+- move to specific line number
+- re-indent code following changes
+- comment/uncomment blocks of code
+- undo/redo changes
+- split editor window into multiple panels and navigate them
+- search a string or by regular expression
+- temporarily create multiple cursors based on a selection pattern match, edit text in parallel
+- display compilation errors
+- run project's tests
 
 Common tasks should become muscle memory. You should be able to grow your editor by adding your
 own features via plugins.
 
 *Always use version control.* Version control lets you undo mistakes, track changes, find authors.
 It allows multiple authors to work concurrently on the same file. It allows branches of isolation.
-It works as a great project hub, where it's the center of: pull requests, automated builds and tests,
-reporting, automated push to production. Some things to put in version control besides project code:
-user preferences, dotfiles, editor configuration, Ansible scripts.
+It works as a great project hub, where it's the center of: pull requests, automated builds and
+tests, reporting, automated push to production. Some things to put in version control besides
+project code: user preferences, dotfiles, editor configuration, Ansible scripts.
 
 *Get into the debugging mindset.* Fix the problem, not the blame. Don't panic. Either watch the user
 reproduce the bug or get exact reproduction steps (including actual vs expected results). Create a
 failing test before fixing code. Add logging/tracing. Remember that system calls isn't broken - it's
-your code that's broken. Consider why this bug wasn't caught earlier and how you can fix the process.
+your code that's broken. Consider why this bug wasn't caught earlier and how you can fix the
+process.
 
 *Learn a text manipulation language.* Like awk, sed, Python, or Ruby. They let you quickly hack up
-utilities or prototype ideas. For example, Ruby was used to build the book: layout, syntax highlighting,
-website update, equations, and index generation.
+utilities or prototype ideas. For example, Ruby was used to build the book: layout, syntax
+highlighting, website update, equations, and index generation.
 
 *Keep a journal.* An engineering daybook is a journal where you can record: what you did, what you
 learned, sketches of ideas, readings, meeting notes, debugging notes, reminders, wild ideas,
 basically anything about work.
 
-# Pragmatic Paranoia
+## Pragmatic Paranoia
 
 *Design by contract.* Use preconditions (what must be true before routine is called), postconditions
 (what must be true after routine is called), and class invariants (what always must be true). In
@@ -157,23 +157,23 @@ Elixir, use guard clauses. Use assertions if your language doesn't support guard
 with corrupted data, perhaps writing it to a database and entering a non-recoverable state. Have
 supervisor processes which are responsible for managing crashes.
 
-*Use assertions to prevent the impossible.* If something should never happen, add an assertion. Leave
-assertions turned on in production.
+*Use assertions to prevent the impossible.* If something should never happen, add an assertion.
+Leave assertions turned on in production.
 
-*A routine should finish what it starts.* Be symmetric with your routines. For example, if it allocates
-a resource, make sure it deallocates at the end. If it opens a file, make sure it closes the file
-at the end of the routine.
+*A routine should finish what it starts.* Be symmetric with your routines. For example, if it
+allocates a resource, make sure it deallocates at the end. If it opens a file, make sure it closes
+the file at the end of the routine.
 
-*Take small, deliberate steps -- check for feedback to adjust before proceeding.* Small steps include
-using your REPL to understand APIs and algorithms. Or utilizing unit tests. Or getting feedback from
-user demos before committing to a UI.
+*Take small, deliberate steps -- check for feedback to adjust before proceeding.* Small steps
+include using your REPL to understand APIs and algorithms. Or utilizing unit tests. Or getting
+feedback from user demos before committing to a UI.
 
-# Bend or Break
+## Bend or Break
 
-*Decoupled code is easier to change.* Minimize chains of method calls, globalization, and inheritance.
-**Tell, don't ask.** Encapsulate behavior in the class. For example, don't ask for a calculation of
-a discount and then apply it to an order object. Have a method on the order object that does the
-calculation and state change itself.
+*Decoupled code is easier to change.* Minimize chains of method calls, globalization, and
+inheritance. **Tell, don't ask.** Encapsulate behavior in the class. For example, don't ask for a
+calculation of a discount and then apply it to an order object. Have a method on the order object
+that does the calculation and state change itself.
 
 *Design responsive architectures.* Responsive architectures are made up of: events, finite state
 machines, observers, publish/subscribe, reactive programming and streams. An event represents the
@@ -183,20 +183,21 @@ asynchronous events. Reactive programming and streams are extremely helpful for 
 events, such as UIs.
 
 *Design programs around transforming data.* Programming is about code, but programs are about data.
-Think about how Unix commands can be chained: `find . -type f | xargs wc -l | sort -n | tail -6 `.
-Or how the pipe operator works in Elixir. Don't hoard state, pass it around. In a transformational
-model, don't think of data as being spread out everywhere. Instead data should be a river that flows.
+Think about how Unix commands can be chained: `find . -type f | xargs wc -l | sort -n | tail -6 `. Or how the pipe operator works in Elixir. Don't
+hoard state, pass it around. In a transformational model, don't think of data as being spread out
+everywhere. Instead data should be a river that flows.
 
-*Don't overuse inheritance.* Inheritance is coupling. A child is coupled to its parent and ancestors.
-Code that uses the child is coupled to all ancestors. Instead consider using: interfaces, protocols,
-delegation, mixins, or traits. Interfaces are great for polymorphism. Delegation works for "has-a"
-relationships whereas "is-a" can be reserved for inheritance. Use mixins to share functionality.
+*Don't overuse inheritance.* Inheritance is coupling. A child is coupled to its parent and
+ancestors. Code that uses the child is coupled to all ancestors. Instead consider using: interfaces,
+protocols, delegation, mixins, or traits. Interfaces are great for polymorphism. Delegation works
+for "has-a" relationships whereas "is-a" can be reserved for inheritance. Use mixins to share
+functionality.
 
 *Parameterize your app by using external configuration.* Common configuration includes: credentials,
-logging, port/ip, environment variables, formatting details, or license keys. Configure these outside
-the main body of code. Consider wrapping your configuration in a thin API.
+logging, port/ip, environment variables, formatting details, or license keys. Configure these
+outside the main body of code. Consider wrapping your configuration in a thin API.
 
-# Concurrency
+## Concurrency
 
 *Break temporal coupling.* Look for ways to improve concurrency and parallelism in your application.
 
@@ -210,16 +211,16 @@ for concurrency without shared state.
 *Use the blackboard approach for concurrency.* With this approach, clients don't need to know the
 existence of others. It's a form of laissez faire concurrency.
 
-# While You're Coding
+## While You're Coding
 
 *Listen to your instincts.* You've accumulated experience and wisdom as a developer. When you feel
 a nagging doubt or experience reluctance, heed it. Give yourself a little time and space to let your
 brain organize itself. Try externalizing the issue. Embrace playtime. Try prototyping.
 
 *Program deliberately instead of by coincidence.* Don't rely on undocumented errors or boundary
-conditions. Fix phantom patterns, such as a log file that shows intermittent error every 1000 requests,
-and prove the fix with a test. Always be aware of what you're doing. Be able to explain your code
-in detail. Rely on reliable things. Document assumptions. Test your code and assumptions.
+conditions. Fix phantom patterns, such as a log file that shows intermittent error every 1000
+requests, and prove the fix with a test. Always be aware of what you're doing. Be able to explain
+your code in detail. Rely on reliable things. Document assumptions. Test your code and assumptions.
 
 *Estimate the order of your algorithms.* Use common sense to determine if your algorithm will fall
 within: simple loops, nested loops, binary chop, divide and conquer, or combinatoric. Use Big O
@@ -236,17 +237,17 @@ a test, run test to verify it fails, write smallest about of code to get it to p
 it in very small, deliberate cycles. But don't worry about having 100% test coverage, don't make
 redundant tests. Use pre and post conditions.
 
-*Build end-to-end, not top-down or bottom-up.* Top down means starting with the big picture, breaking
-it up into smaller pieces, and implementing those chunks. Bottom up means building the foundation
-for some abstractions, then slowly adding layers until the initial problem is solved. Neither works
-because we don't know what we're doing when we start. Build software incrementally, in small pieces,
-learning about the problem as you go.
+*Build end-to-end, not top-down or bottom-up.* Top down means starting with the big picture,
+breaking it up into smaller pieces, and implementing those chunks. Bottom up means building the
+foundation for some abstractions, then slowly adding layers until the initial problem is solved.
+Neither works because we don't know what we're doing when we start. Build software incrementally, in
+small pieces, learning about the problem as you go.
 
 *Use property-based testing to validate assumptions.* Code has contracts and invariants. Once those
 are worked out, you can use them to automate testing with property-based testing. This helps asserts
-your inputs and makes you think of your code in terms of invariants and contracts. It's complementary
-to unit testing. You supply contracts about what sort of inputs are allowed and a framework will
-generate random inputs that meet those criteria to ensure output is still correct.
+your inputs and makes you think of your code in terms of invariants and contracts. It's
+complementary to unit testing. You supply contracts about what sort of inputs are allowed and a
+framework will generate random inputs that meet those criteria to ensure output is still correct.
 
 *Minimize attack surfaces.* Code complexity leads to attack vectors, can you make things simpler?
 Never trust data from an external entity, it needs to be sanitized. Keep the number of authorized
@@ -260,20 +261,21 @@ a variable `user`, consider using `customer` or `buyer`. Instead of a method nam
 use `applyDiscount`. Name things with clarity. Also consider consistency, for example stick with
 camel case or snake case for class names or method names.
 
-# Before the Project
+## Before the Project
 
-*No one knows exactly what they want.* Programmers help people understand what they want. Requirements
-are learned in a feedback loop. It's a process that goes back and forth between your client and you.
-Work with a user to think like a user. Walk in your client's shoes and your user's shoes.
+*No one knows exactly what they want.* Programmers help people understand what they want.
+Requirements are learned in a feedback loop. It's a process that goes back and forth between your
+client and you. Work with a user to think like a user. Walk in your client's shoes and your user's
+shoes.
 
 *Maintain a project glossary.* Users and domain experts will use terms that have specific meaning
 to them. A project glossary is one place that defines those specific terms. All participants in the
 project should use it to ensure consistency.
 
 *When faced with an impossible problem, enumerate all possible avenues.* Find the real constraints
-of the problem. Some solutions may seem impossible but are do-able. Why are you solving this problem?
-What's the benefit of solving it? Are there edge cases you can eliminate? Is there a simpler, related
-problem you can solve?
+of the problem. Some solutions may seem impossible but are do-able. Why are you solving this
+problem? What's the benefit of solving it? Are there edge cases you can eliminate? Is there a
+simpler, related problem you can solve?
 
 *Don't go into code alone.* Try pair programming. Then try mob programming that involves more than
 two programmers. Build the code, not your ego. Criticize the code, not the person. Listen and try
@@ -284,7 +286,7 @@ session.
 software over documentation, customer collaboration over contract negotiation, responding to change
 over following a plan.
 
-# Pragmatic Projects
+## Pragmatic Projects
 
 *Maintain small, stable teams.* Pragmatic teams are small, under 10-12 members. Schedule time for
 team improvement: system maintenance, process reflection and refinement, new tech experiments,

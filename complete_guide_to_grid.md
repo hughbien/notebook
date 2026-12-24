@@ -4,12 +4,12 @@ Notes on [A Complete Guide to Grid](https://css-tricks.com/snippets/css/complete
 
 A good resource to practice is [Grid Garden](https://cssgridgarden.com).
 
-# Introduction
+## Introduction
 
 CSS Grid Layout is a 2d layout system. Flexbox is intended for simpler one-dimensional layouts,
 not complex 2d ones. Flexbox and Grid work well together.
 
-# Basics and Browser Support
+## Basics and Browser Support
 
 Most browsers have shipped unprefixed support for CSS Grid. IE10/11 support it but with an outdated
 implementation/syntax.
@@ -18,7 +18,7 @@ Container element needs to have `display: grid` set. Also the `grid-template-col
 `grid-template-rows` sizes should be set. Child elements are placed onto the grid with `grid-column`
 and `grid-row`.
 
-# Important Terminology
+## Important Terminology
 
 **Grid Container** - the element containing all items, which are direct children elements.
 
@@ -33,7 +33,7 @@ horizontal (row grid lines).
 
 **Grid Area** - total space surrounded by four grid lines, composed of any number of grid cells.
 
-# Most Powerful Lines in Grid
+## Most Powerful Lines in Grid
 
 To set fluid width columns that break into more/less columns as space is available:
 
@@ -45,9 +45,9 @@ To set fluid width columns that break into more/less columns as space is availab
 }
 ```
 
-# Grid Properties for Parent
+## Grid Properties for Parent
 
-## display
+### display
 
 Defines element as grid container.
 
@@ -57,13 +57,13 @@ Defines element as grid container.
 }
 ```
 
-## grid-template-columns, grid-template-rows
+### grid-template-columns, grid-template-rows
 
 Defines track size and space between columns/rows.
 
-* track-size - length, percentage, or fraction (fr unit). Fraction represents the fraction of the
+- track-size - length, percentage, or fraction (fr unit). Fraction represents the fraction of the
   free space in the grid.
-* line-name - arbitrary name of your choosing.
+- line-name - arbitrary name of your choosing.
 
 ```css
 .container {
@@ -107,7 +107,7 @@ The `fr` unit lets you use up the free space of the grid. For example:
 
 Free space is calculated after any non-flexible items.
 
-## grid-template-areas
+### grid-template-areas
 
 Defines areas on the grid, which can be later referenced with the children's `grid-area` property.
 The syntax providers a visualization of the grid.
@@ -141,7 +141,7 @@ Values can be a `<grid-area-name>`, `.` which signatures an empty grid cell, or 
 Using this syntax, lines are automatically named with `-start` and `-end` suffixes, like
 `header-start` or `footer-end`.
 
-## grid-template
+### grid-template
 
 Shorthand for setting grid-template rows, columns, and areas.
 
@@ -161,7 +161,7 @@ Shorthand for setting grid-template rows, columns, and areas.
 }
 ```
 
-## column-gap, row-gap, grid-column-gap, grid-row-gap
+### column-gap, row-gap, grid-column-gap, grid-row-gap
 
 Specify the sizes of the grid lines. These are the width of the gutters.
 
@@ -177,7 +177,7 @@ Specify the sizes of the grid lines. These are the width of the gutters.
 }
 ```
 
-## gap, grid-gap
+### gap, grid-gap
 
 Shorthand for `row-gap` and `column-gap`.
 
@@ -191,7 +191,7 @@ Shorthand for `row-gap` and `column-gap`.
 }
 ```
 
-## justify-items
+### justify-items
 
 Aligns grid items along the row axis. Use `align-items` to align along the column axis.
 
@@ -201,7 +201,7 @@ Aligns grid items along the row axis. Use `align-items` to align along the colum
 }
 ```
 
-## align-items
+### align-items
 
 Aligns grid items along the column axis. Use `justify-items` to align along the row axis.
 
@@ -211,7 +211,7 @@ Aligns grid items along the column axis. Use `justify-items` to align along the 
 }
 ```
 
-## place-items
+### place-items
 
 Shorthand for both `align-items` and `justify-items`. Example:
 
@@ -221,7 +221,7 @@ Shorthand for both `align-items` and `justify-items`. Example:
 }
 ```
 
-## justify-content, align-content, place-content
+### justify-content, align-content, place-content
 
 Similar to the `*-items` counterpart, these work with the entire grid inside of the grid container
 (moving the entire grid as one as opposed to each individual item).
@@ -229,7 +229,7 @@ Similar to the `*-items` counterpart, these work with the entire grid inside of 
 Possible values include: `start`, `end`, `center`, `stretch`, `space-around`, `space-between`,
 `space-evenly`.
 
-## grid-auto-columns, grid-auto-rows
+### grid-auto-columns, grid-auto-rows
 
 Specifies the size of any auto-generated grid tracks. These "implicit" tracks are created when
 there are more grid items than cells.
@@ -241,38 +241,38 @@ there are more grid items than cells.
 }
 ```
 
-## grid-auto-flow
+### grid-auto-flow
 
 The algorithm to use for implicit items. Possible values:
 
-* `row` - fill each row in turn, adding new rows as necessary (default)
-* `column` - fill each column in turn, adding new columns as necessary
-* `row|column dense` attempt to fill in holes earlier in the grid if smaller items come up later
+- `row` - fill each row in turn, adding new rows as necessary (default)
+- `column` - fill each column in turn, adding new columns as necessary
+- `row|column dense` attempt to fill in holes earlier in the grid if smaller items come up later
 
-## grid
+### grid
 
 Shorthand for setting properties in a single declaration:
 
-* `grid-template-rows`
-* `grid-template-columns`
-* `grid-template-areas`
-* `grid-auto-rows`
-* `grid-auto-columns`
-* `grid-auto-flow`
+- `grid-template-rows`
+- `grid-template-columns`
+- `grid-template-areas`
+- `grid-auto-rows`
+- `grid-auto-columns`
+- `grid-auto-flow`
 
-# Grid Properties for Children
+## Grid Properties for Children
 
 `float`, `display: inline-block`, `display: table-cell`, `vertical-align`, and `column-*` properties
 have no effect on a grid item.
 
-## grid-column-start, grid-column-end, grid-row-start, grid-row-end
+### grid-column-start, grid-column-end, grid-row-start, grid-row-end
 
 Determines a grid item's location within the grid. Acepted values are:
 
-* `<line>` a number or name
-* `span <number>` span across provided number of grid tracks
-* `span <name>` span across until it hits next line with provided name
-* `auto` auto placement or default span of 1
+- `<line>` a number or name
+- `span <number>` span across provided number of grid tracks
+- `span <name>` span across until it hits next line with provided name
+- `auto` auto placement or default span of 1
 
 Examples:
 
@@ -292,7 +292,7 @@ Examples:
 }
 ```
 
-## grid-column, grid-row
+### grid-column, grid-row
 
 Shorthand for `grid-column-start` + `grid-column-end`, and `grid-row-start` + `grid-row-end`.
 
@@ -303,10 +303,10 @@ Shorthand for `grid-column-start` + `grid-column-end`, and `grid-row-start` + `g
 }
 ```
 
-## grid-area
+### grid-area
 
-Gives an item a name so that it can be referenced by a template created with the `grid-template-areas`
-property. Can be used as a shorthand for `grid-row/column-start/end` properties.
+Gives an item a name so that it can be referenced by a template created with the `grid-template-areas` property. Can be
+used as a shorthand for `grid-row/column-start/end` properties.
 
 ```css
 .item {
@@ -325,7 +325,7 @@ Examples:
 }
 ```
 
-## justify-self, align-self, place-self
+### justify-self, align-self, place-self
 
 Just like `justify-items`, `align-items`, and `place-items` properties for the grid container --
 except this only applies to the grid item. `place-self` is a shorthand for justify and align.

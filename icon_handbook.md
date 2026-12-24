@@ -3,7 +3,7 @@
 Jon Hicks is an amazing designer. His most famous work is probably the icon for Firefox. In this
 book, he walks us through the theory behind icons and how to create icons.
 
-# A Potted History of Icons
+## A Potted History of Icons
 
 Humans used to communicate via symbols and pictures: pictographs paintings and petroglyphs carvings.
 Eventually symbols came to represent abstract ideas - the difference between pictograms and
@@ -15,7 +15,7 @@ Neurath to be universal. The pictograms developed for Isotype are still used tod
 The first computer icons appeared in 1974 on the Xerox Alto. The Star, a successor machine included
 the first GUI and used icons for files, directories, disks, and more.
 
-# How We Use Icons
+## How We Use Icons
 
 This chapter covers our uses from a universal language to conveying emotions. It also covers when
 not to use icons.
@@ -26,12 +26,16 @@ remove text instructions all together and just use icons.
 Hicks uses a website navigation as an example of how to use icons poorly. In the example, the icon
 and text are evenly spread apart:
 
-    [i]   blog   [i]   portfolio   [i]   downloads   [i]   contact
+```text
+[i]   blog   [i]   portfolio   [i]   downloads   [i]   contact
+```
 
 But each icon is supposed to represent a navigation item. It's better to use proximity to tie the
 icons together with its text:
 
-    [i] blog     [i] portfolio     [i] downloads     [i] contact
+```text
+[i] blog     [i] portfolio     [i] downloads     [i] contact
+```
 
 Icons can represent what users should expect when taking an action. A play button means expect a
 video. A magnifying glass means expect zooming in. A PDF icon means expect downloading a PDF.
@@ -44,13 +48,13 @@ last action was a success.
 
 Some common mistakes for using icons:
 
-* is it being used for just decoration?
-* is it repeated so often that it loses its purpose?
-* are there too many icons in a small space?
-* is the concept too abstract for an icon?
-* is the interface too overwhelming with lots of icons?
+- is it being used for just decoration?
+- is it repeated so often that it loses its purpose?
+- are there too many icons in a small space?
+- is the concept too abstract for an icon?
+- is the interface too overwhelming with lots of icons?
 
-# Favicons
+## Favicons
 
 Favicons are an ideal place to start because you need to achieve pixel crisp artwork and clarity at
 small sizes. They're 16px by 16px and are used to represent websites. When creating an icon, you
@@ -68,14 +72,14 @@ are kept within the grid. Anything "halfway" will appear blurred.
 
 Some tips when designing a favicon:
 
-* you might have to redraw your icon from scratch to fit a 16px square
-* remember that your favicon will be on different backgrounds, it might be better to use a
+- you might have to redraw your icon from scratch to fit a 16px square
+- remember that your favicon will be on different backgrounds, it might be better to use a
   transparent color which changes depending on its background
-* it's best not to use any perspective which requires more pixels
-* if your logo won't fit into a square, just choose a portion of it
-* IconBuilder is a handy application to create `.ico` files
+- it's best not to use any perspective which requires more pixels
+- if your logo won't fit into a square, just choose a portion of it
+- IconBuilder is a handy application to create `.ico` files
 
-# Metaphor
+## Metaphor
 
 This chapter follows a client scenario. If a convention already exists, use it. If not, create a new
 convention.
@@ -112,34 +116,34 @@ You can use combinations of pictograms to make your icon clearer. A plus sign wi
 
 The final part is to use color. Here are some emotions evoked by different colors:
 
-* red => importance, warm, life, love, revolution, celebration, good luck. Also stop, problems,
+- red => importance, warm, life, love, revolution, celebration, good luck. Also stop, problems,
   danger, warning, error.
-* orange => warmth, energy. Also cheap and RSS.
-* yellow => joy, happiness, light, wisdom. Also warning, forbidden, cowardice, decay, secure,
+- orange => warmth, energy. Also cheap and RSS.
+- yellow => joy, happiness, light, wisdom. Also warning, forbidden, cowardice, decay, secure,
   highlight.
-* green => life, nature, vitality, go, growth. Also envy/madness. Technical uses include sharing and
+- green => life, nature, vitality, go, growth. Also envy/madness. Technical uses include sharing and
   correctness.
-* purple => royalty, cruelty, arrogance
-* blue => daytime, calm, information, corporate. Also cold/corporate. Technical uses include
+- purple => royalty, cruelty, arrogance
+- blue => daytime, calm, information, corporate. Also cold/corporate. Technical uses include
   selected, on, enabled.
-* gray => luxury, sadness, disabled, off
-* brown => comfort, nature, poverty
-* black => sophistication, luxury, expensive, prosperity, death, mourning, evil, mystery, misery
+- gray => luxury, sadness, disabled, off
+- brown => comfort, nature, poverty
+- black => sophistication, luxury, expensive, prosperity, death, mourning, evil, mystery, misery
 
-# Drawing Icons
+## Drawing Icons
 
 Some guidelines when drawing icons:
 
-* Stay in context. If it's going to be used for a toolbar - draw it with the toolbar present.
-* Stay in company. Don't draw each icon in isolation. Try to draw them in the same document next to
+- Stay in context. If it's going to be used for a toolbar - draw it with the toolbar present.
+- Stay in company. Don't draw each icon in isolation. Try to draw them in the same document next to
   each other to avoid inconsistencies.
 
 Some helpful features your icon editor should support:
 
-* vector drawing
-* pixel grid
-* pixel preview
-* export options
+- vector drawing
+- pixel grid
+- pixel preview
+- export options
 
 The canvas size matters, especially for smaller icons. A symmetric arrow on a 16x16 canvas will have
 a blunt/round pointy end. This is because the point occupies two pixel rows. Using an odd canvas
@@ -150,16 +154,16 @@ balanced. That's why it's important to draw them in the same document as each ot
 
 Some tips to deal with scaling icons for multiple sizes:
 
-* use Photoshop's smart objects or Illustrator's symbols
-* keep details on a separate layer to show/hide depending on icon size
+- use Photoshop's smart objects or Illustrator's symbols
+- keep details on a separate layer to show/hide depending on icon size
 
 It's up to you how much detail to include. But excessive details sometimes reduce an icon's clarity
 and crispness. It's a tradeoff. Try to avoid:
 
-* excessive shadows and borders
-* too much anti-aliasing
-* perspective (for smaller icons)
-* straight pixels that aren't crisp
+- excessive shadows and borders
+- too much anti-aliasing
+- perspective (for smaller icons)
+- straight pixels that aren't crisp
 
 If your icon uses a font, try using one that's specialized for smaller sizes like Verdana, Mini, or
 Cellular (also called bitmap fonts).
@@ -174,7 +178,7 @@ That's a lot of colors - but it's noticeable if a screen doesn't support as many
 use of gradients, especially mobile devices. Dithering is a dotted effect to make these gradients
 look better. It may make sense to include 4-bit versions with your icons for these other devices.
 
-# Icon Formats and Deployment
+## Icon Formats and Deployment
 
 Size is important. Displays have different resolutions - think retina vs regular iPhones. An icon
 might look crisp on the regular iPhone but blurry on the retina display. Users can also zoom into
@@ -194,14 +198,16 @@ also Canvas as an alternative. PDF is supported by Quartz and is scalable for Ma
 For the web, you might want to use CSS3 media queries to determine the device resolution. This way,
 you can display different icons depending on the resolution:
 
-    @media="only screen and (-webkit-min-device-pixel-ratio: 1.5), only screen
-            and (-o-min-device-pixel-ratio: 3/2), only screen and 
-            (min-device-pixel-ratio: 1.5) {
-      .icon {
-        background-image: url(iconx2.png);
-        background-size: 150px 40px;
-      }
-    }
+```text
+@media="only screen and (-webkit-min-device-pixel-ratio: 1.5), only screen
+        and (-o-min-device-pixel-ratio: 3/2), only screen and 
+        (min-device-pixel-ratio: 1.5) {
+  .icon {
+    background-image: url(iconx2.png);
+    background-size: 150px 40px;
+  }
+}
+```
 
 Hicks also mentions browsers starting to support data-uris where the image is Base64 encoded and
 embedded into the HTML or CSS.
@@ -209,7 +215,7 @@ embedded into the HTML or CSS.
 A popular way to display icons is using fonts. You can use `@font-face` to declare a new "icon
 font". See the Pictos icon pack for more info.
 
-# Application Icons
+## Application Icons
 
 Application icons tend to have the most detail and largest sizes. Its format is dependent on the
 platform. Linux uses SVG, OS X uses ICNS, and Windows uses ICO.

@@ -3,7 +3,7 @@
 Steve Caplin teaches us art and design concepts with Photoshop walkthroughs. He starts with a goal
 in mind, puts together pieces, and gives us the guidelines for which they fit.
 
-# Typography
+## Typography
 
 Serif fonts have fine lines at the end points of all their strokes. They were originally done by
 Greek/Roman stove carvers. Long strokes tend to crack in the middle - the serifs prevented cracking.
@@ -16,12 +16,12 @@ when you need to fit a lot of text in one area.
 
 Some tips offered:
 
-* You don't need to use all the space on a page, whitespace is your friend
-* Make headlines more appealing with sans serifs and different font families
-* Make sure text columns aren't too wide
-* Try drop capitals to let the reader know where paragraphs start
-* Add contrast, try white on black for a single element
-* Pull quotes which break apart text add contrast
+- You don't need to use all the space on a page, whitespace is your friend
+- Make headlines more appealing with sans serifs and different font families
+- Make sure text columns aren't too wide
+- Try drop capitals to let the reader know where paragraphs start
+- Add contrast, try white on black for a single element
+- Pull quotes which break apart text add contrast
 
 Intertwining monogram letters:
 
@@ -41,7 +41,7 @@ Font smoothing:
 
 Caplin recommends using www.dafont.com or www.myfonts.com as a font resource.
 
-# Principles of Design
+## Principles of Design
 
 A good rule of thumb is to always place your characters facing into an image rather than facing out.
 There are exceptions to the rule though.
@@ -63,7 +63,7 @@ horizontal lines leading to vanishing points.
 There are always clues for perspectives. Use the shape tool to add horizontal and vertical lines in
 your image and look for the vanishing point.
 
-# Contemporary Design
+## Contemporary Design
 
 Making ASCII art out of a photo:
 
@@ -118,7 +118,7 @@ Making pixel art:
    menu. Then erase all but the bottom corner
 5. Add shadows at ~50% opacity
 
-# Poster Design
+## Poster Design
 
 Creating a Victorian playbill poster:
 
@@ -281,7 +281,7 @@ Making a motivational poster:
    reflection
 4. Now add motivational text. Caplin uses the Optimus font family which is inspiring and elegant
 
-# Works on Paper
+## Works on Paper
 
 Making a ransom note:
 
@@ -323,8 +323,8 @@ Changing perspective of a flat check to a laid out wavy check:
 2. Use the control handles to customize the warp to be less drastic
 3. Switch back to the standard Free Transform with 'Cmd-T'. Grab a corner and hit 'Cmd-Opt-Shift'
    and drag it to the center for some perspective
-5. Use the Dodge/Burn tools to add highlights on the peaks and shadows in dips
-6. Add shadow by using the Polygonal Lasso with a feather and fill
+4. Use the Dodge/Burn tools to add highlights on the peaks and shadows in dips
+5. Add shadow by using the Polygonal Lasso with a feather and fill
 
 Making a postage stamp:
 
@@ -344,7 +344,7 @@ Making a postage stamp:
    been smudged a bit
 9. Finally add the postmark with a mask. Paint out a little bit to give it a poorly inked appearance
 
-# Books and Magazines
+## Books and Magazines
 
 Making a book cover for a horror comic (Tales from the Crypt):
 
@@ -404,7 +404,7 @@ Making a cover for a science textbook:
 3. Make a new layer in screen mode filled black. Use Filter -> Render -> Lens Flare to make the Sun.
 4. Move the Sun layer above the eclipse for the full effect
 
-# Great Works of Art
+## Great Works of Art
 
 Make a photo portrait look like an oil painting:
 
@@ -509,7 +509,7 @@ Create abstract 3D art from dots:
 6. Cut and reorder the layer so it looks curved into a dip in the middle
 7. Now show the original layer. Use a gradient mask for a fading effect
 
-# Any Other Business
+## Any Other Business
 
 Creating a credit card:
 

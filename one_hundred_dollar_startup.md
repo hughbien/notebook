@@ -3,7 +3,7 @@
 A guide to building a lifestyle business by Chris Guillebeau. These notes were taken from the key
 points at the end of each chapter. For the full read, see <http://100startup.com/>.
 
-# Renaissance
+## Renaissance
 
 It's now quick/cheap to test, launch, and scale projects. This makes setting up a microbusiness
 easier than before.
@@ -17,14 +17,14 @@ There are 3 essentials for a business:
 Think about your skills/knowledge and how you can apply them to a related topic. Merge your passion
 with your skills to produce something valuable to others.
 
-# Give Them the Fish
+## Give Them the Fish
 
 How to make a successful business: provide value and help people above all else.
 
 Market your product/service with benefits instead of features. Always focus on what you can add
 (money, love, attention) and what you can remove (stress, anxiety, debt).
 
-# Follow Your Passion ... Maybe
+## Follow Your Passion ... Maybe
 
 Good businesses provide solutions to existing problems. But many passions don't directly relate to
 solving an existing problem. When considering your passion as a business, think "Where is the
@@ -35,7 +35,7 @@ value.
 
 The easiest business to create is a services/consulting one. Charge people for your skillset.
 
-# Rise of the Roaming Entrepreneur
+## Rise of the Roaming Entrepreneur
 
 A Roaming Entrepreneur travels while working on his business. They're commonplace now. Don't pursue
 the nomadic lifestyle unless it's something you want to do.
@@ -43,12 +43,12 @@ the nomadic lifestyle unless it's something you want to do.
 Information publishing is especially suited for a location independent business, but there are
 others as well.
 
-# New Demographics
+## New Demographics
 
 Define your target audience in terms of shared beliefs and values. Use this information to focus
 your business. A good tactic is to follow a fad, craze, or trend and solve a problem from it.
 
-# One Page Business Plan
+## One Page Business Plan
 
 Don't do big up-front planning. Instead plan as you go, launch as soon as possible, adapt to your
 customers' needs/feedback, and always have a bias towards action.
@@ -69,13 +69,13 @@ Be able to explain your business in a 140 character mission statement.
 
 The one page business plan:
 
-* What will you sell? Who will buy it? How will your business help people?
-* What will you charge? How will you get paid? How else will it earn money?
-* How will customers find you? How can you encourage referrals?
-* How many customers until you consider it a success? Or annual net income?
-* What specific obstacles will you face? What are proposed solutions to it?
+- What will you sell? Who will buy it? How will your business help people?
+- What will you charge? How will you get paid? How else will it earn money?
+- How will customers find you? How can you encourage referrals?
+- How many customers until you consider it a success? Or annual net income?
+- What specific obstacles will you face? What are proposed solutions to it?
 
-# Offer You Can't Refuse
+## Offer You Can't Refuse
 
 Compelling offers pay for itself, make a clear value proposition with direct benefits for customers.
 
@@ -85,13 +85,13 @@ Create urgency for customers to act now. Nudge them towards making a decision on
 
 Find a way to go above and beyond for your customers immediately after they choose you.
 
-# Launch!
+## Launch!
 
 Start marketing early before you ever launch, just like a Hollywood movie. Regularly communicate
 with prospects before the launch. Blend strategy/tactics: answer why-questions such as story, offer,
 long-term plans AND answer "how" questions such as timing, price, and pitch.
 
-# Hustling: The Gentle Art of Self-Promotion
+## Hustling: The Gentle Art of Self-Promotion
 
 A good default formula is to spend 50/50 on creating/marketing.
 
@@ -100,28 +100,28 @@ ones that bring more customers.
 
 The promotion plan:
 
-* daily: maintain regular social media with posts, responses, and support
-* daily: monitor one or two key metrics
-* weekly: search for partnerships and joint promotions
-* weekly: maintain regular communications from prospects/customers
-* monthly: connect with existing customers, ask if they need any help
-* monthly: prepare for event, contest, or product launch
+- daily: maintain regular social media with posts, responses, and support
+- daily: monitor one or two key metrics
+- weekly: search for partnerships and joint promotions
+- weekly: maintain regular communications from prospects/customers
+- monthly: connect with existing customers, ask if they need any help
+- monthly: prepare for event, contest, or product launch
 
-# Show Me the Money
+## Show Me the Money
 
 Remember a business' goal is to make money. You can improve your odds by creating more than one
 revenue channel.
 
-# Moving On Up
+## Moving On Up
 
 Usually increasing income in an existing business is easier than establishing a whole new business.
 Try to scale your business up without adding workload. Opportunities exist in:
 
-* up-selling
-* cross promotions
-* adding services/products
+- up-selling
+- cross promotions
+- adding services/products
 
-# How to Franchise Yourself
+## How to Franchise Yourself
 
 Strategies for expanding include outsourcing, affiliates, and partnerships.
 
@@ -129,7 +129,7 @@ Use a "hub-and-spoke" model: have one online home base and use outposts to diver
 Guillebeau does this with a central blog where his audience can follow him. Then he has outposts of
 products surrounding his blog.
 
-# Going Long
+## Going Long
 
 It's up to you if you want to pursue growth or stay small. It depends on your lifestyle goals.
 
@@ -138,7 +138,7 @@ firefighting.
 
 Regularly monitor one or two key metrics that represent the lifeblood of your business.
 
-# But What If I Fail?
+## But What If I Fail?
 
 Don't wait for permission, step out and start with action. The biggest battle is against your own
 fear of starting.

@@ -2,7 +2,7 @@
 
 Notes on [Practical Object Oriented Design](https://www.poodr.com).
 
-# Object-Oriented Design
+## Object-Oriented Design
 
 If a codebase succeeds, it will live long enough where the biggest problem will be dealing with
 change. Design is arranging code efficiently to handle change.
@@ -13,23 +13,23 @@ real world involves change, confusion, and uncertainty.
 
 Some principles that will be covered later:
 
-* SOLID - single responsibility, open-closed (open for extension but closed for modification --
-  eg inherit instead of modifying classes), Liskov substitution (you should be able to use subclassed
-  instances without altering correctness), interface segregation (many client-specific interfaces
-  is better than one generic interface), dependency inversion (depend upon abstractions instead
-  of concretions).
-* DRY - don't repeat yourself, every piece of knowledge has a single/unambiguous/authoritative
+- SOLID - single responsibility, open-closed (open for extension but closed for modification -- eg
+  inherit instead of modifying classes), Liskov substitution (you should be able to use subclassed
+  instances without altering correctness), interface segregation (many client-specific interfaces is
+  better than one generic interface), dependency inversion (depend upon abstractions instead of
+  concretions).
+- DRY - don't repeat yourself, every piece of knowledge has a single/unambiguous/authoritative
   representation within a system
-* Law of Demeter - given object should assume as little as possible about anything else
+- Law of Demeter - given object should assume as little as possible about anything else
 
-# Designing Classes with a Single Responsibility
+## Designing Classes with a Single Responsibility
 
 Organize code to be TRUE:
 
-* transparent - consequences of change should be obvious, even in distance code
-* reasonable - cost of change is proportional to its benefits
-* usable - existing code should be usable in new/unexpected contexts
-* exemplary - code should encourage those who change it to perpetuate these qualities
+- transparent - consequences of change should be obvious, even in distance code
+- reasonable - cost of change is proportional to its benefits
+- usable - existing code should be usable in new/unexpected contexts
+- exemplary - code should encourage those who change it to perpetuate these qualities
 
 When everything in a class is related to a central purpose, it is **highly cohesive** or it has
 a single responsibility.
@@ -48,16 +48,17 @@ The above is bad, because `data` is a complicated data structure -- a 2d array w
 set at certain indices. It's better to be explicit and use an Array of Structs.
 
 Methods should also have a single responsibility. Having multiple, smaller, single responsibility
-methods will: expose hidden qualities, avoid need for comments, encourage reuse, are easy to refactor
-out to another class.
+methods will: expose hidden qualities, avoid need for comments, encourage reuse, are easy to
+refactor out to another class.
 
 After extracting out behavior to smaller methods, the scope of your class will be more apparent.
 You can decide if you should split your single class into multiple ones.
 
-# Managing Dependencies
+## Managing Dependencies
 
 Inject dependencies to create loosely coupled objects. Isolate dependencies to allow for adaptation.
-Depend on abstractions (instead of concrete objects) to decrease the chance of facing difficult changes.
+Depend on abstractions (instead of concrete objects) to decrease the chance of facing difficult
+changes.
 
 An object depends on another if, when one changes, the other is forced to change too. Some degree
 of dependency is inevitable, since objects must collaborate. A class should know just enough to do
@@ -66,8 +67,8 @@ its one job.
 One destructive kind of dependency is when one object knows another, who knows something, who knows
 something else, and so on. It violates the Law of Demeter and introduced tight coupling.
 
-**Inject Dependencies** - removes dependencies on a class name. In the example below, the `gear_inches`
-method has a dependency on the `Wheel` class.
+**Inject Dependencies** - removes dependencies on a class name. In the example below, the `gear_inches` method
+has a dependency on the `Wheel` class.
 
 ```rb
 class Gear
@@ -144,39 +145,43 @@ values.
 If you cannot change the method signature, consider creating a decorator that wraps it. If it's
 for instantiating classes, this pattern is known as a Factory.
 
-**Choose dependency direction**. In the examples above, `Gear` was dependent on `Wheel`. But it could
-have easily been reversed. Or they could have been dependent on each other. You control the dependency
+**Choose dependency direction**. In the examples above, `Gear` was dependent on `Wheel`. But it could have easily
+been reversed. Or they could have been dependent on each other. You control the dependency
 direction. Some general rules to guide the direction better:
 
-* some classes are more likely than other to change in requirements
-* concrete classes are more likely to change than abstract classes
-* changing a class that has many dependents will result in widespread consequences
+- some classes are more likely than other to change in requirements
+- concrete classes are more likely to change than abstract classes
+- changing a class that has many dependents will result in widespread consequences
 
 A simple heuristic: *depend on things that change less often than you do*.
 
-# Creating Flexible Interfaces
+## Creating Flexible Interfaces
 
-If you plot your application as a directed graph (classes as nodes, messages as edges), ideally you'll
-see a tree pattern flowing in one direction.
+If you plot your application as a directed graph (classes as nodes, messages as edges), ideally
+you'll see a tree pattern flowing in one direction.
 
 Not great design:
 
-    A<-->B<-->C
-    ^----+----^
-    |    |
-    +--->D<-->E<-->F<-->G
-    |    ^----^----^----^
-    |    |
-    +--->H
+```text
+A<-->B<-->C
+^----+----^
+|    |
++--->D<-->E<-->F<-->G
+|    ^----^----^----^
+|    |
++--->H
+```
 
 Better design:
 
-    A
-    +-->B-->C
-    |   +-->D
-    |
-    +-->E-->F-->G
-            +-->H
+```text
+A
++-->B-->C
+|   +-->D
+|
++-->E-->F-->G
+        +-->H
+```
 
 The public interface of a class: reveals its primary responsibility, will not change on a whim,
 are safe for others to depend on, are thoroughly documented in its tests. The private interface:
@@ -188,7 +193,7 @@ The public interface should be stable.
 **Ask for "What" instead of telling "How"**. Given a `Trip` and `Mechanic` class, where a trip may
 have many `Bicycle`s, inside the trip the class may ask the mechanic how to prepare bicycles by:
 
-```
+```text
 for each bicycle:
   mechanic.clean_bicycle(bike)
   mechanic.pump_tires(bike)
@@ -198,7 +203,7 @@ for each bicycle:
 
 But it's better to leave the implementation details to the mechanic:
 
-```
+```text
 for each bicycle:
    mechanic.prepare_bicycle(bike)
 ```
@@ -212,22 +217,23 @@ instance to `Mechanic`: `mechanic.prepare_trip(self)`.
 
 Rules of thumb for creating interfaces:
 
-* create explicit interfaces - public methods that handle what instead of how, that will be stable,
+- create explicit interfaces - public methods that handle what instead of how, that will be stable,
   that take a hash as an options parameter.
-* honor the public interface of others - do your best to only use the public interface of other classes
-* use caution if you're depending on private interfaces
-* minimize context
+- honor the public interface of others - do your best to only use the public interface of other
+  classes
+- use caution if you're depending on private interfaces
+- minimize context
 
 If you find yourself violating the Law of Demeter, it's usually a clue that there are objects whose
 public interfaces are lacking.
 
-# Reducing Costs with Duck Typing
+## Reducing Costs with Duck Typing
 
 Some code smells that hint for duck typing are:
 
-* case statements that switch on a class
-* `kind_of?` and `is_a?`
-* `responds_to?`
+- case statements that switch on a class
+- `kind_of?` and `is_a?`
+- `responds_to?`
 
 When you see code that switches on a class:
 
@@ -266,7 +272,7 @@ class Driver
 end
 ```
 
-# Acquiring Behavior Through Inheritance
+## Acquiring Behavior Through Inheritance
 
 Use inheritance to share behavior via the template pattern. Use it for "is a" relationships.
 Composition should be used for "has a" relationships. Use abstract classes.
@@ -345,11 +351,10 @@ class RoadBike < Bicycle
 end
 ```
 
-This change reduces `RoadBike`'s coupling to its superclass. It doesn't need to know when `post_initialize`
-is called, or need to know `Bike`'s initialize details. The same technique can be used for the
-`spares` method too.
+This change reduces `RoadBike`'s coupling to its superclass. It doesn't need to know when `post_initialize` is called, or need
+to know `Bike`'s initialize details. The same technique can be used for the `spares` method too.
 
-# Sharing Role Behavior with Modules
+## Sharing Role Behavior with Modules
 
 When objects that play a common role need to share behavior, use modules. Code defined in a module
 can be added to any object.
@@ -358,8 +363,8 @@ The `Trip` class above had an implicit `Preparable` role. With duck typing, a cl
 implement the `prepare_trip` method to be considered preparable. The `Preprarer` in this case is
 the `Mechanic`. Ruby supports mixin modules, so these roles can be made explicit.
 
-**Let objects speak for themselves**. The `StringUtils.empty?(str)` method lets you check if a string
-is empty. But this is redundant, since strings are objects, we should just use `String#empty?`.
+**Let objects speak for themselves**. The `StringUtils.empty?(str)` method lets you check if a string is empty. But this is
+redundant, since strings are objects, we should just use `String#empty?`.
 
 ```rb
 module Schedulable
@@ -409,7 +414,7 @@ hook messages. Requiring code to send `super` adds an additional dependency.
 Create shallow hierarchies. Every hierarchy has depth and breadth. The simplest are shallow/narrow,
 followed by shallow/wide, then deep/narrow, finally deep/wide.
 
-# Combining Objects with Composition
+## Combining Objects with Composition
 
 Composition involves combining distinct parts into a complex whole. Whereas inheritance deals with
 "kind of" relationships, composition deals with "has a" relationships.
@@ -487,12 +492,14 @@ part needs to be transparent.
 
 > Inheritance is best suited to adding functionality to existing classes when you will use
 > most of the old code and add relatively small amounts of new code.
+>
 > - Erich Gamma, Richard Helm, Ralph Johnson, and John Vilssides; GoF Patterns
 
 > Use composition when the behavior is more than the sum of its parts.
+>
 > - Grady Booch, Object-Oriented Analysis and Design
 
-# Designing Cost-Effective Tests
+## Designing Cost-Effective Tests
 
 Tests give you the confidence to refactor constantly. Efficient tests prove the altered code is
 correct without raising costs.
@@ -510,7 +517,7 @@ Isolate the object under test. You can do this by injecting dependencies.
 
 What about testing private methods? You can ignore them, since tests are redundant. The public
 interface should be tested and that interface uses the private methods. Private methods are also
-unstable. Testing can also mislead others to use those private methods. But it's a rule-of-thumb. 
+unstable. Testing can also mislead others to use those private methods. But it's a rule-of-thumb.
 Be biased against writing them but don't be dogmatic.
 
 When testing roles, consider extracting test cases into a module. For example:

@@ -4,7 +4,8 @@ This book is for people who don't want to or don't have the time to learn design
 years of schooling, but it'll teach you what to look for when you don't like a design. Robin
 Williams guides us through the basic principles of design.
 
-# Principles
+## Principles
+
 Good design is as easy as:
 
 1. Learn the principles
@@ -13,15 +14,15 @@ Good design is as easy as:
 
 The four basic principles are CRAP:
 
-* **Contrast** - avoid elements that are similar but not the same. Make them very different.
+- **Contrast** - avoid elements that are similar but not the same. Make them very different.
   Contrast draws your readers to a design in the first place.
-* **Repetition** - repeating visual elements creates organization and unity.
-* **Alignment** - every element should have a connection to at least one other. This creates a clean
+- **Repetition** - repeating visual elements creates organization and unity.
+- **Alignment** - every element should have a connection to at least one other. This creates a clean
   and sophisticated look.
-* **Proximity** - items related to each other should be grouped close together. This helps organize,
+- **Proximity** - items related to each other should be grouped close together. This helps organize,
   reduce clutter, and gives structure.
 
-# Proximity
+## Proximity
 
 Group related items together to form a cohesive group Items that are not related should not be close
 together.
@@ -31,29 +32,33 @@ glance when all related info is grouped.
 
 Which list is better?
 
-    *Motifs*                     *Motifs*
-    Snakes                        Snakes
-    Mornings                      Mornings
-    *Collections*
-    Small printings              *Collections*
-    Dingbats                      Small printings
-    *Thematic*                    Dingbats
-    Villains and saints
-    Music                        *Thematic*
-                                  Villains and saints
-                                  Music
+```text
+*Motifs*                     *Motifs*
+Snakes                        Snakes
+Mornings                      Mornings
+*Collections*
+Small printings              *Collections*
+Dingbats                      Small printings
+*Thematic*                    Dingbats
+Villains and saints
+Music                        *Thematic*
+                              Villains and saints
+                              Music
+```
 
 Headlines should not be equal distance from both copy above and below. It should be further from the
 copy above and closer to the copy it represents.
 
 Which copy is better?
 
-    *Headline*                   *Headline*
-    Lorem ipsum dolor             Lorem ipsum dolor
-    *Headline 2*
-    Lorem ipsum dolor            *Headline2*
-    *Headline 3*                  Lorem ipsum dolor
-    Lorem ipsum dolor
+```text
+*Headline*                   *Headline*
+Lorem ipsum dolor             Lorem ipsum dolor
+*Headline 2*
+Lorem ipsum dolor            *Headline2*
+*Headline 3*                  Lorem ipsum dolor
+Lorem ipsum dolor
+```
 
 Be conscious of where your eye is going. Where does it start at? Where does it go next? What path is
 it following?
@@ -64,20 +69,22 @@ they are too many, think about grouping more elements together.
 Avoid moving elements just to cover up empty white space. Avoid too many separate elements on a
 page. Don't create proximity relationships with elements that don't belong together.
 
-# Alignment
+## Alignment
 
 Nothing should be placed on the page arbitrarily, everything should have a visual connection to
 something else.
 
 Which looks better?
 
-    +----------------------------------+  +----------------------------------+
-    | Ralph Doister      (717)555-1212 |  |                  *Mermaid Tavern*|
-    |                                  |  |                    Ralph Doister |
-    |        *Mermaid Tavern*          |  |                                  |
-    |                                  |  |                1027 Beard Street |
-    | 1027 Beard Street     London, NM |  |                       London, NM |
-    +----------------------------------+  +----------------------------------+
+```text
++----------------------------------+  +----------------------------------+
+| Ralph Doister      (717)555-1212 |  |                  *Mermaid Tavern*|
+|                                  |  |                    Ralph Doister |
+|        *Mermaid Tavern*          |  |                                  |
+|                                  |  |                1027 Beard Street |
+| 1027 Beard Street     London, NM |  |                       London, NM |
++----------------------------------+  +----------------------------------+
+```
 
 Moving all elements to the right gives it alignment and makes it look much more organized. The
 strength of the right edge gives the strength of layout.
@@ -99,13 +106,15 @@ alignment.
 
 It's possible to break free of alignment, if it's done consciously:
 
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit,
-        sed do eiusmod tempor incididunt ut labore et dolore magna
-    --------------  aliqua. Ut enim ad minim veniam, quis nostrud
-    Excepteur sint  exercitation ullamco laboris nisi ut aliquip 
-    --------------  ex ea commodo consequat.  Duis aute irure dolor
-        reprehenderit in voluptate velit esse cillum dolore eu fugiat
-        nulla pariatur.  Excepteur sint occaecat cupidatat non.
+```text
+    Lorem ipsum dolor sit amet, consectetur adipisicing elit,
+    sed do eiusmod tempor incididunt ut labore et dolore magna
+--------------  aliqua. Ut enim ad minim veniam, quis nostrud
+Excepteur sint  exercitation ullamco laboris nisi ut aliquip 
+--------------  ex ea commodo consequat.  Duis aute irure dolor
+    reprehenderit in voluptate velit esse cillum dolore eu fugiat
+    nulla pariatur.  Excepteur sint occaecat cupidatat non.
+```
 
 Similar to contrast, avoid similar alignments. If it's not completely the same, break the alignment
 consciously.
@@ -113,7 +122,7 @@ consciously.
 Unity is an important element of design. To make a layout appear unified, there needs to be a
 connection between every element on the page. Nothing should look out of place.
 
-# Repetition
+## Repetition
 
 Repeat some aspect of the design throughout the entire piece.
 
@@ -125,14 +134,16 @@ Williams uses the example of the card again. This time, she bolds the last item 
 as the center. When your eye travels to the last item, it tends to drift back towards the center
 where the other bold item was:
 
-                  +----------------------------------+
-                  |                  *Mermaid Tavern*|
-                  |                    Ralph Doister |
-                  |                                  |
-                  |                1027 Beard Street |
-                  |                       London, NM |
-                  |                    *555-123-4567*|
-                  +----------------------------------+
+```text
+              +----------------------------------+
+              |                  *Mermaid Tavern*|
+              |                    Ralph Doister |
+              |                                  |
+              |                1027 Beard Street |
+              |                       London, NM |
+              |                    *555-123-4567*|
+              +----------------------------------+
+```
 
 Repeated items don't always have to be the same. They can just have the same theme. For example,
 showing multiple character designs which overlap borders. Or repeating triangles - even if they're
@@ -143,7 +154,7 @@ and add visual interest. Think about adding an element whose sole purpose is for
 
 Avoid overwhelming your viewer with repetition.
 
-# Contrast
+## Contrast
 
 Contrast is the most effective way to add visual interest. There's one important rule for contrast.
 Don't be a wimp.
@@ -154,18 +165,18 @@ different.
 
 Some examples of contrast:
 
-* large type with small type
-* graceful old style font with bold sans serif font
-* thin line with a thick line
-* cool color with warm color
-* smooth texture with rough texture
-* horizontal and vertical
-* small graphic and large graphic
+- large type with small type
+- graceful old style font with bold sans serif font
+- thin line with a thick line
+- cool color with warm color
+- smooth texture with rough texture
+- horizontal and vertical
+- small graphic and large graphic
 
 Some examples of conflicting elements:
 
-* 12pt with 14pt
-* dark brown with black
+- 12pt with 14pt
+- dark brown with black
 
 Using bold text as contrast is a great way to draw the reader's eyes and get their attention.
 
@@ -182,7 +193,7 @@ Williams walked us through redesigning an ad. Some suggestions were:
 Our eyes like contrast, it will draw us to the page. Almost only counts in horseshoes and hand
 grenades. Avoid being a wimp. Experiment.
 
-# Using Color
+## Using Color
 
 This chapter includes a brief explanation of the color wheel, color relationships, shades/tints,
 tones, warm vs cold colors, and CMYK vs RGB.
@@ -198,14 +209,14 @@ where the primaries all start out equal distance from one another.
 Some interesting themes occur with the color wheel. These color combinations are guaranteed to work
 well together:
 
-* **Complementary** - 2 colors on opposite sides of one another. Because they're opposite, it's best
+- **Complementary** - 2 colors on opposite sides of one another. Because they're opposite, it's best
   if one is used as the main and the other is an accent.
-* **Triad** - set of 3 colors all equal distance from one another on the wheel. The primary triad
+- **Triad** - set of 3 colors all equal distance from one another on the wheel. The primary triad
   (RYB) is common in children's products.
-* **Split Complement** - choose one color, then choose the two neighbors of its complement.
-* **Analogous** - color combo where each color is next to each other on the wheel. Combined with
+- **Split Complement** - choose one color, then choose the two neighbors of its complement.
+- **Analogous** - color combo where each color is next to each other on the wheel. Combined with
   shades/tints, this makes a very harmonious and interesting combo.
-* **Monochromatic** - one color whose brightness is adjusted to create various tints and shades.
+- **Monochromatic** - one color whose brightness is adjusted to create various tints and shades.
 
 The pure color itself is called a **Hue**. You can adjust it's **Brightness** by adding black or
 white. Adding black creates a **Shade** and adding white creates a **Tint**. Using shades and tints
@@ -230,15 +241,15 @@ computer monitors and TVs.
 
 Williams suggests we select our colors before the project begins.
 
-# Type & Life
+## Type & Life
 
 When choosing typefaces there are three different relationships:
 
-* **Concordant** - the same typeface, maybe with different weights or styles. Your overall design
+- **Concordant** - the same typeface, maybe with different weights or styles. Your overall design
   will be harmonious - but maybe boring.
-* **Conflict** - similar typefaces but not exactly the same. This causes awkwardness in your design
+- **Conflict** - similar typefaces but not exactly the same. This causes awkwardness in your design
   and should be avoided.
-* **Contrast** - Strong contrast attracts the eyes. If two typefaces are not exactly the same they
+- **Contrast** - Strong contrast attracts the eyes. If two typefaces are not exactly the same they
   should be completely different.
 
 There are six clear ways to contrast type: size, weight, structure, form, direction, and color.
@@ -246,7 +257,7 @@ There are six clear ways to contrast type: size, weight, structure, form, direct
 If you're experiencing trouble, don't look for what's similar between choices. Look for what's
 different.
 
-# Categories of Type
+## Categories of Type
 
 There are too many typefaces to categorize them all, but most can be broadly fit into these 6
 categories:
@@ -266,7 +277,7 @@ categories:
    sparingly or get sick.
 6. **Decorative** - these are fun, distinctive, and easy to use.
 
-# Type Contrasts
+## Type Contrasts
 
 Organization of a page should be understandable at a glance. Use type contrast to meet this goal.
 Williams goes over the size ways to contrast:

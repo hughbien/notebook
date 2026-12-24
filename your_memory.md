@@ -1,22 +1,23 @@
 # Your Memory: How It Works and How to Improve It
+
 Your Memory by Kenneth L Higbee has a balance between layman techniques and scientific research.
 Higbee himself is fascinated with the area of memory and follows many of the newly developed
 techniques to improve it. He's also a psychologist whose area of study is in memory.
 
-# Ten Myths
+## Ten Myths
 
-* Memory is a thing
-* There's a secret to good memory
-* There's an easy way to memorize
-* Some people are stuck with bad memories
-* Some people are blessed with photographic memories
-* Some people are too old/young to improve it
-* Memory benefits from exercise
-* A trained memory never forgets
-* Remembering too much can clutter your mind
-* People only use 10% of their mental potential
+- Memory is a thing
+- There's a secret to good memory
+- There's an easy way to memorize
+- Some people are stuck with bad memories
+- Some people are blessed with photographic memories
+- Some people are too old/young to improve it
+- Memory benefits from exercise
+- A trained memory never forgets
+- Remembering too much can clutter your mind
+- People only use 10% of their mental potential
 
-# What is memory?
+## What is memory?
 
 Memory isn't a physical structure, most scientists can't even define where we store our memory.
 Memory can actually be thought of in stages and processes.
@@ -74,7 +75,7 @@ Measuring memory can be done via:
 2. Recognition
 3. Relearning
 
-# How does it work?
+## How does it work?
 
 The most common explanations for forgetting are:
 
@@ -112,15 +113,15 @@ Higbee touches a little bit about sleep-learning. Some conditions of it are:
 Some research shows that people remember better when they go to sleep right after they acquire
 knowledge. They remember worse in the reverse order, if they wake up and then acquire knowledge.
 
-# Remember anything, basic principles
+## Remember anything, basic principles
 
 The basic principles for better memory are:
 
-* Meaningfulness
-* Organization
-* Association
-* Visualization
-* Attention
+- Meaningfulness
+- Organization
+- Association
+- Visualization
+- Attention
 
 It's much easier to remember something simple/meaningful than something that is complex/meaningless.
 Remembering meaningless things is called rote memory, and techniques such as repetition is used for
@@ -149,15 +150,15 @@ Attention is required to actually record the memory in the first place. Higbee a
 remember if Lincoln had a tie on the penny. Not many people can recall it because it's unimportant -
 we never pay attention.
 
-# Remember almost anything, more principles
+## Remember almost anything, more principles
 
 More principles that can be applied towards a better memory are:
 
-* Repetition
-* Relaxation
-* Context
-* Interest
-* Feedback
+- Repetition
+- Relaxation
+- Context
+- Interest
+- Feedback
 
 Repetition alone may not be enough to remember everything, but it's a great technique to use.
 Studies show that people who relearn will remember better than others who do 0% overlearning. For
@@ -180,18 +181,18 @@ Feedback is very helpful for the learning process. It's much easier to learn som
 measure your progress towards a goal. It helps sustain your interest in the subject and will help
 you make adjustments to improve your techniques.
 
-# Effective learning
+## Effective learning
 
 Higbee gives readers tips to improve their learning abilities. This chapter was written specifically
 for students but is general enough to apply to most learning situations.
 
 To learn more effectively, you should:
 
-* reduce interference
-* space out learning sessions
-* decide to either break up the learning material or learn it as a whole
-* recite it
-* use a study system (SQ3R is recommended)
+- reduce interference
+- space out learning sessions
+- decide to either break up the learning material or learn it as a whole
+- recite it
+- use a study system (SQ3R is recommended)
 
 Reducing interference means eliminating distractions while you're encoding new memories. You can
 also minimize the harmful effects of interference by making sure any activities between
@@ -211,19 +212,20 @@ directly by reading. It helps via repetition but is also practice for the recall
 which is its major benefit.
 
 Higbee recommends the SQ3R study system: survey, question, read, recite, review.
-* survey - do a quick glance over your material/section, noting the outline and any other
+
+- survey - do a quick glance over your material/section, noting the outline and any other
   headings/subheadings
-* question - create questions as you glance over the material that will be important for you to
+- question - create questions as you glance over the material that will be important for you to
   answer as you read
-* read - this is where most students do their "studying", by reading the material. Higbee suggests
+- read - this is where most students do their "studying", by reading the material. Higbee suggests
   that this part of the system is only a small portion of what's required to really memorize for
   exams.
-* recite - repeat your learning material while also practicing retrieval
-* review - after you've answered your questions and recited, be sure to go over the outline again
+- recite - repeat your learning material while also practicing retrieval
+- review - after you've answered your questions and recited, be sure to go over the outline again
   and re-answer your questions. This conclusion helps reinforce what you just learned for
   remembering later on.
 
-# Intro to Mnemonics
+## Intro to Mnemonics
 
 Mnemonics refer to general techniques that improve memory, but most people only consider
 narrow/unusual methods that aid memory as mnemonics.
@@ -238,66 +240,66 @@ Hudson Ontario Michigan Eerie Superior
 
 Mnemonics help with basic principles:
 
-* Meaningfulness by adding meaning to your learning material, which may otherwise be dry or
+- Meaningfulness by adding meaning to your learning material, which may otherwise be dry or
   meaningless
-* Organization by having a system to easily retrieve memories
-* Association is usually the how mnemonics work, we associate previously learned memories with the
+- Organization by having a system to easily retrieve memories
+- Association is usually the how mnemonics work, we associate previously learned memories with the
   new ones we're trying to save
-* Visualization is not required but is often useful in mnemonics. For instance, to remember the
+- Visualization is not required but is often useful in mnemonics. For instance, to remember the
   phrase "dog broom" you can picture a dog sweeping the living room. The more vivid/lively/unusual
   the better.
-* Attention is forced upon you when you concentrate to memorize using mnemonics
+- Attention is forced upon you when you concentrate to memorize using mnemonics
 
 Research tells us that we should make our own mnemonic strategies. Names are easier to remember when
 you've named something yourself, as is the case with memory strategies. This "generation effect" has
 been found true for product names, computer commands, etc...
 
-# Mnemonics limitations
+## Mnemonics limitations
 
 Some of the limitations listed by Higbee are:
 
-* Time: The encoding/retrieval processes usually take longer with mnemonics. Not only are you
+- Time: The encoding/retrieval processes usually take longer with mnemonics. Not only are you
   learning the material, you're organizing it for easy access later on. If you have a set limit on
   learning, you'll be unable to create a mnemonic association. Research has shown that subjects
   given ~2 seconds per item could not form an association. Higbee notes that with practice, this
   time goes down.
-* Abstract Material: Visual mnemonics is difficult to do with abstract material. Whereas it's easy
+- Abstract Material: Visual mnemonics is difficult to do with abstract material. Whereas it's easy
   to picture a dog sweeping for "dog broom", it's difficult for abstract concepts like "theory" or
   "analyze".
-* Learning vs Retention: Psychologists have argued whether mnemonics actually help retention rate or
+- Learning vs Retention: Psychologists have argued whether mnemonics actually help retention rate or
   not. It's obvious that it helps learning (by making the learner pay closer attention and have an
   interest in the subject). It's not proven yet that it actually helps retention. It does help
   organizing the material, which will improve the retrieval rate.
-* Imagery Ability: Adults may have trouble developing vivid images for their mnemonics. Higbee notes
+- Imagery Ability: Adults may have trouble developing vivid images for their mnemonics. Higbee notes
   that with practice, people can overcome this limitation.
-* Verbatim Memory: Sometimes verbatim memory is more appropriate, such as for abstract concepts. In
+- Verbatim Memory: Sometimes verbatim memory is more appropriate, such as for abstract concepts. In
   those cases, Higbee suggests using the techniques mentioned in the previous chapter.
-* Interference: Mnemonics adds a step of indirection which may hinder memory with interference. For
+- Interference: Mnemonics adds a step of indirection which may hinder memory with interference. For
   example, imagery of a dog sweeping could be mistaken for the phrase "dog sweeping" instead of "dog
   broom". One image can represent multiple phrases.
-* Maintenance and Transfer: All learning strategies suffer from this. Once you learn how to use
+- Maintenance and Transfer: All learning strategies suffer from this. Once you learn how to use
   mnemonics, will you use it? Psychologists have taught children to use it, but they found later on
   in their lives that children did not use it autonomously.
 
 Pseudo-limitations are critiques that are not as valid/serious as the previously listed limitations.
 Some of them aren't valid at all:
 
-* Not practical: Mnemonics can be applied to everyday life like remembering errands, names, or
+- Not practical: Mnemonics can be applied to everyday life like remembering errands, names, or
   learning foreign languages. They're not just for parlor tricks.
-* Do not aid understanding: They weren't developed to aid understanding/reasoning. Instead, they're
+- Do not aid understanding: They weren't developed to aid understanding/reasoning. Instead, they're
   for memorization and learning.
-* Give you more to remember: This is somewhat true, you have to remember the step of indirection and
+- Give you more to remember: This is somewhat true, you have to remember the step of indirection and
   what it associates to. But it helps with organization which makes retrieval easier later on, so
   it's worth it.
-* They're crutches: Critics say mnemonics are like crutches, you become dependent on them and you
+- They're crutches: Critics say mnemonics are like crutches, you become dependent on them and you
   begin to require it for all memory tasks. Higbee says it's much better to use them than to forget
   what you've learned anyways. He compares it to a person staying blind without the use of
   eyeglasses.
-* They're tricks: They aid in learning/memorization and should not be viewed as tricks. People are
+- They're tricks: They aid in learning/memorization and should not be viewed as tricks. People are
   not born with "good or bad" memory, they can work at it and use these techniques to improve their
   learning/retrieval.
 
-# Mental filing systems
+## Mental filing systems
 
 Our filing system is disorganized as if our memories were written on 3x5 cards and thrown across the
 floor.
@@ -307,10 +309,10 @@ the Link and Story systems. These two work ideally for concrete word lists.
 
 If you had to remember a list of words:
 
-* paper
-* tire
-* doctor
-* rose
+- paper
+- tire
+- doctor
+- rose
 
 The Link system works by linking two words at a time to form visual imagery. So in this case:
 
@@ -332,7 +334,7 @@ filing.
 These systems rely heavily on memory cues to retrieve information. They're also weak in that if you
 forget one item, you forget the rest of the list.
 
-# Loci Mnemonic
+## Loci Mnemonic
 
 The Loci system uses locations to form associative pairs.
 
@@ -372,7 +374,7 @@ and 10th multiple locations by associating them with a hand (with 5 fingers) and
 So for example, my bed could have a 10 dollar bill on it and the 12th location is just 2 locis
 after.
 
-# Peg Mnemonic
+## Peg Mnemonic
 
 The Peg system is similar to the Loci system, but instead of using locations as keys we use real
 concrete words.
@@ -400,7 +402,7 @@ The Loci system is said to be much easier/more natural to learn. Another limitat
 difficult to come up with concrete words beyond the number ten. Interference may also be a problem
 if you're trying to remember multiple lists and re-using the same pegs.
 
-# Phonetic Mnemonic
+## Phonetic Mnemonic
 
 The Phoentic system is the most complicated mnemonic system introduced in this book, but is very
 powerful. It's similar to the peg system, you'll have words which act as your pegs. But it solves
@@ -408,29 +410,31 @@ the weakness of the peg system - you can easily create up over 1000+ pegs with a
 
 Every number will have consonant sounds associated with it:
 
-    +---+----------------------+-----------------------------+
-    | # | Sound(s)             | Memory Aid                  |
-    +---+----------------------+-----------------------------+
-    | 1 | t, th, d             | "t" has one downstroke      |
-    +---+----------------------+-----------------------------+
-    | 2 | n                    | two downstrokes             |
-    +---+----------------------+-----------------------------+
-    | 3 | m                    | three downstrokes           |
-    +---+----------------------+-----------------------------+
-    | 4 | r                    | last sound for "four"       |
-    +---+----------------------+-----------------------------+
-    | 5 | l                    | roman numeral for 50 is "L" |
-    +---+----------------------+-----------------------------+
-    | 6 | j, sh, ch, soft g    | reverse "j" looks like      |
-    +---+----------------------+-----------------------------+
-    | 7 | k, q, hard c, hard g | "k" makes two 7s            |
-    +---+----------------------+-----------------------------+
-    | 8 | f, v                 | script "f" resembles 8      |
-    +---+----------------------+-----------------------------+
-    | 9 | p, b                 | p is mirror image of 9      |
-    +---+----------------------+-----------------------------+
-    | 0 | z, s, soft c         | "z" for zero                |
-    +---+----------------------+-----------------------------+
+```text
++---+----------------------+-----------------------------+
+| # | Sound(s)             | Memory Aid                  |
++---+----------------------+-----------------------------+
+| 1 | t, th, d             | "t" has one downstroke      |
++---+----------------------+-----------------------------+
+| 2 | n                    | two downstrokes             |
++---+----------------------+-----------------------------+
+| 3 | m                    | three downstrokes           |
++---+----------------------+-----------------------------+
+| 4 | r                    | last sound for "four"       |
++---+----------------------+-----------------------------+
+| 5 | l                    | roman numeral for 50 is "L" |
++---+----------------------+-----------------------------+
+| 6 | j, sh, ch, soft g    | reverse "j" looks like      |
++---+----------------------+-----------------------------+
+| 7 | k, q, hard c, hard g | "k" makes two 7s            |
++---+----------------------+-----------------------------+
+| 8 | f, v                 | script "f" resembles 8      |
++---+----------------------+-----------------------------+
+| 9 | p, b                 | p is mirror image of 9      |
++---+----------------------+-----------------------------+
+| 0 | z, s, soft c         | "z" for zero                |
++---+----------------------+-----------------------------+
+```
 
 The table above works well because all consonant sounds are used except for "w", "h", "y" (why) - so
 most words can be used. The sounds are also mutually exclusive to prevent interference.
@@ -472,7 +476,7 @@ benefit of encoding numbers in a more meaningful way with low interference. For 
 it to remember PI where each digit is translated to your keyword. Chunking it provides a lower
 amount of interference also.
 
-# Absentmindedness and Education
+## Absentmindedness and Education
 
 The major problem with absentmindedness is with attention. We don't pay attention to what we're
 doing either because it requires very little conciousness or we get distracted.

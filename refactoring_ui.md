@@ -2,7 +2,7 @@
 
 Notes on [Refactoring UI](https://refactoringui.com) by Adam Wathan and Steve Schoger.
 
-# Starting from Scratch
+## Starting from Scratch
 
 **Start with a feature, not a layout**
 
@@ -27,22 +27,22 @@ top of your simple version.
 **Choose a personality**
 
 Are you trying to be secure and professional? Or be fun and playful? Personality is conveyed through
-font choice (serif for elegant, rounded sans serif for playful, neutral sans serif), color (safe blue,
-expensive gold, fun pink), or border-radius.
+font choice (serif for elegant, rounded sans serif for playful, neutral sans serif), color (safe
+blue, expensive gold, fun pink), or border-radius.
 
 **Limit your choices**
 
 Design with constraints. Put systems in place in advance. For example, pick a restrictive color
-palette or type scale. Systematize everything: font size, weight, line height, color, margin, padding,
-width, height, box shadows, border radius, border width, opacity.
+palette or type scale. Systematize everything: font size, weight, line height, color, margin,
+padding, width, height, box shadows, border radius, border width, opacity.
 
-# Hierarchy is Everything
+## Hierarchy is Everything
 
 **Not all elements are equal**
 
-Visual hierarchy is used to show how important elements are in relation to each other. When everything
-competes for attention, design feels noisy and chaotic. Deliberately de-emphasize secondary/tertiary
-information, highlight the important items.
+Visual hierarchy is used to show how important elements are in relation to each other. When
+everything competes for attention, design feels noisy and chaotic. Deliberately de-emphasize
+secondary/tertiary information, highlight the important items.
 
 **(Font) size isn't everything**
 
@@ -66,12 +66,11 @@ making a selected nav item a bold primary color and the unselected nav items gre
 
 **Labels are a last resort**
 
-Try not to use the `label: value` format when displaying information. For example, a contact card
-doesn't need `name: Erin Lindford`. You can just put `Erin Lindford` and emphasize it. If a piece
-of data isn't clear, clarify the text. Instead of `In stock: 12` try `12 left in stock` and emphasize
-the 12. If you want to add a label, make sure they're secondary. Emphasize the data and de-emphasize
-the label. The only time you want to emphasize a label is if you know the user is searching for
-that specific label, perhaps in an information dense UI.
+Try not to use the `label: value` format when displaying information. For example, a contact card doesn't need `name: Erin Lindford`.
+You can just put `Erin Lindford` and emphasize it. If a piece of data isn't clear, clarify the text. Instead of `In stock: 12`
+try `12 left in stock` and emphasize the 12. If you want to add a label, make sure they're secondary. Emphasize the
+data and de-emphasize the label. The only time you want to emphasize a label is if you know the user
+is searching for that specific label, perhaps in an information dense UI.
 
 **Separate visual hierarchy from document hierarchy**
 
@@ -93,7 +92,7 @@ publish -- just have one primary color for publish, secondary lighter color for 
 the delete a link with no background-color or border. If a destructive action isn't the primary
 action, it doesn't need to be big/red/bold.
 
-# Layout and Spacing
+## Layout and Spacing
 
 **Start with too much white space**
 
@@ -117,9 +116,9 @@ small space either.
 
 **Grids are overrated**
 
-Some elements makes sense to stay fixed with, while other elements might expand in width. For example,
-side navigations or avatars should stay fixed width. Don't be a slave to the grid. Embrace fluid and
-fixed widths.
+Some elements makes sense to stay fixed with, while other elements might expand in width. For
+example, side navigations or avatars should stay fixed width. Don't be a slave to the grid. Embrace
+fluid and fixed widths.
 
 **Relative sizing doesn't scale**
 
@@ -133,7 +132,7 @@ padding on buttons, larger sizes should have more padding relatively speaking.
 Make it obvious which elements are grouped together with spacing. Labels should be closer to their
 inputs then the previous input on a form. Same with headers.
 
-# Designing Text
+## Designing Text
 
 **Establish a type scale**
 
@@ -168,15 +167,15 @@ just want a heavier font weight or darker color.
 
 Vast majority of text should be left-aligned for English readers. Center alignment works for
 headlines and short blocks of text. But for longer content, stick with left-alignment. If you want
-to center-align, try to keep the text short. Right-align numbers in table cells. If you justify-align,
-remember to turn on `hyphens: auto`.
+to center-align, try to keep the text short. Right-align numbers in table cells. If you
+justify-align, remember to turn on `hyphens: auto`.
 
 **Use letter-spacing effectively**
 
 Trust the typeface designer and leave letter-spacing alone (most of the time). Headlines may need
 to have tighter letter-space. All caps may need wider letter-space.
 
-# Working with Color
+## Working with Color
 
 **Ditch hex for HSL**
 
@@ -207,8 +206,8 @@ lighter shades of a color to look washed out, increase the saturation as you inc
 the lightness.
 
 Also hues have inherent brightness to it. If you want to adjust a color's lightness, just adjusting
-the lightness value will affect its intensity. You may want to rotate its hue. To make a color lighter,
-try rotating the hue instead.
+the lightness value will affect its intensity. You may want to rotate its hue. To make a color
+lighter, try rotating the hue instead.
 
 **Greys don't have to be grey**
 
@@ -226,7 +225,7 @@ for UI components that utilize colored backgrounds.
 
 Add icons to colors to indicate different categories. This helps with accessibility.
 
-# Creating Depth
+## Creating Depth
 
 **Emulate a light source**
 
@@ -251,8 +250,8 @@ should be raised closer to the user than a clicked button.
 `box-shadow 0 4px 6px rgba(0,0,0,.7), 0 5px 15px rgba(0,0,0,.1);`.
 
 The first shadow is larger/softer, with a large vertical offset and blur radius. It's the shadow
-cast behind an object by direct light source. The second shadow is tighter/darker, with less vertical
-offset and smaller blur radius. It's the shadow underneath the object.
+cast behind an object by direct light source. The second shadow is tighter/darker, with less
+vertical offset and smaller blur radius. It's the shadow underneath the object.
 
 **Even flat designs can have depth**
 
@@ -262,10 +261,10 @@ blur radius also work.
 **Overlap elements to create layers**
 
 Overlap elements create a feeling of layers, which gives depth to a design. Overlap forms on top of
-different sections. Make a component taller than its background. Overlap avatars (and add an invisible
-border around each round avatar image) for depth.
+different sections. Make a component taller than its background. Overlap avatars (and add an
+invisible border around each round avatar image) for depth.
 
-# Working with Images
+## Working with Images
 
 **Use good photos**
 
@@ -293,7 +292,7 @@ Control the size and aspect ratio of your user-uploaded images. Use the `backgro
 `cover` CSS properties. Prevent background bleeds (when image background bleeds into your page
 background) with a subtle inner box shadow.
 
-# Finishing Touches
+## Finishing Touches
 
 **Supercharge the defaults**
 
@@ -332,10 +331,10 @@ for each element and a description. Table rows don't need to only have a single 
 could have subtext. Radio buttons don't need to be text only, they can be grouped together elements
 like cards.
 
-# Leveling Up
+## Leveling Up
 
 Some tips for leveling up:
 
-* Look for decisions you wouldn't normally make when using other designers' UIs
-* Rebuild your favorite interfaces
-* Continually study other people's works that inspire you with a careful eye
+- Look for decisions you wouldn't normally make when using other designers' UIs
+- Rebuild your favorite interfaces
+- Continually study other people's works that inspire you with a careful eye

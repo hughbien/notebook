@@ -3,7 +3,7 @@
 By Brian Delaney and Lisa Walford, this book is an introduction to calorie restriction diet or CR
 diet as used for longevity.
 
-# What is the Longevity Diet?
+## What is the Longevity Diet?
 
 It's a diet with a goal to reduce chances of suffering age-related diseases like cancer,
 heart-disease, or diabetes. It's flexible and emphasizes eating healthy, nutrient-rich foods while
@@ -18,14 +18,14 @@ results on biomarkers.
 The authors give examples of what daily meals are like for different individuals. Some are strict,
 some are relaxed. A typical day might be:
 
-* tea in the morning, light soy-protein lunch, big salad with fruit for dinner
-* whole-grain cereal with fruit in morning, skipped lunch, large salad dinner
-* salad for breakfast, mixed fruit/nuts and tea for lunch and dinner
+- tea in the morning, light soy-protein lunch, big salad with fruit for dinner
+- whole-grain cereal with fruit in morning, skipped lunch, large salad dinner
+- salad for breakfast, mixed fruit/nuts and tea for lunch and dinner
 
 Authors recommend contacting the CR Society International or other experts if you have any questions
 about CR.
 
-# How the Longevity Diet Can Change Your Life
+## How the Longevity Diet Can Change Your Life
 
 Research involving animals on CR diets have shown that it increases the maximum life span much more
 dramatically than exercise, antioxidants, and so on. There has also been indicators that youthful
@@ -50,7 +50,7 @@ reduced risk of arthritis. The authors include references to each research paper
 There is a catch. Bodies tend to experience lower temperatures on CR diets. If you're already
 underweight, this is not a good diet for you. Reducing calories will result in losing weight.
 
-# ABCs of Nutrition
+## ABCs of Nutrition
 
 Your body needs a certain amount of protein, lipids, vitamins, minerals, and calories. CR aims to
 get that nutrition while reducing caloric intake. Ratios are important.
@@ -78,18 +78,18 @@ we're trying to reduce the amount of calories while making sure you get the nece
 
 Some basic guidelines to follow:
 
-* cooking plants break down cell walls making nutrients more accessible
-* cooking too much can remove essential nutrients
-* steaming veggies until they become soft is a good compromise, or try eating both raw and steamed
+- cooking plants break down cell walls making nutrients more accessible
+- cooking too much can remove essential nutrients
+- steaming veggies until they become soft is a good compromise, or try eating both raw and steamed
   veggies in one meal
-* include as many unprocessed foods as practical (whole-grain instead of white bread, corn instead
+- include as many unprocessed foods as practical (whole-grain instead of white bread, corn instead
   of corn chips)
-* eat a variety of fruits and veggies
-* don't eat a lot of meat, particularly fatty meat
-* eat legumes and grains if you're a vegetarian
-* get at least 20 minutes of aerobic exercise at least 3x week
+- eat a variety of fruits and veggies
+- don't eat a lot of meat, particularly fatty meat
+- eat legumes and grains if you're a vegetarian
+- get at least 20 minutes of aerobic exercise at least 3x week
 
-# Your Calories, Your Life
+## Your Calories, Your Life
 
 This chapter covers the current theories of aging and how CR might effect it. The current
 recommended calories for moderately active men of average size is 2500/day. For women it's 2000/day.
@@ -131,7 +131,7 @@ glucose.
 **Free Radical** - this theory says free radicals cause havoc in our systems because they steal
 electrons from molecules causing a domino effect.
 
-# Your Life, Your Decision
+## Your Life, Your Decision
 
 It may not be worth giving up the pleasures of food to extend your youthful life. It's your
 decision. Keep in mind that there are no absolutes, you can still eat anything you want in
@@ -154,21 +154,21 @@ Calorie counting is just what it sounds like, keep a diary of the food you eat. 
 the same amount of calories but replace the food so it's healthier (more veggies and nutrient-rich).
 Then slowly reduce your calories.
 
-# The Longevity Diet as a Way of Life
+## The Longevity Diet as a Way of Life
 
 You can mix and match what you eat as long as you get a variety of veggies and nutrient-rich foods.
 You can eat whenever you want, do whatever fits your schedule best. Don't reduce calories
 immediately, it needs to be a gradual change. Focus on veggies and fruits and think of it as a
 rainbow:
 
-* blue - blueberries
-* purple - red cabbage, black olives, grapes, plums, blackberries, eggplants
-* red - beets, tomatoes, red peppers, red onions, apples, cherries, watermelon, strawberries,
+- blue - blueberries
+- purple - red cabbage, black olives, grapes, plums, blackberries, eggplants
+- red - beets, tomatoes, red peppers, red onions, apples, cherries, watermelon, strawberries,
   rasberries
-* orange - carrots, melons, oranges, tangerines, peaches, apricots
-* yellow - corn, bananas, lemons, grapefruit, pineapple
-* green - cabbage, lettuce, bok choy, broccoli, sprouts, kale, spinach
-* white - cauliflower, garlic
+- orange - carrots, melons, oranges, tangerines, peaches, apricots
+- yellow - corn, bananas, lemons, grapefruit, pineapple
+- green - cabbage, lettuce, bok choy, broccoli, sprouts, kale, spinach
+- white - cauliflower, garlic
 
 Plants will form the bulk of your diet. Aim for the good fats like monounsaturated fats instead of
 saturated fats. Fatty food should include more omega-3 like virgin olive oil and flaxseed oil.
@@ -187,40 +187,40 @@ You can do it in steps:
 3. make sure you have all the nutrients required
 4. avoid sugars
 
-# Your Daily Food Diary
+## Your Daily Food Diary
 
 Your food diary will include nutrient/caloric intake but will also have extra meanings/circumstances
 like what caused splurges. This way, you can keep track and get rid of the root cause.
 
 The categories your food belongs to are:
 
-* vegetables and fruits
-* whole grains
-* protein
-* omega-3
-* fats
-* calcium
-* enriched foods and sweets
-* miscellaneous
+- vegetables and fruits
+- whole grains
+- protein
+- omega-3
+- fats
+- calcium
+- enriched foods and sweets
+- miscellaneous
 
 This chapter includes a ton of examples from CR dieters. Here's an example day:
 
-* walnuts, almonds, peanuts
-* avocado slice, whole wheat toast, hummus spread
-* apple/carrot juice
-* steamed broccoli, red pepper, kale, tomato squash, sweet potato, onions, cauliflower, tomato
+- walnuts, almonds, peanuts
+- avocado slice, whole wheat toast, hummus spread
+- apple/carrot juice
+- steamed broccoli, red pepper, kale, tomato squash, sweet potato, onions, cauliflower, tomato
   juice, tofu
-* toasted almonds, black tea
+- toasted almonds, black tea
 
 Here's another example day:
 
-* smoothie with soymilk, yogurt, banana, strawberries
-* almonds, tea
-* broccoli, cauliflower, carrot, zucchini, spinach, mushrooms, celery, red pepper, tomato, purple
+- smoothie with soymilk, yogurt, banana, strawberries
+- almonds, tea
+- broccoli, cauliflower, carrot, zucchini, spinach, mushrooms, celery, red pepper, tomato, purple
   cabbage, cucumber, olive oil, hummus, avocado, whole wheat toast
-* lentils with spices, peas, carrots, and red wine
+- lentils with spices, peas, carrots, and red wine
 
-# Parenting the Longevity Diet Lifestyle
+## Parenting the Longevity Diet Lifestyle
 
 The steps to implement any lifestyle change are:
 
@@ -234,7 +234,7 @@ This chapter just includes some tips on how to stick with CR. Some tips includes
 with yourself, setting a specific length trial period, and learning as much as possible about
 nutrition.
 
-# Monitoring the Longevity Diet Lifestyle
+## Monitoring the Longevity Diet Lifestyle
 
 Eating treats is usually due to "triggers" and not hunger. For example, your kids are microwaving an
 aromatic pizza or everyone is getting some popcorn at the movie theaters. If hunger actually
@@ -257,7 +257,7 @@ Some people fast, for instance one of the authors fast one day a week. This beco
 productive day since she doesn't have to worry about food. It shaves off ~1000 calories off her
 weekly average.
 
-# The Longevity Diet and Exercise
+## The Longevity Diet and Exercise
 
 Exercise adds life to your years but not years to your life. It can lower blood pressure, lower
 cholesterol, improve metabolism, improve bone density, and reduce stress. It improves the average
@@ -279,42 +279,42 @@ The author recommends yoga.
 Less stress leads the better health. The authors dedicate an entire section to this. Chronic stress
 decreases the body's ability to heal.
 
-# Optimal Living from a Few Veteran Practitioners
+## Optimal Living from a Few Veteran Practitioners
 
 This chapter includes practitioners' stories about why they do CR and how it is different from other
 diets. CR doesn't have a set amount of rules, it's up to you to learn about nutrition and how to
 effectively pack in nutrients to a small amount of calories. It's also more of a lifestyle change
 for a more youthful/longer life instead of weight loss.
 
-# Recipes
+## Recipes
 
 This chapter includes a few recipes.
 
 Veggies Primavera:
 
-* 1 pound packaged raw, cut, mixed veggies (150 calories)
-* choose one of the following: fish, turkey leg, chicken breast, chickpeas, edamame, tofu for
+- 1 pound packaged raw, cut, mixed veggies (150 calories)
+- choose one of the following: fish, turkey leg, chicken breast, chickpeas, edamame, tofu for
   protein
-* select a sauce: extra-virgin olive oil, balsamic vinegar with herbs
+- select a sauce: extra-virgin olive oil, balsamic vinegar with herbs
 
 Pesto:
 
-* fresh is better but commercial is easier
-* 3 cloves garlic peeled
-* 1 bunch of fresh basil or half/half basil/arugula
-* 1 tablespoon olive oil
-* 4 tablespoons parmesan cheese
+- fresh is better but commercial is easier
+- 3 cloves garlic peeled
+- 1 bunch of fresh basil or half/half basil/arugula
+- 1 tablespoon olive oil
+- 4 tablespoons parmesan cheese
 
 Indian Masala Sauce:
 
-* 1 tablespoon olive or coconut oil
-* 2 cloves garlic minced
-* 2 teaspoons grated fresh ginger
-* 1 onion, minced
-* 1 jalepeno or serrano chile
-* 1/2 teaspoon ground cumin
-* 1/2 teaspoon ground coriander
-* 1/2 cup plain nonfat or soy yogurt
+- 1 tablespoon olive or coconut oil
+- 2 cloves garlic minced
+- 2 teaspoons grated fresh ginger
+- 1 onion, minced
+- 1 jalepeno or serrano chile
+- 1/2 teaspoon ground cumin
+- 1/2 teaspoon ground coriander
+- 1/2 cup plain nonfat or soy yogurt
 
 A huge chunk of the book is made up of recipes, but it's pretty easy to come up with your own as
 long as you know the basics of nutrition.

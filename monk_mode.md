@@ -14,14 +14,14 @@ Junk activities have no long term benefits. They're just for instant gratificati
 necessary to relax after long periods of hard work, but too much leads to a life of regret and
 failure. Some example "junk activities" to sacrifice:
 
-* going out for coffee
-* sitting idly on the couch
-* video games
-* Netflix marathons
-* viewing Instagram/Facebook
-* browsing Reddit
-* social outings
-* time spent on hangovers
+- going out for coffee
+- sitting idly on the couch
+- video games
+- Netflix marathons
+- viewing Instagram/Facebook
+- browsing Reddit
+- social outings
+- time spent on hangovers
 
 Even after Monk Mode, you'll want to minimize these distractions. Don't rob yourself of growth
 opportunities. After Monk Mode, always remember to retain your newly formed good habits.
@@ -60,18 +60,18 @@ determine your priorities.
 
 Example self-improvement activities include:
 
-* lifting, jogging, or a sport
-* cleaning your home
-* learn a language
-* learn from non-fiction books
-* study hard
-* learn a martial art 
-* learn a musical instrument
-* learn to be funny
-* learn to cook
-* learn to code
-* work on your side projects
-* learn self-discipline by establishing good habits
+- lifting, jogging, or a sport
+- cleaning your home
+- learn a language
+- learn from non-fiction books
+- study hard
+- learn a martial art
+- learn a musical instrument
+- learn to be funny
+- learn to cook
+- learn to code
+- work on your side projects
+- learn self-discipline by establishing good habits
 
 Get your foundation in order: physical health, mental health, hygiene, and finances. Invest in
 yourself by learning new skills or improving existing ones. Your schedule should be completely

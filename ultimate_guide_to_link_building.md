@@ -24,13 +24,13 @@ Design a sustainable link building campaign so the links won't stop when the cam
 
 **What kind of linkable assets can you create?** Make a list. Common linkable assets include:
 
-* free apps/tools
-* products/services to give away or donations/contests/review
-* widgets, tools, images, data for publishers (infographics/research data)
-* thought leaders and subject experts' articles
-* partner relationships (eg powered by, API uses)
-* job listings, events, coupons
-* consistent publishing via blog, video, podcast, PDFs, Twitter, etc...
+- free apps/tools
+- products/services to give away or donations/contests/review
+- widgets, tools, images, data for publishers (infographics/research data)
+- thought leaders and subject experts' articles
+- partner relationships (eg powered by, API uses)
+- job listings, events, coupons
+- consistent publishing via blog, video, podcast, PDFs, Twitter, etc...
 
 Check out your competitors linkable assets with: LinkInsight, Ahrefs.com, MajesticSEO.com, or Open
 Site Explorer. Or use <http://search.twitter.com>.
@@ -47,13 +47,13 @@ featuring videos, youtubers who do reviews, bloggers who would like to run prize
 
 Common opportunities include:
 
-* content placement (eg guest posts, op-ed pieces, article resyndication)
-* profile listings (aggregation sites for jobs, events, products, company info, coupons, etc...)
-* open conversations (blog comments, forums, QA sites, industry social sites)
-* editorial mentions
-* directory listings
-* resource lists
-* sponsored links
+- content placement (eg guest posts, op-ed pieces, article resyndication)
+- profile listings (aggregation sites for jobs, events, products, company info, coupons, etc...)
+- open conversations (blog comments, forums, QA sites, industry social sites)
+- editorial mentions
+- directory listings
+- resource lists
+- sponsored links
 
 ## Link Opportunity Analysis for Keyword Space
 
@@ -62,31 +62,31 @@ opportunities should use big head keywords. For example "dog blogs".
 
 Gather a list of your big head keywords and search for:
 
-* BHK blogs (or BHK blog)
-* BHK forums (or BHK forum)
-* BHK directories (or BHK directory)
-* BHK community
-* BHK association
-* BHK intitle:interview
-* BHK intitle:"q&a with"
-* BHK intitle:"tips from" OR "advice from" OR "chat with"
+- BHK blogs (or BHK blog)
+- BHK forums (or BHK forum)
+- BHK directories (or BHK directory)
+- BHK community
+- BHK association
+- BHK intitle:interview
+- BHK intitle:"q&a with"
+- BHK intitle:"tips from" OR "advice from" OR "chat with"
 
 Also gather curators, listings, guest opportunities:
 
-* BHK add job*
-* BHK submit software
-* BHK submit pdf
-* BHK add coupon
-* BHK events
-* BHK free tools
-* BHK roundup
-* BHK links
-* BHK resource list
-* BHK "guest post"
-* BHK "guest article"
-* BHK "write for us"
-* BHK list
-* list of BHK
+- BHK add job*
+- BHK submit software
+- BHK submit pdf
+- BHK add coupon
+- BHK events
+- BHK free tools
+- BHK roundup
+- BHK links
+- BHK resource list
+- BHK "guest post"
+- BHK "guest article"
+- BHK "write for us"
+- BHK list
+- list of BHK
 
 Think about other keywords to use besides big head keywords. For example, think about products in
 your space which can be reviewed: "dog grooming brush review". Search for that and see what sites
@@ -94,14 +94,14 @@ could possibly link to you.
 
 Some advance search operators to use:
 
-* intitle:
-* inurl:
-* site:
-* ~ (synonyms)
-* * (wild card)
-* - (minus)
-* intext:
-* "" (exact phrase)
+- intitle:
+- inurl:
+- site:
+- ~ (synonyms)
+- * (wild card)
+- - (minus)
+- intext:
+- "" (exact phrase)
 
 ## Automating Link Prospecting with RSS
 
@@ -114,16 +114,16 @@ Google Blog Search, or Trackur.
 Sometimes it's easier to use the works of curators. Search for "lists" that authors have already
 assembled in your space for prospects. Search for:
 
-* list of [institution]s
-* list of U.S. [institution]s
-* list of [a, b, c, etc.] websites
-* list of [a, b, c, etc.] blogs
-* top 10 [a, b, c, etc.] websites
-* top 100 [a, b, c, etc.] blogs
-* list of websites
-* list of sites
-* list of websites for
-* list of sites
+- list of [institution]s
+- list of U.S. [institution]s
+- list of [a, b, c, etc.] websites
+- list of [a, b, c, etc.] blogs
+- top 10 [a, b, c, etc.] websites
+- top 100 [a, b, c, etc.] blogs
+- list of websites
+- list of sites
+- list of websites for
+- list of sites
 
 Every single search result will result in large lists of prospects.
 
@@ -163,29 +163,29 @@ Some tactics for building relationships with others:
 **Preciprocation** - promote other's good content before asking for links, your audience will trust
 you as a curator and the content creator will notice you. You can do this by:
 
-* linking to them in your posts, articles, tweets, shares, etc...
-* asking for promotion after a while
-* creating top 100 lists and include them in the list
-* expert publisher group interviews
-* promote your own customers
-* solicit guest posts
+- linking to them in your posts, articles, tweets, shares, etc...
+- asking for promotion after a while
+- creating top 100 lists and include them in the list
+- expert publisher group interviews
+- promote your own customers
+- solicit guest posts
 
 The pillars of content distribution network:
 
-* twitter/facebook
-* company blog
-* email newsletter
-* forum/community platform
-* niche social news site
+- twitter/facebook
+- company blog
+- email newsletter
+- forum/community platform
+- niche social news site
 
 ## Analyzing Marketing Pains for Highly Linkable Content
 
 Highly linkable assets include:
 
-* how to's, guides, anything for DIYers (from blog posts, tweets, to PDFs)
-* identify other linkable content in your market
-* content created by thought leaders and subject experts
-* tip based contents eg "Woodworking Tips" or ideas, techniques, ways to, advice, etc...
+- how to's, guides, anything for DIYers (from blog posts, tweets, to PDFs)
+- identify other linkable content in your market
+- content created by thought leaders and subject experts
+- tip based contents eg "Woodworking Tips" or ideas, techniques, ways to, advice, etc...
 
 ## Link Acquisition
 
@@ -200,10 +200,10 @@ Good example:
 
 Some tips:
 
-* demonstrate concern for their audience
-* suggest mentions/sharing instead of requesting links
-* have templates ready, but do some customization for each request
-* send a custom 2nd email on ignores
+- demonstrate concern for their audience
+- suggest mentions/sharing instead of requesting links
+- have templates ready, but do some customization for each request
+- send a custom 2nd email on ignores
 
 ## Bulk Outreach and Link Building
 
@@ -212,55 +212,55 @@ respond. For example: if I could find a list of hospitals, what can I offer them
 
 Some example offers:
 
-* free content
-* free products/services
-* access to expertise
-* help with tasks/fixing
+- free content
+- free products/services
+- access to expertise
+- help with tasks/fixing
 
 ## Link Building Strategies
 
-* create a blog
-* internal linking
-* resources/links page (create your own or ask others to be included in theirs)
-* ask people you know for a link
-* make it easy to link to you
-* research competitors
-* link out
-* build relationships
-* niche specific directories
-* paid directories
-* guest posting
-* evergreen content
-* free charts/graphs
-* writing testimonials
-* get interviewed
-* ego baits (writing pieces about others)
-* contrary hook (creating controversial content)
-* live blogging
-* how-to's and tutorials
-* glossary of terms
-* white papers
-* quizzes/tests
-* case studies
-* printable resources
-* contests
-* covering news first
-* infographics
-* web tools
-* interactive content that users can update
-* reviews of new things
-* webinars
-* drawings/games
-* surveys
-* microsites
-* lists
-* interviews
-* broken links (search for and help other webmasters)
-* fixing grammar/spelling (search for and help others)
-* blog commenting
-* forum posts
-* q/a answering
-* giveaways to bloggers for reviews
-* discounts/coupons
-* linking out to get trackbacks, attract relationships
-* HARO
+- create a blog
+- internal linking
+- resources/links page (create your own or ask others to be included in theirs)
+- ask people you know for a link
+- make it easy to link to you
+- research competitors
+- link out
+- build relationships
+- niche specific directories
+- paid directories
+- guest posting
+- evergreen content
+- free charts/graphs
+- writing testimonials
+- get interviewed
+- ego baits (writing pieces about others)
+- contrary hook (creating controversial content)
+- live blogging
+- how-to's and tutorials
+- glossary of terms
+- white papers
+- quizzes/tests
+- case studies
+- printable resources
+- contests
+- covering news first
+- infographics
+- web tools
+- interactive content that users can update
+- reviews of new things
+- webinars
+- drawings/games
+- surveys
+- microsites
+- lists
+- interviews
+- broken links (search for and help other webmasters)
+- fixing grammar/spelling (search for and help others)
+- blog commenting
+- forum posts
+- q/a answering
+- giveaways to bloggers for reviews
+- discounts/coupons
+- linking out to get trackbacks, attract relationships
+- HARO

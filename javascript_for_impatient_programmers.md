@@ -3,17 +3,17 @@
 Notes on [JavaScript for Impatient Programmers](https://exploringjs.com/impatient-js/)
 by Dr. Axel Rauschmayer.
 
-# First Steps
+## First Steps
 
-## Big Picture
+### Big Picture
 
 Book covers JavaScript in web browser and Node. For references, use:
 
-* MDN web docs: <https://developer.mozilla.org/en-US/>
-* Node.js docs: <https://nodejs.org/en/docs/>
-* ExploringJS.com (author's site)
+- MDN web docs: <https://developer.mozilla.org/en-US/>
+- Node.js docs: <https://nodejs.org/en/docs/>
+- ExploringJS.com (author's site)
 
-## Syntax
+### Syntax
 
 ```js
 // single line comment
@@ -100,16 +100,16 @@ import {isTextFilePath} from "./file-tools.mjs"; // import single export
 
 Legal characters for property names and variables are:
 
-* unicode A-Z, a-z, etc...
-* $
-* _
-* digits (0-9) (vars can't start with digit)
+- unicode A-Z, a-z, etc...
+- $
+- _
+- digits (0-9) (vars can't start with digit)
 
 Casing styles:
 
-* camel case: threeConcatenatedWords
-* underscore case or snake case: `three_concatenated_words`
-* dash case or kebab case: `three-concatenated-words`
+- camel case: threeConcatenatedWords
+- underscore case or snake case: `three_concatenated_words`
+- dash case or kebab case: `three-concatenated-words`
 
 In general, use camel case except for constants. Start with lowercase letter for functions,
 variables, methods, and CSS. Use uppercase for classes, constants.
@@ -121,7 +121,7 @@ JavaScript has two modes: sloppy and strict. Sloppy is default in scripts. Stric
 modules and classes. Putting `'use strict'` as the first line of a script will switch modes. This
 can also be done as the first line of a function.
 
-## Consoles
+### Consoles
 
 Browsers have developer consoles for a REPL. Use `console.log(string)` to print out to it.
 
@@ -129,9 +129,9 @@ Node has a REPL you can start with `node`. Use the same function to print to it.
 
 The `console.*` API:
 
-* `console.log(...values: any[]): void` prints to stdout
-* `console.log(pattern: string, ...values: any[]): void`
-* `console.error(... same as above ...)` prints to stdout
+- `console.log(...values: any[]): void` prints to stdout
+- `console.log(pattern: string, ...values: any[]): void`
+- `console.error(... same as above ...)` prints to stdout
 
 Patterns can have placeholders, like:
 
@@ -140,13 +140,13 @@ console.log("Test: %s %j", 123, "abc");
 console.log("%s %s", "abc", 123);
 ```
 
-* `%s` for strings
-* `%o` for object
-* `%j` for JSON
-* `%%` for a single "%"
-* use `JSON.stringify()` for printing nested objects
+- `%s` for strings
+- `%o` for object
+- `%j` for JSON
+- `%%` for a single "%"
+- use `JSON.stringify()` for printing nested objects
 
-## Assert
+### Assert
 
 In Node:
 
@@ -178,9 +178,9 @@ try {
 }
 ```
 
-# Variables and Values
+## Variables and Values
 
-## Variables and Assignments
+### Variables and Assignments
 
 `let` is used for mutable variables, `const` for immutable ones. This only refers to binding, so
 the underlying object itself may be mutated.
@@ -212,13 +212,12 @@ work in Node), or `global` (only works in Node).
 
 It's recommended to leave off the global scope whenever possible, eg don't prefix with `window.`.
 
-Variables are scoped and activated. Scope means when an entity can be seen. Activated means when
-an entity can be accessed. `const`, `let`, `function`, `class` are all block scoped. `import` is
-module scoped. `var` is function scoped. `const`, `let`, `clas` are declaration activated. `function`
-and `var` are activated at start (eg variable hoisting).
+Variables are scoped and activated. Scope means when an entity can be seen. Activated means when an
+entity can be accessed. `const`, `let`, `function`, `class` are all block scoped. `import` is module scoped. `var` is function scoped. `const`, `let`, `clas`
+are declaration activated. `function` and `var` are activated at start (eg variable hoisting).
 
-Within a scope, there are bound and free variables. Bound variables are declared within it, parameters
-or local. Free are declared externally, also known as non-local variables.
+Within a scope, there are bound and free variables. Bound variables are declared within it,
+parameters or local. Free are declared externally, also known as non-local variables.
 
 A **closure** is a function plus a connection to the variables that exist at its birth place.
 
@@ -233,11 +232,11 @@ const func = funcFactory("abc");
 assert.equal(func(), "abc");
 ```
 
-## Values
+### Values
 
 JavaScript's type hierarchy:
 
-```
+```text
 (any)
   | (primitive)
      | undefined
@@ -274,7 +273,7 @@ Objects are mutable (by default), passed by reference, and compared by reference
 
 ES6 introduced classes, before there were only constructor functions:
 
-## Operators
+### Operators
 
 Operators coerce operands to appropriate values and mostly only work with primitive values.
 
@@ -301,9 +300,9 @@ Comparison operators: `<, <=, >, >=`.
 
 Comma operator: `,` - evaluates both expressions and returns the last one.
 
-# Primitive Values
+## Primitive Values
 
-## undefined and null
+### undefined and null
 
 `undefined` means not initialized or not existing (property on object).
 
@@ -323,7 +322,7 @@ For both, accessing properties will result in an TypeError exception.
 
 If a function is called without an argument, the parameter value will be undefined.
 
-## Booleans
+### Booleans
 
 `boolean` type has two values: `true` and `false`. You can convert with `Boolean(value)` or `!!value`.
 
@@ -349,7 +348,7 @@ ternary operator because it has three operands.
 
 Logical and/or are: `&&` and `||`. `!` is unary for not.
 
-## Numbers
+### Numbers
 
 JavaScript only has floating point numbers. `98 === 98.0` is true.
 
@@ -383,7 +382,7 @@ To coerce to a number, use `Number(value)` or `+value`. Avoid `parseFloat(value)
 
 `NaN` stands for not a number, but is of type number. `Infinity` is another number.
 
-## Strings
+### Strings
 
 String literals are delimited by single/double quotes.
 
@@ -394,7 +393,7 @@ Characters can be accessed via `[]` like `str[1]`. Conversion can be done via `S
 `""+value` or `value.toString()`. That last one doesn't work for undefined/null. An Object can
 define the `toString()` method to customize its string value.
 
-## Templates
+### Templates
 
 Template literals use backticks:
 
@@ -429,7 +428,7 @@ function cookedRaw(templateStrings, ...subs) {
 Use `String.raw` for raw literal strings where backslashes don't do anything. Backticks can be used
 for multi-line strings. Use the `dedent` function from standard library to dedent lines.
 
-## Symbols
+### Symbols
 
 Symbols are created via `Symbol()`. They're used for values for constants or unique property keys.
 
@@ -455,9 +454,9 @@ const obj = {
 };
 ```
 
-# Control Flow and Data Flow
+## Control Flow and Data Flow
 
-## Statements
+### Statements
 
 `if` checks if a value is truthy and executes a block if it is. Can be chained with `else` and
 `else if`.
@@ -485,7 +484,7 @@ use [index, element] entries for Arrays: `for (const [index, elem] of arr.entrie
 `for in` should be avoided. It's used to access object keys, but it's almost always better to just
 use `for (const key of Object.keys(obj))`.
 
-## Exception Handling
+### Exception Handling
 
 `throw` works like `throw new Error("Problem!)`. You can subclass and create your own errors:
 
@@ -509,7 +508,7 @@ try {
 }
 ```
 
-## Callable Values
+### Callable Values
 
 Ordinary function can be: function, method, constructor.
 
@@ -570,14 +569,14 @@ are ignored. Missing parameters are `undefined`.
 
 You can set defaults: `function f(x, y=0)`.
 
-You can set variable number of arguments: `function f(x, ...y)` where y becomes an array. Using `...`
-in a function call spreads an array into multiple arguments.
+You can set variable number of arguments: `function f(x, ...y)` where y becomes an array. Using `...` in a function call
+spreads an array into multiple arguments.
 
 JavaScript doesn't have named parameters, but can be simulated via object literals.
 
-# Modularity
+## Modularity
 
-## Modules
+### Modules
 
 Exporting:
 
@@ -614,10 +613,10 @@ import someModule, {foo, bar as b} from "./some-module.mjs";
 import "./some-module.mjs";
 ```
 
-* scripts are code fragments that browsers run in global scope
-* CommonJS modules are a format mainly used on servers
-* AMD modules are mainly used in browsers
-* ECMAScript modules are JavaScript's built-in module formats, use this when possible
+- scripts are code fragments that browsers run in global scope
+- CommonJS modules are a format mainly used on servers
+- AMD modules are mainly used in browsers
+- ECMAScript modules are JavaScript's built-in module formats, use this when possible
 
 Each module can have exactly one default export. A module can have both named and default exports,
 but the author recommends sticking to one style per module.
@@ -628,7 +627,7 @@ const. This is because a const can have multiple values: `const foo = 1, bar = 2
 `npm` is the package manager for Node. It installs packages to `node_modules/` directory. Bundling
 tools let you use it on the frontend.
 
-## Single Objects
+### Single Objects
 
 Objects have a set of properties. They're used as records and dictionaries in JavaScript. Maps are
 usually better for dictionaries.
@@ -685,7 +684,7 @@ Computed property keys can be set via `[]`: `const obj = {["Hello World!"]: true
 There are pitfalls. `in` also gets inherited properties, like `__proto__`. Whenever you can, use
 Maps instead. If you can't, use an object without prototype.
 
-## Prototype Chains and Classes
+### Prototype Chains and Classes
 
 JavaScript objects have all and own properties. All properties include inherited ones.
 
@@ -723,10 +722,9 @@ tarzane.describe(); // Person named Tarzan
 
 Classes can also be expressions: `const Person = class { ... };`.
 
-Under the hood, `jane.__proto__` points to the Person prototype, which has a constructor function
-that is `Person()`. That's why `typeof(Person) === "function"`. `__proto__` is a pseudo property
-for accessing the prototype of an object. `Person.prototype` points to the prototype of all instances
-of Person.
+Under the hood, `jane.__proto__` points to the Person prototype, which has a constructor function that is `Person()`. That's
+why `typeof(Person) === "function"`. `__proto__` is a pseudo property for accessing the prototype of an object. `Person.prototype` points to the prototype of
+all instances of Person.
 
 Classes can have static properties:
 
@@ -753,9 +751,9 @@ class C extends S2(S1(Object)) {
 }
 ```
 
-# Collections
+## Collections
 
-## Synchronous Iteration
+### Synchronous Iteration
 
 The type definitions for iteration (in Typescript):
 
@@ -785,7 +783,7 @@ function logAll(iterable) {
 
 Conforming to the protocol lets the object be used in `for of` loops.
 
-## Arrays
+### Arrays
 
 Arrays are used as tuples and sequences.
 
@@ -807,7 +805,7 @@ const iterable = ["b", "c"];
 Iterate over an Array using `for of`. You can usually convert an Array-like object to an Array using
 `Array.from()`.
 
-## Maps & WeakMaps
+### Maps & WeakMaps
 
 To create a Map:
 
@@ -838,7 +836,7 @@ it. All WeakMap keys must be objects.
 
 WeakMaps are useful for caches and private data in Classes.
 
-## Sets & WeakSets
+### Sets & WeakSets
 
 Sets contain arbitrary values and can perform membership checks quickly.
 
@@ -866,7 +864,7 @@ To use `map`, first convert the Set to an array: `[...set].map(x => x * 2)`. Sam
 
 WeakSets are similar to WeakMaps. It's useful to mark/tag objects.
 
-## Destructuring
+### Destructuring
 
 Object destructuring lets you batch extract values:
 
@@ -898,9 +896,9 @@ const [x, y, ...remaining] = ["a", "b", "c", "d"];
 
 You can't destructure null or undefined. You can't Array-destructure non-iterable values.
 
-# Asynchronicity
+## Asynchronicity
 
-## Async Programming
+### Async Programming
 
 Tasks are functions that are executed sequentially in a single process:
 
@@ -944,11 +942,10 @@ in a separate process via Web Workers. Also take breaks during long computations
 Breaks can be taken via `setTimeout` and `clearTimeout`. JavaScript makes a guarantee: tasks
 are run to completion before next task is executed.
 
-The patterns for async programming are: events, callbacks, and promises. Events are usually callbacks
-assigned to specific identifiers, such as `onsuccess` or `onerror`. The DOM uses this with
-event listeners.
+The patterns for async programming are: events, callbacks, and promises. Events are usually
+callbacks assigned to specific identifiers, such as `onsuccess` or `onerror`. The DOM uses this with event listeners.
 
-## Promises
+### Promises
 
 Implementing a promise:
 
@@ -984,7 +981,7 @@ asyncFunc1()
   .catch(error => { /* handle error from both thens */ });
 ```
 
-## Async Functions
+### Async Functions
 
 Promises are the foundation of async functions.
 
@@ -1014,7 +1011,8 @@ function fetchJsonViaPromises(url) {
 ```
 
 Prefix a function call with `await` operator when a value is a Promise. The operator pauses the async
-function and resumes once the Promise is settled. The result of an async function is always a Promise.
+function and resumes once the Promise is settled. The result of an async function is always a
+Promise.
 
 ```js
 async function func1() {}

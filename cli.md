@@ -38,11 +38,11 @@ ls -lahS             # show all files with details, human sizes, largest first
 
 Common flags:
 
-* `-a`: include hidden files
-* `-l`: detailed listing
-* `-h`: human-readable sizes
-* `-t`: sort by modification time
-* `-S`: sort by size
+- `-a`: include hidden files
+- `-l`: detailed listing
+- `-h`: human-readable sizes
+- `-t`: sort by modification time
+- `-S`: sort by size
 
 ## `find`
 
@@ -419,7 +419,7 @@ Useful when you want arbitrary-precision or exact calculations rather than norma
 
 ## Summary
 
-```
+```text
 find              -> fd       # find files
 grep              -> rg       # search inside files
 sed               -> sd       # replace text
@@ -432,7 +432,7 @@ raw numbers       -> numfmt   # format numbers for humans
 
 For interactive daily use:
 
-```
+```text
 fd + rg + sd + choose + fzf   # modern ergonomic Unix CLI toolkit
 ```
 

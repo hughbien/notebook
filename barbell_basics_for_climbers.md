@@ -10,17 +10,17 @@ I wanted to take the classes to have a professional look over my form, so that's
 mostly consist of. Also before each lift, our instructor taught us to do dynamic stretches (or
 mobility work) before hand as a warm up. Followed by static stretches after the lift.
 
-# Deadlift
+## Deadlift
 
 Steps:
 
 1. start with barbell directly over mid-feet above shoelaces
-2. feet should be slightly spread apart -- if you direct one foot's toes towards the other, it should
-   either be touching OR almost be able to touch the other foot
+2. feet should be slightly spread apart -- if you direct one foot's toes towards the other, it
+   should either be touching OR almost be able to touch the other foot
 3. correct posture (shoulders back and down) and tensed core
 4. bend knees to pick up bar -- hands should be about shoulder length apart
-5. pick up the bar -- you can lean slightly back and should feel the weight on your heels or mid-foot
-   but not on your toes
+5. pick up the bar -- you can lean slightly back and should feel the weight on your heels or
+   mid-foot but not on your toes
 6. stand up -- use your lower body to drive up, your arms should not be pulling
 7. once fully up, start the descent
 8. always keep your shoulders back and down, never round your back during the descent
@@ -31,7 +31,7 @@ Steps:
 13. at this point, stick your butt/hips out more and bend knees to lower the bar to the ground
 14. the bar should follow a vertical/linear path the entire time (when viewed from the side)
 
-# Squat
+## Squat
 
 Steps:
 
@@ -57,9 +57,9 @@ position -- if it's not then sit further back!
 Another great way to practice is to use a kettlebell or dumbbell instead. Hold it at chest level
 about 6-8 inches in front of you and squat.
 
-# Press
+## Press
 
-We learned a few workouts today, but I'll take notes on four: bench press, overhead press, 
+We learned a few workouts today, but I'll take notes on four: bench press, overhead press,
 dumbbell row, and dips.
 
 Bench press steps:

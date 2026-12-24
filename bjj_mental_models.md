@@ -4,16 +4,16 @@ Notes on [BJJ Mental Models](https://bjjmentalmodels.com/database/) by Matt and 
 
 There are four categories:
 
-* learning - optimize your learning/training
-* mechanical - use physics/biomechanics to control your (or your opponent's) body
-* social - improve relationships and team dynamics
-* strategic - improve decision making process
+- learning - optimize your learning/training
+- mechanical - use physics/biomechanics to control your (or your opponent's) body
+- social - improve relationships and team dynamics
+- strategic - improve decision making process
 
 My started models: 80/20 rule, first principles, habits over results, principles over techniques,
 core mechanics, elbow-knee connection, force compression, theory of alignment, feedback loop,
 alignment over position, controlling the distance, kuzushi, microtransitions, technique chaining.
 
-# Learning Models
+## Learning Models
 
 **80/20 Rule** -
 80% of the results come from 20% of the effort. Also known as Pareto Principle. Applied to BJJ:
@@ -45,16 +45,14 @@ avoiding loss instead of achieving victory. Don't avoid competing if you're afra
 avoid rolls with people better than you, don't stay a gym because it's too comfortable if you've
 stopped learning.
 
-**First Principles** -
-Break down complex ideas into fundamental concepts that stand alone, then build them back up again.
-First principles are atomic, universally true statements. To apply to BJJ: choose a technique/concept,
-break it down to first principles, identify any conflicts, identify any new first principles, rebuild
-the technique from the ground up via composition of principles, visualize patterns between other
-techniques/concepts.
+**First Principles** - Break down complex ideas into fundamental concepts that stand alone, then
+build them back up again. First principles are atomic, universally true statements. To apply to BJJ:
+choose a technique/concept, break it down to first principles, identify any conflicts, identify any
+new first principles, rebuild the technique from the ground up via composition of principles,
+visualize patterns between other techniques/concepts.
 
-**Flow** -
-Create triggers and routines to help you get into "the zone." Examples include: breathing meditation,
-listening to a song before a competition, putting on the Gi.
+**Flow** - Create triggers and routines to help you get into "the zone." Examples include: breathing
+meditation, listening to a song before a competition, putting on the Gi.
 
 **Form to Leave Form** -
 Drill techniques until they move from your conscious mind to your muscle memory. Once it's a part
@@ -121,11 +119,10 @@ get out of the comfort zone.
 **Mnemonics** -
 Use memory shortcuts, known as mnemonics, to remember complex concepts.
 
-**Naming Concepts** -
-Assigning names to complex concepts makes them more memorable. Named concepts are easier to recall,
-simplifies discussions, and easier to build on top of. Name them after a person (eg De La Riva guard),
-a unique aspect of a technique (triangle choke), or a word that can be associated with the technique
-(spider guard).
+**Naming Concepts** - Assigning names to complex concepts makes them more memorable. Named concepts
+are easier to recall, simplifies discussions, and easier to build on top of. Name them after a
+person (eg De La Riva guard), a unique aspect of a technique (triangle choke), or a word that can be
+associated with the technique (spider guard).
 
 **Plus, Minus, Equals** -
 Train with people better than you, worse than you, and equal to you.  Pluses help take your
@@ -133,20 +130,19 @@ performance to the next level. Minuses help you train areas where you lack profi
 you how different it is sparring with someone inexperienced. Equals let you test your current skill
 level and get realistic feedback.
 
-**Principles Over Techniques** -
-Memorize the principles behind techniques, rather than obsessing over step-by-step details. Grappling
-involves rapidly alternating between thousands of techniques, with thousands of variations, and
-executing them instantly. It's easier to understand principles vs technique details. For example:
-back control works by gluing your chest to opponent's back. This principle is better to remember
-than thousands of different back take variations.
+**Principles Over Techniques** - Memorize the principles behind techniques, rather than obsessing
+over step-by-step details. Grappling involves rapidly alternating between thousands of techniques,
+with thousands of variations, and executing them instantly. It's easier to understand principles vs
+technique details. For example: back control works by gluing your chest to opponent's back. This
+principle is better to remember than thousands of different back take variations.
 
-**Resulting Fallacy** -
-Sometimes we win or lose by factors we can't control, regardless of decisions made. Explain your
-decisions to a training partner without telling them the outcome, they will give you unbiased feedback.
+**Resulting Fallacy** - Sometimes we win or lose by factors we can't control, regardless of
+decisions made. Explain your decisions to a training partner without telling them the outcome, they
+will give you unbiased feedback.
 
-**Scientific Method** -
-Make your decisions objectively, and actively try to break your own ideas. Define the problem/question,
-research existing material, form a hypothesis, experiment, analyze and conclude.
+**Scientific Method** - Make your decisions objectively, and actively try to break your own ideas.
+Define the problem/question, research existing material, form a hypothesis, experiment, analyze and
+conclude.
 
 **Self-Competition** -
 The only person you need to compare yourself against is the person you were yesterday.
@@ -169,7 +165,7 @@ You can get better at something by learning seemingly unrelated disciplines. The
 returns to training the same thing over and over again. Sometimes you can learn new concepts from
 a different discipline.
 
-# Mechanical Models
+## Mechanical Models
 
 **3 Joint Rule** -
 Limb control requires you to dominate 2/3 of the joints; submissions require 3/3. Three joins of
@@ -187,10 +183,10 @@ Be wary of any technique requiring you to tether your body to your opponent's co
 requires clinging to your opponent, it's risky. This includes: triangles from guard, back mounts
 on turtles, etc...
 
-**Breaking Mechanics** -
-There are three break types: rotational (eg Kimura), linear (eg armbar), compression (eg calf slicer).
-Steps involved in breaking mechanics: isolate a lever by creating grips/wedges, prevent the defense
-by breaking opponent's alignment, maximize the leverage, apply overwhelming force.
+**Breaking Mechanics** - There are three break types: rotational (eg Kimura), linear (eg armbar),
+compression (eg calf slicer). Steps involved in breaking mechanics: isolate a lever by creating
+grips/wedges, prevent the defense by breaking opponent's alignment, maximize the leverage, apply
+overwhelming force.
 
 **Center of Gravity** -
 It's easier to sweep your opponent in the direction where they're already leaning. It's easier to
@@ -198,11 +194,10 @@ sweep when exploiting their center of gravity. If your opponent's legs are suppo
 of gravity, it's hard. Choose a sweep that tilts opponents towards their center of gravity. Create
 situations where opponent's legs are no longer able to support them.
 
-**Choking Mechanics** -
-There are three types of chokes: air chokes compress the windpipe to remove ability to breathe,
-blood chokes compress carotid arteries to halt blood circulation, and cranks that torque the neck/spine.
-Cranks can result in long term injury and are often illegal. All chokes require breaking opponent's
-posture first.
+**Choking Mechanics** - There are three types of chokes: air chokes compress the windpipe to remove
+ability to breathe, blood chokes compress carotid arteries to halt blood circulation, and cranks
+that torque the neck/spine. Cranks can result in long term injury and are often illegal. All chokes
+require breaking opponent's posture first.
 
 **Controlled Breathing** -
 Be mindful of your breathing at all times. Maintain a deliberate, relaxed cadence of breath.
@@ -236,13 +231,12 @@ breaks.
 Identify the exact angle of incoming force, and meet it or redirect it. This is useful when applying
 your frames to meet the force vector at the correct angle.
 
-**Head Position** -
-Proper positioning of your head controls the distance, improves posture, and minimizes attack vectors.
+**Head Position** - Proper positioning of your head controls the distance, improves posture, and
+minimizes attack vectors.
 
-**Inside Channel Control** -
-Control the "inside channel," or the space between your opponent's arms and legs. Underhooks! You can
-practice by pummelling. Some examples of inside channel control: double underhooks while standing,
-underhook far side arm while knee cut passing, butterfly guard.
+**Inside Channel Control** - Control the "inside channel," or the space between your opponent's arms
+and legs. Underhooks! You can practice by pummelling. Some examples of inside channel control:
+double underhooks while standing, underhook far side arm while knee cut passing, butterfly guard.
 
 **Kinetic Chains** -
 Joints affect each other when in motion, and creating "closed circuits" with your limbs makes them
@@ -255,9 +249,8 @@ Focus your defense where your opponent is generating the most force. The leading
 your opponent's force where the majority of force is applied. If you can defend against it, you can
 neutralize most of the force.
 
-**Limb Coiling** -
-Keep your limbs coiled close to your core, ready to strike. Keep your chin down with shoulders hunched
-up. Keep your elbows pinched tight to core. Keep knees bent and loaded.
+**Limb Coiling** - Keep your limbs coiled close to your core, ready to strike. Keep your chin down
+with shoulders hunched up. Keep your elbows pinched tight to core. Keep knees bent and loaded.
 
 **Mirrored Stances** -
 Only square your stance if your opponent squares their stance as well.
@@ -271,17 +264,16 @@ attack neck with arms.
 Add rotation when controlling a limb to increase effectiveness. Examples: armbar can twist as well
 as hyper extend, pulling down a head to break posture can also involve a twist.
 
-**Seated vs. Supine Guards** -
-Guards can be either supine (on your back) or seated. Supine guards include closed or DLR. Seated
-guards include shin-to-shin or butterfly. Supine guards work well in the gi, because you can establish
-grips before falling back.
+**Seated vs. Supine Guards** - Guards can be either supine (on your back) or seated. Supine guards
+include closed or DLR. Seated guards include shin-to-shin or butterfly. Supine guards work well in
+the gi, because you can establish grips before falling back.
 
-**Single vs. Double Lever Control** -
-Attacking a single lever affords more damage, whereas attacking two levers affords more control.
-Examples of single lever: armbars, kimuras, arm drags. When you focus all efforts on a single target,
-it's easier for opponent to establish base and rotate out. Double levers emphasize control. You're
-making it harder for opponent to rotate. But it'll be difficult to submit from here. Examples
-include: triangle choke, head/arm choke, double leg takedown.
+**Single vs. Double Lever Control** - Attacking a single lever affords more damage, whereas
+attacking two levers affords more control. Examples of single lever: armbars, kimuras, arm drags.
+When you focus all efforts on a single target, it's easier for opponent to establish base and rotate
+out. Double levers emphasize control. You're making it harder for opponent to rotate. But it'll be
+difficult to submit from here. Examples include: triangle choke, head/arm choke, double leg
+takedown.
 
 **Solid Frames** -
 The strongest frames use bone structure and contain few joints that can be collapsed. Arm frames are
@@ -291,8 +283,8 @@ better with forearm than hand. Leg frames are better with shins than feet.
 Keep your muscles relaxed, and only tense them to finish an already successful attack. Don't fatigue
 your muscles or telegraph your intentions.
 
-**Stress and Recovery** -
-Alternate between periods of stress and recovery for maximal growth. Take days off to avoid overtraining.
+**Stress and Recovery** - Alternate between periods of stress and recovery for maximal growth. Take
+days off to avoid overtraining.
 
 **Surface Area** -
 Apply force using the smallest possible surface area of your body. Examples: knee on belly should
@@ -309,13 +301,13 @@ limbs), and base (ability to generate/absorb force from ground).
 All guards can be classified as hook-based (butterfly), clamp-based (tethering such as closed
 guard), frame-based (keep opponent away like spider guard), or hybrid (DLR guard).
 
-# Social Models
+## Social Models
 
-**Cognitive Dissonance** -
-When your actions and beliefs aren't aligned, your mind gets uncomfortable and tries to resolve the
-discrepancy poorly. Cognitive dissonance is tied to your ego. Become aware when you experience
-cognitive dissonance and own the mistake you made, take action to make it right. Don't dig your heels
-in when proven wrong. Don't stay at a bad gym, stick to a bad strategy, or justify losses.
+**Cognitive Dissonance** - When your actions and beliefs aren't aligned, your mind gets
+uncomfortable and tries to resolve the discrepancy poorly. Cognitive dissonance is tied to your ego.
+Become aware when you experience cognitive dissonance and own the mistake you made, take action to
+make it right. Don't dig your heels in when proven wrong. Don't stay at a bad gym, stick to a bad
+strategy, or justify losses.
 
 **Emotional Contagion** -
 Emotions are contagious. Be wary of infecting those around you with negativity. It takes one toxic
@@ -350,10 +342,10 @@ who operate at the highest levels must change their lifestyle.
 Create an environment where thoughts and opinions can be freely shared. Team members should not be
 afraid to ask questions. It's okay to admit when you don't understand something.
 
-**Race to the Bottom** -
-Avoid the pressure to undervalue your services. This happens when competition is so fierce, the
-pressure to cut cost becomes great, and the quality is compromised. This model is more for instructors
-to understand their time has value and they should charge accordingly.
+**Race to the Bottom** - Avoid the pressure to undervalue your services. This happens when
+competition is so fierce, the pressure to cut cost becomes great, and the quality is compromised.
+This model is more for instructors to understand their time has value and they should charge
+accordingly.
 
 **Raise the Level in the Room** -
 For senior grapplers, the best way to improve is to help your training partners improve. Help your
@@ -371,7 +363,7 @@ Treat everyone equally, regardless of their status or authority.
 Failure to respect your opponent often has disastrous consequences. Don't underestimate. Everyone
 has something to teach you. Kill your ego.
 
-# Strategic Models
+## Strategic Models
 
 **Alignment Over Position** -
 Managing alignment is more important than managing position. Put effort into keeping a strong
@@ -383,10 +375,9 @@ Prefer strategies that attack your opponent where they are weakest. Seek unfair 
 opponent has a weakness in his game, exploit it. This is best used against opponents who are bigger,
 stronger, or more experienced.
 
-**Committed Techniques** -
-When you have multiple options available, favor techniques with a higher chance of retaining position.
-Ezekiel chokes from mount are safer than mounted armbars or triangles, since you won't lose your
-position if the submission fails.
+**Committed Techniques** - When you have multiple options available, favor techniques with a higher
+chance of retaining position. Ezekiel chokes from mount are safer than mounted armbars or triangles,
+since you won't lose your position if the submission fails.
 
 **Controlling the Distance** -
 Take away space when attacking and create space when defending. Top half guard: take space away with
@@ -409,28 +400,27 @@ to keep junior grapplers on the defensive the entire time. Dictate the pace by: 
 to your opponent's attacks (strength/size/alignment) or train with enough consistency that you can
 execute without thinking.
 
-**Dilemma** -
-Force your opponent to choose between two equally bad options. Know predictable responses to a
-technique, present opponent with dilemma so they have to choose one, apply counters to those responses
-immediately. Examples: triangle/armbar combination, omoplata as sweep/submission, Kimura trap.
+**Dilemma** - Force your opponent to choose between two equally bad options. Know predictable
+responses to a technique, present opponent with dilemma so they have to choose one, apply counters
+to those responses immediately. Examples: triangle/armbar combination, omoplata as sweep/submission,
+Kimura trap.
 
 **Do What Works** -
 If a technique is working for you, it's a good technique regardless of what anyone says. A good
 technique means: you can make it work against quality opponents and it does not compromise your
 alignment.
 
-**Dominant Angles** -
-Create positions where your opponent is not fully facing you, and exploit those angles. In wrestling,
-you create angles before shooting takedowns. Set yourself up before attacking.
+**Dominant Angles** - Create positions where your opponent is not fully facing you, and exploit
+those angles. In wrestling, you create angles before shooting takedowns. Set yourself up before
+attacking.
 
-**Double Trouble** -
-To fully control a near side limb, you must also control a far side limb. One of the best ways to
-secure an arm/leg attack is by focusing on the other arm/leg. To execute an arm/leg submission:
-fully immobilize the limb, prevent partner from rolling out of it by immobilizing the connecting
-joint (shoulder/hip), which is best done by immobilizing the torso, which can be done by immobilizing
-the far side arm/leg. For armbars: pinch the far shoulder with ankles. Omoplata: control the far
-shoulder. Kimura: ground wedges to block movement of far shoulder. Americana: elbow in neck to prevent
-rotation.
+**Double Trouble** - To fully control a near side limb, you must also control a far side limb. One
+of the best ways to secure an arm/leg attack is by focusing on the other arm/leg. To execute an
+arm/leg submission: fully immobilize the limb, prevent partner from rolling out of it by
+immobilizing the connecting joint (shoulder/hip), which is best done by immobilizing the torso,
+which can be done by immobilizing the far side arm/leg. For armbars: pinch the far shoulder with
+ankles. Omoplata: control the far shoulder. Kimura: ground wedges to block movement of far shoulder.
+Americana: elbow in neck to prevent rotation.
 
 **Economy of Motion** -
 Favor techniques that require minimal movement and energy.
@@ -453,9 +443,9 @@ Whoever controls the grips controls the position.
 Find creative solutions by attacking problems backward. Examples include: Granby rolls, crab rides,
 and berimbolos. In real life: pre-mortems and inverted planning.
 
-**Kuzushi** -
-Break your opponent's balance before attempting a throw or sweep. You want to break your opponent's
-alignment (posture/structure/base). It’s not a single attempt, but a constant series of attempts of unbalancing.
+**Kuzushi** - Break your opponent's balance before attempting a throw or sweep. You want to break
+your opponent's alignment (posture/structure/base). It’s not a single attempt, but a constant series
+of attempts of unbalancing.
 
 **Layers of Guard** -
 Like an onion, the guard has many layers. You pass by peeling the layers back one by one. First get
@@ -477,35 +467,31 @@ and more on fluidly chaining techniques.
 Position your body to reduce the places your opponent can attack you. Use a staggered stance,
 strong posture in guard, keep arms/legs tucked in.
 
-**Myopia** -
-Don't get so caught up in what you want that you ignore better opportunities. It's the technical name
-for nearsightedness.
+**Myopia** - Don't get so caught up in what you want that you ignore better opportunities. It's the
+technical name for nearsightedness.
 
 **Path of Least Resistance** -
 Go around obstacles rather than through them. If opponent establishes a frame, instead of muscling
 through it try going around. This usually means switching angles and establishing a dominant angle.
 Instead of plowing through a knee shield, try a backstep or stand up and do an x-pass.
 
-**Phases of Guard** -
-Guard has three distinct phases: engagement (contact is made), maintenance (in guard), and retention
-(prevent guard from being passed). For engagement, get good grips. For maintenance, maintain
-posture/frame/base with your legs and torso. Manage distance. For retention, break down your opponent's
-alignment and manage the distance.
+**Phases of Guard** - Guard has three distinct phases: engagement (contact is made), maintenance (in
+guard), and retention (prevent guard from being passed). For engagement, get good grips. For
+maintenance, maintain posture/frame/base with your legs and torso. Manage distance. For retention,
+break down your opponent's alignment and manage the distance.
 
-**Placeholders** -
-Don't abandon one point of control until you've replaced it with another. Don't release a grip until
-you've secured another. Think of it like climbing a rope. For knee cuts: you need to control opponent's
-arm or torso before passing the leg.
+**Placeholders** - Don't abandon one point of control until you've replaced it with another. Don't
+release a grip until you've secured another. Think of it like climbing a rope. For knee cuts: you
+need to control opponent's arm or torso before passing the leg.
 
 **Position Over Submission** -
 Prefer positional advancement and security over submission attempts. Do not attempt submissions
 unless you are fully secure in your position. Diving for submissions is like gambling while securing
 position is like investing.
 
-**Predictable Responses** -
-Each technique has a series of common and predictable reactions. Physiological responses are biological
-reactions. If I push you, you'll brace and push back. Trained responses are what we've drilled into
-muscle memory. If I triangle you, you'll posture up to defend.
+**Predictable Responses** - Each technique has a series of common and predictable reactions.
+Physiological responses are biological reactions. If I push you, you'll brace and push back. Trained
+responses are what we've drilled into muscle memory. If I triangle you, you'll posture up to defend.
 
 **Prioritize Longevity** -
 Be wary of techniques and scenarios that have a high chance of self-injury. Injuries occur during

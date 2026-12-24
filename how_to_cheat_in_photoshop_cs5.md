@@ -4,7 +4,7 @@ Steve Caplin shows us how to create realistic photomontages with Photoshop CS5. 
 teaches us a lot of time saving shortcuts and tricks. This book is full of tutorials made up of
 screenshots - these notes will be much more valuable paired alongside those images.
 
-# Selection
+## Selection
 
 Caplin walks us through using Elliptical Marquee to select the hubcap of a tire and make duplicates:
 
@@ -115,7 +115,7 @@ You can also select by color:
 3. You can swap out large selection areas by using the Paste Inside Selected Area action, hit
    'Shift-Opt-Cmd-V'.
 
-# Transformation and Distortion
+## Transformation and Distortion
 
 You'll get the greatest flexibility and power with Free Transform mode:
 
@@ -175,7 +175,7 @@ Content Aware Fill uses information in the image to make an automatic patch:
 4. You can also do Content Aware Filling from the Healing Brush. Hit 'J', brush, and choose
    Content-Aware in the options bar.
 
-# Hiding and Showing
+## Hiding and Showing
 
 Clipping Masks lets you constrain the visibility of one layer with the layer below it. It won't
 cover any transparent pixels. You can even do more interesting things using blend modes:
@@ -214,7 +214,7 @@ brushing or selecting:
 3. Hold down "Option" and drag to create multiple triangles on the "Blend If" configuration
 4. You can use these blending options on both the top and bottom layers
 
-# Image Adjustment
+## Image Adjustment
 
 The Shadows/Highlights dialog is useful as a quick way to fix dark areas in your image:
 
@@ -279,24 +279,24 @@ replaces the area inside of it:
 3. Paint over any blemishes to replace it
 4. Use a selection to tell the healing brush what area to blend
 
-# Composing the Scene
+## Composing the Scene
 
 Caplin gives us some quick tips on positioning layers to compose a scene. In this case it's a
 climber, mountain, and sky:
 
-* Putting the climber in the middle doesn't tell a story
-* Putting him at the top shows us how much he has accomplished
-* At the top with less mountain and more sky amplifies this effect
-* At the bottom, it shows us how much work he has in front of him
-* At the bottom with more mountain amplifies the effect
+- Putting the climber in the middle doesn't tell a story
+- Putting him at the top shows us how much he has accomplished
+- At the top with less mountain and more sky amplifies this effect
+- At the bottom, it shows us how much work he has in front of him
+- At the bottom with more mountain amplifies the effect
 
 Now he's using an example of a farmer and background with a fence and highway junction:
 
-* Just placing the farmer above the background makes him look like he doesn't belong there
-* Place him behind the fence and cut a portion of his pitchfork to show in front of the fence makes
+- Just placing the farmer above the background makes him look like he doesn't belong there
+- Place him behind the fence and cut a portion of his pitchfork to show in front of the fence makes
   it look better
-* Add shadows for the farmer and masks so blades of grass appear in front of his feet
-* Finally use a Gaussian blur to blur the background to keep focus on the farmer himself
+- Add shadows for the farmer and masks so blades of grass appear in front of his feet
+- Finally use a Gaussian blur to blur the background to keep focus on the farmer himself
 
 The background of an image is important. In the Last Supper, Da Vinci makes sure to keep Jesus in
 the middle. The ceiling and doorway of the backgrounds are all composed to keep focus in the middle.
@@ -312,7 +312,7 @@ Caplin places a poster at a busy street intersection:
    look at your sign
 7. Overlap the person with the sign for more realism (but just a little bit)
 
-# Getting into Perspective
+## Getting into Perspective
 
 The horizon is always the same height as the eye-line of the viewer. If there are multiple adults in
 your photomontage, their eye-lines should be leveled with the horizon and each other (unless
@@ -353,7 +353,7 @@ perspective:
    accordingly
 7. You can also paste new items into the Vanishing Point filter automagically
 
-# Light and Shade
+## Light and Shade
 
 Basic shadows on the wall and ground are easy to create. In this example, Caplin has a layer of a
 boy in front of a wall/ground background:
@@ -428,12 +428,12 @@ Now let's add a light source to a lamp:
 
 The Dodge/Burn tools are useful to add light and shade to highlights, midtones, and shadows:
 
-* The Burn tool darkens an image when set to Highlights
-* The Dodge tool brightens an image when set to Highlights
-* When set to Midtones, the Burn tool no longer loses color but still darkens
-* The same holds true for Midtones Dodge - except it brightens
-* When set to Shadows, both tools have an unfortunate side effect on skin tone
-* The best effect is to use Midtones tools at a low opacity, then use the Dodge/Burn tools at an
+- The Burn tool darkens an image when set to Highlights
+- The Dodge tool brightens an image when set to Highlights
+- When set to Midtones, the Burn tool no longer loses color but still darkens
+- The same holds true for Midtones Dodge - except it brightens
+- When set to Shadows, both tools have an unfortunate side effect on skin tone
+- The best effect is to use Midtones tools at a low opacity, then use the Dodge/Burn tools at an
   even lower opacity on Highlights
 
 Curves Adjustments can be used to reverse shadows:
@@ -482,7 +482,7 @@ Turn day into night:
 4. Use masks and Curves Adjustments to add yellow to windows for light sources
 5. Brighten bottoms of buildings to give the street some glow
 
-# Heads and Bodies
+## Heads and Bodies
 
 Making the head fit another body:
 
@@ -554,7 +554,7 @@ Now let's reverse the ageing process:
 The Liquify filter is a powerful tool for changing expressions. When you use it, be sure to make
 change subtle. You can also use it to turn heads.
 
-# Shiny Surfaces
+## Shiny Surfaces
 
 Let's use the Plastic Warp filter to create spilled syrup out of a jar:
 
@@ -629,7 +629,7 @@ Imitating glass refraction:
    and adjust the blend if color
 5. As a final touch, use a Color Balance adjustment for a blue/green tint
 
-# Metal, Wood, and Stone
+## Metal, Wood, and Stone
 
 Create a metallic effect using the curve dialog:
 
@@ -680,7 +680,7 @@ Turning objects into wood:
 2. Group them together with 'Cmd-G'
 3. Change the blend mode to Multiply. If it's too dark use Overlay.
 
-# Paper and Fabric
+## Paper and Fabric
 
 Adding dimension to money:
 
@@ -759,7 +759,7 @@ Making tape:
 4. Apply the Plastic Wrap filter and change it to Hard Light mode
 5. Color can be added with Color Balance
 
-# The Third Dimension
+## The Third Dimension
 
 Adding depth to a flat image of a coin:
 
@@ -808,7 +808,7 @@ Drawing a 3d pipe:
 5. Draw a new selection for the inside of the end and darken it to create the inner pipe effect
 6. Make the pipe look more metallic with the steps from the Metal chapter
 
-# Advanced Techniques
+## Advanced Techniques
 
 Caplin reminds us how to get rid of the white fringe around a selection again. After your selection
 is made, contract it by 1 pixel before doing anything else.
@@ -836,15 +836,15 @@ Use Masks and the Curves adjustments to quickly make multiple adjustments at onc
 The Background Erase tool is useful to sample a point as a background and remove it from your image.
 Here are some tips:
 
-* Before starting, double click the Background layer and turn it into a regular layer. Open the
+- Before starting, double click the Background layer and turn it into a regular layer. Open the
   History panel and click next to the Make Layer step to pin that point in history.
-* Caplin recommends we set the tool to Sample Once so we don't accidentally sample foreground
+- Caplin recommends we set the tool to Sample Once so we don't accidentally sample foreground
   colors. Set the mode to Discontiguous so it will erase inside bounded areas.
-* Add a new background with a strong color to check that it's fully erased. The checkered
+- Add a new background with a strong color to check that it's fully erased. The checkered
   transparent background sometimes hides missed spots.
-* Once you place your wanted background, you may notice you erased some foreground accidentally.
+- Once you place your wanted background, you may notice you erased some foreground accidentally.
   Switch to the History Brush 'Y' and paint those areas with a hard edge brush to bring them back.
-* Remove any fringes by painting them over with locked transparency.
+- Remove any fringes by painting them over with locked transparency.
 
 Actions can be used to create keyboard shortcuts for frequent actions. Caplin walks us through
 creating one:
@@ -862,7 +862,7 @@ brush tool will resize it. Dragging it up/down will change its hardness.
 The eye dropper has a sample ring now which shows the current color on top and the previous color on
 bottom. Hold 'Ctrl-Opt-Cmd' with the Color Picker to get a color sampler.
 
-# Working for Print and the Web
+## Working for Print and the Web
 
 Resolution is the number of dots an image uses. Image resolution is usually measured by dots per
 inch or dpi. For paper a higher dpi means better quality. Screens have a cap to dpi, computer
@@ -870,9 +870,9 @@ screens typically use 72dpi.
 
 Caplin recommends these values for different media:
 
-* 300dpi for high quality magazines
-* 200dpi for newspapers or coarse paper
-* 72dpi for publishing on the internet (not for print)
+- 300dpi for high quality magazines
+- 200dpi for newspapers or coarse paper
+- 72dpi for publishing on the internet (not for print)
 
 Most of the time you'll work in RGB mode, even if your end result is CMYK. CMYK is the color mode
 for printed media. It stands for Cyan, Magenta, Yellow, and Black. It's a subtractive system where

@@ -1,12 +1,12 @@
 # Working With TCP Sockets
 
-An introduction to TCP Sockets using Ruby By Jesse Storimer. Main focus will be Berkeley Sockets API.
-TCP stands for Transmission Control Protocol. It's used on top of IP to ensure reliable transmission
-of packets.
+An introduction to TCP Sockets using Ruby By Jesse Storimer. Main focus will be Berkeley Sockets
+API. TCP stands for Transmission Control Protocol. It's used on top of IP to ensure reliable
+transmission of packets.
 
-# Part 1: Introduction to Primitives of Socket Programming
+## Part 1: Introduction to Primitives of Socket Programming
 
-## Your First Socket
+### Your First Socket
 
 ```rb
 require "socket"
@@ -25,11 +25,11 @@ Whereas IP address is the "phone number" of TCP, ports would be extension number
 a host could only support one socket at a time. HTTP uses port 80 by default. FTP uses port 21
 by default. See <https://www.iana.org> for a list.
 
-## Establishing Connections
+### Establishing Connections
 
 **Socket that listens is a server. Socket that initiates connection is a client.**
 
-## Server Lifecycle
+### Server Lifecycle
 
 The lifecycle looks like:
 
@@ -55,8 +55,8 @@ Ports 1-65,535 can be used. But don't use 0-1024, they're reserved for system us
 the IANA list to make sure it doesn't conflict.
 
 If you bind to 127.0.0.1 your socket will only listen to loopback interface. Only connections to
-localhost or 127.0.0.1 will be routed to your server socket. If you want to listen to all interfaces,
-use 0.0.0.0. Most of the time, this is what you want.
+localhost or 127.0.0.1 will be routed to your server socket. If you want to listen to all
+interfaces, use 0.0.0.0. Most of the time, this is what you want.
 
 The number passed to `#listen` represents max number of pending connections your socket will
 tolerate. List of pending connections is the **listen queue**. `Socket::SOMAXCONN` is the maximum
@@ -72,9 +72,9 @@ $ echo ohai | nc localhost 4481
 until one is pushed onto it.
 
 In Unix, everything is treated as a file. So sockets are files. The connection object returned will
-have two addresses: `local_address` and `remote_address`. The combination of these four properties
-must be unique for each TCP connection: local-host, local-port, remote-host, remote-port. You cannot
-have two simultaneous connections to a remote host if the local ports and remote ports are identical.
+have two addresses: `local_address` and `remote_address`. The combination of these four properties must be unique for each TCP
+connection: local-host, local-port, remote-host, remote-port. You cannot have two simultaneous
+connections to a remote host if the local ports and remote ports are identical.
 
 A production server will want to continually listen for incoming connections instead of exiting on
 a single connection:
@@ -110,7 +110,7 @@ end
 System calls in this chapter: `bind`, `listen`, `accept`, `local_address` or `getsockname`,
 `remote_address` or `getpeername`, `close`, `close_write`/`close_read` or `shutdown`.
 
-## Client Lifecycle
+### Client Lifecycle
 
 Steps in the client lifecycle:
 
@@ -145,7 +145,7 @@ end
 
 System calls in this chapter: `bind`, `connect`.
 
-## Exchanging Data
+### Exchanging Data
 
 TCP is a stream based protocol. It sends packets over the network. From the perspective of your
 application code, a TCP connection provides an ordered stream of communication with no beginning
@@ -164,7 +164,7 @@ result = read_from_connection # => ["a", "b", "c"]
 
 Reading will read all data sent. There are no message boundaries. Order is preserved.
 
-## Sockets can Read
+### Sockets can Read
 
 ```rb
 Socket.tcp_server_loop(4481) do |connection|
@@ -179,8 +179,8 @@ Use netcat to send a message:
 $ echo gekko | nc localhost 4481
 ```
 
-Ruby's socket class uses the IO API, which shares common methods like: `read`, `write`, `flush`, etc.
-The underlying calls are system calls. Everything is a file.
+Ruby's socket class uses the IO API, which shares common methods like: `read`, `write`, `flush`, etc. The underlying
+calls are system calls. Everything is a file.
 
 ```sh
 $ tail -f /var/log/system.log | nc localhost 4481
@@ -217,7 +217,7 @@ end
 
 System calls from this chapter: `read`.
 
-## Sockets can Write
+### Sockets can Write
 
 Use `#write`:
 
@@ -228,13 +228,13 @@ Socket.tcp_server_loop(4481) do |connection|
 end
 ```
 
-## Buffering
+### Buffering
 
 When `write` returns successfully, it just means the data has been handed off to the OS kernel. The
 OS may send it out immediately or it may combine it with other day for efficiency. There are read
 buffers too. Most projects use 16KB as their read buffers.
 
-## Our First Client/Server
+### Our First Client/Server
 
 We're going to write a NoSQL server called CloudHash. The server:
 
@@ -312,9 +312,9 @@ These are the basics of TCP sockets, but it does not set a good example. A new c
 for each client request, but we could design the server to re-use connections. Also we could change
 the server to handle concurrency, so a single slow client wouldn't slow down all requests.
 
-# Part 2: Advanced Topics in Socket Programming
+## Part 2: Advanced Topics in Socket Programming
 
-## Socket Options
+### Socket Options
 
 You can retrieve socket options:
 
@@ -331,7 +331,7 @@ The `SO_REUSE_ADDR` option tells the kernel it's ok for another socket to bind t
 address as the server, if it's currently in the TCP `TIME_WAIT` state. When you close a socket, its
 pending data is not discarded in case the kernel is buffering and might need to re-send it.
 
-## Non-blocking IO
+### Non-blocking IO
 
 `read_nonblock` requires a maximum number of bytes to read as an argument.
 
@@ -379,7 +379,7 @@ end
 
 There are also `accept_nonblock` and `connect_nonblock` methods.
 
-## Multiplexing Connections
+### Multiplexing Connections
 
 This means working with multiple active sockets at the same time, using non-blocking IO.
 
@@ -413,10 +413,9 @@ end
 being ready for writing. Its arguments follow this same pattern. It's a synchronous call. It also
 takes a fourth argument, a timeout value in seconds, which prevents it from blocking indefinitely.
 
-`select(2)` is the oldest and least performing of multiplexing. There are alternatives like `poll(2)`,
-`epoll(2)`, and `kqueue(2)`.
+`select(2)` is the oldest and least performing of multiplexing. There are alternatives like `poll(2)`, `epoll(2)`, and `kqueue(2)`.
 
-## Nagle's Algorithm
+### Nagle's Algorithm
 
 After writing to a socket, there are 3 outcomes: it sends it all immediately if there's enough space
 in the buffer, it sends immediately without requiring buffer, it puts it in local buffer.
@@ -430,7 +429,7 @@ To disable it, use the `TCP_NODELAY` option:
 server.setsockopt(Socket::IPPROTO_TCP, Socket::TCP_NODELAY, 1)
 ```
 
-## Framing Messages
+### Framing Messages
 
 Re-using connections across multiple messages is like the keep-alive feature of HTTP. It can save
 a lot of resources. To do that, you'll need to define a way to frame messages without EOFs. You
@@ -452,7 +451,7 @@ OS use different newline characters.
 Besides newlines, you can also use content length. Your server can read a pre-defined length for
 the message size, then only read the remaining size after that.
 
-## Timeouts
+### Timeouts
 
 `IO.select` lets you implement timeout.
 
@@ -475,13 +474,13 @@ Socket.tcp_server_loop(4481) do |connection|
 end
 ```
 
-## DNS Lookup
+### DNS Lookup
 
 A slow DNS server can block your entire Ruby process. The GIL understands blocking IO. If a thread
 does blocking IO, MRI will release the GIL and let another thread continue execution. But it's less
-forgiving for C extensions. When a C extension API is used, the GIL blocks other code from executing.
-If a C extension is blocking on IO, all other threads will be blocked. Ruby uses a C extension for
-DNS lookups by default, hence the block.
+forgiving for C extensions. When a C extension API is used, the GIL blocks other code from
+executing. If a C extension is blocking on IO, all other threads will be blocked. Ruby uses a C
+extension for DNS lookups by default, hence the block.
 
 The `resolv` library provides a pure Ruby replacement for DNS lookups.
 
@@ -490,7 +489,7 @@ require "resolv"
 require "resolv-replace"
 ```
 
-## SSL Sockets
+### SSL Sockets
 
 SSL sockets lets you upgrade plain insecure sockets to secure SSL sockets. A single socket can't do
 both SSL and non-SSL communication.
@@ -525,7 +524,7 @@ ssl_socket.connect
 ssl_socket.read
 ```
 
-## Urgent Data
+### Urgent Data
 
 `Socket#send` is a specialized version of `#write`. `write` is generalized to be used with any IO
 object, the `send` method is specialized to work with just sockets. It has a second argument for
@@ -542,9 +541,9 @@ The receive needs to handle this:
   data = connection.readpartial(1024)
 ```
 
-# Part 3: Real-World Scenarios, Applying Concurrency to Network Programs, Architecture Patterns
+## Part 3: Real-World Scenarios, Applying Concurrency to Network Programs, Architecture Patterns
 
-## Network Architecture Patterns
+### Network Architecture Patterns
 
 How should concurrency be handled? How should errors? How to handle slow clients? How to make most
 efficient use of resources?
@@ -613,7 +612,7 @@ module FTP
 end
 ```
 
-## Serial
+### Serial
 
 In a serial architecture, all client connections are handled serially. There's no concurrency.
 
@@ -660,11 +659,11 @@ end
 This server does not accept connections while processing, so there can be no concurrency. The
 greatest advantage is its simplicity. No locks, shared state, etc.
 
-## Process Per Connection
+### Process Per Connection
 
 This architecture reuses the above, but after accepting a connection the server will fork a child
-process whose sole purpose is to handle the new connection. The child process handles the connection,
-then exits when done.
+process whose sole purpose is to handle the new connection. The child process handles the
+connection, then exits when done.
 
 1. connection comes in to server
 2. main server accepts connection
@@ -691,7 +690,7 @@ processes. This works for small number of clients, but spawning dozens or hundre
 cause your system to fail over. `fork` is only supported on Unix systems, not supported on Windows
 or JRuby.
 
-## Thread Per Connection
+### Thread Per Connection
 
 Similar to forking a process, but spawn a thread instead. Threads are cheaper to spawn. They exist
 in the same process, share memory, and can spawn faster. Downside is additional complexity with
@@ -735,7 +734,7 @@ Note that we need to extract Connection so that each thread has its own `conn` i
 The pros of this system are: threads are lighter on resources, there can be more threads, it's
 relatively simple. The cons: MRI GIL, system can still be overwhelmed if there are too many threads.
 
-## Preforking
+### Preforking
 
 Rather than forking a child per incoming connection, the server forks processes when it boots up
 before any connection arrives:
@@ -745,9 +744,9 @@ before any connection arrives:
 3. each child process accepts connections on the shared socket and handles them independently
 4. main server process keeps eye on child processes
 
-The main server process doesn't accept connections on it. We don't have to worry about load balancing
-or synchronizing connections, because the kernel handles it. The kernel makes sure only one copy of
-the socket will accept any particular connection.
+The main server process doesn't accept connections on it. We don't have to worry about load
+balancing or synchronizing connections, because the kernel handles it. The kernel makes sure only
+one copy of the socket will accept any particular connection.
 
 ```rb
 CONCURRENCY = 4
@@ -783,7 +782,7 @@ Pros: since we pre-fork, too many connections won't overwhelm the system. Since 
 separate, a crash won't interfere with a different process. Cons: this uses more memory than
 threads.
 
-## Thread Pool
+### Thread Pool
 
 This pattern works like preforking for processes, but instead uses threads. The flow/code is the
 same, except substitute `Thread.new` for `fork`. You'll also use `ThreadGroup`.
@@ -803,7 +802,7 @@ def spawn_thread
 end
 ```
 
-## Evented (Reactor)
+### Evented (Reactor)
 
 Based on the Reactor pattern <http://en.wikipedia.org/wiki/Reactor_pattern>, it's single-threaded
 and single-process but can achieve concurrency on par with other patterns. A central multiplexer
@@ -915,7 +914,7 @@ This pattern has a reputation of handling high levels of concurrency. Other patt
 processes/threads. The disadvantage is the programming model that's forced upon you. You must never
 block the Reactor.
 
-## Hybrids
+### Hybrids
 
 Nginx can serve 1 million concurrent requests on a single server. It does this using a preforking
 pattern, but each forked process uses the evented pattern. Forking takes maximum advantage of

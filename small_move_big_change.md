@@ -4,7 +4,7 @@ By Caroline L. Arnold - ever make a New Year resolution and completely failed? A
 Microresolutions, small changes that we make to create or eliminate habits resulting in big
 improvements.
 
-# The Seven Rules of Microresolutions
+## The Seven Rules of Microresolutions
 
 Part 1 covers what a microresolution is and how to make one yourself. There are seven rules:
 
@@ -53,7 +53,7 @@ makes perfect. It's better to achieve everlasting change than to attempt too muc
 short period of time. It may take months before your new habits stick. Wait until those habits are
 on autopilot until you attempt more.
 
-# Microresolutions in Action
+## Microresolutions in Action
 
 Part 2 covers some ideas for microresolutions and habits.
 

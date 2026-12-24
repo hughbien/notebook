@@ -4,7 +4,7 @@ Tim Ferris wrote an unconventional guide to lifestyle design with the Four Hour 
 book, he'll show us the shortcuts to a fit and healthy life. The notes here cover rapid fat loss,
 rapid strength gain, perfecting sleep, and life extension.
 
-# Fundamentals
+## Fundamentals
 
 The **minimum effective dose (MED)** is the smallest dose that will produced a desired outcome.
 Anything beyond the MED is wasteful.
@@ -24,7 +24,7 @@ body fat".
 In body redesign, our destination should be a better ratio of body composition instead of just
 weight. Make sure you keep track of your body fat percentage.
 
-# Ground Zero
+## Ground Zero
 
 People suck at following advice to become fit:
 
@@ -38,7 +38,7 @@ going with the flow, why not do the same with health?
 Ferris highlights the importance of tracking. Fowler didn't follow the advice from this book, but he
 did keep track of calories and exercising.
 
-# Slow Carb Diet Basics
+## Slow Carb Diet Basics
 
 The Slow Carb Diet is better fat loss through simplicity. There are 5 rules:
 
@@ -52,38 +52,46 @@ The Slow Carb Diet is better fat loss through simplicity. There are 5 rules:
 
 My favorite parts about this diet is that it's simple to cook and cheap.
 
-# Slow Carb Diet Finer Points and FAQs
+## Slow Carb Diet Finer Points and FAQs
 
 ### Should I take any supplements?
+
 Ferris recommends potassium, magnesium, and calcium. You might lose excess water along with
 electrolytes. Potassium can be obtained through potassium enriched salts or avocadoes. Calcium via
 tofu or tempeh. Magnesium via almonds, spinach, or soybeans.
 
-### Does cheat day undo all of my progress?
+#### Does cheat day undo all of my progress?
+
 No. Expect massive fluctuations after cheat day and relax. It'll disappear within the next 48 hours.
 
-### Can I use spices, salts, or sauces?
+#### Can I use spices, salts, or sauces?
+
 Spices and herbs are your friends, but no cream based sauces. Butter is fine as long as the only
 ingredient is butter and salt.
 
-### What should I eat for snacks?
+#### What should I eat for snacks?
+
 You shouldn't. If you're hungry, eat more protein and legumes during your meals. If you're eating
 enough - it's a psychological addiction you should get over.
 
-### Do I have to binge once a week?
+#### Do I have to binge once a week?
+
 It's important to spike caloric intake once a week. Everyone binges eventually, it's better to do it
 at an interval than randomly.
 
-### Can I eat whole grains or steel-cut oats?
+#### Can I eat whole grains or steel-cut oats?
+
 No.
 
-### Can I eat fried foods?
+#### Can I eat fried foods?
+
 Yes, it's encouraged. Just avoid deep fried foods.
 
-### What if I'm traveling and don't have access to my diet foods?
+#### What if I'm traveling and don't have access to my diet foods?
+
 Grab a bag of almonds or raw nuts. It's better to choose mild hunger than to deviate from your diet.
 
-### Common mistakes are:
+#### Common mistakes are:
 
 1. Skipping breakfast. It's closely associated with over eating in the evening. Eat a protein rich
    breakfast within one hour of waking up, or you will fail.
@@ -94,7 +102,7 @@ Grab a bag of almonds or raw nuts. It's better to choose mild hunger than to dev
 6. Overconsuming artificial sweeteners.
 7. Hitting the gym too often and rewarding yourself.
 
-# Binge Damage Control
+## Binge Damage Control
 
 The three principles are:
 
@@ -117,7 +125,7 @@ Ferris recommends air squats, wall presses, and chest pulls with an elastic band
 60-90 minutes before and after you eat. Do these exercises for 60-120 seconds. It brings GLUT-4 to
 the surface of muscle cells instead of fat cells for calories to flow into.
 
-# Building Posterior
+## Building Posterior
 
 The posterior chain includes all muscles from the base of your skull down to your Achilles tendons.
 The secret is Russian kettlebell swinging twice a week for an average of 15-20 minutes each.
@@ -141,7 +149,7 @@ can:
 2. Do one set of 15 flying dogs on each side
 3. Do one set of 50 kettlebell swings
 
-# Six Minute Abs
+## Six Minute Abs
 
 The prerequisite for visible abs is to follow a diet that allows a sustained 12% body fat or less.
 
@@ -170,7 +178,7 @@ It turns out laughing works out your abs very well. To do the Cat Vomit:
 4. Inhale fully through the nose after the 8 to 12 seconds.
 5. Take one breath cycle of rest then repeat for 10 reps.
 
-# Injury Proofing
+## Injury Proofing
 
 The most likely cause of injury isn't weakness or tightness, it's imbalance. The core works fine as
 long as the hips aren't moving. Once they're moving, the core starts trying to compensate and
@@ -179,27 +187,27 @@ balance.
 Gary Cook came up with a Functional Movement Screening to determine if you have an imbalance or not.
 He does this through a pass/fail evaluation of:
 
-* Deep squat
-* Hurdle step
-* In-line lunge
-* Active straight leg raise
-* Seated rotation
+- Deep squat
+- Hurdle step
+- In-line lunge
+- Active straight leg raise
+- Seated rotation
 
 If you do have the imbalance, the core four protective exercises to fix it are:
 
-* Chop and lift
-* Turkish get up
-* Two-arm single-leg deadlift
-* Cross-body one-arm single-leg deadlift
+- Chop and lift
+- Turkish get up
+- Two-arm single-leg deadlift
+- Cross-body one-arm single-leg deadlift
 
 Use the videos found here to learn more:
 
-* http://www.fourhourbody.com/fms-self
-* http://www.fourhourbody.com/cl
-* http://www.fourhourbody.com/tgu
-* http://www.fourhourbody.com/1SDL
+- http://www.fourhourbody.com/fms-self
+- http://www.fourhourbody.com/cl
+- http://www.fourhourbody.com/tgu
+- http://www.fourhourbody.com/1SDL
 
-# Effortless Superhuman
+## Effortless Superhuman
 
 Strength is a skill - that can be learned quickly. The workouts are:
 
@@ -214,7 +222,7 @@ Strength is a skill - that can be learned quickly. The workouts are:
    feet below a pole or another bench, then turn to each side and hold for 3 seconds on each.
 5. Static stretching
 
-# Perfecting Sleep
+## Perfecting Sleep
 
 Ferris used multiple devices to keep track of his sleep like WakeMate, Zeo, and FitBit. Using these,
 he found that:
@@ -231,18 +239,18 @@ he found that:
 
 Some other sleeping tips:
 
-* Experiment with different room temperatures to fall asleep faster. Most people prefer 67F to 70F
+- Experiment with different room temperatures to fall asleep faster. Most people prefer 67F to 70F
   degrees. Usually a colder temperature helps you fall asleep.
-* Eating a large fat and protein dominated meal within hours of bedtime will also help you fall
+- Eating a large fat and protein dominated meal within hours of bedtime will also help you fall
   asleep faster.
-* To most useful sleep tool is the goLITE which uses light cues to put you to sleep.
-* Exercise
-* Take a cold bath one hour prior to bed
-* Use a humidifier
-* Resort to the self-imposed half military crawl position which forces you to stay still and fall
+- To most useful sleep tool is the goLITE which uses light cues to put you to sleep.
+- Exercise
+- Take a cold bath one hour prior to bed
+- Use a humidifier
+- Resort to the self-imposed half military crawl position which forces you to stay still and fall
   asleep
 
-# Living Forever
+## Living Forever
 
 The hard part about extending your lifetime is how to do it without living a complete boring life.
 

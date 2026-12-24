@@ -17,7 +17,7 @@ Un-confident code (or timid code) haphazardly mixes the parts of the method. It 
 cognitive burden to the reader. Methods that tell a good story will keep these parts atomic in
 distinct stripes, in the order listed above.
 
-# Performing Work
+## Performing Work
 
 While it's part #2 the order above, it's the most important part. If no work is performed, the
 method probably shouldn't exist.
@@ -37,7 +37,7 @@ will suffer. There might be low level data manipulation code mixed with high lev
 Or code will be cluttered with type checks: `@logger && @logger.info("...")`. Confident code should
 use duck typing.
 
-# Collecting Input
+## Collecting Input
 
 We mostly think of simple or direct inputs -- parameters to a method. But there are indirect inputs
 also -- such as an `initialize` method that initializes a `@start_date = Time.now`. Inputs can also
@@ -58,8 +58,8 @@ a library.
 as making sure you get an Integer, use Ruby's defined conversion protocols like `#to_i` or `#to_str`
 or `#to_path` or `#to_ary`.
 
-Ruby's arrays use `#to_int` to convert the array index to an integer. If you wanted to use a special
-object as an Array index, simply define that method and it should work like another int. For example:
+Ruby's arrays use `#to_int` to convert the array index to an integer. If you wanted to use a special object
+as an Array index, simply define that method and it should work like another int. For example:
 
 ```ruby
 winners = ["Homestar", "King of Town", ...]
@@ -75,8 +75,8 @@ end
 winners[first] # => "Homestar"
 ```
 
-Another example includes `File.open` which works with any object that responds to `#to_path` returning
-the file path as a String. Here's a list of standard conversion methods:
+Another example includes `File.open` which works with any object that responds to `#to_path` returning the file path as a
+String. Here's a list of standard conversion methods:
 
 | Method    | Target Class | Type     |
 | --------- | ------------ | -------- |
@@ -104,19 +104,18 @@ Time object to a String would be explicit because Time and String are entirely u
 converting from a Symbol to a String would be implicit.
 
 *Conditionally call conversion methods.* If you want to support multiple input types without forcing
-those inputs to understand the protocol. For example: `input.respond_to?(:to_path) ? input.to_path : input`
-or `filename.to_str unless filename.is_a?(String)`. This is an exception to the duck typing suggestion.
-Instead of asking "are you the kind of object I need?" it says "can you give me the kind of object
-I need?"
+those inputs to understand the protocol. For example: `input.respond_to?(:to_path) ? input.to_path : input` or `filename.to_str unless filename.is_a?(String)`. This is an exception to the duck typing
+suggestion. Instead of asking "are you the kind of object I need?" it says "can you give me the kind
+of object I need?"
 
-*Define your own conversion protocols.* For converting arbitrary objects to user-defined types, create
-your own well-documented protocol to accept the widest types of inputs. For example, if you have
-a `Meter` type consider creating the `#to_meters` method, which can be implemented in the `Feet` class.
+*Define your own conversion protocols.* For converting arbitrary objects to user-defined types,
+create your own well-documented protocol to accept the widest types of inputs. For example, if you
+have a `Meter` type consider creating the `#to_meters` method, which can be implemented in the `Feet` class.
 
-*Use built-in conversion functions.* Ruby has built in functions such as `Integer(...)` or `Array(...)`
-provided by the `Kernel` module. These include Array, Float, String, Integer, Rational, Complex. Some
-other modules provide additional functions, such as Uri and Pathname. They're idempotent and offer
-a wider range of input types than `#to_*` methods. For example, Integer uses this strategy:
+*Use built-in conversion functions.* Ruby has built in functions such as `Integer(...)` or `Array(...)` provided by the `Kernel`
+module. These include Array, Float, String, Integer, Rational, Complex. Some other modules provide
+additional functions, such as Uri and Pathname. They're idempotent and offer a wider range of input
+types than `#to_*` methods. For example, Integer uses this strategy:
 
 1. given a numeric value, converts to an Integer or Bignum
 2. Convert strings containing integers to decimal, hexidecimal, octal, or binary formats
@@ -160,8 +159,8 @@ end
 Then you can use the `Point()` function liberally within your library, especially when working with
 input values from external sources.
 
-*Replace "string typing" with classes.* Don't use inputs that are specially formatted Strings. Define
-a class instead and lean on polymorphism. Instead of:
+*Replace "string typing" with classes.* Don't use inputs that are specially formatted Strings.
+Define a class instead and lean on polymorphism. Instead of:
 
 ```ruby
 class TrafficLight
@@ -220,8 +219,9 @@ type checking in the perform work section of your method, wrap your inputs durin
 input section. Make it a transparent adapter by using Ruby's `DelegateClass()` to delegate all
 unknown methods to the input's class.
 
-*Reject unacceptable values early using preconditions.* If a method cannot convert or adapt an input,
-it's better to fail early and obviously. Preconditions serve as a guard and executable documentation.
+*Reject unacceptable values early using preconditions.* If a method cannot convert or adapt an
+input, it's better to fail early and obviously. Preconditions serve as a guard and executable
+documentation.
 
 ```ruby
 def hire_date=(new_hire_date)
@@ -230,9 +230,9 @@ def hire_date=(new_hire_date)
 end
 ```
 
-An implicit assertion can be done for Hashes requiring a key via `Hash#fetch`. This method will raise
-a KeyError if it does not exist. You can customize the error handling by passing your own block or
-returning a default value.
+An implicit assertion can be done for Hashes requiring a key via `Hash#fetch`. This method will raise a KeyError
+if it does not exist. You can customize the error handling by passing your own block or returning a
+default value.
 
 *Document assumptions with assertions.* Use assertion failures to improve your understanding of the
 data: `transactions.is_a?(Array) or raise TypeError, "transactions is not an Array"`
@@ -259,8 +259,9 @@ checks in your method. For example, can you use a blank string as a placeholder 
 take the same list of parameters, consider creating a new class. The most common example is if
 multiple methods take two parameters: an X coordinate and a Y coordinate -- create a Point class.
 
-*Yield a parameter builder object.* A builder-based interface providers an approachable front-end 
-for complex object creation, hiding the complexity by separating the interface from the implementation:
+*Yield a parameter builder object.* A builder-based interface providers an approachable front-end
+for complex object creation, hiding the complexity by separating the interface from the
+implementation:
 
 ```ruby
 require 'delegate'
@@ -295,8 +296,8 @@ Map.new.draw_point(7, 9) do |point|
 end
 ```
 
-The biggest advantage of this pattern is that it decouples client code API from the internal structure
-of our library.
+The biggest advantage of this pattern is that it decouples client code API from the internal
+structure of our library.
 
 *Receive policies (in the form of a block/Proc) instead of data.* This works well for methods with
 many edge cases:
@@ -328,10 +329,10 @@ end
 
 This gives the caller options to ignore errors, log errors, or simply raise them.
 
-# Delivering Output
+## Delivering Output
 
-*Return a single type in all cases.* If a method may return a zero, one, or many elements -- consider
-always returning an Array instead of `nil`, one item, or an Array. For example:
+*Return a single type in all cases.* If a method may return a zero, one, or many elements --
+consider always returning an Array instead of `nil`, one item, or an Array. For example:
 
 ```ruby
 find_words('gnu') # => ["gnu", "gnus"]
@@ -344,8 +345,8 @@ find_words('ruby') # => ["ruby"]
 find_words('fnord') # => []
 ```
 
-*Conditionally yield to a block on success rather than returning a value.* This may be more meaningful
-than returning a true or false value. For example:
+*Conditionally yield to a block on success rather than returning a value.* This may be more
+meaningful than returning a true or false value. For example:
 
 ```ruby
 def import_purchase(date, title, user_email)
@@ -380,15 +381,15 @@ end
 ```
 
 *Represent failure with a benign value or special case object.* Return a default value, such as an
-empty string, which will not interfere with normal operation of the caller. Or return a special type,
-like a `GuestUser` or `NullObject`.
+empty string, which will not interfere with normal operation of the caller. Or return a special
+type, like a `GuestUser` or `NullObject`.
 
 *Return a status object* which represents the outcome of the method, which can be more nuanced than
 a simple true/false. Different ways to return statuses from a method:
 
-* returning true/false for success/failure (doesn't offer enough statuses)
-* returning symbols (no way to tell what the error was from outside the implementation/method)
-* returning a special class (which can offer multiple statuses and offer more metadata)
+- returning true/false for success/failure (doesn't offer enough statuses)
+- returning symbols (no way to tell what the error was from outside the implementation/method)
+- returning a special class (which can offer multiple statuses and offer more metadata)
 
 ```ruby
 class ImportStatus
@@ -444,10 +445,11 @@ end
 You can also yield a status object instead of returning it. This has an added benefit that you can
 return nil for no-op guard clauses.
 
-*Use `throw` toe signal an early termination and `catch` to handle it.* For example, a SAX XML parser
-can signal that it has all the data it needs and has no reason to continue parsing the document.
+*Use `throw` toe signal an early termination and `catch` to handle it.* For example, a SAX XML
+parser can signal that it has all the data it needs and has no reason to continue parsing the
+document.
 
-# Handling Failure
+## Handling Failure
 
 Begin/rescue/end (BRE) blocks are the pink lawn flamingo of Ruby code. It's a distraction and an
 eyesore wherever it turns up, interrupting narrative flow of code. These patterns help push out the
@@ -466,8 +468,8 @@ end
 Often this means breaking out new methods, which is a side benefit.
 
 *Use checked methods for risky operations.* Wrap system or library calls into a method that handles
-the possible exception. Encapsulating common lower level errors eliminates duplicated error handling.
-For example:
+the possible exception. Encapsulating common lower level errors eliminates duplicated error
+handling. For example:
 
 ```ruby
 def checked_popen(command, mode, error_policy=->{raise})
@@ -489,7 +491,7 @@ end
 
 Consider wrapping system and third party library calls in an Adapter class.
 
-*Use bouncer methods* which check for the error state and raise an exception. Bouncer methods DRY
-up common logic and keep higher-level logic free from digressions into low-level error-checking. This
-is similar to checked methods above, but instead of rescuing an exception it will execute a conditional
-on a status variable, such as `$?` which gets set by `IO.popen`.
+*Use bouncer methods* which check for the error state and raise an exception. Bouncer methods DRY up
+common logic and keep higher-level logic free from digressions into low-level error-checking. This
+is similar to checked methods above, but instead of rescuing an exception it will execute a
+conditional on a status variable, such as `$?` which gets set by `IO.popen`.

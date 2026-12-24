@@ -4,7 +4,7 @@ Rene Fester Kratz, PhD, teaches us microbiology without using jargon. This book 
 2 audiences: students and self-learners. It's organized into 7 parts: intro to the cell, molecules,
 working cell, genetics, molecular genetics, tools of molecular biology, and "part of tens".
 
-# Exploring the World of the Cell
+## Exploring the World of the Cell
 
 Molecular/cellular biology is the study of cell structure/function down to the individual molecules
 that make it up. This chapter is an overview of the book. Everything will be explained in greater
@@ -13,8 +13,8 @@ detail in later chapters.
 Cells are the smallest unit of life. All living things are made up of cells, including us. Besides
 the cells that make us up, there are also prokaryotic cells:
 
-* Bacteria - they make us sick but do good things too
-* Archaea - just as common but less known, recently discovered
+- Bacteria - they make us sick but do good things too
+- Archaea - just as common but less known, recently discovered
 
 Viruses are not cells. They're smaller than bacteria and our eukaryotic cells. They attack other
 cells and are parasitic. Attacked cells may end up reproducing more viruses. Viruses are the cause
@@ -22,9 +22,9 @@ of sore throats and HIV.
 
 Cells require a lot of the same things we need:
 
-* eating food or taking in a source of energy for cellular metabolism
-* breathing oxygen or cellular respiration for energy
-* using food/energy to grow and reproduce
+- eating food or taking in a source of energy for cellular metabolism
+- breathing oxygen or cellular respiration for energy
+- using food/energy to grow and reproduce
 
 You started life as a single cell, a combination of a sperm/egg. Each of these germ cells donated
 half of your genetic information (23 chromosomes each).
@@ -37,18 +37,18 @@ cells to turn off some genes and turn others on.
 New technologies have been discovered which allow scientists to extract, read, or modify DNA. New
 branches of biology are opening up:
 
-* Bioinformatics - blending computing, biology, and IT to organize/analyze large amounts of
+- Bioinformatics - blending computing, biology, and IT to organize/analyze large amounts of
   biological information
-* Genomics - study of entire genomes of organisms to learn/discover new proteins and genes
-* Proteomics - study of proteins for different cells
+- Genomics - study of entire genomes of organisms to learn/discover new proteins and genes
+- Proteomics - study of proteins for different cells
 
-# Take a Tour Inside the Cell
+## Take a Tour Inside the Cell
 
 All cells fall in one of three groups:
 
-* Eucarya: plants, animals, fungi, and protists
-* Bacteria: single-celled microorganisms
-* Archaea: single-celled similar to bacteria
+- Eucarya: plants, animals, fungi, and protists
+- Bacteria: single-celled microorganisms
+- Archaea: single-celled similar to bacteria
 
 Cells of Eucarya are called **eukaryotic**. They have a nucleus containing DNA and organelles.
 Bacteria/archaea cells are **prokaryotic**. They don't have a nucleus, their DNA floats within the
@@ -59,10 +59,10 @@ Others are unicellular.
 
 All cells contain:
 
-* Plasma Membrane or Cytoplasmic Membrane - the boundary of a cell
-* Cytoplasm - area inside cell
-* DNA or Deoxyribonucleic Acid - plans for how cell is built and how it functions
-* Ribosomes - structures where protein is built
+- Plasma Membrane or Cytoplasmic Membrane - the boundary of a cell
+- Cytoplasm - area inside cell
+- DNA or Deoxyribonucleic Acid - plans for how cell is built and how it functions
+- Ribosomes - structures where protein is built
 
 The plasma membrane is selectively permeable and have proteins on it. The proteins consist of
 receptors, which detect signals in the cell's environment, and transport proteins.
@@ -83,9 +83,9 @@ nucleus and then ships it out to the cytoplasm.
 
 Molecules enter in/leave the nucleus via nuclear pores. This includes:
 
-* RNA molecules and ribosomal subunits
-* proteins
-* nucleotides - building blocks of DNA and RNA
+- RNA molecules and ribosomal subunits
+- proteins
+- nucleotides - building blocks of DNA and RNA
 
 The endomembrane system is the post office of the cell - it builds proteins and lipids then ships
 them off. There are a few components:
@@ -112,14 +112,14 @@ The structure of the cell is supported by the cytoskeleton - kind of a scaffold 
 together. They run though the cell providing a network for vesicles/organelles to travel. Cells
 flick with cilia and eukaryotic flagella to move about. Cytoskeletal proteins come in three groups:
 
-* Microfilaments - make muscle cells contract and act as railroad tracks to a cell's organelles
-* Microtubules - protein inside cilia and flagella
-* Intermediate Filaments - reinforcing proteins for cells
+- Microfilaments - make muscle cells contract and act as railroad tracks to a cell's organelles
+- Microtubules - protein inside cilia and flagella
+- Intermediate Filaments - reinforcing proteins for cells
 
 The plasma membrane provides a selective boundary for the cell. Most cells have additional layers
 outside of it. The layer around the animal cell is called the extracellular matrix.
 
-# Dead or Alive: Viruses
+## Dead or Alive: Viruses
 
 **Viruses** are microscopic particles of nucleic acid (DNA or RNA) and protein that attack cells and
 turn them into virus factories. They're responsible for significant diseases: measles, influenza,
@@ -137,9 +137,9 @@ have proteins that stick out called **spikes**, which help attach them to cells.
 
 Viruses come in three shapes:
 
-* helical - form of twisting helix around nucleic acid core
-* polyhedral - regular geometric shape
-* complex - separate patches of protein forming unique structures
+- helical - form of twisting helix around nucleic acid core
+- polyhedral - regular geometric shape
+- complex - separate patches of protein forming unique structures
 
 Viruses attach to cells if they have the right viral protein that's accepted by the cell's
 receptors. They then dig a hole through the cell wall, slip in by fusing with the cell membrane, or
@@ -167,26 +167,26 @@ trigger the virus to go into lytic cycle.
 
 Viruses that attack eukaryotic cells are the same, but some terms are different:
 
-* Latent instead of lysogenic
-* Provirus instead of prophage
-* Acute disease instead of lytic cycle
+- Latent instead of lysogenic
+- Provirus instead of prophage
+- Acute disease instead of lytic cycle
 
 After an enveloped virus attaches to its eukaryotic host cell, it enters via one of two ways:
 
-* Fusion - envelope of virus fuses with host cell's membrane, like two soap bubbles merging together
-* Receptor-mediated endocytosis - the host cell is tricked, wraps the virus in a vesicle and brings
+- Fusion - envelope of virus fuses with host cell's membrane, like two soap bubbles merging together
+- Receptor-mediated endocytosis - the host cell is tricked, wraps the virus in a vesicle and brings
   it in
 
 After entering, the virus removes its capsid (called **uncoating**) and releases its genetic
 material into the host cell. Viruses have different reproductive strategies which are dependent on
 the class of virus:
 
-* Double-stranded DNA viruses: ie smallpox, inserts its genetic material into the host's nucleus. It
+- Double-stranded DNA viruses: ie smallpox, inserts its genetic material into the host's nucleus. It
   gets copied whenever the host divides
-* Retroviruses: ie HIV, single stranded RNA enters the host cell and reverse transcribes a double
+- Retroviruses: ie HIV, single stranded RNA enters the host cell and reverse transcribes a double
   stranded DNA to insert into the nucleus
-* Double-stranded RNA viruses: introduces their RNA into the cytoplasm to make viral proteins
-* Single-stranded RNA viruses: negative-sense or positive-sense. Negative like influenza, insert
+- Double-stranded RNA viruses: introduces their RNA into the cytoplasm to make viral proteins
+- Single-stranded RNA viruses: negative-sense or positive-sense. Negative like influenza, insert
   their RNA into cytoplasm to create new RNA and make proteins. Positive insert their RNA directly,
   doesn't need to create new RNA.
 
@@ -200,7 +200,7 @@ disguise them as cells.
 Putting it all together, the steps are: attachment, penetration, uncoating, biosynthesis,
 maturation, release.
 
-# Better Living Through Chemistry
+## Better Living Through Chemistry
 
 Organisms are made of cells. Cells are made of molecules. Molecules are made of atoms. Atoms are
 made of subatomic particles.
@@ -257,15 +257,17 @@ in, it's rejected - like water/oil.
 
 Your body is 60-75% water. Water is essential to living things:
 
-* Water is a solvent. Ions and polar molecules dissolve in water. Water prevents them from forming
+- Water is a solvent. Ions and polar molecules dissolve in water. Water prevents them from forming
   solids. All chemical reactions in cells occur in water.
-* Water helps moves things across membranes.
-* Water causes hydrophobic interactions.
-* Water helps maintain the structure of important molecules.
+- Water helps moves things across membranes.
+- Water causes hydrophobic interactions.
+- Water helps maintain the structure of important molecules.
 
 Water molecules reach a equilibrium where H(2)O splits and forms hydrogen and hydroxide ion:
 
-    H(2)O <--> H^+ + OH^-
+```text
+H(2)O <--> H^+ + OH^-
+```
 
 The concentration of hydrogen ions is measured in pH (-log of the molarity). The concentration of
 hydroxide ions is measured in pOH. A pH of 7 is neutral on the acid/base scale.
@@ -294,11 +296,13 @@ Whenever a monomer is added to the polymer, a water molecules formed. The reacti
 Remember hydro means water and lysis means breaking (as in when a virus lyces from the cell - breaks
 out of).
 
-# Carbohydrates: How Sweet They Are
+## Carbohydrates: How Sweet They Are
 
 Carbohydrates are made of carbons, hydrogen, and oxygen in the ratio of:
 
-    CH(2)O
+```text
+CH(2)O
+```
 
 They're divided into two groups: monosaccharides and polysaccharides. They're also known as simple
 sugars and complex carbohydrates.
@@ -320,7 +324,7 @@ Carbohydrates are an important source of energy for cells. They provide structur
 cells like the walls. Cells are marked with glycoproteins (proteins with sugar) to identify them.
 They make a sticky matrix around cells to help bacteria stick.
 
-# Proteins: Workers in the Cellular Factory
+## Proteins: Workers in the Cellular Factory
 
 Most jobs in the cell are done by proteins. The shape of a protein is essential for its job. They
 control metabolism, transport, communication, structure, division, and more. They can specifically
@@ -332,19 +336,19 @@ becomes functional, it's a protein. Some protein are made of multiple polypeptid
 If a protein **denatures** (unfolds), it can no longer function. Protein structure or
 **conformation** is organized into 4 categories:
 
-* Primary structure - sequence of amino acids
-* Secondary structure - small areas folded into alpha helices and pleated sheets
-* Tertiary structure - final 3D shape of one folded amino acid chain
-* Quarternary structure - found in proteins consisting multiple folded chains
+- Primary structure - sequence of amino acids
+- Secondary structure - small areas folded into alpha helices and pleated sheets
+- Tertiary structure - final 3D shape of one folded amino acid chain
+- Quarternary structure - found in proteins consisting multiple folded chains
 
 The cell contains 20 variants of amino acids. The choice and ordering of these amino acids makes up
 the primary structure of a protein. Each amino acid has the same structure, a central carbon atom is
 bonded to 4 different chemicals:
 
-* a nitrogen-containing amino group (-NH(2) or NH(3)+)
-* a carboxyl group (-COOH or -COO-)
-* a hydrogen atom (-H)
-* A side chain (-R) that varies between the 20 amino acids
+- a nitrogen-containing amino group (-NH(2) or NH(3)+)
+- a carboxyl group (-COOH or -COO-)
+- a hydrogen atom (-H)
+- A side chain (-R) that varies between the 20 amino acids
 
 The N-C-C backbone pattern is useful in identifying amino acids. You can use it to distinguish
 proteins/carbohydrates. The bonds between amino acids are **peptide bonds** and are covalent formed
@@ -353,27 +357,27 @@ via condensation.
 The folded patterns/areas of a protein make up the secondary structure. There are two possible fold
 patterns:
 
-* Alpha helix - similar to a smooth spiral
-* Pleated sheets - sharp turns/twist in the opposite direction
+- Alpha helix - similar to a smooth spiral
+- Pleated sheets - sharp turns/twist in the opposite direction
 
 Some proteins only have the alpha helix, some only have pleated sheets, some have both. They're held
 together with hydrogen bonds in the nitrogen/hydrogen atoms and carbon/oxygen atoms.
 
 The tertiary structure is the final 3D shape of the protein. There are also two categories:
 
-* Globular proteins: have an overall rounded or irregular shape
-* Fibrous proteins: are long and cable-like
+- Globular proteins: have an overall rounded or irregular shape
+- Fibrous proteins: are long and cable-like
 
 The tertiary structure is held together with various bonds in the R groups:
 
-* Covalent bonds: the amino acid cysteine has a sulfhydrl group (-SH) in its R group. When two are
+- Covalent bonds: the amino acid cysteine has a sulfhydrl group (-SH) in its R group. When two are
   next to each other, they form a disulfide bridge which is covalent and strong. It doesn't break
   when protein denatures.
-* Ionic bonds: some R groups ionize in water and form ionic bonds. They're weak in watery solution
+- Ionic bonds: some R groups ionize in water and form ionic bonds. They're weak in watery solution
   and will be lost if the protein denatures.
-* Hydrogen bonds: if a polar covalent bond forms, so do hydrogen bonds which are weak and will be
+- Hydrogen bonds: if a polar covalent bond forms, so do hydrogen bonds which are weak and will be
   lost if the protein denatures.
-* Hydrophobic interactions: some R groups are hydrophobic. Water will push them together to form a
+- Hydrophobic interactions: some R groups are hydrophobic. Water will push them together to form a
   bond. These are weak and will also be lost if the protein denatures.
 
 Some proteins will start to function as soon as they form their tertiary structure. Others require a
@@ -383,17 +387,17 @@ only with the R groups. The hemogoblin protein in your blood is quarternary.
 
 Proteins carry out many tasks:
 
-* they're enzymes
-* they reinforce structure like the cytoskeleton and extracellular matrix
-* they transport materials in/out of the cell in the plasma membrane
-* they identify cells with glycoproteins on the membrane
-* they help cells move (flagella)
-* they help communicate via receptors or insulin
-* they organize molecules. Chaperone proteins help other amino acids fold into proteins.
-* they defend the body against bacteria/viruses (antibodies)
-* they regulate which parts of the DNA is used
+- they're enzymes
+- they reinforce structure like the cytoskeleton and extracellular matrix
+- they transport materials in/out of the cell in the plasma membrane
+- they identify cells with glycoproteins on the membrane
+- they help cells move (flagella)
+- they help communicate via receptors or insulin
+- they organize molecules. Chaperone proteins help other amino acids fold into proteins.
+- they defend the body against bacteria/viruses (antibodies)
+- they regulate which parts of the DNA is used
 
-# DNA and RNA: Instructions for Life
+## DNA and RNA: Instructions for Life
 
 Deoxyribonucleic acid (DNA) and ribonucleic acid (RNA) are both polymers of nucleotides. DNA
 specifies which proteins and RNA to construct.
@@ -402,9 +406,9 @@ Nucleotides have 3 different components and make up nucleic acids. Nucleic acids
 double-stranded. Chained together, they're called polynucleotide chains. The components of
 nucleotides are:
 
-* A pentose (5-carbon) sugar - deoxyribose or ribose
-* A nitrogenous base
-* A phosphate group - a phosphorous atom surrounded by oxygen atoms
+- A pentose (5-carbon) sugar - deoxyribose or ribose
+- A nitrogenous base
+- A phosphate group - a phosphorous atom surrounded by oxygen atoms
 
 To navigate the nucleotides the carbon atoms are numbered from 1 to 5. They're also marked as prime:
 1', 2', 3', 4', 5' to denote the difference between the sugar carbons and nitrogenous base carbons.
@@ -417,11 +421,11 @@ deoxyribonucleotide. DNA is double stranded while RNA is single stranded.
 
 There are five different nitrogenous bases found in nucleotides:
 
-* Adenine (A)
-* Guanine (G)
-* Cytosine (C)
-* Thymine (T) - only in DNA
-* Uracil (U) - only in RNA
+- Adenine (A)
+- Guanine (G)
+- Cytosine (C)
+- Thymine (T) - only in DNA
+- Uracil (U) - only in RNA
 
 These bases fall into two groups. Pyrimidines with a single ring structure and two nitrogen atoms
 within the ring. Purines have two fused rings with two nitrogen atoms in each ring. Cytosine,
@@ -440,14 +444,14 @@ complex shapes.
 
 Our genetic code is encoded in those base pairs (A, T, C, and G). Cells decode DNA for many tasks:
 
-* Protein structure: determined via transcription/translation. Code in DNA is copied and used to
+- Protein structure: determined via transcription/translation. Code in DNA is copied and used to
   specify amino acids sequence
-* RNA structure: through the process of transcription
-* Messenger RNA (mRNA): goes from DNA to ribosomes to produce proteins
-* Transfer RNA (tRNA): decodes message from mRNA to match amino acids
-* Ribosomal RNA (rRNA): part of the structure of the ribosome
+- RNA structure: through the process of transcription
+- Messenger RNA (mRNA): goes from DNA to ribosomes to produce proteins
+- Transfer RNA (tRNA): decodes message from mRNA to match amino acids
+- Ribosomal RNA (rRNA): part of the structure of the ribosome
 
-# Lipids: Waterproof and Energy Rich
+## Lipids: Waterproof and Energy Rich
 
 **Lipids** are molecules that don't mix well with water. Some lipids made by cells include: fats,
 phospholipids, waxes, cholesterol, steroids, and sterols.
@@ -458,16 +462,16 @@ are hydrophobic because they contain non-polar covalent bonds between carbon/hyd
 They're more diverse than the other three macromolecules (carbohydrates, proteins, and nucleic
 acids). They're not polymers. Their subcategories:
 
-* Fats and oils: made of fatty acids attached to glycerol backbone
-* Phospholipids: same as above but with unique hydrophilic group
-* Waxes: fatty acids attached to long-chain alcohols
-* Sterols: contain four fused carbon rings
+- Fats and oils: made of fatty acids attached to glycerol backbone
+- Phospholipids: same as above but with unique hydrophilic group
+- Waxes: fatty acids attached to long-chain alcohols
+- Sterols: contain four fused carbon rings
 
 **Fatty acids** are long chains of carbon and hydrogen. Their 2 categories:
 
-* Saturated fats: carbon atoms bonded with single bonds. Carbon has 4 available bonds - this leaves
+- Saturated fats: carbon atoms bonded with single bonds. Carbon has 4 available bonds - this leaves
   2 for hydrogens.
-* Unsaturated fats: carbon atoms bonded with more double bonds. These carbons can only bond with 1
+- Unsaturated fats: carbon atoms bonded with more double bonds. These carbons can only bond with 1
   hydrogen atom.
 
 When three fatty acids join a glycerol backbone (three-carbon alcohol with attached hydroxyl
@@ -488,18 +492,18 @@ the major function of lipids in cells.
 
 Besides energy storage, lipids are also important for:
 
-* insulation
-* structure of plasma membranes
-* water-proofing
-* signaling - ie steroid hormones trigger changes in human development
+- insulation
+- structure of plasma membranes
+- water-proofing
+- signaling - ie steroid hormones trigger changes in human development
 
-# Hello Neighbor, How Cells Communicate
+## Hello Neighbor, How Cells Communicate
 
 The plasma membrane of the cell is **selectively permeable** - molecules can only pass through it
 the membrane allows it. The major factors determining if a molecule can/cannot pass:
 
-* size: smaller molecules pass through easier
-* attraction to water: hydrophobic molecules cross easier than hydrophilic. There's a hydrophobic
+- size: smaller molecules pass through easier
+- attraction to water: hydrophobic molecules cross easier than hydrophilic. There's a hydrophobic
   interior of the phosopholipid bilayer. Hydrophilic molecules require help from proteins to pass.
 
 Transport proteins help control what can enter/exit a cell. Most molecules are too large or too
@@ -512,21 +516,22 @@ diffusion with help.
 
 There are two types of transport proteins that facilitate diffusion:
 
-* Channel proteins: they're like soda straws. Polypeptide chains build straw walls and create an
+- Channel proteins: they're like soda straws. Polypeptide chains build straw walls and create an
   open tunnel down the middle of the protein. They form tunnels through the membrane filled with
   water for molecules to pass through. Some are always open. Gated channels open/close in response
   to signals.
-* Carrier proteins: Each carrier protein has a binding site made for a specific molecule type. When
+- Carrier proteins: Each carrier protein has a binding site made for a specific molecule type. When
   it's binded, it changes shape and moves across.
 
 Water also diffuses - it's called **osmosis**. It's passive and requires no energy from the cell.
 Greater concentrations of water mean pure water and less solutes.
 
-* Hypertonic - solutions have a greater concentration of solutes
-* Hypotonic - solutions have a lesser concentration of solutes
-* Isotonic - solutions have equal concentration of solutes
+- Hypertonic - solutions have a greater concentration of solutes
+- Hypotonic - solutions have a lesser concentration of solutes
+- Isotonic - solutions have equal concentration of solutes
 
 Cells need to move molecules from where they're less concentrated to where they're more concentrated
+
 - going against the flow. They do this via **active transport**. It requires energy from the cell,
 usually ATP. For example, carrier proteins change shapes using ATP from cells to carry molecules
 inside. These active transport carrier proteins are called **pumps**.
@@ -537,17 +542,17 @@ cells to coordinate signals/responses.
 
 There are many types of attachments:
 
-* tight junctions: so tight that water cannot pass through. Proteins pass through membranes of both
+- tight junctions: so tight that water cannot pass through. Proteins pass through membranes of both
   cells. Important for tissue like skin so foreign molecules cannot pass through.
-* anchoring junctions: hold cells tightly but allow molecules to pass through the space in between.
+- anchoring junctions: hold cells tightly but allow molecules to pass through the space in between.
   Important for tissue with structure but requires demanding work like heart tissue.
 
 Anchoring junctions have subtypes:
 
-* desmosomes: use cadherins in the membrane of both cells. Cadherins proteins also with intermediate
+- desmosomes: use cadherins in the membrane of both cells. Cadherins proteins also with intermediate
   filaments in the cytoplasm of cells
-* hemidesmosomes: anchor cells to extracellular matrix using integrins proteins.
-* adherens junctions: anchor cells to each other and extracellular matrix
+- hemidesmosomes: anchor cells to extracellular matrix using integrins proteins.
+- adherens junctions: anchor cells to each other and extracellular matrix
 
 Between cells in almost all animal tissue are **gap junctions** formed by connexins proteins. They
 form rings on cell membranes called **pores**. Two cells may align the pores and form tunnels
@@ -574,7 +579,7 @@ Deactivating a signal happens when the primary messenger stops sending it. Some 
 cell are used to shut the messenger down: phosphatases, activated G proteins, Ras proteins, and
 second messenger molecules.
 
-# Metabolism: Transferring Energy and Matter
+## Metabolism: Transferring Energy and Matter
 
 Cells constantly convert energy/matter into different forms to get what they need. They store energy
 in food molecules and break it down to get it out.
@@ -586,8 +591,8 @@ are reactions breaking larger molecules into smaller one. **Anabolism** is the o
 Let's review thermodynamics. **Work** is moving something over a distance. **Energy** is something
 you need to do work. The first two laws are important for molecular biology:
 
-* Energy can't be created or destroyed
-* Chemical reactions that occur spontaneously increase entropy (disorder) of an isolated system
+- Energy can't be created or destroyed
+- Chemical reactions that occur spontaneously increase entropy (disorder) of an isolated system
 
 Energy can be organized into **potential** or **kinetic** - from an object's position/arrangement or
 energy from motion of molecules.
@@ -609,15 +614,17 @@ You can determine if a chemical reaction is spontaneous or nonspontaneous by loo
 in **free energy**. Gibbs free energy (G) is used to measure entropy/heat in a reaction. A negative
 free energy (nG or deltaG) is a spontaneous reaction:
 
-    nG = G products - G reactants
+```text
+nG = G products - G reactants
+```
 
 Some of the work cells do:
 
-* synthesis: build large/complex/structured molecules like DNA, proteins, membranes, or ribosomes
-* organization: eukaryotic cells create compartments
-* creation of electrochemical gradients: cells organize ions to cause differences in electrical
+- synthesis: build large/complex/structured molecules like DNA, proteins, membranes, or ribosomes
+- organization: eukaryotic cells create compartments
+- creation of electrochemical gradients: cells organize ions to cause differences in electrical
   charge which helps other reactions
-* transport and movement
+- transport and movement
 
 Cells break down food molecules for energy. They use adenosine triphosphate, better known as
 **ATP**:
@@ -638,7 +645,9 @@ also transferred during metabolic reactions.
 Chemical reactions usually happen in many small steps instead of one quick change so cells can
 control energy changes:
 
-    A -> B -> C -> D -> E -> F
+```text
+A -> B -> C -> D -> E -> F
+```
 
 The starting molecule A is called the **substrate**. The ending molecule F is the **product**. B, C,
 D, E are called **intermediates**.
@@ -663,13 +672,13 @@ up an electron. **Reduction** is when a molecule gains an electron (reduced in c
 
 Metabolism is all about getting what you need:
 
-* building blocks for growth/repair
-* energy for cellular work
-* reducing power
+- building blocks for growth/repair
+- energy for cellular work
+- reducing power
 
-# Cellular Respiration: Every Breath You Take
+## Cellular Respiration: Every Breath You Take
 
-## Overview
+### Overview
 
 When you eat food, your digestive system breaks it down into small molecules. Your cells break it
 down further for energy. The metabolic pathway to break food or capture stored energy for cells is
@@ -683,7 +692,9 @@ proteins, and fats.
 
 Glucose is the starting point:
 
-    C(6)H(12)O(6) + 6O(2) -> 6CO(2) + 6H(2)O + energy  # ignores intermediaries
+```text
+C(6)H(12)O(6) + 6O(2) -> 6CO(2) + 6H(2)O + energy  # ignores intermediaries
+```
 
 Burning a marshmallow or paper shows the stored energy. You're converting the sugars into carbon
 dioxide and water. The energy becomes heat and light.
@@ -702,13 +713,13 @@ Cells actually go through many steps for this reaction. Here's a rough overview:
    electron transport chain. Reduction of oxygen to produce water. Also occurs in mitochondrion of
    cell.
 
-## Glycolysis
+### Glycolysis
 
 Glycolysis is a series of chemical reactions resulting in:
 
-* oxidation of glucose
-* transfer of small amount of energy to ATP
-* transfer of electrons to carrier NAD+
+- oxidation of glucose
+- transfer of small amount of energy to ATP
+- transfer of electrons to carrier NAD+
 
 The major events are:
 
@@ -724,7 +735,7 @@ atoms is transferred to pyruvate, causing the NADH to become NAD again. Alcohol 
 a carbon and two oxygens from pyruvate and releases CO(2), resulting in acetaldehyde - which the
 NADH gives its hydrogen to. Reduced acetaldehyde is ethanol (or alcohol).
 
-## Krebs Cycle
+### Krebs Cycle
 
 The krebs cycle picks up after glycolysis, continues to oxidize the intermediates, and transfers
 energy.
@@ -738,7 +749,7 @@ The major events are:
 
 This produces a total of 2 ATPs per glucose.
 
-## Oxidative Phosphorylation (Electron Transport Chain)
+### Oxidative Phosphorylation (Electron Transport Chain)
 
 Chemiosmotic theory of oxidative phosphorylation - a big name to explain how energy and electrons
 from food help make ATP. By the end of glycolysis a cell hasn't made much ATP but has made many
@@ -754,7 +765,7 @@ energy for the synthesis of one ATP from ADP and P.
 The most electronegative molecule in the electron transport chain is O(2). The proton ends up there,
 which is why H(2)O is a waste product of respiration.
 
-## Breaking Complex Carbs, Proteins, and Fats
+### Breaking Complex Carbs, Proteins, and Fats
 
 Food molecules besides glucose need to change into intermediates in glycolysis or the Krebs cycle
 before being oxidized.
@@ -771,7 +782,7 @@ Proteins require the most work. They're polymers, so they get broken down into t
 blocks. Then enzymes make major alterations to the amino acids so they become intermediates to
 glycolysis or the Krebs cycle.
 
-## Anabolism (building new molecules) in Respiration
+### Anabolism (building new molecules) in Respiration
 
 Cellular respiration must break down many molecules before building new ones. It's a two way street.
 Catabolism breaks down food molecules, but anabolism builds new molecules from the intermediates.
@@ -779,7 +790,7 @@ Catabolism breaks down food molecules, but anabolism builds new molecules from t
 If a cell needs to build a macromolecule, the intermediates can be used from cellular respiration to
 build it.
 
-## In the Real World
+### In the Real World
 
 We all know "eat less, exercise more" leads to losing weight. This is partly due to cellular
 respiration.
@@ -790,9 +801,9 @@ cellular respiration, triggering an increase in the breakdown of food molecules.
 If you combine this with the decreased food, cells will have to use the currently stored food
 molecules to fuel respiration. They turn to stored fat.
 
-# Photosynthesis: Makin' Food in the Kitchen of Life
+## Photosynthesis: Makin' Food in the Kitchen of Life
 
-## Overview
+### Overview
 
 Plants, algae, and some bacteria do photosynthesis. Photosynthesis uses energy from the sun, matter
 from CO(2), H(2)O to form carbohydrates. With these carbohydrates and some minerals, living things
@@ -800,7 +811,9 @@ can build all the molecules needed for life: proteins, carbohydrates, lipids, an
 
 Photosynthesis summarized is this chemical reaction:
 
-    6CO(2) + 6H(2)O + light energy -> C(6)H(12)O(6) + 6O(2)
+```text
+6CO(2) + 6H(2)O + light energy -> C(6)H(12)O(6) + 6O(2)
+```
 
 Carbon, hydrogen, and oxygen atoms rearrange to form glucose and oxygen. The reactants come from the
 air and soil. The products end up in the plant body (sugars) or waste back into the atmosphere
@@ -808,17 +821,17 @@ air and soil. The products end up in the plant body (sugars) or waste back into 
 
 Light energy from the sun becomes chemical energy stored in the bonds of sugar.
 
-## What Plants Need
+### What Plants Need
 
 Plants are **autotrophs**, meaning self-feeding, they can make their own food. Plant structures are
 specialized to take in materials:
 
-* Roots take water from the soil
-* Xylem, tubes of cells for water transport, moves water from roots throughout the plant
-* Phloem, tubes of cells for sugar transport, moves sugars from green leaves to the rest of the
+- Roots take water from the soil
+- Xylem, tubes of cells for water transport, moves water from roots throughout the plant
+- Phloem, tubes of cells for sugar transport, moves sugars from green leaves to the rest of the
   plant
-* Stomates, pores on leaves, let carbon dioxide into leaves
-* Chlorophyll, green pigment on leaves, absorb light
+- Stomates, pores on leaves, let carbon dioxide into leaves
+- Chlorophyll, green pigment on leaves, absorb light
 
 Plants don't need the soil. It's useful for them to stand in and get water from. Also, minerals from
 the soil sometime help with metabolism - but they're not necessary.
@@ -828,7 +841,7 @@ They just need the sunlight, water, and carbon dioxide.
 Plants capture the electromagnetic radiation within the visible light band from the sun for
 photosynthesis.
 
-## Calvin Cycle and Light Reaction
+### Calvin Cycle and Light Reaction
 
 Photosynthesis is made up of multiple small reactions.
 
@@ -838,31 +851,33 @@ in the form of ATP. They also take electrons from H(2)O and transfer them to ele
 In the Calvin cycle, plants capture CO(2) and convert it into carbohydrates. To do this conversion,
 they need the ATP and NADPH's electrons from the light reactions.
 
-## Photosynthesis in the Real World
+### Photosynthesis in the Real World
 
 Carbohydrates made by plants, algae, and bacteria serve as the food for all life on Earth. Plants
 are on the bottom of every food chain. Autotrophs make their own food, heterotrophs eat autotrophs:
 
-    Sun -> Grass -> Cow -> Human
+```text
+Sun -> Grass -> Cow -> Human
+```
 
 You can see how the energy from the sun eventually makes its way to you.
 
-# Splitsville: The Cell Cycle and Cell Division
+## Splitsville: The Cell Cycle and Cell Division
 
-## Overview
+### Overview
 
 Eukaryote division is a little more complicated than prokaryote division. This chapter goes over the
 steps of a cell cycle and cell division.
 
 All cells come from pre-existing cells. They divide for:
 
-* Growth - most living things started as a single cell (zygote). That single cell kept dividing to
+- Growth - most living things started as a single cell (zygote). That single cell kept dividing to
   grow into you
-* Repair - if a multicellular organism is wounded, cells surrounding the wound will reproduce to
+- Repair - if a multicellular organism is wounded, cells surrounding the wound will reproduce to
   repair the tissue
-* Reproduction - single cell organisms reproduce by making clones
+- Reproduction - single cell organisms reproduce by making clones
 
-## Bacteria & Binary Fission
+### Bacteria & Binary Fission
 
 Bacteria uses a simple process of copying their cells called **binary fission**:
 
@@ -872,7 +887,7 @@ Bacteria uses a simple process of copying their cells called **binary fission**:
 
 Some bacteria can finish this in two minutes. That's one to a thousand cells in less than 2 hours.
 
-## Cell Cycle
+### Cell Cycle
 
 Some cells divide all the time, like cells on the skin and mucous membrane. They're constantly being
 shed from the body and need to be replaced.
@@ -890,21 +905,21 @@ Cells spend most of their time in interphase G1 (Gap 1). They're active and func
 cells that don't divide stay in G0. In order to get to the next phase for division, cells must pass
 a checkpoint. If they fail, they commit cell suicide - **apoptosis**. The checks are:
 
-* Signals that tell cell to divide
-* Must have plenty of nutrients
-* DNA must be in good condition
-* Must be large enough to divide
+- Signals that tell cell to divide
+- Must have plenty of nutrients
+- DNA must be in good condition
+- Must be large enough to divide
 
 At S (synthesize) phase, cells copy their DNA via DNA replication. After the DNA is copied, cells
 proceed to G2 (Gap 2). At G2, cells check the work they did during S as another checkpoint:
 
-* The DNA can't be damaged
-* Cell copied all chromosomes
-* Signals tell cell to proceed into mitosis
+- The DNA can't be damaged
+- Cell copied all chromosomes
+- Signals tell cell to proceed into mitosis
 
 If all checks are valid, the cell goes into mitosis.
 
-## Chromosomes & Mitosis
+### Chromosomes & Mitosis
 
 At this stage, cells have duplicated DNAs and are ready to divide into two. Each cell needs a
 complete set with one of every chromosome.
@@ -918,23 +933,23 @@ made of microtubules which are cytoskeletal proteins.
 
 Mitosis consists of four phases:
 
-* Prophase - chromosomes coil up (condense), nuclear membrane breaks down so the mitotic spindle can
+- Prophase - chromosomes coil up (condense), nuclear membrane breaks down so the mitotic spindle can
   reach into the center, mitotic spindle attaches to the chromosomes, nucleoli break down
-* Metaphase - cells organize chromosomes by lining them up in the middle of the mitotic spindle.
+- Metaphase - cells organize chromosomes by lining them up in the middle of the mitotic spindle.
   There's a metaphase checkpoint to make sure it's attached.
-* Anaphase - replicated chromosomes separate and each sister chromatid goes to opposite sides of the
+- Anaphase - replicated chromosomes separate and each sister chromatid goes to opposite sides of the
   cell
-* Telophase - reverses the events of prophase. Chromosomes uncoil, nuclear membrane reforms, mitotic
+- Telophase - reverses the events of prophase. Chromosomes uncoil, nuclear membrane reforms, mitotic
   spindle brakes down, nucleoli reforms
 
-## Cytokinesis
+### Cytokinesis
 
 After the chromosomes separate and nuclear membrane reforms, the cytoplasm separates and forms two
 distinct cells. The separation of cytoplasm is called **cytokinesis**.
 
-# Meiosis: Getting Ready for Baby
+## Meiosis: Getting Ready for Baby
 
-## Overview
+### Overview
 
 Organisms that reproduce sexually produce eggs and sperms that join to make a new individual. Eggs
 and sperm are sex cells or germ cells. To produce them, cells need to go through a special dividing
@@ -949,7 +964,7 @@ The life cycle is:
 2. Sperm and eggs join to create the first cell called a **zygote**
 3. Zygote divides to form a multicellular organism
 
-## Chromosomes
+### Chromosomes
 
 Gametes have half the number of chromosomes as somatic cells. One complete set of chromosomes is
 called the **haploid number** and is usually represented with the letter N. Two complete sets are 2N
@@ -961,26 +976,26 @@ contributes one set of 23 chromosomes.
 
 Scientists can differentiate chromosomes based on a few characteristics:
 
-* Chromosome length
-* Position of centromere during DNA synthesis
-* Staining patterns
+- Chromosome length
+- Position of centromere during DNA synthesis
+- Staining patterns
 
 22 pairs are exactly the same and are called **autosomal chromosomes**. The 23rd pair is different
 between men and women. It's called the **sex chromosomes**. Men have a large X and small Y, women
 have two large X's.
 
-## Steps of Meiosis
+### Steps of Meiosis
 
 Meiosis is a special type of cell division which separates homologous pairs of chromosomes so that
 gametes receive one of each type of chromosome.
 
 Meiosis is similar to mitosis in many ways:
 
-* Cells undergoing meiosis will receive a signal causing them to leave G1 of interphase and enter S1
-* At S phase, cells copy all chromosomes creating identical sister chromatids attached at the
+- Cells undergoing meiosis will receive a signal causing them to leave G1 of interphase and enter S1
+- At S phase, cells copy all chromosomes creating identical sister chromatids attached at the
   centromere
-* Cells proceed through G2 and enter into meiosis
-* Chromosomes are moved in a similar way to mitosis and have the four phases just like mitosis
+- Cells proceed through G2 and enter into meiosis
+- Chromosomes are moved in a similar way to mitosis and have the four phases just like mitosis
 
 The purpose of meiosis I is to separate pairs of homologous chromosomes. Meiosis II separates sister
 chromatids.
@@ -1002,7 +1017,7 @@ After meiosis 1, both cells skip interphase and go straight to meiosis 2:
 4. Telophase 2: chromosomes uncoil, spindle breaks down, nuclear membrane reforms, nucleoli reappear
 5. Cytokinesis: formation of two cells each - total of four cells
 
-## Crossing Over
+### Crossing Over
 
 During prophase 1 of meiosis 1, sometimes bits of DNA are swapped between two homologous chromosomes
 via a process called **crossing-over**. It actually swaps pieces of chromosomes from Mom with Dad
@@ -1015,53 +1030,55 @@ Crossing over helps increase the genetic diversity of gamete cells. The steps ar
 3. Proteins reseal the breaks in the DNA backbone, attaching pieces of one homologous chromosome to
    the other
 
-# Mendelian Genetics: Talkin' 'Bout the Generations
+## Mendelian Genetics: Talkin' 'Bout the Generations
 
-## Overview
+### Overview
 
 **Genetics** is the study of how parents pass traits on to their children. Gregor Mendel began work
 on genetics and is credited to starting the field. He made a few laws known as Mendel's Laws:
 
-* Law of Dominance: one form of a trait can hide another form. The hidden form is said to be
+- Law of Dominance: one form of a trait can hide another form. The hidden form is said to be
   **recessive** and the other is **dominant**
-* Law of Segregation: gametes (sperm, eggs) only receive one of two messages for each trait from the
+- Law of Segregation: gametes (sperm, eggs) only receive one of two messages for each trait from the
   adult
-* Law of Independent Assortment: each pair of genetic messages sort itself independently from other
+- Law of Independent Assortment: each pair of genetic messages sort itself independently from other
   pairs of genetic messages - roundness and color are segregated independently
 
-## Lingo
+### Lingo
 
 Here are some keywords used in genetics:
 
-* Gene: a message for a particular trait
-* Allele: different variations of a gene
+- Gene: a message for a particular trait
+- Allele: different variations of a gene
 
 For example, pea plants have a gene for flower color. One allele is purple flowers while another is
 white flowers.
 
-* Genotype: total of all genetic messages in an organism
-* Phenotype: the way an organism appears and functions because of its genes
-* Homozygous: when an organism has two identical alleles for a gene
-* Heterozygous: when an organism has two different alleles for a gene, sometimes called hybrid
+- Genotype: total of all genetic messages in an organism
+- Phenotype: the way an organism appears and functions because of its genes
+- Homozygous: when an organism has two identical alleles for a gene
+- Heterozygous: when an organism has two different alleles for a gene, sometimes called hybrid
 
 When analyzing breeding, scientists have some common notations:
 
-* P1 is the parental generation and always pure-breeds
-* F1 is the first generation resulting from two P1s, stands for first filial generation
-* F2 is the second generation resulting from two members of F1
+- P1 is the parental generation and always pure-breeds
+- F1 is the first generation resulting from two P1s, stands for first filial generation
+- F2 is the second generation resulting from two members of F1
 
-## Punnett Squares
+### Punnett Squares
 
 Punnett squares are grids used to figure out the probability of alleles. The edges are symbols
 representing alleles, the squares are possible combos, capital letters for dominant, lower case for
 recessive:
 
-        r    r           R    r
-      +----+----+      +----+----+
-    R | Rr | Rr |    R | RR | Rr |
-      +----+----+      +----+----+
-    R | Rr | Rr |    r | Rr | rr |
-      +----+----+      +----+----+
+```text
+    r    r           R    r
+  +----+----+      +----+----+
+R | Rr | Rr |    R | RR | Rr |
+  +----+----+      +----+----+
+R | Rr | Rr |    r | Rr | rr |
+  +----+----+      +----+----+
+```
 
 The left punnett square represents members of P1. RR is the round pea, rr is the recessive wrinkled
 pea. No matter what, offspring will always end up Rr - round.
@@ -1069,33 +1086,33 @@ pea. No matter what, offspring will always end up Rr - round.
 The right punnett square represents members of F1. Here you have a 3:1 ratio of round peas to
 wrinkled peas.
 
-## Meiosis
+### Meiosis
 
 Scientists today have discovered the factors of inheritance that Mendel proposed are located on
 chromosomes made of DNA. Parents have two copies of each gene, they segregate when given to the
 offspring. The segregation occurs during anaphase 1 of meiosis.
 
-# Expect the Unexpected: Non-Mendelian Patterns of Inheritance
+## Expect the Unexpected: Non-Mendelian Patterns of Inheritance
 
-## Overview
+### Overview
 
 Traits don't always behave the way Mendel described. Scientists have discovered types of inheritance
 that are complicated by other factors:
 
-* Incomplete Dominance: phenotype is somewhere between the dominant and recessive
-* Codominance: two different alleles contribute equally to phenotype
-* Pleiotropy: one gene has an effect on many different phenotypes
-* Polygenic Traits: many genes effect one phenotype
-* Linked Genes: close together on chromosome and break law of indie assortment
-* Sex-linked Traits: located on the sex chromosomes, X or Y
+- Incomplete Dominance: phenotype is somewhere between the dominant and recessive
+- Codominance: two different alleles contribute equally to phenotype
+- Pleiotropy: one gene has an effect on many different phenotypes
+- Polygenic Traits: many genes effect one phenotype
+- Linked Genes: close together on chromosome and break law of indie assortment
+- Sex-linked Traits: located on the sex chromosomes, X or Y
 
-## Incomplete Dominance
+### Incomplete Dominance
 
 The dominant allele only partially masks the presence of the recessive allele. A good example is the
 color of snapdragons. The red (R) allele is incompletely dominant to the white (W) allele. RR is
 red, WW is white, RW is pink.
 
-## Codominance
+### Codominance
 
 Codominance is similar to incomplete dominance, except there's no blending. Both traits will show up
 in the offspring. For the snapdragon example, both red and white colors will appear in the flower.
@@ -1107,17 +1124,17 @@ attaches carbohydrate B. Allele i does not attach a carbohydrate.
 IAIA or IAi offspring have A blood type. IBIB or IBi offspring have B blood type. IAIB have AB blood
 type - both carbohydrates will be present. ii will have O blood type.
 
-## Pleiotropy
+### Pleiotropy
 
 Genes that affect more than one trait are called pleiotropy. A good example is the gene that causes
 sickle cell anemia. The hemogoblin gene controls the structure and function of hemogoblin. When two
 recessive, defective alleles are present they also:
 
-* Cause anemia and extreme fatigue due to destruction of red blood cells
-* Cause sickled cells that plug capillaries
-* Cause the kidney and spleen to fail
+- Cause anemia and extreme fatigue due to destruction of red blood cells
+- Cause sickled cells that plug capillaries
+- Cause the kidney and spleen to fail
 
-## Polygenic Traits
+### Polygenic Traits
 
 When many genes effect one phenotype, the trait is polygenic. For example, eye color is polygenic.
 
@@ -1129,14 +1146,14 @@ alleles which deposit fewer.
 Since there are many genes for the eye color trait, there's a wide range of eye colors. From dark
 brown to light blue, there's green and even purple.
 
-## Linked Genes
+### Linked Genes
 
 Some traits are linked together. A person who is heterozygous for two traits, controlled by genes A
 and B, will make different gametes depending on if the genes are unlinked or linked:
 
-* if independent, a heterozygote (AaBb) will make gametes of all possible combinations: AB, Ab, aB,
+- if independent, a heterozygote (AaBb) will make gametes of all possible combinations: AB, Ab, aB,
   and ab
-* if linked, a heterozygote (AaBb) will only make AB or ab
+- if linked, a heterozygote (AaBb) will only make AB or ab
 
 Traits are linked because the genes are located on the same chromosome. The tendency of linking is
 correlated with how close they are together.
@@ -1144,7 +1161,7 @@ correlated with how close they are together.
 Genes that are very close together are said to be completely linked - they always appear linked. The
 only time they aren't is if cross-over occurs.
 
-## Sex-Linked Inheritance
+### Sex-Linked Inheritance
 
 Some traits break Mendel's law because they aren't equally inherited by males and females. These are
 known as sex-linked traits. This happens when the gene is on the X or Y chromosomes.
@@ -1154,9 +1171,9 @@ X-linked dominant traits affect both males and females. Y-linked traits affect o
 The human X chromosome contains more than a thousand genes, while the human Y chromosome only has
 about 200 genes.
 
-# DNA Synthesis: Doubling Your Genetic Stuff
+## DNA Synthesis: Doubling Your Genetic Stuff
 
-## Overview
+### Overview
 
 Cells copy their DNA by a process called **DNA Replication**. Before a cell divides, it needs to
 copy its DNA which contains the blueprints of functioning. Any mistake in the DNA code is called a
@@ -1165,22 +1182,22 @@ copy its DNA which contains the blueprints of functioning. Any mistake in the DN
 To make an exact copy of DNA, cells use **semiconservative replication**. The two halves separate
 and each half serves as a template to synthesize another half. Each old strand gets a new partner.
 
-## Enzymes
+### Enzymes
 
 The enzymes involved in DNA replication:
 
-* Helicase breaks or melts the hydrogen bonds that hold the two halves of the double helix together
-* Topoisomerase breaks and reseals the backbone to release tension
-* Primase (RNA polymerase) puts down small pieces of RNA called **primers**, serving as starting
+- Helicase breaks or melts the hydrogen bonds that hold the two halves of the double helix together
+- Topoisomerase breaks and reseals the backbone to release tension
+- Primase (RNA polymerase) puts down small pieces of RNA called **primers**, serving as starting
   points for copying the DNA
-* DNA polymerase makes new strands of DNA. DNA polymerase III builds new strand using complements of
+- DNA polymerase makes new strands of DNA. DNA polymerase III builds new strand using complements of
   the template. DNA polymerase I replaces RNA nucleotides in the primer with DNA nucleotides
-* DNA ligase seals up breaks in the DNA backbone by forming covalent bonds
+- DNA ligase seals up breaks in the DNA backbone by forming covalent bonds
 
 The enzymes work together in a crew, called enzyme complex. They slide along the DNA, copying as
 they go.
 
-## Replication
+### Replication
 
 DNA replication starts at specific locations of chromosomes called **origins of replication**.
 Proteins recognize the origin, opens the helix there, and the enzyme complexes begins copying the
@@ -1208,7 +1225,7 @@ Some covalent bonds are missing in the backbone now. There are gaps between the 
 synthesized by DNA polymerase III. The ligase enzyme goes along the strand and seals those gaps in
 the backbone.
 
-## Leading and Lagging Strands
+### Leading and Lagging Strands
 
 The two strands of the double helix are antiparallel to each other. The 5' and 3' ends are always
 pointing in opposite directions.
@@ -1234,9 +1251,9 @@ repetitive DNA sequences called **telomeres**. They act like buffers which can b
 they don't contain useful information for the cell. Once it becomes too short, though, the cell can
 no longer divide without losing critical information.
 
-# Transcription and Translation: What's in a Gene?
+## Transcription and Translation: What's in a Gene?
 
-## Overview
+### Overview
 
 DNA contains the genetic code of the cell which controls the cell's structure and function. This
 chapter explains how the cell uses those instructions to make worker molecules - which actually does
@@ -1244,8 +1261,8 @@ the cell's function.
 
 The worker molecules are:
 
-* RNA molecules - information carriers and enzymes (called ribozymes)
-* Proteins - main worker molecules performing wide range of functions
+- RNA molecules - information carriers and enzymes (called ribozymes)
+- Proteins - main worker molecules performing wide range of functions
 
 A **gene** is the blueprint for a single worker molecule. If your genome is a file cabinet,
 chromosomes are drawers, and genes are files. Humans have 46 chromosomes and ~22,500 genes.
@@ -1260,7 +1277,7 @@ A high level view of how we go from DNA to proteins:
 The flow of information to build a protein (DNA -> RNA -> protein) is called the **central dogma of
 molecular biology**.
 
-## Transcription
+### Transcription
 
 During transcription, the double helix of DNA is opened and one strand of DNA is used as a template
 for construction of an RNA molecule. Transcription can make several types of RNA, not just mRNA.
@@ -1288,7 +1305,9 @@ RNA transcript**. The RNA code contains **introns** - short stretches of nucleot
 for the protein. These introns need to be removed. The portions which contain code for proteins are
 called **exons**, which remain in the final mRNA.
 
-    Exons are expressed; introns are interrupt
+```text
+Exons are expressed; introns are interrupt
+```
 
 Particles called snRPs ("snurps") made from RNA/proteins remove the introns. This method is called
 splicing. After splicing, the cell has two more steps:
@@ -1297,7 +1316,7 @@ splicing. After splicing, the cell has two more steps:
 2. Enzymes clip off the 3' end of the pre-mRNA and replace it with between 100 and 250 adenine
    nucleotides called the **poly-A tail** which protects the finished mRNA
 
-## Translation
+### Translation
 
 The mRNA is shipped out to the ribosomes in the cell's cytoplasm. The tRNAs use the mRNA to build
 the protein. The cell reads mRNA in blocks of three nucleotides called **codons**. Each codon tells
@@ -1342,7 +1361,7 @@ Translation occurs in three phases:
 3. Termination of translation: stop codon enters A site and is recognized by an enzyme called
    **release factor**, which catalyzes the break up
 
-## Mutation
+### Mutation
 
 Changes in DNA are called **mutations** and may result in disease or death. DNA polymerase doesn't
 often make mistakes copying DNA and it proofreads its own work. It still makes one uncorrected
@@ -1361,13 +1380,13 @@ affect the final protein (AAA and AAG code for the same amino acid). These are *
 
 Other types of mutations are:
 
-* Missense mutations change of amino acids in proteins
-* Nonsense mutations prematurely encode a stop codon for proteins
-* Frameshift mutations causes reading frame of mRNA to be altered
+- Missense mutations change of amino acids in proteins
+- Nonsense mutations prematurely encode a stop codon for proteins
+- Frameshift mutations causes reading frame of mRNA to be altered
 
-# Control of Gene Expression: It's How You Play Your Cards That Counts
+## Control of Gene Expression: It's How You Play Your Cards That Counts
 
-## Overview
+### Overview
 
 **Gene regulation** is about cells choosing which genes to use and which to not use. Genes are
 **expressed** when cells are using the gene to make a **gene product** (usually protein or RNA).
@@ -1385,10 +1404,10 @@ metabolism and DNA/RNA synthesis.
 
 Cells have two types of genes based on gene expression:
 
-* Constitutive gene: expressed all the time
-* Regulated gene: turned on and off as needed by cells
+- Constitutive gene: expressed all the time
+- Regulated gene: turned on and off as needed by cells
 
-## Gene Expression in Bacteria
+### Gene Expression in Bacteria
 
 Bacteria has to regulate its gene to take advantage of the current situation. For examples,
 sometimes there's ample food or a scarcity. The basic steps for regulating genes in bacteria are:
@@ -1402,9 +1421,9 @@ Multiple genes are under the control of a promoter - all together they're called
 bacteria. The genes in an operon are usually for a single process so all proteins for a process are
 made during transcription/translation of the operon. Some properties of the operon:
 
-* promoter marks the beginning of the operon
-* structural genes are genes for proteins within the operon
-* the operator is a regulatory sequence of DNA between the promoter and the structural genes
+- promoter marks the beginning of the operon
+- structural genes are genes for proteins within the operon
+- the operator is a regulatory sequence of DNA between the promoter and the structural genes
 
 **Escherichia coli or E. coli** has a bad rap, but most strands of it are nice. It's bacteria that's
 great for studying and the nice ones even exist in your stomach. E coli is often used for studying
@@ -1419,10 +1438,10 @@ The lac operon has three components: promoter, operator which is the binding sit
 protein called lac repressor protein, and three structural genes (two proteins and one protective
 enzyme). The structural genes are for:
 
-* lacZ gene blueprint for beta-galactosidase enzyme that catalyzes the splitting of disaccharide
+- lacZ gene blueprint for beta-galactosidase enzyme that catalyzes the splitting of disaccharide
   lactose into two monosaccharides, glucose and galactose, and then glycolysis breaks it down
-* lacY gene for membrane protein galactosidase permease which brings lactose into the cell
-* lacA gene blueprint for transacetylase, protective enzyme that allows certain sugars to be removed
+- lacY gene for membrane protein galactosidase permease which brings lactose into the cell
+- lacA gene blueprint for transacetylase, protective enzyme that allows certain sugars to be removed
   from the cell when sugars are too plentiful
 
 The **lac repressor** is a DNA-binding protein that regulates the lac operon (it controls the
@@ -1437,24 +1456,24 @@ the lac operon gene. When lactose isn't present, transcription is blocked and th
 its resources. It all comes down to whether lactose is bound to the allosteric site of the lac
 repressor.
 
-## Gene Expression in Eukaryotes
+### Gene Expression in Eukaryotes
 
 Gene expression in eukaryotes is a bit more complicated but has some similarities to gene expression
 in bacteria:
 
-* regulation at the level of transcription called **transcription control** is the same for both
-* DNA-binding proteins regulate the activity of genes by binding to regulatory sequences in the DNA
+- regulation at the level of transcription called **transcription control** is the same for both
+- DNA-binding proteins regulate the activity of genes by binding to regulatory sequences in the DNA
   for both
 
 The pathway from genes to proteins is more complicated in eukaryotes, so there are more
 opportunities for regulation:
 
-* access to genes is affected by compaction of DNA into chromosomes
-* transcriptional controls regulate whether RNA polymerase binds to promoters
-* control of RNA processing determines if pre-mRNA is processed to mRNA
-* control of mRNA stability determines how long it is available for translation
-* translational control regulates if mRNA is translated into protein
-* control of protein modification determines if polypeptide can become fully functional protein
+- access to genes is affected by compaction of DNA into chromosomes
+- transcriptional controls regulate whether RNA polymerase binds to promoters
+- control of RNA processing determines if pre-mRNA is processed to mRNA
+- control of mRNA stability determines how long it is available for translation
+- translational control regulates if mRNA is translated into protein
+- control of protein modification determines if polypeptide can become fully functional protein
 
 If you unpack the DNA from a single cell into a straight line, it'd be about 6 feet in length.
 Eukaryotic cells pack DNA into **chromatin**, a complex of DNA wound around protein. The steps to
@@ -1476,33 +1495,33 @@ will loosen and decondense.
 proteins controls transcription in eukaryotes. They work similar to bacteria's transcription control
 but are wider in variety:
 
-* Promoter proximal elements: sequences located close to promoters. When regulatory proteins bind to
+- Promoter proximal elements: sequences located close to promoters. When regulatory proteins bind to
   these, transcription is turned on. Each exact sequence is unique so cells know which genes they're
   switching on/off.
-* Enhancers: regulatory sequences located far away from genes they regulate. When regulatory
+- Enhancers: regulatory sequences located far away from genes they regulate. When regulatory
   proteins bind to them, transcription is on.
-* Silencers: regulatory sequences located far away, but when regulatory proteins bind to these
+- Silencers: regulatory sequences located far away, but when regulatory proteins bind to these
   transcription is off.
 
 Regulatory proteins that bind to regulatory sequences in order to turn on transcription are called
 transcription factors. There are two types:
 
-* General transcription factors: aka basal transcription factors are required for transcription of
+- General transcription factors: aka basal transcription factors are required for transcription of
   any gene in all cell types and work to attract RNA polymerase to bind them to promoters
-* Regulatory transcription factors: more targeted, bind to regulatory sequences of specific genes
+- Regulatory transcription factors: more targeted, bind to regulatory sequences of specific genes
 
 Proteins called **coactivators** bind to transcription factors and bring them together to form
 transcription initiation complex. They initiate transcription.
 
-# Recombinant DNA Technology: Power Tools at the Cellular Level
+## Recombinant DNA Technology: Power Tools at the Cellular Level
 
-## Overview
+### Overview
 
 Scientists are able to read, copy, cut, sort, and replace DNA. When DNA comes from two different
 sources it's called **recombinant DNA**. Scientists have combined human genes and DNA from E. coli
 and placed them into E. coli, so it produces human insulin. Doctors use the insulin to treat human.
 
-## Cutting DNA with restriction enzymes
+### Cutting DNA with restriction enzymes
 
 **Restriction endonucleases or restriction enzymes** are made by bacteria and cut strands of DNA
 into smaller pieces. It's used to fight off viruses, chopping off infected DNA so it can't destroy
@@ -1519,23 +1538,25 @@ Example of cutting a human gene and placing it into bacteria:
 3. Combine human DNA and bacterial plasmids
 4. Use DNA ligase to seal the backbone of the DNA
 
-## Sorting molecules using gel electrophoresis
+### Sorting molecules using gel electrophoresis
 
 **Gel electrophoresis** separates molecules based on their size and electrical charge. The gel is
 made of a gelatin-like polysacharrides. Molecules are placed into pockets of the gel (usually DNA or
 proteins) and will be moved by a charge.
 
-       Anode +
-     +---------+
-     | o  O  o |  <-- large, low positive charge
-     | -  O  O |  <-- small, low positive charge
-     | -  -  o |  <-- large, high positive charge
-     | -  -  - |  <-- small, high positive charge
-     +---------+
-      Cathode -
+```text
+   Anode +
+ +---------+
+ | o  O  o |  <-- large, low positive charge
+ | -  O  O |  <-- small, low positive charge
+ | -  -  o |  <-- large, high positive charge
+ | -  -  - |  <-- small, high positive charge
+ +---------+
+  Cathode -
+```
 
-* Molecules are attracted to electrode with opposite charge
-* Small molecules can move more quickly through gel than large molecules, causing molecules to be
+- Molecules are attracted to electrode with opposite charge
+- Small molecules can move more quickly through gel than large molecules, causing molecules to be
   separated by size. The long fibers of polysacharrides throughout the gel act as obstacles for the
   molecules - which smaller molecules can move through quicker.
 
@@ -1553,7 +1574,7 @@ due to its phosphate groups. "DNA runs to red" because the positive side is red.
 6. Stop the current and stain the gel. Stain will stick to DNA and create stripes called bands. Each
    band represents a collection of DNA molecules of the same size.
 
-## Making cDNA with reverse transcriptase
+### Making cDNA with reverse transcriptase
 
 Earlier, Kratz mentioned how we add human DNA into bacteria to create human proteins. Human DNA has
 introns and bacteria doesn't know how to splice pre mRNA. To get around this issue, scientists
@@ -1566,7 +1587,7 @@ cDNA is made from eukaryotic mRNA that has already been spliced. The steps to ma
    the mRNA (it's a viral enzyme that uses RNA as a template to make DNA)
 3. Use reverse transcriptase or DNA polymerase to make a partner strand
 
-## Cloning genes into a library
+### Cloning genes into a library
 
 DNA cloning makes many identical copies of the gene. To clone a gene, you put the gene in a
 **vector** (plasmid or virus DNA) that helps carry DNA into a cell. The steps are:
@@ -1580,7 +1601,7 @@ DNA cloning makes many identical copies of the gene. To clone a gene, you put th
 
 DNA libraries are recombinant vectors that store genes and keep them handy for scientists to use.
 
-## Finding a gene with DNA probes
+### Finding a gene with DNA probes
 
 Scientists use DNA probes to find vectors containing specific genes in DNA libraries. Probes are
 single stranded DNA complementary to the sequence you're looking for. It's like fishing - catching
@@ -1591,7 +1612,7 @@ means forming hydrogen bonds.
 2. Wash DNA probe over the surface of DNA sample
 3. Locate probe to find gene of interest
 
-## Copying a gene with PCR
+### Copying a gene with PCR
 
 The **polymerase chain reaction (PCR)** lets you make copies of genes. It can turn a single copy of
 genes into billions in a few hours. Doing this is also known as gene amplification. The DNA sample
@@ -1605,7 +1626,7 @@ polymerase creates thousands of strands. The steps are:
 
 Repeat these three steps 30 times.
 
-## Reading a gene with DNA sequencing
+### Reading a gene with DNA sequencing
 
 DNA sequencing determines the order of nucleotides in a DNA strand. It uses a special nucleotide
 called dideoxy-ribonucleotide triphosphate (ddNTP) which are like typical nucleotides except instead
@@ -1615,32 +1636,32 @@ chain. The chain interruption determines the order of nucleotides.
 
 **Cycle sequencing** combines original methods of DNA sequencing with PCR.
 
-## Fixing a broken gene with gene therapy
+### Fixing a broken gene with gene therapy
 
 Introducing a gene in order to cure a genetic disease is called **gene therapy** and it's still far
 from perfect:
 
-* scientists must discover safe vectors that can transfer genes into human cells
-* scientists must develop methods for introducing therapeutic genes into population of targeted
+- scientists must discover safe vectors that can transfer genes into human cells
+- scientists must develop methods for introducing therapeutic genes into population of targeted
   cells (ie only affected cells)
-* stem cells producing target population of cells must be identified
+- stem cells producing target population of cells must be identified
 
-# Genomics: The Big Picture
+## Genomics: The Big Picture
 
-## Overview
+### Overview
 
 **Genomics** is the study of the entire DNA sequence of an organism. The Human Genome Project
 sequenced the entire genome of a human and developed faster methods for DNA sequencing.
 
 Genomics research is taking several approaches now:
 
-* Comparative genomics compares genomes from different species to better understand evolution and
+- Comparative genomics compares genomes from different species to better understand evolution and
   determine function of genes and noncoding regions
-* Functional genomics tries to figure out functions of genes
-* Pharmacogenomics studies how a person's unique genome affects their response to drugs with a goal
+- Functional genomics tries to figure out functions of genes
+- Pharmacogenomics studies how a person's unique genome affects their response to drugs with a goal
   of highly effective/individualized drug development
 
-## Shotgun Sequencing
+### Shotgun Sequencing
 
 **Shotgun sequencing** is a fast sequencing method which breaks apart the genome into small
 fragments, sequence the fragments, then re-assemble it. Here is how to do hierarchical shotgun
@@ -1657,24 +1678,24 @@ Right now pathogens are being sequenced to help develop new strategies to fight 
 Extremophiles are being studied for industrial use (organisms that can live in extreme conditions).
 Crop plants and model organisms are also being studied for agriculture and comparison to humans.
 
-## Looking within the human genome
+### Looking within the human genome
 
 Some interesting facts about the human genome:
 
-* We only have about 25,000 genes (before HGP, we expected 100,000)
-* Average gene size is about 3,000 base pairs long
-* Number of genes vary from 2,968 genes on chromosome 1 to 231 genes on Y
-* At least 50% of DNA is noncoding
-* Genes are randomly clustered together on chromosomes and separated from other clusters of genes by
+- We only have about 25,000 genes (before HGP, we expected 100,000)
+- Average gene size is about 3,000 base pairs long
+- Number of genes vary from 2,968 genes on chromosome 1 to 231 genes on Y
+- At least 50% of DNA is noncoding
+- Genes are randomly clustered together on chromosomes and separated from other clusters of genes by
   noncoding DNA
-* Areas of DNA with genes contain lots of G-C base pairs. Noncoding regions contain lots of A-T base
+- Areas of DNA with genes contain lots of G-C base pairs. Noncoding regions contain lots of A-T base
   pairs
-* Less than 2% of genome code for proteins and RNA molecules. The other 98% has other functions or
+- Less than 2% of genome code for proteins and RNA molecules. The other 98% has other functions or
   we don't know yet. The other functions include: regulatory sequences used for promoters or origins
   of replication, structuring DNA within the cell, junk DNA (50%, we don't know what it's for),
   pseudogenes are mutated relics of formerly functioning genes
 
-## Comparative Genomics
+### Comparative Genomics
 
 Scientists use computers to look for regions of DNA that are similar across different organisms. It
 will help answer questions about evolution, gene function across organisms, genes for unique
@@ -1691,13 +1712,13 @@ Some organisms have evolved to have multiple sets of chromosomes. They're **poly
 and usually have larger genomes. Some organisms, like humans, have a lot of repetition in their DNA.
 Humans have an "Alu" sequence which is 300 base pairs long and appears more than 1.1 million times.
 
-## Functional Genomics
+### Functional Genomics
 
 Scientists are trying to answer these questions with functional genomics:
 
-* How much variation is there within a genome?
-* When and where does gene expression occur?
-* How do genes and the products of different genes interact with each other?
+- How much variation is there within a genome?
+- When and where does gene expression occur?
+- How do genes and the products of different genes interact with each other?
 
 Genes are encoded with open reading frames (sections of DNA that begin with START codon and end with
 STOP codon). Scientists are searching through these to discover new proteins.
@@ -1716,14 +1737,14 @@ it. To use it:
 4. Use a laser to activate fluorescent tags on the cDNA molecules and observe color patterns to
    determine which DNA sequences are being expressed
 
-## Pharmacogenomics
+### Pharmacogenomics
 
 Pharmacogenomics combines pharmacology and genomics to tailor drug therapies to a specific
 individual. With it, scientists hope to better associate genes and proteins with a disease. They can
 figure out the best treatment for a person with a particular genotype. They can do pre-emptive check
 ups using the genome to figure out which disease a person is most likely to get.
 
-## Systems Biology
+### Systems Biology
 
 A lot of genome information is available on the internet! Scientists all over the world are mining
 this information to learn and contribute.

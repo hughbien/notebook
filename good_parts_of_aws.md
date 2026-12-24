@@ -2,35 +2,35 @@
 
 Notes on The Good Parts of AWS by Daniel Vassallo and Josh Pschorr.
 
-# The Good Parts
+## The Good Parts
 
-* Default Heuristic - have a basket of default choices for problems. It should be a reliable option,
+- Default Heuristic - have a basket of default choices for problems. It should be a reliable option,
   unlikely to fail you, that you can be confident in. Only deviate from your defaults when you
   absolutely must.
-* DynamoDB - a highly-durable data structure in the cloud (partitioned B-tree). Like Redis, but
+- DynamoDB - a highly-durable data structure in the cloud (partitioned B-tree). Like Redis, but
   immediately consistent and highly durable. Can replace a relational database. But much faster.
   But query processing gets pushed to the application side. Also more expensive.
-* S3 - object storage. Highly durable, easy to use, practically infinite bandwidth. You cannot append
-  to objects. Bucket names are globally unique, so one you want might be taken.
-* EC2 - complete computer in the cloud, similar to your own server. You don't need to adapt your
+- S3 - object storage. Highly durable, easy to use, practically infinite bandwidth. You cannot
+  append to objects. Bucket names are globally unique, so one you want might be taken.
+- EC2 - complete computer in the cloud, similar to your own server. You don't need to adapt your
   application to it. Good default for everything.
-* EC2 Auto Scaling - decide on how much headroom, use it as a cost reduction tool. Ability to add
+- EC2 Auto Scaling - decide on how much headroom, use it as a cost reduction tool. Ability to add
   or remove instances by updating desired capacity setting.
-* Lambda - code runner in the cloud, without an operating system or file system. Abstracts everything
-  away except for a function interface. Your application code will have to be adapted to use it.
-  Good for small pieces of code that rarely need to be changed, especially in response to something
-  that happens in your AWS account.
-* ELB - ALB for application or NLB for network. ALBs are proper reverse proxies. NLBs work by
+- Lambda - code runner in the cloud, without an operating system or file system. Abstracts
+  everything away except for a function interface. Your application code will have to be adapted to
+  use it. Good for small pieces of code that rarely need to be changed, especially in response to
+  something that happens in your AWS account.
+- ELB - ALB for application or NLB for network. ALBs are proper reverse proxies. NLBs work by
   routing network packets. Consider using an NLB first, but ALB is a great choice too if NLBs don't
   meet your specific needs.
-* CloudFormation - create or update things in AWS without clicking around. You define AWS resources
+- CloudFormation - create or update things in AWS without clicking around. You define AWS resources
   as YAML or JSON.
-* Route 53 - DNS service. Integrates well with ELB.
-* SQS - highly-durable queue in the cloud. Only one consumer.
-* Kinesis - highly-durable linked list in the cloud. Similar to SQS, but with Kinesis you can have
+- Route 53 - DNS service. Integrates well with ELB.
+- SQS - highly-durable queue in the cloud. Only one consumer.
+- Kinesis - highly-durable linked list in the cloud. Similar to SQS, but with Kinesis you can have
   multiple consumers. Items consumed can stay in the queue until manually removed.
 
-# Bootstrap Guide
+## Bootstrap Guide
 
 Objective for this chapter is to get a web app running on a single EC2 instance. This chapter will
 perform the steps manually. Automating will happen in later chapters.
@@ -50,7 +50,7 @@ You can connect to your EC2 instance via the browser SSH session. In the EC2 ins
 your instance and press the "Connect" button. From the SSH session, you can install the authors'
 Hello World node application and its prerequisites. Make sure you can curl `localhost:8080`.
 
-# Infrastructure as Code
+## Infrastructure as Code
 
 Objective for this chapter is to recreate our infrastructure using CloudFormation. This involves:
 
@@ -60,8 +60,8 @@ Objective for this chapter is to recreate our infrastructure using CloudFormatio
 
 Useful documentation:
 
-* [install AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html)
-* [configure AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html)
+- [install AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html)
+- [configure AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html)
 
 For the book, we'll use a profile named `awsbootstrap`:
 
@@ -108,9 +108,9 @@ fi
 
 The template file will have three sections:
 
-* parameters - input parameters, giving some flexibility for modifications
-* resources - bulk of template, where we define resources that CloudFormation will manage for us
-* outputs - return values for template
+- parameters - input parameters, giving some flexibility for modifications
+- resources - bulk of template, where we define resources that CloudFormation will manage for us
+- outputs - return values for template
 
 ```yml
 Parameters:

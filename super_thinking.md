@@ -5,23 +5,25 @@ Notes on Super Thinking: The Big Book of Mental Models by Gabriel Weinberg and L
 Mental models are concepts or frameworks we can use to make decisions or problem solve. This book
 is a huge list of mental models and how to use them.
 
-# Being Wrong Less
+## Being Wrong Less
 
-Inverse Thinking - it might be easier to focus on being less wrong (rather than focus on being
-more right). Consider the inverse. In sports, focus on not losing a point instead of gaining a point.
+Inverse Thinking - it might be easier to focus on being less wrong (rather than focus on being more
+right). Consider the inverse. In sports, focus on not losing a point instead of gaining a point.
 Focus on making fewer mistakes.
 
-First Principles - identify your assumptions, break down the problem into its fundamental principles,
-create new solutions from scratch. Use this to better understand your problem and solutions.
+First Principles - identify your assumptions, break down the problem into its fundamental
+principles, create new solutions from scratch. Use this to better understand your problem and
+solutions.
 
 Root Causes - get down to the real reason why something happened. Keep asking "why" until you get
 to the root cause.
 
-Seeking Out Third Story - find the story that an impartial observer would recount. There's a gap between
-what you know and what someone else knows. To close the gap, explain things from the third-person's
-point of view.
+Seeking Out Third Story - find the story that an impartial observer would recount. There's a gap
+between what you know and what someone else knows. To close the gap, explain things from the
+third-person's point of view.
 
-Availability Bias - when information is made available, you'll distort your objective view of reality.
+Availability Bias - when information is made available, you'll distort your objective view of
+reality.
 
 Fundamental Attribution Error - when you think someone is mean, rather than thinking they were just
 having a bad day.
@@ -60,7 +62,7 @@ holes in your belief.
 Frame of Reference - you only see life from your own perspective. Consider it from other people's
 perspectives. There's a difference.
 
-# Anything That Can Go Wrong, Will
+## Anything That Can Go Wrong, Will
 
 Spillover Effects - activities will have effects that spill over from outside its core.
 
@@ -70,12 +72,12 @@ that created the cost/benefit.
 Public Goods - benefits that are non excludable, so everyone has access to it even without paying
 for it.
 
-Tragedy of the Commons - individuals in a shared resource system act independently, in self-interest,
-contrary to the common good and end up spoiling the shared resource through their collective action.
-For example: farmers take their cows to a shared pasture of grass. Individually, farmers want as many
-cows on the pasture to feed as possible. But by collectively doing so, the grass won't regrow in time
-and will be completely depleted. Everybody has an interest in preserving a resource, but no one has
-an interest in preserving it.
+Tragedy of the Commons - individuals in a shared resource system act independently, in
+self-interest, contrary to the common good and end up spoiling the shared resource through their
+collective action. For example: farmers take their cows to a shared pasture of grass. Individually,
+farmers want as many cows on the pasture to feed as possible. But by collectively doing so, the
+grass won't regrow in time and will be completely depleted. Everybody has an interest in preserving
+a resource, but no one has an interest in preserving it.
 
 Free Rider Problem - burden of shared resource when it's overused by people who aren't paying their
 fair share for it (or anything at all). For example: refusing vaccination because you don't get
@@ -88,9 +90,9 @@ example, a real estate agent may sell a house for cheaper because his fee is a s
 the overall sale, which isn't worth the extra week of effort.
 
 Goodhart's Law - basing rewards on a metric may cause unintended/undesirable outcomes. For example,
-Vietnam had a rat problem and rewarded people for rats killed with proof being a rat tail. Rat catchers
-only cut the tail off and let rats free, so they could reproduce and create more rats. Or in India
-where people actively breed poisonous snakes to increase their bounty profits.
+Vietnam had a rat problem and rewarded people for rats killed with proof being a rat tail. Rat
+catchers only cut the tail off and let rats free, so they could reproduce and create more rats. Or
+in India where people actively breed poisonous snakes to increase their bounty profits.
 
 Short-termism - focusing on short-term results over long-term results.
 
@@ -111,27 +113,27 @@ planning) rather than taking action to get closer to your goals.
 
 Murphy's Law - anything that can go wrong, will go wrong.
 
-# Spend Your Time Wisely
+## Spend Your Time Wisely
 
 North Star - have a guiding vision and choose activities based on that.
 
-Most Important Tasks - pick your most important activities and single-task on that. Or work on what's
-on the top of your mind. Don't multi-task.
+Most Important Tasks - pick your most important activities and single-task on that. Or work on
+what's on the top of your mind. Don't multi-task.
 
 Eisenhower Decision Matrix - 2x2 grid to prioritize tasks. One axis is urgent/not urgent. Other axis
-is important/not important. Do the urgent + important tasks. Schedule the not urgent + important tasks.
-Delegate the urgent + not important tasks. Eliminate the not urgent + not important tasks.
+is important/not important. Do the urgent + important tasks. Schedule the not urgent + important
+tasks. Delegate the urgent + not important tasks. Eliminate the not urgent + not important tasks.
 
 Parkinson's Law - work expands to fill the time allotted. If you have a lot of free time assigned
 to a project, you'll fill it up with unimportant work.
 
-Bikeshedding - investment of time/energy into unimportant but easy discussions. When planning a nuclear
-power plant, most members of the groups will spend more time discussing the color of the bikeshed --
-because it's easy -- even though it's unimportant. In a meeting, set a clear agenda.
+Bikeshedding - investment of time/energy into unimportant but easy discussions. When planning a
+nuclear power plant, most members of the groups will spend more time discussing the color of the
+bikeshed -- because it's easy -- even though it's unimportant. In a meeting, set a clear agenda.
 
 Opportunity Cost - every choice has a hidden cost, the value of the best alternative opportunity you
-didn't choose. For example, going to college has the opportunity cost of the amount of money
-you could have earned while studying. But not going to college also has an opportunity cost, you won't
+didn't choose. For example, going to college has the opportunity cost of the amount of money you
+could have earned while studying. But not going to college also has an opportunity cost, you won't
 earn the additional salary that a degree might earn.
 
 Pareto Principle (80/20) - find the ~20% of effort you can put in to get ~80% of the result.
@@ -151,12 +153,12 @@ Loss Aversion - getting more displeasure from losing than pleasure from gaining.
 prevents us from taking reasonable risk.
 
 Sunk-Cost Fallacy - stubbornly adhering to a situation because you've already experienced loss from
-it, even though by doing so you're losing more. For example, staying in a job you hate because you've
-already dedicated 1-2 years of your life to it.
+it, even though by doing so you're losing more. For example, staying in a job you hate because
+you've already dedicated 1-2 years of your life to it.
 
 Design Patterns - reusable solutions to common problems.
 
-# Becoming One With Nature
+## Becoming One With Nature
 
 Experimental Mindset - look for opportunities to run experiments and apply the scientific method.
 
@@ -183,7 +185,7 @@ parties involved end up better.
 
 Entropy - everything tends towards disorder and chaos. You use energy to keep it organized.
 
-# Lies, Damned Lies, and Statistics
+## Lies, Damned Lies, and Statistics
 
 Monte Carlo/Gambler's Fallacy - the underlying probability may not change, there's no such thing as
 a lucky or unlucky streak.
@@ -215,17 +217,18 @@ that didn't survive were being hit at the spots not having bullet holes.
 
 Replication and Systematic Review - replication aims to repeat a research study to determine if
 basic findings can be applied to other situations. A systematic review is a qualitative review and
-summary of other research. 
+summary of other research.
 
-Error Bars - representations of variability in data to indicate the error/uncertainty in measurement.
+Error Bars - representations of variability in data to indicate the error/uncertainty in
+measurement.
 
-# Decisions, Decisions
+## Decisions, Decisions
 
 Pro-Con List - when trying to make a decision, the go-to framework for people is to make a pro-con
 list to help them decide what's best, weighing the positives against the negatives.
 
-Cost Benefit Analysis - process used to measure the benefits of a decision versus the costs associated
-with taking the action.
+Cost Benefit Analysis - process used to measure the benefits of a decision versus the costs
+associated with taking the action.
 
 Decision Tree - graphical representation of every potential outcome of making different decisions.
 Can be weighted with probabilities. Useful tool for making decisions.
@@ -255,7 +258,7 @@ process that leads to one solution, using a series of logical steps.
 Global Optimum - a local optimum is the best solution within a neighboring set of solutions, whereas
 a global optimum is the best out of all possible solutions.
 
-# Dealing with Conflict
+## Dealing with Conflict
 
 Prisoner's Dilemma - a group of people may not cooperate, even if it's in their best interest to.
 For example, two prisoners can rat each other out or stay quiet. If they stay quiet, they both go
@@ -266,13 +269,13 @@ Ultimatum Game - two parties interact, first player proposes how to divide a sum
 second player. Second player can accept or reject. If second player rejects, both players get
 nothing.
 
-War of Attrition - a prolonged war where each side seeks to gradually wear out the other via a series
-of small scale attacks. The war is usually won by whichever side has greater resources.
+War of Attrition - a prolonged war where each side seeks to gradually wear out the other via a
+series of small scale attacks. The war is usually won by whichever side has greater resources.
 
-Ciadini's Six Principles of Influence - Persuasiveness via reciprocity (people tend to return a favor),
-commitment (people tend to honor their commitments), social proof (people do things they see other
-people are doing), authority (people tend to obey authority figures), liking (people are persuaded
-by other people they like), scarcity (perceived scarcity will generate demand).
+Ciadini's Six Principles of Influence - Persuasiveness via reciprocity (people tend to return a
+favor), commitment (people tend to honor their commitments), social proof (people do things they see
+other people are doing), authority (people tend to obey authority figures), liking (people are
+persuaded by other people they like), scarcity (perceived scarcity will generate demand).
 
 Dark Patterns - user interfaces designed to trick people.
 
@@ -303,21 +306,23 @@ Guerrilla Warfare - irregular warfare where small groups such as paramilitary, a
 irregulars use tactics like ambushes, sabotage, raids, petty warfare, hit and run, and mobility to
 fight larger and less mobile armies.
 
-Exit Strategy - a strategy to leave one's current situation, either successfully or to mitigate failure.
+Exit Strategy - a strategy to leave one's current situation, either successfully or to mitigate
+failure.
 
-# Unlocking People's Potential
+## Unlocking People's Potential
 
 Peter Principle - "managers rise to the level of their incompetence". People are promoted based on
-their performance in their current job, not how they will perform in their new role. So employees will
-stop being promoted once they hit a role they can't perform well.
+their performance in their current job, not how they will perform in their new role. So employees
+will stop being promoted once they hit a role they can't perform well.
 
 Directly Responsible Individual - good things come when someone is explicitly responsible for it.
-Related to bystander effect, where people don't offer help to victim if there are other people present.
+Related to bystander effect, where people don't offer help to victim if there are other people
+present.
 
 Deliberate Practice - to become an expert in a skill, you can't just perform endless hours of naive
 practice. You need to have purposeful practice: breaking down the skill into specific chunks,
 fixing your weakness by practicing specifically, developing an immediate feedback system, focusing
-intensely, pushing yourself to more challenging levels, and having a coach mentor you. 
+intensely, pushing yourself to more challenging levels, and having a coach mentor you.
 
 Consequence-Conviction Matrix - if you have low consequence and low confidence in your own ability,
 you should delegate. Delegate completely (let people make their own mistakes to learn from it). If
@@ -327,7 +332,7 @@ Radical Candor - framework for giving feedback. You want to care personally and 
 Show that you give a damn about the person. But also be willing to criticize and say the difficult
 things.
 
-Imposter Syndrome - persistent fear of being exposed as a fraud, even if you're not. Individuals 
+Imposter Syndrome - persistent fear of being exposed as a fraud, even if you're not. Individuals
 doubt their own skills and talents.
 
 Dunning-Kruger Effect - unskilled individuals mistakenly assess their abilities to be much higher
@@ -339,7 +344,7 @@ that they didn't know much to begin with. You don't know what you don't know.
 Winning Hearts and Minds - in which one side seeks to prevail not by the use of superior force, but
 by making emotional or intellectual appeals to sway supporters of the other side.
 
-# Flex Your Market Power
+## Flex Your Market Power
 
 Product/Market Fit - the degree to which a product satisfies market demand. It means being in a good
 market, with a product that can satisfy that market.
@@ -349,6 +354,6 @@ Pivot - structured course correction designed to test a new hypothesis of a prod
 Moat - something defensible that you've built for your business, an unfair advantage. This could be
 strategic partnerships, brand, infrastructure, etc...
 
-Crossing the Chasm - there is a chasm between early adopters and early majority. There are techniques
-you can use to cross this chasm: choose a target market, positioning your product, building a
-market strategy, choosing the best distribution channel or pricing.
+Crossing the Chasm - there is a chasm between early adopters and early majority. There are
+techniques you can use to cross this chasm: choose a target market, positioning your product,
+building a market strategy, choosing the best distribution channel or pricing.

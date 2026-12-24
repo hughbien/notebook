@@ -3,7 +3,7 @@
 Steve Caplin walks us through creating full scenes using only Photoshop and no photographs. Along
 the way, he teaches us very cool tips and tricks.
 
-# Essential Techniques
+## Essential Techniques
 
 The book starts with a review of all the essential tools used in everyday Photoshop work. Here's a
 quick summary, for a more complete intro, see notes on "Photoshop Missing Manual" or "How to Cheat
@@ -51,9 +51,9 @@ Image -> Adjustments -> Curves or hit 'Cmd-M'.
 panel to set it. See 'Photoshop Missing Manual' for an in depth description of each mode. Here are
 the basics:
 
-* Multiply - darkens with the layer beneath it, darker than both layers
-* Screen - brighter than both layers
-* Hard Light - retains highlights and shadows and hide mid tones
+- Multiply - darkens with the layer beneath it, darker than both layers
+- Screen - brighter than both layers
+- Hard Light - retains highlights and shadows and hide mid tones
 
 The **Doge and Burn** tools are used to add shadows and highlights. Caplin walks us through making a
 realistic 3d sphere.
@@ -99,7 +99,7 @@ Making a brick texture:
    cement to the selection. Inverse, make a new layer above all others, set to Multiply. Fill with
    white. Now add a Drop Shadow
 
-# Setting the Scene
+## Setting the Scene
 
 This scene is an office door of a private detective. There's a lot of wood, textured wallpaper, a
 wooden door, glass window, and brass doorknob.
@@ -190,7 +190,7 @@ Making the doorknob and hinge:
 5. Copy/paste a thin slice from the doorknob to start the hinge. Make a long vertical section from
    the pastes. Paste a full doorknob at the top and bottom for the hinge stops.
 
-# Deep Space
+## Deep Space
 
 This scene is composed of a starry background, the sun, the earth, and a UFO.
 
@@ -288,7 +288,7 @@ Making the UFO:
 6. Inverse the selection (this will select the edge only). Lock transparency with '/' and use the
    Dodge/Burn tools to add some shadows to the edge
 
-# The Desk Drawer
+## The Desk Drawer
 
 The desk drawer is filled with items: an ipod, pocket watch, magnifying glass, pencil, ticket, deck
 of cards, paper envelope, rubber bands, and a paper clip.
@@ -462,7 +462,7 @@ Drawing a magnifying glass:
    make it smaller and give it depth
 9. Use Dodge and Burn tools to add the lens highlight/shading
 
-# Fantasy Art
+## Fantasy Art
 
 This illustration includes a horned devil, snake-like objects, and lots of shiny metallic objects.
 
@@ -525,7 +525,7 @@ Making snake shapes:
    different thicknesses
 4. Apply the Plastic Warp filter for shiny-ness
 
-# In the Attic
+## In the Attic
 
 The attic scene has a brick wall background and a lot of junk. To name a few:
 
@@ -768,7 +768,7 @@ The light bulb:
 13. The Glass layer should be Hard Light, feel free to brighten it
 14. Add an outer glow
 
-# Future Tech
+## Future Tech
 
 We're making a futuristic scanning machine with a grip, light source, screen, fancy UI, and speaker.
 
@@ -837,7 +837,7 @@ Light bar:
 4. Merge layers and add a Hue/Saturation adjustment to color it green
 5. A glow can be added with an Outer Glow layer style
 
-# The Great Outdoors
+## The Great Outdoors
 
 Painting the sky:
 
@@ -885,7 +885,7 @@ Adding leaves to the tree:
 5. Choose appropriate colors and paint the leaves onto the trees
 6. Add shading/highlights with dodge/burn tools
 
-# Still Life
+## Still Life
 
 This scene includes a skull, candle, books, and red cloth on a table.
 

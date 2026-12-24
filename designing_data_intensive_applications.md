@@ -2,15 +2,15 @@
 
 Notes on [Designing Data Intensive Applications](https://dataintensive.net) by Martin Kleppmann.
 
-# Part 1: Foundations of Data Sytems
+## Part 1: Foundations of Data Sytems
 
-## Reliable, Scalable, and Maintainable Applications
+### Reliable, Scalable, and Maintainable Applications
 
 Functional Requirements - what should the application do, such as allowing data to be stored,
 retrieved, searched, or processed.
 
-Non-functional Requirements - general properties like security, reliability, compliance, scalability,
-compatibility, and maintainability.
+Non-functional Requirements - general properties like security, reliability, compliance,
+scalability, compatibility, and maintainability.
 
 Reliability - making systems work correctly even when faults occur. Faults can be from hardware,
 software (bugs), humans. Fault-tolerance techniques can hide faults from end users.
@@ -23,7 +23,7 @@ Maintainability - making life easy for the engineering/operations team who work 
 via good abstractions to reduce complexity, making the system easier to modify/adapt, have good
 visibility into the system's health, have effective ways to manage health.
 
-## Data Models and Query Languages
+### Data Models and Query Languages
 
 Hierarchical Model - how data was represented, historically, as one big tree.
 
@@ -31,8 +31,8 @@ Relational Model - the Hierarchical Model wasn't good for representing many-to-m
 so this model was created to solve that problem. It represents data in tables (relations), where
 a row from one table can reference a row in another table.
 
-Document Databases - targets use cases where data comes in self-contained documents and relationships
-between one document and another are rare. Typically doesn't enforce a schema.
+Document Databases - targets use cases where data comes in self-contained documents and
+relationships between one document and another are rare. Typically doesn't enforce a schema.
 
 Graph Databases - targets use cases where anything is potentially related to everything. Typically
 doesn't enforce a schema.
@@ -47,44 +47,46 @@ for them, so they created their own database in GenBank.
 Full-text Search - information retrieval is a large specialist subject. Search indexes are covered
 later on in the book.
 
-## Storage and Retrieval
+### Storage and Retrieval
 
 OLTP - optimized for transaction processing. These systems are typically user-facing and may see
 a huge volume of requests. Application queries tend to touch only a small number of records, using
 a key, and the storage engine uses an index for the query. Disk seek time is usually the bottleneck.
 
-OLAP - optimized for analytics processing. These are Data Warehouses used by business analysts instead
-of end users. They handle lower volume of queries, but each query is typically demanding. Disk bandwidth
-is the bottleneck here. Queries scanning large number of rows means indexes are less relevant; it's
-more important to encode data very compactly to minimize how much is read from disk. Column-oriented
-storage achieves this.
+OLAP - optimized for analytics processing. These are Data Warehouses used by business analysts
+instead of end users. They handle lower volume of queries, but each query is typically demanding.
+Disk bandwidth is the bottleneck here. Queries scanning large number of rows means indexes are less
+relevant; it's more important to encode data very compactly to minimize how much is read from disk.
+Column-oriented storage achieves this.
 
 Log-structured - school of thought for OLTP, only permits appending to files and deleting obsolete
 files. Never updates a file that has been written. LevelDB, Cassandra, HBase, Lucene are examples.
-They turn random-access writes into sequential writes on disk, which enables higher throughput due to
-new high performant hard drives and SSDs.
+They turn random-access writes into sequential writes on disk, which enables higher throughput due
+to new high performant hard drives and SSDs.
 
 Update-in-place - school of thought for OLTP, treats disk as a set of fixed-size pages that can be
 overwritten. B-trees are mainly used for the data structure, used in all major relational databases.
 
-## Encoding and Evolution
+### Encoding and Evolution
 
 Encoding - programs typically work with data in memory. Often times, the data is either written to
 or read from a file (or over a network). There needs to be some kind of translation between those
 two representations. Translating data to a byte sequence is called encoding (also known as
-serialization or marshalling). The reverse is called decoding (parsing, deserialization, unmarshalling).
+serialization or marshalling). The reverse is called decoding (parsing, deserialization,
+unmarshalling).
 
 Rolling Upgrades - where new versions of a service is gradually deployed to a few nodes at a time,
-rather than deploying all nodes simultaneously. This allows releases to have zero downtime, encouraging
-more frequent/smaller deploys, making deploys less risky. Backwards/forwards compatible encoding
-is important for this.
+rather than deploying all nodes simultaneously. This allows releases to have zero downtime,
+encouraging more frequent/smaller deploys, making deploys less risky. Backwards/forwards compatible
+encoding is important for this.
 
 Evolvability - the ease of making changes to an application. Rolling upgrades, easier releases,
 and backwards compatible encoding are all properties that are beneficial to evolvability.
 
 Programming Language-Specific Encodings - APIs from programming languages that serialize their data
 structures from memory to bytes (for disk or network). These are usually restricted to the single
-programming language and fail to provide forward/backward compatibility, so they're not commonly used.
+programming language and fail to provide forward/backward compatibility, so they're not commonly
+used.
 
 Textual Formats - JSON, XML, CSV are widespread and can be very compatible depending on usage. They
 have optional schema languages. These formats are vague about datatypes, so you have to be careful
@@ -103,14 +105,14 @@ client finally decodes the response.
 Asynchronous Message Passing - where nodes communicate by sending each other encoded messages that
 are decoded by the recipient.
 
-# Part 2: Distributed Data
+## Part 2: Distributed Data
 
 Reasons you might want to distribute a database across multiple machines: scalability (spreading
 load across multiple machines to handle data volume, high read/write load), fault tolerance and
 high availability (application can still work even if one machine goes down), latency (for users
 around the world -- having servers in several locations will speed things up).
 
-## Replication
+### Replication
 
 Replication - means keeping a copy of the same data on multiple machines connected via a network.
 This keeps data geographically close to users (reduce latency), allows system to continue working
@@ -137,8 +139,8 @@ stale. Popular because it's easy to understand and there is no conflict resoluti
 
 Multi-Leader Replication - clients send each write to one of several leader nodes, any can accept
 writes. Leaders send streams of data change events to each other and to any follower nodes. More
-robust in presence of faulty nodes, network interruptions, and latency spikes. Harder to reason about
-and providing only very weak consistency guarantees.
+robust in presence of faulty nodes, network interruptions, and latency spikes. Harder to reason
+about and providing only very weak consistency guarantees.
 
 Leaderless Replication - clients send each write to several nodes, and read from several nodes in
 parallel to detect and correct nodes with stale data.
@@ -159,7 +161,7 @@ shouldn't later see the data from some earlier point in time.
 
 Consistent Prefix Reads - users should see data in a state that makes causal sense.
 
-## Partitioning
+### Partitioning
 
 Partitioning is necessary when you have so much data that storing/processing on a single machine is
 no longer feasible. Partitioning spreads data and query load evenly across machines. This requires
@@ -189,7 +191,7 @@ from single partition.
 Routing Queries to Partitions - range from simple partition-aware load balancing to sophisticated
 parallel query execution engines.
 
-## Transactions
+### Transactions
 
 Transactions - grouping several reads and writes together into a logical unit. Either every single
 operation is successful, or they all fail together. This is an abstraction layer that reduces a
@@ -202,15 +204,15 @@ cause data inconsistencies without transactions. It becomes much more difficult 
 database, instead of a simple transaction abort/rollback/retry.
 
 ACID - Atomicity, Consistency, Isolation, Durability. Atomic means something cannot be broken down
-into smaller parts. Consistency means you have invariants about your data. Isolation means concurrently
-executing transactions are isolated from each other to prevent race conditions. Durability means once
-a transaction is committed successfully, any data written is not forgotten even if there is a hardware
-fault or database crash.
+into smaller parts. Consistency means you have invariants about your data. Isolation means
+concurrently executing transactions are isolated from each other to prevent race conditions.
+Durability means once a transaction is committed successfully, any data written is not forgotten
+even if there is a hardware fault or database crash.
 
-Transaction Isolation - if two transactions touch different data, they can be run in parallel because
-there are no dependencies. Race conditions occur when one transaction depends on another, or if two
-transactions try to simultaneously modify the same data. Isolation makes your life easier by letting
-you pretend no concurrency is happening.
+Transaction Isolation - if two transactions touch different data, they can be run in parallel
+because there are no dependencies. Race conditions occur when one transaction depends on another, or
+if two transactions try to simultaneously modify the same data. Isolation makes your life easier by
+letting you pretend no concurrency is happening.
 
 Serializable Isolation - the database guarantees that transactions have the same effect as if they
 were run in serial, without any concurrency. This level of isolation has a higher cost, so some
@@ -230,8 +232,8 @@ Dirty Reads (race condition) - reading partially written data means that data is
 state. If a transaction rolls back, any partially written data may also need to be rolled back.
 
 Dirty Writes (race condition) - dirty writes cause race conditions such as simultaneous buyers to
-the same item, eg a single physical car for two buyers. It does not prevent the race condition between
-two counter increments.
+the same item, eg a single physical car for two buyers. It does not prevent the race condition
+between two counter increments.
 
 Read Skew (Non-Repeatable Reads, race condition) - client sees different parts of database at
 different parts in time. Prevented with snapshot isolation, which lets a transaction read from a
@@ -261,38 +263,38 @@ Two-Phase Locking (2PL) - standard implementation for serializable transactions,
 due to its performance. Normally, readers never block writers and writers never block readers. With
 2PL, writers block writers and readers. If two transactions try to write concurrently to the same
 object, a lock ensures the second writer must wait until the first is done. 2PL is similar, but has
-a stronger lock requirement. Several transactions are allowed to concurrently read the same object as
-long as nobody is writing to it. If someone wants to write, exclusive access is required.
+a stronger lock requirement. Several transactions are allowed to concurrently read the same object
+as long as nobody is writing to it. If someone wants to write, exclusive access is required.
 
-Serializable Snapshot Isolation (SSI) - new implementation that uses an optimistic approach, allowing
-transactions to proceed without blocking. When a transaction wants to commit, it's checked and aborted
-if the execution was not serializable.
+Serializable Snapshot Isolation (SSI) - new implementation that uses an optimistic approach,
+allowing transactions to proceed without blocking. When a transaction wants to commit, it's checked
+and aborted if the execution was not serializable.
 
-## The Trouble with Distributed Systems
+### The Trouble with Distributed Systems
 
 Problems that can occur in distributed systems:
 
-* Packets and replies over network may be lost or delayed.
-* Node's clock may be out of sync with other nodes. Don't rely on system clocks.
-* Process may pause at any point in execution or be declared dead by other nodes.
+- Packets and replies over network may be lost or delayed.
+- Node's clock may be out of sync with other nodes. Don't rely on system clocks.
+- Process may pause at any point in execution or be declared dead by other nodes.
 
 Distributed systems will have nodes that will fail, go slow, or not respond and time out. Partial
-failures happen all the time. We want to build tolerance of partial failures, so the system can still
-operate as a whole even while missing some parts.
+failures happen all the time. We want to build tolerance of partial failures, so the system can
+still operate as a whole even while missing some parts.
 
-First step is to detect partial failures. Distributed systems rely on timeouts. Even after detecting,
-there are still problems: no shared global variable, shared memory, or common knowledge between
-machines.
+First step is to detect partial failures. Distributed systems rely on timeouts. Even after
+detecting, there are still problems: no shared global variable, shared memory, or common knowledge
+between machines.
 
-## Consistency and Consensus
+### Consistency and Consensus
 
 Inconsistency - timing issue that occurs in replicated database. Looking at two database nodes at
 the same moment in time, you might see two different data values because write requests arrive
 on different nodes at different times.
 
 Eventual Consistency - most replicated databases provide this, if you stop writing to the database
-and wait, eventually all read requests will return the same value. Inconsistency is temporary. Another
-term for it is convergence.
+and wait, eventually all read requests will return the same value. Inconsistency is temporary.
+Another term for it is convergence.
 
 Linearizability - popular consistency model. As soon as one client completes a write, all clients
 reading from the database must be able to see the new value. It's a recency guarantee. Goal is to
@@ -312,7 +314,8 @@ irrevocable. Wide range of problems are reducible to consensus, including the be
 Linearizable Compare-and-Set Registers - register needs to atomically decide whether to set its
 value, based on whether its current value equals the parameter given in the operation.
 
-Atomic Transaction Commit - database must decide whether to commit or abort a distributed transaction.
+Atomic Transaction Commit - database must decide whether to commit or abort a distributed
+transaction.
 
 Total Order Broadcast - messaging system must decide on the order in which to deliver messages.
 
@@ -333,9 +336,9 @@ to choose a new leader.
 Outsourced Consensus - implemented by tools like ZooKeeper, which providers outsourced consensus
 along with failure detection and membership service.
 
-# Part 3: Derived Data
+## Part 3: Derived Data
 
-## Batch Processing
+### Batch Processing
 
 Services (online systems) - service waits for a request/instruction from client to arrive. When
 received, service handles as quickly as possible and sends response back. Response time is primary
@@ -362,8 +365,8 @@ effects. While Unix tools work with `stdin` and `stdout`, MapReduce jobs read/wr
 distributed filesystem. It uses Mapper and Reducer callback functions.
 
 Partitioning - In MapReduce, mappers are partitioned according to input file blocks. Output of
-mappers is repartitioned, sorted, merged into a number of reducer partitions. This brings all related
-data together in same place.
+mappers is repartitioned, sorted, merged into a number of reducer partitions. This brings all
+related data together in same place.
 
 Fault Tolerance - MapReduce writes to disk frequently, making it easy to recover from individual
 failed task without restarting the entire job. It also slows down executing in the failure-free
@@ -391,21 +394,22 @@ done reading the entire input and when a job will eventually complete.
 Unbounded Input Data - how do you deal with never-ending streams of data? That's where stream
 processing (next chapter) comes in.
 
-## Stream Processing
+### Stream Processing
 
 Stream Processing - similar to batch processing, it's a system that takes in input and runs it
 through jobs to produce outputs. Streams are near real-time, operating on events shortly after they
-occur. Input is continuous and unbounded. Message brokers and event logs serve as streaming equivalent
-of a filesystem.
+occur. Input is continuous and unbounded. Message brokers and event logs serve as streaming
+equivalent of a filesystem.
 
 AMQP/JMS-style Message Broker - assigns individual messages to consumers. Consumers acknowledge
 messages when they have been processed. Messages are deleted from broker after acknowledgement.
 It's an asynchronous form of RPC. An example is a task queue, order is not important and there's no
 need to go back and read old messages after processing.
 
-Log-based Message Broker - assigns messages in a partition to the same consumer node. Delivers messages
-in the same order. Parallelism achieved through partitioning. Consumers track progress by checkpointing
-offset of last message processed. Broker retains messages on disk, so you can retrieve old messages.
+Log-based Message Broker - assigns messages in a partition to the same consumer node. Delivers
+messages in the same order. Parallelism achieved through partitioning. Consumers track progress by
+checkpointing offset of last message processed. Broker retains messages on disk, so you can retrieve
+old messages.
 
 Where Streams Come From - user activity events, sensors providing periodic readings, data feeds
 are natural streams. Writes to databases can be thought of as a stream, by capturing the changelog.

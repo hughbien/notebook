@@ -7,7 +7,7 @@ The two goals for this book:
 1. Have a more complete understanding of Ruby exception handling
 2. Have patterns/idioms to implement robust failure handling strategies
 
-# What is a Failure?
+## What is a Failure?
 
 Exception - occurrence of abnormal condition during execution
 
@@ -15,15 +15,15 @@ Failure - inability of software element to satisfy its purpose
 
 Error - presence in software element not satisfying its specification
 
-Methods have a contract with their callers. A method has failed when it fails to fulfill this contract.
-A contract states "given the following inputs, I promise to return certain outputs and/or cause
-certain side-effects". The caller ensures the methods preconditions (inputs). The method ensures its
-postconditions (outputs and side-effects). The method also ensures the invariant of its object (state
-of the object).
+Methods have a contract with their callers. A method has failed when it fails to fulfill this
+contract. A contract states "given the following inputs, I promise to return certain outputs and/or
+cause certain side-effects". The caller ensures the methods preconditions (inputs). The method
+ensures its postconditions (outputs and side-effects). The method also ensures the invariant of its
+object (state of the object).
 
 Failures may have many reasons. A robust program needs a plan for handling exceptional conditions.
 
-# Life-Cycle of an Exception
+## Life-Cycle of an Exception
 
 Ruby uses `raise` or `fail` to raise exceptions. They're synonyms. Raising seems to be more popular
 now in Ruby codebases.
@@ -114,7 +114,7 @@ end
 Uncaught exceptions are handled by Ruby, which will print the stack trace and terminate the program.
 In non-main threads, the thread terminates and the exception is re-raised when another thread joins.
 
-# Responding to Failures
+## Responding to Failures
 
 *Failure flags and benign values* can be used, such as returning nil:
 
@@ -170,12 +170,13 @@ end
 ```
 
 *Use the Circuit Breaker pattern*. It's a mechanism that controls operations. It has three states:
-closed which allows subsystems to operate normally. A counter tracks number of failures. When threshold
-is exceeded, it enters the open state -- subsystem is not permitted to operate. After a timeout or
-human intervenes, it enters the half-open state where the subsystem is in probation and a single
-failure will send it back into the open state.
+closed which allows subsystems to operate normally. A counter tracks number of failures. When
+threshold is exceeded, it enters the open state -- subsystem is not permitted to operate. After a
+timeout or human intervenes, it enters the half-open state where the subsystem is in probation and a
+single failure will send it back into the open state.
 
-*Exit the program.* Call exit with a non-zero value to exit with an error code. These are equivalent:
+*Exit the program.* Call exit with a non-zero value to exit with an error code. These are
+equivalent:
 
 ```ruby
 exit 1
@@ -186,7 +187,7 @@ abort "Uh oh"
 
 ```
 
-# Alternatives to Exceptions
+## Alternatives to Exceptions
 
 *Sideband data* is a secondary channel of communication for reporting meta information about the
 status of a process. The simplest sideband is using multiple return values or a struct:
@@ -236,11 +237,11 @@ class Provisionment
 end
 ```
 
-# Your Failure Handling Strategy
+## Your Failure Handling Strategy
 
 Exceptions shouldn't be expected. They should be used only for exceptional situations. Ask yourself,
-will this code still run if I remove all exception handling? If the answer is no, maybe the exceptions
-are being used in non-exceptional cases.
+will this code still run if I remove all exception handling? If the answer is no, maybe the
+exceptions are being used in non-exceptional cases.
 
 Use `throw` for expected cases:
 
@@ -295,10 +296,10 @@ Should a library attempt to recover when something goes wrong? Not usually, but 
 leave information as clean and harmless a state as possible. A method's *exception safety* describes
 how it will behave in the presence of exceptions:
 
-* weak guarantee - if exception is raised, object will be left in consistent state
-* strong guarantee - if exception is raised, object will be rolled back to its beginning state
-* nothrow guarantee - no exceptions will be raised, if one is it will be handled internally
-* no guarantee
+- weak guarantee - if exception is raised, object will be left in consistent state
+- strong guarantee - if exception is raised, object will be rolled back to its beginning state
+- nothrow guarantee - no exceptions will be raised, if one is it will be handled internally
+- no guarantee
 
 Note that consistency just means the object can operate without crashing or exhibiting undefined
 behavior. It doesn't mean the object is valid -- its business rules are met.

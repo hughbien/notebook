@@ -13,7 +13,8 @@ of sync with real state.
 <https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA>
 
 **How it works:**
-```
+
+```text
 HTML: <button aria-expanded="false">Menu</button>
 CSS:  button[aria-expanded="true"] { ... }
                   ^ single source of truth for both
@@ -21,6 +22,7 @@ CSS:  button[aria-expanded="true"] { ... }
 ```
 
 **Examples:**
+
 ```css
 /* Style an accordion trigger when expanded */
 [aria-expanded="true"] { background: #eef; }
@@ -47,7 +49,8 @@ in a line" problem that used to require floats/hacks.
 **Docs:** <https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout>
 
 **How it works:**
-```
+
+```text
         main axis (justify-content) →
       ┌──────────────────────────────┐
       │ [item1]  [item2]  [item3]    │  ↕ cross axis
@@ -56,6 +59,7 @@ display: flex on the container; flex-* props on children
 ```
 
 **Examples:**
+
 ```css
 .container {
   display: flex;
@@ -88,7 +92,8 @@ with nesting.
 **Docs:** <https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout>
 
 **How it works:**
-```
+
+```text
 grid-template-columns: 1fr 2fr 1fr
 grid-template-rows: auto 1fr auto
 
@@ -102,6 +107,7 @@ grid-template-rows: auto 1fr auto
 ```
 
 **Examples:**
+
 ```css
 .container {
   display: grid;
@@ -143,7 +149,8 @@ GPU-accelerated).
 and <https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions>
 
 **How it works:**
-```
+
+```text
 transition: interpolates between two states (A → B) on a trigger (e.g. :hover)
 
 @keyframes: defines a timeline of states, animation plays it (once or looped)
@@ -153,6 +160,7 @@ state A               state C                 state B
 ```
 
 **Examples:**
+
 ```css
 /* Transition: simplest case, animate on hover */
 .button {
@@ -190,14 +198,18 @@ variables, and responsive to the component's own size rather than the viewport. 
 leakage/collision and "global CSS doesn't know about my component boundaries."
 
 **Docs:**
+
 - Custom properties: <https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables>
-- Container queries: <https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries>
+- Container queries:
+  <https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries>
 - `:is()` / `:where()`: <https://developer.mozilla.org/en-US/docs/Web/CSS/:is>
 - Native nesting: <https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting>
-- Shadow DOM (hard scoping): <https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM>
+- Shadow DOM (hard scoping):
+  <https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM>
 
 **How it works:**
-```
+
+```text
 ┌─ .card (container) ───────────────────┐
 │  --card-padding: 1rem;   ← theming    │
 │                                       │
@@ -208,6 +220,7 @@ leakage/collision and "global CSS doesn't know about my component boundaries."
 ```
 
 **Examples:**
+
 ```css
 /* Custom properties: design tokens scoped to a component, overridable per-instance */
 .card {

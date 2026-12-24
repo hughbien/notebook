@@ -4,19 +4,19 @@ Build, ship, run your applications everywhere. Book by Rob Isenberg.
 
 Docker provides:
 
-* a holistic view of your app - dependencies like Redis or databases are described and included
+- a holistic view of your app - dependencies like Redis or databases are described and included
   as a fundamental part of your app
-* single-command app install and setup - go from zero to running an app in minutes
-* easy version management of dependencies
-* huge ecosystem - Nginx/Redis/Postgres/Node and so on are already packaged and ready to go
-* simulate production locally
-* deployment standardization
-* reliability and resiliency features - clusters are self-healing
-* reducing infrastructure costs - containers are lighter weight than VMs
+- single-command app install and setup - go from zero to running an app in minutes
+- easy version management of dependencies
+- huge ecosystem - Nginx/Redis/Postgres/Node and so on are already packaged and ready to go
+- simulate production locally
+- deployment standardization
+- reliability and resiliency features - clusters are self-healing
+- reducing infrastructure costs - containers are lighter weight than VMs
 
-# Part 1: Development
+## Part 1: Development
 
-## Introduction
+### Introduction
 
 Search "Docker for Mac" or your system and follow the install instructions. You should be able to
 run `docker version` after.
@@ -27,34 +27,34 @@ A container is an isolated/sandboxed execution environment. It relies on virtual
 built into the Linux kernel. Containers can be started/paused/resumed/stopped. Containers are closer
 to the metal than VMs.
 
-To start a container, you need to supply it with some specific environment or context. An image
-is what makes the container unique. It determines the filesystem, env variables, commands to run,
-etc... An image can be spawned into as many containers as you want, that all look the same. An
-image is like a factory for creating specific containers. Images are like abstract classes. Containers
-are like instances of that class.
+To start a container, you need to supply it with some specific environment or context. An image is
+what makes the container unique. It determines the filesystem, env variables, commands to run,
+etc... An image can be spawned into as many containers as you want, that all look the same. An image
+is like a factory for creating specific containers. Images are like abstract classes. Containers are
+like instances of that class.
 
 To run a Ruby application without Ruby installed:
 
-```
+```text
 $ docker run ruby:2.6 ruby -e "puts :hello"
 ```
 
 Docker run uses the format: `docker run [OPTIONS] <image> <command>`. The last command can be split:
 
-* `docker run ruby:2.6` - run a container based on the `ruby:2.6` image
-* `ruby -e puts ":hello"` - what to run inside the container
+- `docker run ruby:2.6` - run a container based on the `ruby:2.6` image
+- `ruby -e puts ":hello"` - what to run inside the container
 
 Docker creates a new container on each run. Use `docker ps` to list running containers. Use the
 `-a` option to get all containers, including stopped ones. Remove containers with `docker rm <id>`.
 You can also use the `--rm` option to remove a container after running the command:
 
-```
+```text
 $ docker run --rm ruby:2.6 ruby -e "puts :hello"
 ```
 
 To run multiple commands, you can start a container running an interactive Bash shell.
 
-```
+```text
 $ docker run -i -t --rm -v ${PWD}:/usr/src/app ruby:2.6 bash
 # cd /usr/src/app
 # gem install rails
@@ -68,13 +68,13 @@ mount a volume, sharing the local filesystem with the container.
 The `-i` option is for input, so that our container can forward input. The `-t` option is to run a
 long lived process (bash shell). `-it` is common together to run an interactive process.
 
-## Running a Rails App in a Container
+### Running a Rails App in a Container
 
 A `Dockerfile` is a blueprint used for creating images. Remember that images are used to create
 containers. A Dockerfile is made up of various instructions like: `FROM`, `RUN`, `COPY`, `WORKDIR`.
 Here's a basic one for a Rails app:
 
-```
+```text
 FROM ruby:2.6
 
 RUN apt-get update -yqq
@@ -97,13 +97,13 @@ filesystem. This copies our Rails application source code. It is always relative
 `WORKDIR` sets a working directory. Whenever Docker spins up this container that's produced by
 this image, the working directory is where it `cd`s into.
 
-```
+```text
 $ docker build [options] path/to/build/directory
 ```
 
 Docker will print out an Image ID. Use `docker images` to get a list of images.
 
-```
+```text
 $ docker run -p 3000:3000 <our custom image id> bin/rails s -b 0.0.0.0
 ```
 
@@ -115,26 +115,26 @@ Something like `-p 80:3000` would map local 80 to container's 3000.
 We use `-b 0.0.0.0` to bind to all IP addresses. Without it, the Rails server would only handle
 traffic coming from localhost.
 
-## Fine-Tuning Our Rails Image
+### Fine-Tuning Our Rails Image
 
 Use `docker tag <image id> <name>` to name an image. The tag name can include the image/repository
 name and a tag.
 
-```
+```text
 $ docker tag a1df0eddba18 railsapp
 $ docker tag railsapp railsapp:1.0
 ```
 
 Use the `-t` option to tag an image with the `build` command. After tagging, it's easier to run:
 
-```
+```text
 $ docker run -p 3000:3000 railsapp:1.0 bin/rails s -b 0.0.0.0
 ```
 
 There's a `CMD` command, which can be used to execute a default command. So we don't always have to
 specify `bin/rails s`:
 
-```
+```text
 CMD ["bin/rails", "s", "-b", "0.0.0.0"]
 ```
 
@@ -144,7 +144,7 @@ always override what command to run.
 
 To exclude files/directories use a `.dockerignore` file:
 
-```
+```text
 .git
 .gitignore
 log/*
@@ -158,7 +158,7 @@ busting works for subsequent commands, that is if a command higher up changes th
 commands also has its cache invalidated. It's recommended to run `apt-get install` commands in
 a single line to get around this:
 
-```
+```text
 RUN apt-get update -yqq && apt-get install -yqq -- no-install-recommends \
   nodejs \
   vim
@@ -167,7 +167,7 @@ RUN apt-get update -yqq && apt-get install -yqq -- no-install-recommends \
 It's useful to copy over the Gemfile and bundle install before anything else, that way a README
 change won't trigger having to re-build all gem dependencies:
 
-```
+```text
 COPY Gemfile* /usr/src/app/
 WORKDIR /usr/src/app
 RUN bundle install
@@ -177,11 +177,11 @@ COPY . /usr/src/app/
 
 Docker images can have labels, set via `LABEL key=value`. This is useful for metadata:
 
-```
+```text
 LABEL maintainer="rob@DockerForRailsDevelopers.com"
 ```
 
-## Describing Our App Declaratively
+### Describing Our App Declaratively
 
 Docker Compose manages an application that needs several different containers to work together.
 It's declarative. It manages creating/destroying resources needed for the app. Start by creating
@@ -205,7 +205,7 @@ build our image. The `path` is relative to the `docker-compose.yml` file. Ports 
 We need to turn off Ruby's output buffering, since it doesn't play well with Compose. Update
 `config/boot.rb` so that `$stdout.sync = true`. Next run:
 
-```
+```text
 $ docker-compose up
 ```
 
@@ -260,9 +260,9 @@ services.
 network/volumes. If you just want to remove the app's container, use `rm`. `docker system prune` is
 useful to free up resources.
 
-## Beyond the App: Redis
+### Beyond the App: Redis
 
-```
+```text
 $ docker run --name redis-container redis
 ```
 
@@ -277,7 +277,7 @@ redis:
 This service is a lot simpler, it just uses a pre-existing image named `redis`. We don't need to
 specify a port or volume. Connect to it with:
 
-```
+```text
 $ docker-compose run --rm redis redis-cli -h redis
 ```
 
@@ -285,7 +285,7 @@ This starts the REPL, but how does it connect to our server? Docker Compose crea
 for our app. All containers are connected to the app's network and can communicate with each
 other. Containers can communicate outside themselves using TCP/IP.
 
-```
+```text
 $ docker network ls
 ```
 
@@ -294,7 +294,7 @@ All networks have built in DNS name resolution. So to talk to our web service, w
 
 That means our Rails app can talk to it by connecting via the same hostname.
 
-## Adding a Database: Postgres
+### Adding a Database: Postgres
 
 Let's add Postgres:
 
@@ -309,13 +309,13 @@ database:
 
 The `environment` property lets you set environment variables in your container.
 
-```
+```text
 $ docker-compose up -d database
 ```
 
 Connect to it via:
 
-```
+```text
 $ docker-compose run --rm database psql -U postgres -h database
 ```
 
@@ -325,13 +325,13 @@ the `docker-compose.yml` file. We should secure these settings, since we can't c
 
 Create a `.env/development/web` file:
 
-```
+```text
 DATABASE_HOST=database
 ```
 
 And create a `.env/development/database` file:
 
-```
+```text
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=some-long-secure-password
 POSTGRES_DB=myapp_development
@@ -350,8 +350,8 @@ database:
 ```
 
 But data can't reside in the container, which is ephemeral. It can be decoupled by persisting in
-volumes. We've seen a local volume. For this case, it's better to use a named volume: a self-contained
-bucket of file storage completely managed by Docker.
+volumes. We've seen a local volume. For this case, it's better to use a named volume: a
+self-contained bucket of file storage completely managed by Docker.
 
 ```yml
 database:
@@ -364,18 +364,18 @@ volumes:
 
 Now our data will be persistent across container deletion/creation.
 
-## Testing in a Dockerized Environment
+### Testing in a Dockerized Environment
 
 Add RSpec to your Gemfile and use `docker-compose` to rebuild your image. To run tests:
 
-```
+```text
 $ docker-compose exec web bin/rails generate rspec:install
 $ docker-compose exec web bin/rails spec
 ```
 
 It's simply a matter of running `exec` on an existing container.
 
-## Advanced Gem Management
+### Advanced Gem Management
 
 With the current approach, anytime a change is made to `Gemfile`, all gems are reinstalled from
 scratch. This happens because Docker/Bundler are conflicting. Bundler was designed for a long
@@ -384,7 +384,7 @@ the Docker cache.
 
 You can use a Gem Cache Volume:
 
-```
+```text
 COPY Gemfile* /usr/src/app/
 WORKDIR /usr/src/app
 
@@ -404,13 +404,13 @@ web:
 
 Now Gem installations will be cached between builds. If you add a new gem, you can simply run:
 
-```
+```text
 $ docker-compose exec web bundle install
 ```
 
-# Part 2: Production
+## Part 2: Production
 
-## Introduction
+### Introduction
 
 Operations involves:
 
@@ -433,7 +433,7 @@ Terraform is a provisioning tool, but it has lightweight capabilities for config
 people can make do with using it to configure their host server before letting Docker containers
 do the rest.
 
-## Preparing for Production
+### Preparing for Production
 
 Copy the `.env/development` file to `.env/production`. If your Rails app has assets, be sure to
 precompile it. Copy over `Dockerfile` to `Dockerfile.prod`, make any changes to it that will differ
@@ -442,19 +442,19 @@ from development such as the assets precompile step.
 Create a <https://hub.docker.com> account if you don't already have one. This is a Docker Registry,
 you can also host your own registry. The URL convention for an image is:
 
-```
+```text
 [<registry hostname>[:port]/]<username>/<image name>[:<tag>]
 ```
 
 Build a production image like:
 
-```
+```text
 $ docker build -f Dockerfile.prod -t username/myapp_web:prod .
 ```
 
 Next, push it up:
 
-```
+```text
 $ docker login
 $ docker push username/myapp_web:prod
 ```

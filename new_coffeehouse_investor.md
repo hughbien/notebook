@@ -18,21 +18,21 @@ financial advice, there's five about mountain climbing or cooking recipes.
 
 The "Coffeehouse Portfolio" from the website (with index funds) is:
 
-* 40% VBMFX: Fixed Income
-* 10% VFINX: US Large Cap
-* 10% VIVAX: US Large Cap/Value
-* 10% NAESX: US Small Cap
-* 10% VISVX: US Small Cap/Value
-* 10% VGTSX: International
-* 10% VGSIX: REITS
+- 40% VBMFX: Fixed Income
+- 10% VFINX: US Large Cap
+- 10% VIVAX: US Large Cap/Value
+- 10% NAESX: US Small Cap
+- 10% VISVX: US Small Cap/Value
+- 10% VGTSX: International
+- 10% VGSIX: REITS
 
 There's also a simpler, 3-fund portfolio:
 
-* 33% VBMFX: Fixed Income
-* 34% VTSMX: US Stock
-* 33% VGTSX: International Stock
+- 33% VBMFX: Fixed Income
+- 34% VTSMX: US Stock
+- 33% VGTSX: International Stock
 
-# The Coffeehouse Investor
+## The Coffeehouse Investor
 
 This book does not show you how to pick hot funds or cool stocks. It just explains the three
 guidelines mentioned above.
@@ -49,7 +49,7 @@ He mentions the three guidelines again:
 
 If you do these three things, you'll be able to reach your financial goals.
 
-# This Thing Called Risk
+## This Thing Called Risk
 
 Eliminate the risk you can control and reduce the risk you can't. Asset allocation just means
 dividing your assets up in the right proportions among stocks, bonds, and cash.
@@ -61,21 +61,21 @@ allocations:
 
 20-45 Conservative/Aggressive
 
-* Cash 10/0%
-* Bonds 20/0%
-* Stocks 70/100%
+- Cash 10/0%
+- Bonds 20/0%
+- Stocks 70/100%
 
 40-60 Conservative/Aggressive
 
-* Cash 10/5%
-* Bonds 40/15%
-* Stocks 50/80%
+- Cash 10/5%
+- Bonds 40/15%
+- Stocks 50/80%
 
 60+ Conservative/Aggressive
 
-* Cash 10/10%
-* Bonds 70/30%
-* Stocks 20/60%
+- Cash 10/10%
+- Bonds 70/30%
+- Stocks 20/60%
 
 There are two types of investment risk: inflation and stock market volatility. Inflation is when
 living expenses increase faster than income generated from investments. Stock market volatility is
@@ -88,15 +88,15 @@ Inflation eats away your purchasing power slowly every year. College tuition, ca
 these go up in price over the long-term. That's why it's important to invest your money instead of
 letting it sit in cash.
 
-# Approximating the Stock Market Average
+## Approximating the Stock Market Average
 
 The collective return of all publicly traded companies is measured via indexes like the S&P 500.
 Wall Street tries to beat this index and charge you a fee for their services. Schulteis argues that
 they can't.
 
-* Only 27% of all managed funds beat the stock market average during the last 15 year period
-* Only 55% beat the stock market during the last 10 year period
-* Only 36% beat the stock market during the last 3 year period
+- Only 27% of all managed funds beat the stock market average during the last 15 year period
+- Only 55% beat the stock market during the last 10 year period
+- Only 36% beat the stock market during the last 3 year period
 
 These statistics would be worse if fees were included.
 
@@ -106,14 +106,14 @@ many companies. An index fund is a mutual fund that mimics a benchmark - like in
 market as a whole (investing in all public companies). They also have lower fees because managers
 don't do the work to pick stocks.
 
-# Building a Common Stock Portfolio
+## Building a Common Stock Portfolio
 
 The simplest approach to diversifying your stock market investments is to invest in one index fund
 that represents the entire stock market. You can also divide stock holdings into three groups:
 
-* large company stocks
-* small company stocks
-* international stocks
+- large company stocks
+- small company stocks
+- international stocks
 
 You can build a stock portfolio with three index funds that represent these benchmarks. Doing this
 will take diversification one step further. You can also customize based on your risk tolerance.
@@ -122,17 +122,17 @@ volatility and more income from dividends.
 
 You can take diversification one step further with six index funds for your stock allocation:
 
-* large company
-* large company value
-* small company
-* small company value
-* international
-* REITS (real estate investment trusts)
+- large company
+- large company value
+- small company
+- small company value
+- international
+- REITS (real estate investment trusts)
 
 It's important to rebalance your portfolio to respect your diversification. One fund may do better
 than another over a year, but it will eventually revert to the mean.
 
-# My Favorite Piece of Pie
+## My Favorite Piece of Pie
 
 The biggest piece of the investment pie is compounding. From 1978 to 2007, a $10,000 investment in
 the stock market average would grow to $386,140. 40% was due to stock prices rising. The other 60%
@@ -141,7 +141,7 @@ was due to reinvestments of dividends.
 Dividends are the profits that a company shares each quarter to its shareholders. Most companies do
 so (but not all). Recipients can take this as a check or reinvest by buying more shares.
 
-# Saving It
+## Saving It
 
 This entire book is useless if we can't strike a balance between saving and spending. We should be
 fully aware of how much we should be saving to reach our financial goals.
@@ -152,7 +152,7 @@ might scare some people into delaying their financial planning. This shouldn't h
 It's not worth making your life miserable today so you can retire in style tomorrow. Strike a
 balance!
 
-# Life, Logic, and Paradoxes
+## Life, Logic, and Paradoxes
 
 The less time you spend trying to learn everything about stocks, bonds, and mutual funds - the
 better off you are.
@@ -162,7 +162,7 @@ portfolio. The less you pay in expenses and taxes, the better off you are. That'
 
 Schulteis warns us not to pay managers large fees for sophisticated funds.
 
-# Travels of a Coffeehouse Investor
+## Travels of a Coffeehouse Investor
 
 When is enough enough? You can keep chasing higher returns, but at some point you'll have to stop
 the researching and stick to your plan.
@@ -176,7 +176,7 @@ Anyone's success at beating the market is more attributable to luck than stock-p
 So do you stay put with a stock, or continually switch it for the next "hot" stock pick? Schulteis
 suggests you buy and hold your index funds and let time do its thing.
 
-# Spending It
+## Spending It
 
 Establish a financial plan and make adjustments along the way. The asset allocation you choose today
 may not be the same as you near your retirement. As the stock market fluctuates, you'll want to
@@ -186,7 +186,7 @@ Keep track of your burn rate. Are you spending your financial resources in a way
 you worked so hard to save it? When you keep track of it, you can figure out how much money you'll
 need when you retire.
 
-# Index Funds and Beyond
+## Index Funds and Beyond
 
 The secret to building a successful common-stock portfolio isn't to "beat the stock market" over the
 next two years, it is to capture the entire return over the next two decades. That's why index funds
@@ -199,7 +199,7 @@ day on stock exchanges. Traditional index funds are bought/sold once a day.
 Bonds and other fixed income investments can play an important role in your portfolio by reducing
 risk and generating income during retirement years.
 
-# Let's Have Some Fun
+## Let's Have Some Fun
 
 When you're working hard each day to save money, you owe it to yourself **not** to have fun by
 playing the stock market. Look for fun somewhere else - don't gamble your money.
@@ -208,7 +208,7 @@ Schulteis invests in individual stocks himself - but he advises not do invest mo
 percent of your total portfolio this way. At year end, compare your stock picks with the stock
 market average. This will give you some appreciation of index funds.
 
-# The Journey Continues
+## The Journey Continues
 
 The purpose of The New Coffeehouse Investor is to help you get on with your life by introducing
 these three guidelines (again!):

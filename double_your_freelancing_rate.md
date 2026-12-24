@@ -3,15 +3,15 @@
 A short guide on how to raise your freelancing rates by delivering more to your clients by Brennan
 Dunn. It's available at <http://doubleyourfreelancingrate.com/>.
 
-# Week 1: Study and Reflection
+## Week 1: Study and Reflection
 
 Don't confuse personal vanity with value. For example, you want to buy a shiny red car sports car in
 your 40s to look awesome. If a salesman came by and try to sold a car to you by pitching:
 
-* factories are LEED certified
-* workers given more time off than legally required
-* use innovative manufacturing process
-* car is lighter due to absence of heavy metals
+- factories are LEED certified
+- workers given more time off than legally required
+- use innovative manufacturing process
+- car is lighter due to absence of heavy metals
 
 The salesman is selling features instead focusing on what you really want.
 
@@ -54,40 +54,42 @@ budgets are determined by prior research clients do for the "going rate".
 Dunn uses the example of a restaurant owner who wants a new website. Instead of focusing on
 technical terms like CMS or Google Maps, focus on the experiential and economic factors.
 
-* Ask why the current website is insufficient?
-* Be responsive and dig deeper to find the underlying issue.
-* Quantify key metrics like number of walk-ins, sales, word of mouth, referrals.
+- Ask why the current website is insufficient?
+- Be responsive and dig deeper to find the underlying issue.
+- Quantify key metrics like number of walk-ins, sales, word of mouth, referrals.
 
 Some good starting points that Dunn offers:
 
-* Why do you want this built?
-* What are the economic implications of it not being built?
-* What is the economic potential of a successful completion?
-* What research went into determining the necessity of this project?
-* Why weren't you able to do this yourself or internally?
-* What are the time constraints and why?
-* How and when will you be able to determine the success of this project?
+- Why do you want this built?
+- What are the economic implications of it not being built?
+- What is the economic potential of a successful completion?
+- What research went into determining the necessity of this project?
+- Why weren't you able to do this yourself or internally?
+- What are the time constraints and why?
+- How and when will you be able to determine the success of this project?
 
 After your client answers these questions, put together a **roadmap** of tasks ordered by those with
 most immediate value to the business. Then estimate complexity. Ask the client to determine which
 task to include in this contract to fit their budget. Negotiate on scope, not on your rate.
 
-# Week 2: Putting It In Action
+## Week 2: Putting It In Action
 
 This week:
 
-* determine new rate based on lifestyle
-* redo sales site (copy, headline, call to actions)
-* determine sales strategy
-* determine tactics to handle negotiation
-* figure out how to deliver more value to clients
+- determine new rate based on lifestyle
+- redo sales site (copy, headline, call to actions)
+- determine sales strategy
+- determine tactics to handle negotiation
+- figure out how to deliver more value to clients
 
 Figure out MoneyPerWeek (how much you need per week to live), WeeksOff (weeks off per year),
 HoursPerWeek (hours to work per week).
 
-    MoneyPerWeek * 52 (weeks) * 1.5 (taxes, savings) 
-    ------------------------------------------------
-              (52 - WeeksOff) * HoursPerWeek
+```text
+MoneyPerWeek * 52 (weeks) * 1.5 (taxes, savings) 
+------------------------------------------------
+          (52 - WeeksOff) * HoursPerWeek
+```
 
 Copy is the most important thing on a website. Sell to your clients using experiential and economic
 factors instead of technical details. Make your call to action stand out. Don't make it painful to
@@ -96,20 +98,20 @@ authority in your field.
 
 Some tips:
 
-* use short headlines that promise something
-* people skim instead of read, use headlines and lists and short paragraphs
-* include catalog of problems you've solved and how you solved them
-* put rate on homepage to weed out cheap clients
-* make contacting as painless as possible
-* have a personable biography
-* augment technical offering by how/why it will affect client's business
+- use short headlines that promise something
+- people skim instead of read, use headlines and lists and short paragraphs
+- include catalog of problems you've solved and how you solved them
+- put rate on homepage to weed out cheap clients
+- make contacting as painless as possible
+- have a personable biography
+- augment technical offering by how/why it will affect client's business
 
 Your proposal should include the roadmap along with a section that details:
 
-* what's it like working with you
-* include your rate
-* estimated time/cost
-* requirements you have like response time
+- what's it like working with you
+- include your rate
+- estimated time/cost
+- requirements you have like response time
 
 Put the ball in their court in terms of budget. Let them cut down on scope to reduce the budget.
 

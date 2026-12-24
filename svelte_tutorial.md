@@ -2,7 +2,7 @@
 
 Notes from the [Svelte Tutorial](https://svelte.dev/tutorial/basics).
 
-# Introduction
+## Introduction
 
 Svelte is a tool for making interactive web apps, similar to other frontend frameworks. Svelte
 compiles your JavaScript at build time, instead of including a large runtime library.
@@ -44,7 +44,7 @@ const app = new App({
 });
 ```
 
-# Reactivity
+## Reactivity
 
 When a component's variable changes, Svelte automatically updates the UI. **It must change via
 the `=` assignment operator**, note that `+=` or `-=` works too.
@@ -84,7 +84,7 @@ foo.bar = 'baz';
 
 The above won't update references to `obj.foo.bar`, it needs an `obj = obj` somewhere.
 
-# Props
+## Props
 
 Component props are prefixed with `export`:
 
@@ -99,7 +99,7 @@ Component props are prefixed with `export`:
 <Nested {...obj} /> <!-- spreads an object as props, in a component all props can be accessed by $$props -->
 ```
 
-# Logic
+## Logic
 
 Svelte templates can express logic:
 
@@ -131,7 +131,8 @@ Svelte templates can express logic:
 
 `#` is used on opening tags, `/` on closing tags, and `:` are continuation tags.
 
-It's a good idea to add ids to looped elements, so Svelte knows which element to add/remove on updates:
+It's a good idea to add ids to looped elements, so Svelte knows which element to add/remove on
+updates:
 
 ```html
 {#each things as thing (thing.id)}
@@ -157,7 +158,7 @@ To work with promises, use `await`:
 {/await}
 ```
 
-# Events
+## Events
 
 Events use the `on:` directive.
 
@@ -172,9 +173,9 @@ Svelte has modifiers for common actions too, so you can do something like:
 <button on:click|preventDefault>Click Me</button>
 ```
 
-Modifiers are: `preventDefault`, `stopPropagation`, `passive` (improves performance on touch/wheel events),
-`capture` (fire handler on capture instead of bubble), `once` (removes trigger after running once),
-`self` (only trigger if event.target is itself). Modifiers can be combined: `on:click|once|capture={...}`.
+Modifiers are: `preventDefault`, `stopPropagation`, `passive` (improves performance on touch/wheel events), `capture` (fire handler on capture instead
+of bubble), `once` (removes trigger after running once), `self` (only trigger if event.target is itself).
+Modifiers can be combined: `on:click|once|capture={...}`.
 
 Components can dispatch custom events:
 
@@ -201,7 +202,7 @@ Custom events don't bubble, they'll need to be forwarded manually. As a shortcut
 specify `on:message` without a handler on a component and its default will be to forward it to
 parent components. This works with al events, including DOM ones like `on:click` too.
 
-# Bindings
+## Bindings
 
 Binding is done with the `bind:` directive:
 
@@ -219,8 +220,7 @@ Binding is done with the `bind:` directive:
 <div contenteditable="true" bind:innerHTML={html}></div> <!-- textContent works too -->
 ```
 
-Block level elements have `clientWidth`, `clientHeight`, `offsetWidth`, and `offsetHeight` properties
-you can bind too also.
+Block level elements have `clientWidth`, `clientHeight`, `offsetWidth`, and `offsetHeight` properties you can bind too also.
 
 `this` is a special binding so your JavaScript can have access to the element:
 
@@ -239,10 +239,10 @@ you can bind too also.
 Component props may also be binded. If the value changes in one component, it will be changed in
 both parent and child components.
 
-# Lifecycle
+## Lifecycle
 
-`onMount` - runs after component is first rendered in DOM. If function is returned here, that function
-is called when component is destroyed.
+`onMount` - runs after component is first rendered in DOM. If function is returned here, that function is
+called when component is destroyed.
 
 `onDestroy` - runs when component is destroyed.
 
@@ -253,7 +253,7 @@ is called when component is destroyed.
 `tick` - returns a promise that resolves as soon as any pending state changes have been applied to
 the DOM (or immediately if no pending state changes).
 
-# Stores
+## Stores
 
 Stores should be used when application state exists outside of components.
 
@@ -349,7 +349,7 @@ Writable stores can be bound. The `set` method will be called on change:
 <input bind:value={$name}>
 ```
 
-# Classes
+## Classes
 
 HTML classes are another attribute on an element. Svelte provides shortcuts for common use cases:
 
@@ -361,7 +361,7 @@ HTML classes are another attribute on an element. Svelte provides shortcuts for 
 <div class:big></div> <!-- same as above -->
 ```
 
-# Component Composition
+## Component Composition
 
 The `<slot>` element is used for children of components. For example:
 
@@ -409,7 +409,7 @@ Slots can have props. It's useful to pass data from a component back to its pare
 </Box>
 ```
 
-# Context API
+## Context API
 
 Context is used to pass reactive data between components and component hierarchies. It's useful
 when you have shared data between a lot of components and don't want to pass via props. While stores
@@ -430,7 +430,7 @@ const context = getContext(key);
 context.getMap();
 ```
 
-# Special Elements
+## Special Elements
 
 `<svelte:self>` - refers to the current component, useful for recursive components. Use the `this`
 prop to change its constructor/type.
@@ -443,7 +443,7 @@ prop to change its constructor/type.
 
 `<svelte:options>` - can be used to specify compiler options.
 
-# Module Context
+## Module Context
 
 All `<script>` tags in components are locally scoped. Sometimes you'll need to have shared scope:
 
@@ -455,6 +455,6 @@ All `<script>` tags in components are locally scoped. Sometimes you'll need to h
 
 When multiple components are in the same context, they all share the `current` variable.
 
-# Debugging
+## Debugging
 
 Use `{@debug var1, var2, var3, ...}` to trigger the debugger every time the values change.

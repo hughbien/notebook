@@ -4,20 +4,20 @@ Lesa Snider has written a complete guide to Photoshop CS5 for beginners in this 
 covers most of the features available in Photoshop which is a good foundation for users to build
 upon. It also covers some techniques used to solve common problems (ie. correcting color/lighting).
 
-# Photoshop CS5 Guided Tour
+## Photoshop CS5 Guided Tour
 
 Photoshop comes with a few different views, use 'Window -> Application Frame' to toggle between
 them. There's the classic floating-window frame and the new application-frame which has one window.
 
 The application frame consists of:
 
-* Tools panel - list of tools available in Photoshop
-* Application bar - minimize, maximize, etc...
-* Options bar - options for current active tool you're using
-* Document tabs - work on multiple documents at once
-* Live Workspaces - configure placement of panels
-* Panels - commonly used features in Photoshop
-* Document window - the actual image you're working with
+- Tools panel - list of tools available in Photoshop
+- Application bar - minimize, maximize, etc...
+- Options bar - options for current active tool you're using
+- Document tabs - work on multiple documents at once
+- Live Workspaces - configure placement of panels
+- Panels - commonly used features in Photoshop
+- Document window - the actual image you're working with
 
 It's easier to select tools using keyboard shortcuts. Some tools actually have more than one kind,
 for example the Gradient or Sold fill. Hit 'G' once to select the tool or hit 'Shift-G' to cycle
@@ -29,7 +29,7 @@ between the two.
 Use 'Cmd-Option-Z' to undo actions or 'Cmd-Shift-Z' to redo actions. If you need to undo every
 action since opening this file, use 'File -> Revert'.
 
-# Opening, Viewing, Saving Files
+## Opening, Viewing, Saving Files
 
 Use 'Cmd-N' to create a new document. You'll then input the size, resolution, and color profile.
 Most of the time this will be RGB. Be sure to set the correct background contents also (most of the
@@ -38,9 +38,9 @@ time this will be transparent).
 To save a file use 'File -> Save' or 'Cmd-S'. Use 'File -> Save As' or 'Shift-Cmd-S' to save as a
 different filename or format.
 
-* JPEG is a good format which takes up little space at the price of quality
-* GIF is popular for animations, transparent backgrounds, or images which use little colors
-* PNG has true transparency, a wide range of colors, and higher quality images
+- JPEG is a good format which takes up little space at the price of quality
+- GIF is popular for animations, transparent backgrounds, or images which use little colors
+- PNG has true transparency, a wide range of colors, and higher quality images
 
 It's always a good idea to save your document as PSD so you can edit it later. When you're satisfied
 with your changes, you can export it to the file type you want.
@@ -73,19 +73,19 @@ Guides, Grids, and Slices'.
 Photoshop has a Ruler tool to measure the distance between two objects. It's grouped with the
 eyedropper (Shift-I).
 
-# Layers & Nondestructive Editing
+## Layers & Nondestructive Editing
 
 **Destructive** editing means you're changing your original image. **Non-destructive** editing means
 you're not changing the original image and can go back at anytime. To do non-destructive editing,
 you use **layers** - a set of transparencies stacked on top of each other to form a whole image.
 
-* Image layers - pixel based
-* Type layers - used for text
-* Shape layers - creates vector-based shapes
-* Fill layers - changes or adds color to an image
-* Adjustment layers - adjusts the layers below it
-* Smart Objects - a container which imports an external source
-* 3D/Video layers - for importing video or other special sources
+- Image layers - pixel based
+- Type layers - used for text
+- Shape layers - creates vector-based shapes
+- Fill layers - changes or adds color to an image
+- Adjustment layers - adjusts the layers below it
+- Smart Objects - a container which imports an external source
+- 3D/Video layers - for importing video or other special sources
 
 Right-click on a portion of your image to get a list of layers in the area that you clicked. When
 you do actions in Photoshop, it only affects the currently selected layer. The highlighted layer in
@@ -117,10 +117,10 @@ You can link two or more layers so that they don't separate. For better protecti
 edits, you can also lock down layers by clicking on the lock icon in the Layers panel. There are 4
 types of locks:
 
-* Lock transparent pixels
-* Lock image pixels
-* Lock position
-* Lock all
+- Lock transparent pixels
+- Lock image pixels
+- Lock position
+- Lock all
 
 You can organize your layers into groups. Click the folder icon in the layers panel to create a new
 group. Or select your layers first and hit 'Cmd-G'.
@@ -154,49 +154,49 @@ also add/subtract to a mask using color ranges from this panel.
 
 **Styles** can be added to layers to add pre-made effects. Some styles include:
 
-* outer/inner shadows
-* inner/outer glows
-* inner bevel
-* pillow emboss
-* satin
-* color/gradient overlay
-* pattern overlay
-* stroke (borders)
+- outer/inner shadows
+- inner/outer glows
+- inner bevel
+- pillow emboss
+- satin
+- color/gradient overlay
+- pattern overlay
+- stroke (borders)
 
 Just select a layer and click on the 'Add a layer style' button at the bottom of the Layers panel to
 add one. Option drag a style to move it from one layer to another. Ctrl-click a style to see other
 options (disable, copy, delete...)
 
-# Selections
+## Selections
 
 Selections let you perform actions on a certain portion of your image or layer, including:
 
-* filling in with a solid color or gradient
-* adding an outline
-* moving it around
-* resize or transforming
-* creating a mask
+- filling in with a solid color or gradient
+- adding an outline
+- moving it around
+- resize or transforming
+- creating a mask
 
 When a selection is made, the view on your screen is called **marching ants**. You'll see these
 marching ants surrounding the area you selected.
 
 Some shortcuts for selections are:
 
-* Select all with 'Cmd-A'
-* Deselect with 'Cmd-D'
-* Reselect with 'Cmd-Shift-D' or just use undo
-* Inverse selection with 'Cmd-Shift-I'
-* Load layer as selection by Cmd-clicking the layer's thumbnail image
-* Select all layers with 'Cmd-Option-A'
-* Deselect layers with 'Select -> Deselect Layers'
-* Similar layers will select all of the same layer types 'Select -> Similar'
+- Select all with 'Cmd-A'
+- Deselect with 'Cmd-D'
+- Reselect with 'Cmd-Shift-D' or just use undo
+- Inverse selection with 'Cmd-Shift-I'
+- Load layer as selection by Cmd-clicking the layer's thumbnail image
+- Select all layers with 'Cmd-Option-A'
+- Deselect layers with 'Select -> Deselect Layers'
+- Similar layers will select all of the same layer types 'Select -> Similar'
 
 Hit 'M' to get the Marquee tool and 'Shift-M' to cycle between them. You can use the options bar to
 add/subtract from a selection or you can use keyboard shortcuts:
 
-* Hold 'Shift' to add to a selection
-* Hold 'Option' to subtract from a selection
-* Hold 'Shift-Option' to intersect with a selection
+- Hold 'Shift' to add to a selection
+- Hold 'Option' to subtract from a selection
+- Hold 'Shift-Option' to intersect with a selection
 
 **Feathering** means making the border of your selection more transparent so it blends it better.
 **Anti-alias** smooths the color transition at the border. Use the **Style** option to restrain to a
@@ -235,17 +235,17 @@ The Magnetic Lasso will attempt to guess the curves of your selection using the 
 When you're finished making a selection, you can refine it further using 'Cmd-Option-R' or 'Select
 -> Refine Edge'. You can tweak options, Adobe recommends doing it in this order:
 
-* Smart Radius to automatically determine soft/hard edges
-* Radius is the size of the selection
-* Refine Radius to fine-tune your selection even more
-* Erase Refinements if too much background is included
-* Smooth to make your edges look less jagged
-* Feather to blur the edges
-* Contract to sharpen the edges
-* Shift Edge to make your selection smaller (tighten it)
-* Decontaminate Color to prevent **edge halos**, which will attempt to replace the edge colors with
+- Smart Radius to automatically determine soft/hard edges
+- Radius is the size of the selection
+- Refine Radius to fine-tune your selection even more
+- Erase Refinements if too much background is included
+- Smooth to make your edges look less jagged
+- Feather to blur the edges
+- Contract to sharpen the edges
+- Shift Edge to make your selection smaller (tighten it)
+- Decontaminate Color to prevent **edge halos**, which will attempt to replace the edge colors with
   other colors nearby
-* Output To to determine what to do with the result
+- Output To to determine what to do with the result
 
 To create a border selection, use 'Select -> Modify'. Transform a selection by choosing 'Select ->
 Transform Selection'.
@@ -258,7 +258,7 @@ reload it.
 
 To add a **Stroke** to an image, make a selection and then choose 'Edit -> Stroke'.
 
-# Control Colors with Channels
+## Control Colors with Channels
 
 **Channels** are storage containers for all of your image's color information. Eyes are sensitive to
 different wavelengths which produces different colors.
@@ -269,7 +269,8 @@ overlap, you see white.
 
 **Subtractive color system** uses a combination of light that's reflected ( which you see) and light
 that's absorbed (which you don't see). This is how printed color works using cyan + magenta + yellow
-+ black, all of which absorb light. The paper the ink is printed on is a reflective surface.
+
+- black, all of which absorb light. The paper the ink is printed on is a reflective surface.
 
 Cyan ink absorbs red light and reflects green/blue light back to you, creating the cyan color. A mix
 of all cyan/magenta/yellow absorbs most of the primary colors - reflecting back dark brown.
@@ -311,7 +312,7 @@ from an image:
 You can lighten/darken a channel temporarily to make a difficult selection. Select a channel, make a
 copy of it, then choose 'Image -> Apply'. Choose either 'Screen' to lighten or 'Multiply' to darken.
 
-# Cropping, Resizing, and Rotating
+## Cropping, Resizing, and Rotating
 
 **Cropping** means eliminating distracting elements in an image by cutting away unwanted bits around
 the edges. Press 'C' to get the crop tool and drag it across the screen to crop your image. CS5
@@ -341,22 +342,22 @@ image looks identical to an 850 ppi image.
 
 To resize an image, choose 'Image -> Image Size' or hit 'Cmd-Opt-I':
 
-* Scale Styles determines if Photoshop should scale any layer styles like drop shadows
-* Constrain Proportions locks the aspect ratio
-* Resample Image is key to changing resolution without changing image quality. **Resampling** is the
+- Scale Styles determines if Photoshop should scale any layer styles like drop shadows
+- Constrain Proportions locks the aspect ratio
+- Resample Image is key to changing resolution without changing image quality. **Resampling** is the
   process Photoshop uses to resize your image by adding or subtracting pixels.
 
 Resampling is useful for images meant for monitors, you can lower the resolution without harming
 image quality. The methods available are:
 
-* Nearest neighbor looks at the closest neighboring pixel and copies it, it's useful to small file
+- Nearest neighbor looks at the closest neighboring pixel and copies it, it's useful to small file
   size (but has lowest image quality)
-* Bilinear averages the colors directly above/below and to the sides, its only advantage over the
+- Bilinear averages the colors directly above/below and to the sides, its only advantage over the
   next 3 methods is that it's fast
-* Bicubic is similar to bilinear, but it uses 2 pixels to each side
-* Bicubic Smoother will blur the new and old neighboring pixels to create a smoother effect. Adobe
+- Bicubic is similar to bilinear, but it uses 2 pixels to each side
+- Bicubic Smoother will blur the new and old neighboring pixels to create a smoother effect. Adobe
   recommends this for making images larger
-* Bicubic Sharper is similar to Bicubic but will soften the pixel's edges, Adobe recommends it for
+- Bicubic Sharper is similar to Bicubic but will soften the pixel's edges, Adobe recommends it for
   making images smaller
 
 If your image will be displayed on the web, you can compress it by choosing 'File -> Save for Web &
@@ -381,17 +382,17 @@ without effecting people in photos:
 menu, but just 'Edit -> Free Transform' will let you do all available transformations (or hit
 'Cmd-T').
 
-* Scale by dragging a handle, hold 'Option' to resize in all directions
-* Rotate by hovering over a handle until it turns into a curved cursor and drag
-* Skew/slant by holding 'Cmd-Shift' while dragging one of the sides
-* Distort by holding 'Cmd' while dragging a corner
-* Alter Perspective by holding 'Opt-Cmd-Shift' and dragging a corner
-* Warp by using the option bar 'Switch between free transform/warp'
-* Flip/rotate can be done via the menu with preset numbers
+- Scale by dragging a handle, hold 'Option' to resize in all directions
+- Rotate by hovering over a handle until it turns into a curved cursor and drag
+- Skew/slant by holding 'Cmd-Shift' while dragging one of the sides
+- Distort by holding 'Cmd' while dragging a corner
+- Alter Perspective by holding 'Opt-Cmd-Shift' and dragging a corner
+- Warp by using the option bar 'Switch between free transform/warp'
+- Flip/rotate can be done via the menu with preset numbers
 
 Apply a transformation again by choosing 'Edit -> Transform -> Again'.
 
-# Combining Images
+## Combining Images
 
 The easiest way to combine images is to copy the area you want and paste it into another image. You
 can do this with 'Cmd-C' and 'Cmd-V'. To copy from all available layers use 'Shift-Cmd-C'. To paste
@@ -407,36 +408,36 @@ transition can be made with a gradient mask.
 methods for you to use. You can set a layer's blend mode from the Layers panel. It's helpful to
 think of colors on a layer being made up of 3 parts:
 
-* Base color that you start out with that's already on the image
-* Blend color of another layer you're putting on top or brushing with
-* Result after mixing the base/blend colors
+- Base color that you start out with that's already on the image
+- Blend color of another layer you're putting on top or brushing with
+- Result after mixing the base/blend colors
 
 Photoshop categorizes its blend mode based on the mode's neutral color - the color that causes no
 particular change.
 
 The blend modes are (use Shift-Opt prefix):
 
-* Normal - shows the pixels on top which blocks bottom pixels (N)
-* Dissolve - turns semi-transparent pixels into spray of dots (I)
-* Darken Modes will darken or **burn** your image, white is neutral * Darken - keeps the darkest of
+- Normal - shows the pixels on top which blocks bottom pixels (N)
+- Dissolve - turns semi-transparent pixels into spray of dots (I)
+- Darken Modes will darken or **burn** your image, white is neutral * Darken - keeps the darkest of
   the base/blend colors and combines (K) * Multiply - increases the base color by the blend color
   (M) * Color Burn - darkens by increasing contrast, useful for intensifying dull backgrounds in
   photos (B) * Linear Burn - combo of Multiply/Color Burn, darkens by decreasing brightness which
   produces the darkest colors. Great for grungy, textured collages (A)
-* Lighten Modes will lighten or **dodge** your image, black is neutral * Lighten - keeps the
+- Lighten Modes will lighten or **dodge** your image, black is neutral * Lighten - keeps the
   lightest of the base/blend colors and combines (G) * Screen - multiplies the opposite of the blend
   and base colors like bleach, useful for when images are too dark or underexposed (S) * Color Dodge
   - decreases contrast, tends to turn light pixels solid white and dark pixels on your image stay
   the same (D) * Linear Dodge - increases brightness, combination of screen/color dodge (W) *
   Lighter Color - compares base/blend and keeps lightest pixels
-* Lighting Modes do darkening and lightening to increase contrast, and have a neutral of 50% gray *
+- Lighting Modes do darkening and lightening to increase contrast, and have a neutral of 50% gray *
   Overlay - color > 50% gray ? color * base : color * 1/base (O) * Soft Light - equivalent of
   shining a soft light, making bright areas brighter and dark areas darker (F) * Hard Light -
   similar to Overlay but uses Multiply/Screen for dark/light pixels respectively (H) * Vivid Light -
   applies Color Burn/Dodge to dark/light pixels respectively (V) * Linear Light - applies Linear
   Burn/Dodge to dark/light pixels (J) * Pin Light - applies Lighten/Darken (Z) * Hard Mix - reduces
   range of colors to look flat like a cartoon (L)
-* Hue Modes relate to color and luminance (brightness) values, they're extremely practical to
+- Hue Modes relate to color and luminance (brightness) values, they're extremely practical to
   intensify, change, or add to colors * Hue - keeps lightness/saturation of base colors and adds the
   hue of the blend color. Useful for changing object's color without changing how light/dark it is
   (U) * Saturation - keeps luminance and hue of base color and picks up the saturation of the blend
@@ -482,7 +483,7 @@ image. This is useful for placing textures onto skin or other objects:
 13. Add a layer mask to areas you don't want to show
 14. Change the map's blend mode to 'Multiply'
 
-# Draining, Changing, Adding Color
+## Draining, Changing, Adding Color
 
 **Desaturating** means draining the color for your image. In Photoshop, use 'Image -> Adjustments ->
 Desaturate' to turn your image black/white.
@@ -576,7 +577,7 @@ to determine where to place the gradient:
 3. Edit the gradient's color stops
 4. Change the layer's blend mode to Color to only affect hue
 
-# Correcting Color/Lighting
+## Correcting Color/Lighting
 
 **Shadows** are created when light is blocked. **Highlights** represents the lightest or brightest
 parts of your image. **Midtones** are what fall between the two extremes.
@@ -610,32 +611,32 @@ Adjustments -> Photo Filter or use the Adjustment layer.
 
 Photoshop has some tools to automagically fix lighting issues also:
 
-* Auto Tone adds more contrast to brighten your image. Use 'Shift-Cmd-L' or click the Levels/Curves
+- Auto Tone adds more contrast to brighten your image. Use 'Shift-Cmd-L' or click the Levels/Curves
   button on the Adjustments panel then Option-Click the Auto button. Choose Enhance Per Channel
   Contrast and click OK.
-* Auto Contrast will adjust your contrast without affecting colors. It's useful for a little boost
+- Auto Contrast will adjust your contrast without affecting colors. It's useful for a little boost
   in contrast - but will keep flat images flat. Use 'Opt-Shift-Cmd-L' or use the Adjustment panel's
   Levels button, Opt-Click Auto, and choose Enhance Monochromatic Contrast algorithm.
-* Shadows/Highlights will quickly darken shadows and lighten highlights. It's referenced later.
-* Equalize will turn your highlights white and shadows black. Choose Image -> Adjustments ->
+- Shadows/Highlights will quickly darken shadows and lighten highlights. It's referenced later.
+- Equalize will turn your highlights white and shadows black. Choose Image -> Adjustments ->
   Equalize.
-* Dodge/Burn tools will let you darken/lighten using a brush
-* Brightness/Contrast adjustment tools will adjust the brightness/contrast. Leave the legacy
+- Dodge/Burn tools will let you darken/lighten using a brush
+- Brightness/Contrast adjustment tools will adjust the brightness/contrast. Leave the legacy
   checkbox off, the new algorithm will detect which areas to brighten. Access it from your
   Adjustment panel (looks like the sun) and adjust the settings.
 
 Shadows/Highlights is the most useful and is for when your camera doesn't have flash or it failed to
 go off. Choose Image -> Adjustments -> Shadows/Highlights. Use the advanced options:
 
-* Set amount slider to 20 to 35% to avoid noise
-* Leave tonal width to 50%, which tells Photoshop which shadows to adjust. A low number means
+- Set amount slider to 20 to 35% to avoid noise
+- Leave tonal width to 50%, which tells Photoshop which shadows to adjust. A low number means
   Photoshop will only adjust the darker shadows.
-* Increase Shadows section's Radius slider to 250 to 300 px. This algorithm works by analyzing the
+- Increase Shadows section's Radius slider to 250 to 300 px. This algorithm works by analyzing the
   surrounding pixels of shadows. This setting tells Photoshop how big the neighborhood is.
-* Set Color Correction to 0 to prevent messing with colors
-* Leave Midtone Contrast at 0
-* Leave the black clip and white clip set to 0.01%
-* Click 'Save as Default'
+- Set Color Correction to 0 to prevent messing with colors
+- Leave Midtone Contrast at 0
+- Leave the black clip and white clip set to 0.01%
+- Click 'Save as Default'
 
 To get better results, Snider recommends running the Shadows/Highlights adjustment in Lab mode.
 Switch to it temporarily with Image -> Mode -> Lab Color. Don't flatten or rasterize. Choose Window
@@ -676,7 +677,7 @@ You can also make colors pop using Lab/blend mode:
 6. If necessary, lower the channel's opacity
 7. Switch back to RGB, choose Image -> Mode -> RGB
 
-# Photoshopping People
+## Photoshopping People
 
 The **Spot Healing Brush** (J) will look at the pixels outside the cursor's edge and blend them with
 the pixels inside. It's useful to get rid of moles or pimples. Press the [ or ] keys to resize your
@@ -714,7 +715,7 @@ effect by duplicating the layer. Adjust by lower opacity.
 
 Use the **Red Eye** tool (part of the healing brush set) to remove red eyes.
 
-# Art of Sharpening
+## Art of Sharpening
 
 If your image came from a digital camera or scanner, it needs sharpening. Sharpening improves your
 photo's focus.
@@ -727,17 +728,17 @@ standard but Smart Sharpen has mostly replaced it.
 
 Sharpening is a destructive process, so be sure to:
 
-* resize your image first
-* reduce any noise first (Filter -> Noise -> Reduce Noise), the settings are:
+- resize your image first
+- reduce any noise first (Filter -> Noise -> Reduce Noise), the settings are:
 
 Strength - increase if you have a lot of color or grayscale noise Preserve Details - to protect
 details in your image at the expense of noise Reduce Color Noise - increase to reduce color noise
 even more Sharpen Details - combines sharpening, resist using it (use Smart Sharpen) Remove JPEG
 Artifacts - if you're dealing with a compressed JPEG
 
-* sharpen your image on a duplicate layer
-* change the sharpened layer's blend mode to Luminosity
-* sharpen your image a little bit, multiple times
+- sharpen your image on a duplicate layer
+- change the sharpened layer's blend mode to Luminosity
+- sharpen your image a little bit, multiple times
 
 The unsharp mask is easy to use:
 
@@ -747,21 +748,21 @@ The unsharp mask is easy to use:
 
 Some options in sharpening:
 
-* Amount determines how much lighter/darker to turn light/dark pixels
-* Radius determines how many pixels Photoshop will look at
-* Threshold controls how different neighbor pixels have to be for edges
+- Amount determines how much lighter/darker to turn light/dark pixels
+- Radius determines how many pixels Photoshop will look at
+- Threshold controls how different neighbor pixels have to be for edges
 
 Some general guidelines:
 
-* Soft stuff like flowers or babies don't need much sharpening. Amount should be around 150%, Radius
+- Soft stuff like flowers or babies don't need much sharpening. Amount should be around 150%, Radius
   to 1, and Threshold to 10.
-* Portraits need little sharpening, to make eyes stand out you can set Amount to 75%, Radius to 2,
+- Portraits need little sharpening, to make eyes stand out you can set Amount to 75%, Radius to 2,
   and Threshold to 3.
-* Objects, landscapes, and animals are tough to sharpen because there aren't any real edges. Try
+- Objects, landscapes, and animals are tough to sharpen because there aren't any real edges. Try
   Amount 120%, Radius 1, and Threshold 3.
-* Max sharpening for buildings, cars, or anything with edges: Amount 65%, Radius 4, Threshold 3.
-* Everyday sharpening: Amount 85%, Radius 1, Threshold 3
-* Sharpening for Web (or downsized image): Amount 200%, Radius 3, Threshold 0
+- Max sharpening for buildings, cars, or anything with edges: Amount 65%, Radius 4, Threshold 3.
+- Everyday sharpening: Amount 85%, Radius 1, Threshold 3
+- Sharpening for Web (or downsized image): Amount 200%, Radius 3, Threshold 0
 
 The smart sharpen filter is a bit more difficult to use:
 
@@ -769,16 +770,16 @@ The smart sharpen filter is a bit more difficult to use:
 2. Choose Filter -> Sharpen -> Smart Sharpen
 3. You'll have tons of options including:
 
-* Remove what kind of blurs to reduce. Gaussian is basic and what Unsharp
+- Remove what kind of blurs to reduce. Gaussian is basic and what Unsharp
      Mask uses.  Lens should be picked in image has a lot of noise.  Motion if
      your subject in the photo was moving and blurry.
-* Angle - if you used Motion Blur, set the angle the blur is occurring at * More Accurate - more
+- Angle - if you used Motion Blur, set the angle the blur is occurring at * More Accurate - more
 precise sharpening at a time cost * Fade Amount - reduce amount of sharpening on shadows/highlights
-* Tonal Width - control which highlights/shadows to sharpen
+- Tonal Width - control which highlights/shadows to sharpen
 
 Use a mask to sharpen only a portion of a layer.
 
-# Painting in Photoshop
+## Painting in Photoshop
 
 Snider starts by teaching us the basics of color theory, the foundation of painting in Photoshop.
 
@@ -810,15 +811,16 @@ The Color panel is a more concise way to pick your colors. Choose Window -> Colo
 
 The Brush (B) tool has tons of options:
 
-* Tool presets let you save settings to re-use them
-* Brush Preset picker has built-in brushes
-* Brush Panel lets you customize your brushes in CS5
-* Mode is the blend mode similar to layers. It contains two extra ones:
+- Tool presets let you save settings to re-use them
+- Brush Preset picker has built-in brushes
+- Brush Panel lets you customize your brushes in CS5
+- Mode is the blend mode similar to layers. It contains two extra ones:
 
 Behind mode lets you brush behind the current layer and Transparent mode
-* Opacity controls transparency of your strokes
-* Flow controls how much paint to place onto your layer per stroke
-* Airbursh option makes your brush behave like a spray can
+
+- Opacity controls transparency of your strokes
+- Flow controls how much paint to place onto your layer per stroke
+- Airbursh option makes your brush behave like a spray can
 
 CS5 saw the introduction of the Mixer Brush - it lets you brush over a previous stroke to mix colors
 just like real life.
@@ -845,46 +847,46 @@ Choose "Faux Finish Brushes" or any other types from the popup menu.
 The Brush panel gives you amazing customization abilities. Choose Window -> Brush. The categories
 are:
 
-* Brush Tip Shape - lets you edit the Size, Flip X, Flip Y, Angle, Roundness, Hardness, or Spacing
+- Brush Tip Shape - lets you edit the Size, Flip X, Flip Y, Angle, Roundness, Hardness, or Spacing
   (amount of space between brush marks when you stroke)
-* Shape Dynamics - natural/realistic vs solid/perfect brush marks. Size Jitter and Control controls
+- Shape Dynamics - natural/realistic vs solid/perfect brush marks. Size Jitter and Control controls
   how much the size of brush marks vary. Angle Jitter and Control controls angle variation and
   Roundness Jitter/Control is roundness variation.
-* Scattering - create random marks around your brush as you stroke. Scatter and Control is how much
+- Scattering - create random marks around your brush as you stroke. Scatter and Control is how much
   to distribute your marks. Count and Count Jitter/ Control are used to color the numbers of marks.
-* Texture - apply a repeating pattern to your brushstroke which makes it look textured. You'll have
+- Texture - apply a repeating pattern to your brushstroke which makes it look textured. You'll have
   to load most of them (explained below). Invert will invert light/dark points so a repeating stroke
   will act differently. Scale controls the size of the pattern. Texture Each Tip to apply the
   texture to each brush mark within the stroke rather than replacing. Mode for blend mode. Depth
   controls how much paint seeps into the texture.
-* Dual Brush - combine two brush tips. Mode for blend mode. Diameter controls the size of the tip.
+- Dual Brush - combine two brush tips. Mode for blend mode. Diameter controls the size of the tip.
   You can also control Spacing, Scatter, and Count.
-* Color Dynamics - controls variety of color within your strokes. There's Foreground/Background
+- Color Dynamics - controls variety of color within your strokes. There's Foreground/Background
   Jitter Control, Hue Jitter, Saturation Jitter, Brightness Jitter, and Purity.
-* Transfer - these are the extra customizations you can make. There's Opacity, Flow, Wetness, and
+- Transfer - these are the extra customizations you can make. There's Opacity, Flow, Wetness, and
   Mix.
-* Some other options are Noise for random textures onto tips, Wet Edges, Airbrush, Smoothing, and
+- Some other options are Noise for random textures onto tips, Wet Edges, Airbrush, Smoothing, and
   Protect Texture.
 
 Load textures by clicking the down array inside the Texture preview in your Brush panel.
 
 Some suggested customizations by Snider are:
 
-* Round, hard-edged: 25% opacity, 0% spacing, Size Jitter = Pen Pressure for shading, blocking in
+- Round, hard-edged: 25% opacity, 0% spacing, Size Jitter = Pen Pressure for shading, blocking in
   color, and sketching
-* Rough-edged: 25% opacity, 0% spacing, Maybe Flow Jitter = Pen Pressure for shading, adding
+- Rough-edged: 25% opacity, 0% spacing, Maybe Flow Jitter = Pen Pressure for shading, adding
   texture, making hair
-* Rough brush: 30% opacity, 0% spacing, Angle Jitter = 20%, Control = off for adding texture and
+- Rough brush: 30% opacity, 0% spacing, Angle Jitter = 20%, Control = off for adding texture and
   shading
-* Small dot brush: 30% opacity, 0% spacing, Size Jitter = Pen Pressure, Opacity = Pen Pressure for
+- Small dot brush: 30% opacity, 0% spacing, Size Jitter = Pen Pressure, Opacity = Pen Pressure for
   making hair, shading
-* Round rough-edged brush: 100% opacity, 20-25% spacing, Size Jitter = Pen Pressure, Opacity Jitter
+- Round rough-edged brush: 100% opacity, 20-25% spacing, Size Jitter = Pen Pressure, Opacity Jitter
   and Flow Jitter = Pen Pressure for shading/block coloring
-* Textured round brush: 30% opacity, 0% spacing, Flow Jitter = Pen Pressure for adding texture and
+- Textured round brush: 30% opacity, 0% spacing, Flow Jitter = Pen Pressure for adding texture and
   shading
-* Textured round brush: 100% opacity, 0% spacing, Size Jitter = Pen Pressure, Flow Jitter = Pen
+- Textured round brush: 100% opacity, 0% spacing, Size Jitter = Pen Pressure, Flow Jitter = Pen
   Pressure for sketching, creating line art, and adding fine details
-* Scattered spot brush: 70% opacity, 25% spacing, Scatter = 20%, Size Jitter = Pen Pressure,
+- Scattered spot brush: 70% opacity, 25% spacing, Scatter = 20%, Size Jitter = Pen Pressure,
   Opacity/Flow Jitter = Pen Pressure for adding texture
 
 You can create a new brush by:
@@ -898,7 +900,7 @@ You can create a new brush by:
 6. In the options bar, select your new brush from the Brush menu and open the Brush panel
 7. Customize and save your brush
 
-# Drawing with Vector Tools
+## Drawing with Vector Tools
 
 Photoshop lets you set down points to make a path, which can be used to create vector objects
 (lines, circles, squares, other shapes). These objects are then infinitely tweak-able. You can use
@@ -926,12 +928,12 @@ any anchor point to convert it.
 
 Some tips:
 
-* Exaggerate curves by dragging one side of the control handle in the opposite direction of the
+- Exaggerate curves by dragging one side of the control handle in the opposite direction of the
   path.
-* The length of the control handle determines the depth of the curve.
-* To create an open path, just hit Esc. To create a close path, hover your mouse above the first
+- The length of the control handle determines the depth of the curve.
+- To create an open path, just hit Esc. To create a close path, hover your mouse above the first
   anchor point and click.
-* You can add a control handle to anchor points by Opt-Clicking.
+- You can add a control handle to anchor points by Opt-Clicking.
 
 You can only have one working path at a time. Save your path using the Paths panel. Hit Return to
 hide the gray line so you don't accidentally edit it.
@@ -981,20 +983,20 @@ For a regular vector mask, create your vector shape first. Use the Paths drawing
 Cmd-click the layer you want to add a mask to and select "Add a layer mask". The mask is now
 infinitely resizable.
 
-# Artistic Text
+## Artistic Text
 
 Snider warns us about some typography offenses:
 
-* Overusing decorative fonts
-* Using too many fonts per design
-* Setting whole sentences in capital letters
-* Underlining text that's not a hyperlink
-* Centering large bodies of text
-* Misusing straight vs smart (curly) quotation marks
-* Misusing hyphens, en dashes, and em dashes. Hyphens combine words, en dashes are a substitute for
+- Overusing decorative fonts
+- Using too many fonts per design
+- Setting whole sentences in capital letters
+- Underlining text that's not a hyperlink
+- Centering large bodies of text
+- Misusing straight vs smart (curly) quotation marks
+- Misusing hyphens, en dashes, and em dashes. Hyphens combine words, en dashes are a substitute for
   to as in 10AM-11AM (Option-hyphen on Mac), em dashes are for abrupt changes in a sentence
   (Shift-Option-hyphen)
-* Creating ellipses with periods. Three periods have too much space in between, instead use Option-;
+- Creating ellipses with periods. Three periods have too much space in between, instead use Option-;
   on a Mac
 
 A **Glyph** is a unique graphical representation of a character. A collection of glyphs is called a
@@ -1009,15 +1011,15 @@ Microsoft and Adobe, it's the most compatible on all systems and a single file c
 
 There are too many font categories to list out, but Snider introduces us to these four:
 
-* Serif - these have little lines (serifs) extending from the main stroke that looks like feet to
+- Serif - these have little lines (serifs) extending from the main stroke that looks like feet to
   help lead the eye from one character to the next. They're great for large bodies of text due to
   high legibility. Glyphs tend to have a thick/thin stroke with transitions.
-* Sans serif - these are missing serifs and usually have a uniform stroke. They display well at
+- Sans serif - these are missing serifs and usually have a uniform stroke. They display well at
   small sizes and are ideal for headlines or web copy.
-* Slab serif - these have serifs, are usually thick, and have a uniform stroke. Use them to attract
+- Slab serif - these have serifs, are usually thick, and have a uniform stroke. Use them to attract
   attention like headlines.
-* Decorative - this category is for distinctive, eye-catching fonts.
-* Scripts - designed to look like they were hand written.
+- Decorative - this category is for distinctive, eye-catching fonts.
+- Scripts - designed to look like they were hand written.
 
 There are several font **styles** like bold, semi-bold, italic, or condensed. When they're included
 in the font it's known as native. Photoshop can fake a style for you, just set the style in the
@@ -1050,17 +1052,17 @@ surrounding dots).
 
 The options bar lets you format:
 
-* Type Tool Preset Picker - presets of saved font preferences. You can make a new preset by
+- Type Tool Preset Picker - presets of saved font preferences. You can make a new preset by
   selecting your options then clicking the disclosure triangle on this tool.
-* Text Orientation
-* Font Family
-* Font Style - native styles for the font family you selected
-* Font Size - use Photoshop -> Preferences -> Units & Rulers to switch units
-* Anti Aliasing - use none on small text to make it clean/sharp and strong or smooth on larger text
-* Alignment
-* Text Color
-* Create Warped Text
-* Character Panel - advanced formatting options
+- Text Orientation
+- Font Family
+- Font Style - native styles for the font family you selected
+- Font Size - use Photoshop -> Preferences -> Units & Rulers to switch units
+- Anti Aliasing - use none on small text to make it clean/sharp and strong or smooth on larger text
+- Alignment
+- Text Color
+- Create Warped Text
+- Character Panel - advanced formatting options
 
 **Leading** (rhymes with "bedding") controls the amount of blank space between two lines of text.
 **Kerning** refers to the amount of space between a pair of letters. **Tracking** is the space
@@ -1085,10 +1087,10 @@ hyphen. Reset Character will reset your formatting options (just in case).
 
 The paragraph panel has fewer options:
 
-* Justification
-* Indentation
-* Margin after paragraphs
-* Hyphenate
+- Justification
+- Indentation
+- Margin after paragraphs
+- Hyphenate
 
 Snider mentions how headers should have more spacing above it than below. This follows the rule of
 proximity to relate headers to its paragraphs.
@@ -1109,7 +1111,7 @@ You can use a photo or filter to add texture to text:
 It's useful to convert your type into a vector shape for further editing. To do this, select Layer
 -> Type -> Create Work Path or "Convert to Shape".
 
-# Filters
+## Filters
 
 If you convert a layer into a Smart Object, you can make filters run on their own layer - sometimes
 known as a **Smart Filter**. Not all filters run on Smart Objects (like Extract and Liquify). For
@@ -1120,16 +1122,16 @@ Copy a filter by Option-dragging them from one layer to another.
 
 The categories of filters are:
 
-* Artistic - make your image resemble paintings or cartoons
-* Blur
-* Brush Strokes - to create traditional fine art effects
-* Distort
-* Noise - add or remove grains
-* Pixelate
-* Render - deals with lighting
-* Sketch - adds a bit of texture to your image
-* Stylize - high contrast artistic filters (like making a sketch from an image)
-* Texture
+- Artistic - make your image resemble paintings or cartoons
+- Blur
+- Brush Strokes - to create traditional fine art effects
+- Distort
+- Noise - add or remove grains
+- Pixelate
+- Render - deals with lighting
+- Sketch - adds a bit of texture to your image
+- Stylize - high contrast artistic filters (like making a sketch from an image)
+- Texture
 
 Make a Lens Blur:
 
@@ -1173,20 +1175,20 @@ One of the fast filters is to create a darkened edge effect:
 2. Filter -> Lens Correction
 3. On Custom tab, adjust Amount and Midpoint
 
-# Photoshop and the Web
+## Photoshop and the Web
 
 This chapter is all about keeping your file sizes down and image quality up. You can do this by:
 
-* Adjusting the image's dimensions properly
-* Deciding on which file format to use
-* Compressing the file
+- Adjusting the image's dimensions properly
+- Deciding on which file format to use
+- Compressing the file
 
 Snider recommends these dimensions:
 
-* 800x600 for design or photo sample that won't be printed
-* 640x480 for emailing a photo
-* 320x240 for sending a gallery of photos
-* 100x133 for thumbnails or headshots
+- 800x600 for design or photo sample that won't be printed
+- 640x480 for emailing a photo
+- 320x240 for sending a gallery of photos
+- 100x133 for thumbnails or headshots
 
 Sometimes it's easier to resize images visually instead of with dimensions:
 
@@ -1199,9 +1201,9 @@ Sometimes it's easier to resize images visually instead of with dimensions:
 
 Snider recommends these formats:
 
-* JPEG for photos
-* GIF for images with solid blocks of colors or animations
-* PNG for images with transparent backgrounds or high quality images
+- JPEG for photos
+- GIF for images with solid blocks of colors or animations
+- PNG for images with transparent backgrounds or high quality images
 
 The Save for Web & Devices dialog is for saving and compressing images at the same time. It also
 gives you previews so you can monitor file size and quality.

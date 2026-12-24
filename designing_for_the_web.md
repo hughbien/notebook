@@ -3,7 +3,7 @@
 Mark Boulton teaches us techniques for designing websites that adhere to the principles of web
 design in this [web book](http://designingfortheweb.co.uk/book/index.php).
 
-# Getting Started
+## Getting Started
 
 Boulton explains the current state of web design and our roles within it.
 
@@ -31,7 +31,7 @@ You'll need to learn a large amount of technologies just to get started: HTML, C
 server-side scripting. But you shouldn't forget your area of speciality. In Boulton's case, it's
 applying graphic design to the modern web.
 
-# Research
+## Research
 
 Design is problem solving. The first step of problem solving is research. You must define the actual
 problem and discover possible solutions.
@@ -62,13 +62,13 @@ team and project.
 Ask questions, you need to understand the company you're working for and their product. Some
 questions you may ask:
 
-* Describe your product/service.
-* What are your 3 most important business goals?
-* Who is your target market?
-* What makes you better than your competition?
-* How do you market your product/service?
-* What are trends that might affect your product/service?
-* If you could communicate any single thing about your company, what would it be?
+- Describe your product/service.
+- What are your 3 most important business goals?
+- Who is your target market?
+- What makes you better than your competition?
+- How do you market your product/service?
+- What are trends that might affect your product/service?
+- If you could communicate any single thing about your company, what would it be?
 
 Do market research about the product or service. Learn their vocabulary. Keep up about their current
 events.
@@ -76,31 +76,31 @@ events.
 Ideas can come from anywhere: other products, unrelated fields, culture. Start with a single problem
 and generate your ideas from there:
 
->  We need to redesign our News service to appeal to a more global audience.
+> We need to redesign our News service to appeal to a more global audience.
 
 or
 
->  How do we engage in an older audience for our social networking product?
+> How do we engage in an older audience for our social networking product?
 
 Use the 4 Rs:
 
-* **Revolution** Take assumptions and reverse/remove them. Like a pub has 4 walls and a roof, but
+- **Revolution** Take assumptions and reverse/remove them. Like a pub has 4 walls and a roof, but
   what if it didn't have a roof?
-* **Re-Expression** Use a different point of view. Eg, what if you were 5 years old and your parents
+- **Re-Expression** Use a different point of view. Eg, what if you were 5 years old and your parents
   were buying you a booster seat - what would make it cooler?
-* **Related Worlds** Use ideas from a related world. Eg, what elements of gardening could be used to
+- **Related Worlds** Use ideas from a related world. Eg, what elements of gardening could be used to
   sell more recipe books?
-* **Random Links** Force connections between random worlds. Eg, a social networking website and a
+- **Random Links** Force connections between random worlds. Eg, a social networking website and a
   cactus...
 
 Refine your idea with AN. A.B.C.:
 
-* AN - Audience Need Who is the idea for? Will they want to use it? Better, will they need to?
-* A - Approach How are you going to implement it?
-* B - Benefit What's the benefit you're providing? Is there a competitive advantage?
-* C - Competition What's your place in the market?
+- AN - Audience Need Who is the idea for? Will they want to use it? Better, will they need to?
+- A - Approach How are you going to implement it?
+- B - Benefit What's the benefit you're providing? Is there a competitive advantage?
+- C - Competition What's your place in the market?
 
-# Typography
+## Typography
 
 Typefaces have defining characteristics which give them personality.
 
@@ -135,9 +135,9 @@ The most widely accepted classications are:
 
 Some classic and iconic typefaces:
 
-* VAG Rounded, developed by Volkswagen as a playful font
-* Meta, made as a corporate font. Serious and soulless.
-* Mrs. Eaves, redraw of Baskerville - elegant and lightweight.
+- VAG Rounded, developed by Volkswagen as a playful font
+- Meta, made as a corporate font. Serious and soulless.
+- Mrs. Eaves, redraw of Baskerville - elegant and lightweight.
 
 Typographic **hierarchy** will structure your document. To keep things simple, Boulton only talks
 about size and weight.
@@ -157,39 +157,43 @@ Roman, normal weight, italic, bold, bold italic, and small caps.
 There are two reasons to use a different weight: aesthetic problem which requires a visual indicator
 or content problem which dictates it. Boulton provides us with a roadmap to use when deciding fonts:
 
-          ___ roman lower case ___                <--- core set
-         /           |            \
-    small caps    full caps   italic lower case   <--- core set
-       |             |             |
-    sloped small     |        bold lower case
-      caps           |             |
-       |             |             |
-    bold caps   bold italic   swash and sloped
-       |        lower case       caps
-        \____________|____________/
-                     |
-              bold sloped caps
+```text
+      ___ roman lower case ___                <--- core set
+     /           |            \
+small caps    full caps   italic lower case   <--- core set
+   |             |             |
+sloped small     |        bold lower case
+  caps           |             |
+   |             |             |
+bold caps   bold italic   swash and sloped
+   |        lower case       caps
+    \____________|____________/
+                 |
+          bold sloped caps
+```
 
 Never moved in two steps. For example, don't move from roman lower case to bold italic lower case.
 
-    +-------------+----------------------------------------+
-    | Primary     | Roman Lower Case                       |
-    +-------------+----------------------------------------+
-    | Secondary   | Roman Upper Case                       |
-    |             | Roman Small Caps                       |
-    |             | Italic Lower Case                      |
-    +-------------+----------------------------------------+
-    | Tertiary    | True Italic (Cursive) Upper Case       |
-    |             | Sloped Small Caps                      |
-    |             | Bold Lower Case                        |
-    +-------------+----------------------------------------+
-    | Quanternary | False Italic (Sloped Roman) Upper Case |
-    |             | Bold Upper Case                        |
-    |             | Bold Small Caps                        |
-    |             | Bold Italic Lower Case                 |
-    +-------------+----------------------------------------+
-    | Quintary    | Bold Italic (Sloped Roman) Upper Case  |
-    +-------------+----------------------------------------+
+```text
++-------------+----------------------------------------+
+| Primary     | Roman Lower Case                       |
++-------------+----------------------------------------+
+| Secondary   | Roman Upper Case                       |
+|             | Roman Small Caps                       |
+|             | Italic Lower Case                      |
++-------------+----------------------------------------+
+| Tertiary    | True Italic (Cursive) Upper Case       |
+|             | Sloped Small Caps                      |
+|             | Bold Lower Case                        |
++-------------+----------------------------------------+
+| Quanternary | False Italic (Sloped Roman) Upper Case |
+|             | Bold Upper Case                        |
+|             | Bold Small Caps                        |
+|             | Bold Italic Lower Case                 |
++-------------+----------------------------------------+
+| Quintary    | Bold Italic (Sloped Roman) Upper Case  |
++-------------+----------------------------------------+
+```
 
 **Typesetting** is setting (written material) into type; arrangement of artistic parts so as to form
 a unified whole.
@@ -209,11 +213,13 @@ every 5th line.
 
 Lists should use **hanging bullets**. That is, the bullets should have negative text indent so that
 all text is vertically aligned:
-   
-      Lorem Ipsum
-    * First List Item
-    * Second List Item
-      Dolor Sit Amet
+
+```text
+  Lorem Ipsum
+* First List Item
+* Second List Item
+  Dolor Sit Amet
+```
 
 Pull quotes should follow the same convention and be hung to vertically align text so the reader can
 flow through more easily.
@@ -239,7 +245,7 @@ A few rules for printing:
 5. Don't use too much black, you'll waste ink.
 6. Always set type smaller than you think.
 
-# Color
+## Color
 
 There are two different types of primary colors: additive and subtractive.
 
@@ -273,32 +279,32 @@ anger in the West but good luck in the East.
 
 Non-Colors:
 
-* Black - death/mourning in West, authority, official. Should be used sparingly because of perceived
+- Black - death/mourning in West, authority, official. Should be used sparingly because of perceived
   weight. Users think black pages load faster than white ones.
-* White - simplicity, calming mood. Provides a base color which all other colors can work on.
+- White - simplicity, calming mood. Provides a base color which all other colors can work on.
 
 Primaries:
 
-* Red - hot, passion, demanding attention in West. Good fortune, wealth, purity in East. Tricky to
+- Red - hot, passion, demanding attention in West. Good fortune, wealth, purity in East. Tricky to
   use due to strength and vibrant. Often used as the accent color. Darken to burgundy to get a
   classier feel.
-* Blue - calm, soothing. Dark navy is official. With grey to elicit trust. Paler blue suggests
+- Blue - calm, soothing. Dark navy is official. With grey to elicit trust. Paler blue suggests
   youthfulness.
-* Yellow - cheerful, happiness. With red it's autumn. With green it's disease and illness. Has
+- Yellow - cheerful, happiness. With red it's autumn. With green it's disease and illness. Has
   highest contrast with black (good for warnings).
-* Green - nature, calmness, well-being. Vibrant when combined with red or black.
+- Green - nature, calmness, well-being. Vibrant when combined with red or black.
 
 Secondaries and Tertiaries:
 
-* Orange - hot but playful. Natural combo with green/brown.
-* Brown - nature. It's easy to replace black with brown.
-* Purple - royal color. Used with yellow/green for royalty/wealth. With red or orange to provide
+- Orange - hot but playful. Natural combo with green/brown.
+- Brown - nature. It's easy to replace black with brown.
+- Purple - royal color. Used with yellow/green for royalty/wealth. With red or orange to provide
   depth. Associated with mystery and imagination.
 
 Boulton suggests we start with a grayscale project. After we figure out the layout, typography, and
 tone - we can start adding color.
 
-# Layout
+## Layout
 
 The **Golden Section**, Golden Ratio, and Divine Proportion are all the same thing. A ratio of
 1.618. It occurs everywhere in nature and is often re-used by artists.

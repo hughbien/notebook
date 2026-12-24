@@ -4,20 +4,22 @@ By William B Irvine, this book is an introduction to Stoic philosophy. It's a pr
 to apply to your lifestyle. Having a framework to make decisions and act helps prevent you from
 living a bad life.
 
-# Philosophy Takes an Interest in Life
+## Philosophy Takes an Interest in Life
 
 Irvine walks us through the history of philosophy, which became popular sometime in the 6th century
 BC:
 
-* Pythagoras 570-500 BC in Italy
-* Thales 636-546 BC in Greece
-* Confucius 551-479 BC in China
-* Buddha 563-483 BC in India
+- Pythagoras 570-500 BC in Italy
+- Thales 636-546 BC in Greece
+- Confucius 551-479 BC in China
+- Buddha 563-483 BC in India
 
 It's not clear if each individual worked on their philosophy independently or if one influenced
 another. We can track down how Stoicism came to be:
 
-    Pythagoras -> ... -> Anaximander (Ionian branch) -> ... -> Socrates
+```text
+Pythagoras -> ... -> Anaximander (Ionian branch) -> ... -> Socrates
+```
 
 Socrates (469-399 BC) was important because he changed the focus of Western philosophy from external
 to internal. Philosophers before him concentrated on explaining the natural world around them - what
@@ -31,7 +33,7 @@ clothes they were wearing, were homeless, and learned to want next to nothing. C
 goal of living was to enjoy every pleasure and take advantage of every way to experience it.
 Stoicism ended up falling in between both ideals.
 
-# The First Stoics
+## The First Stoics
 
 Zeno was first a student of the Cynics. They pointed out how a statue, whose only function is to
 please the eye, could cost thousands - while flour, whose function is to keep us alive, can be
@@ -50,7 +52,7 @@ reasonable and to perform our social duty.
 > The goal of a Stoic is to be virtuous or to be reasonable and perform your
 > social duty.
 
-# Roman Stoicism
+## Roman Stoicism
 
 Whereas original Stoicism made its goal to attain virtue, the Romans changed it to be attaining
 tranquility. They advocate the absence of negative emotions like grief, anger, anxiety and they
@@ -65,7 +67,7 @@ Musonius said:
 
 > We should study philosophy, since how otherwise could we hope to live well?
 
-# Negative Visualization: What's the Worst That Can Happen?
+## Negative Visualization: What's the Worst That Can Happen?
 
 Don't fall into the trap of hedonistic adaptation where once a person gets what they aim for, they
 start having grander wants. This happens to lottery winners.
@@ -82,7 +84,7 @@ Seneca reminds us the impermanence of the world:
 
 > All things human are short-lived and perishable.
 
-# The Dichotomoy of Control: On Becoming Invincible
+## The Dichotomoy of Control: On Becoming Invincible
 
 Change your goals so they align with what's easily obtainable. Change your wants so that it's
 certainly obtainable.
@@ -104,7 +106,7 @@ If we internalize goals, they go from the first category to the last. Instead of
 match", change your goal to be "becoming a better tennis player". Instead of "getting a promotion",
 change your goal to be "becoming a better employee".
 
-# Fatalism: Letting Go of the Past and Present
+## Fatalism: Letting Go of the Past and Present
 
 The Stoics believed in fate. Irvine argues that they were fatalistic with respect to the past. Your
 actions have no effect on the past, so don't spend any time/energy on it. The past falls into the
@@ -118,7 +120,7 @@ This doesn't mean you're stuck with what you have. Stoics believe that you shoul
 perform your social duty. If you do that well, external circumstances may improve. Don't seek
 fortune and fame, but feel free to enjoy if it comes along as long as you don't get attached to it.
 
-# Self-Denial: On Dealing with the Dark Side of Pleasure
+## Self-Denial: On Dealing with the Dark Side of Pleasure
 
 Besides negative visualization, you can actually inflict negative things onto yourself (or deny
 pleasures). Seneca recommends we practice poverty.
@@ -133,32 +135,32 @@ Stoics advise us to:
 > Periodically engage in acts of voluntary discomfort and forgo opportunities
 > to experience pleasure.
 
-# Meditation: Watching Ourselves Practice Stoicism
+## Meditation: Watching Ourselves Practice Stoicism
 
 We should periodically meditate on:
 
-* events in our daily lives
-* how did you respond to those events?
-* how you should have responded?
+- events in our daily lives
+- how did you respond to those events?
+- how you should have responded?
 
 Irvine recommends us going through a checklist at bedtime:
 
-* are you practicing those psychological techniques?
-* are you performing negative visualization?
-* are you distinguishing between the trichotomy of controls?
-* are you internalizing goals?
-* are you concentrating on the future instead of the past/present?
-* are you practicing self-denial of pleasures?
+- are you practicing those psychological techniques?
+- are you performing negative visualization?
+- are you distinguishing between the trichotomy of controls?
+- are you internalizing goals?
+- are you concentrating on the future instead of the past/present?
+- are you practicing self-denial of pleasures?
 
 You can measure your signs of progress as a Stoic:
 
-* are your feelings still hurt often from others?
-* are you blaming, censoring, or praising others still?
-* are you boasting still?
-* are you blaming external events still?
-* are you experiencing negative emotions still?
+- are your feelings still hurt often from others?
+- are you blaming, censoring, or praising others still?
+- are you boasting still?
+- are you blaming external events still?
+- are you experiencing negative emotions still?
 
-# Duty: On Loving Mankind
+## Duty: On Loving Mankind
 
 According to Marcus the emperor:
 
@@ -170,7 +172,7 @@ Instead of lazily lying in bed, you should get up every morning to do your work.
 thanks, admiration, or sympathy for doing your work any more than a racehorse expects thanks for
 running a race. Stoics believe you should perform your social duty to earn tranquility.
 
-# Social Relations: On Dealing with Other People
+## Social Relations: On Dealing with Other People
 
 Seek friends who share your value and who are doing a better job at it than you. Vices are
 contagious, don't put up with people who constantly upset you.
@@ -178,19 +180,19 @@ contagious, don't put up with people who constantly upset you.
 If you find someone annoying, keep in mind that you must also annoy other people. This will teach
 you to be more patient.
 
-# Insults: On Putting Up with Put-Downs
+## Insults: On Putting Up with Put-Downs
 
 Insults create anger, a negative emotion that upsets tranquility. The Stoics created some techniques
 to deal with insults:
 
-* consider whether the insult is valid criticism
-* consider if it's just due to misinformation
-* if you don't respect the source of the insult, why bother getting upset over it? Stoics will
+- consider whether the insult is valid criticism
+- consider if it's just due to misinformation
+- if you don't respect the source of the insult, why bother getting upset over it? Stoics will
   become increasingly immune to other people's opinions of them
-* respond with self-deprecating humor to take the sting away
-* just ignore it
+- respond with self-deprecating humor to take the sting away
+- just ignore it
 
-# Grief: On Vanquishing Tears with Reason
+## Grief: On Vanquishing Tears with Reason
 
 Seneca wrote:
 
@@ -208,7 +210,7 @@ relationships).
 You can also reason grief away. For example, a death of a relative would cause grief. But the
 relative would want us to stop crying eventually.
 
-# Anger: On Overcoming Anti-Joy
+## Anger: On Overcoming Anti-Joy
 
 Seneca calls anger a "brief insanity" and a waste of precious time:
 
@@ -219,14 +221,14 @@ properly. But you should never experience it inwardly.
 
 Some advice for dealing with anger:
 
-* don't jump to conclusions
-* harden ourselves (don't coddle ourselves) so we're less likely to be angered by trivial matters
-* keep in mind things that anger us don't really harm us, but being angry could cause more harmful
+- don't jump to conclusions
+- harden ourselves (don't coddle ourselves) so we're less likely to be angered by trivial matters
+- keep in mind things that anger us don't really harm us, but being angry could cause more harmful
   effects
-* keep in mind that many things aren't important in the grand scheme
-* apologize for any outbursts and admit your mistakes
+- keep in mind that many things aren't important in the grand scheme
+- apologize for any outbursts and admit your mistakes
 
-# Personal Values: On Seeking Fame
+## Personal Values: On Seeking Fame
 
 Don't mistakenly pursue local or world fame. Don't seek popularity, recognition, or admiration. The
 price of fame is too high (it's difficult to get, it's out of our control, and it will upset us if
@@ -241,7 +243,7 @@ present and make the best of today.
 A technique to overcome seeking fame is to trigger disdain on purpose once in a while. For example,
 wear something considered ridiculous fashion.
 
-# Personal Values: On Luxurious Living
+## Personal Values: On Luxurious Living
 
 Wealth can get us luxuries and various pleasures, but won't bring us contentment or banish grief.
 Epictetus says:
@@ -255,21 +257,21 @@ pity the people who can't enjoy anything but "the best".
 
 Musonius advises us:
 
-* eat to live rather than live to eat
-* eat healthy foods that require little preparation
-* dress to protect your body, not to impress others
-* housing should be functional and no more (shelter from extreme weather)
+- eat to live rather than live to eat
+- eat healthy foods that require little preparation
+- dress to protect your body, not to impress others
+- housing should be functional and no more (shelter from extreme weather)
 
 Seneca advises us:
 
-* life's necessities are cheap and easily obtainable
-* eschew luxury and devote more time/energy to more worthwhile causes
-* acquire enough wealth to not descend into poverty
+- life's necessities are cheap and easily obtainable
+- eschew luxury and devote more time/energy to more worthwhile causes
+- acquire enough wealth to not descend into poverty
 
 If you have wealth, you don't need to renounce it. Stoics can enjoy it but do not get attached to
 it.
 
-# Exile: On Surviving a Change of Place
+## Exile: On Surviving a Change of Place
 
 Philosophers were often exiled in Roman times. Modern day exile would be along the lines of being
 sent to a nursing home or being required to move somewhere for work.
@@ -278,18 +280,18 @@ Musonius says:
 
 > happiness depends more on his values than where he resides
 
-# Old Age: On Being Banished to a Nursing Home
+## Old Age: On Being Banished to a Nursing Home
 
 Stoicism is suited for older age. We can appreciate our days more knowing that they are coming to an
 end. We can value the tranquility sought out more. We can also respect fatalism - there's nothing we
 can do to change our past so don't spend too much time worrying about it.
 
-# Dying: On a Good End to a Good Life
+## Dying: On a Good End to a Good Life
 
 Reasons to fear old age:
 
-* what comes after death or if anything comes after at all
-* fear that you mis-lived
+- what comes after death or if anything comes after at all
+- fear that you mis-lived
 
 A philosophy for life helps you in the second case. As old age comes, you won't fear that you
 mis-lived.
@@ -301,7 +303,7 @@ In Roman times, Stoics often took opposing views to people in power - often bein
 death. This is because they wanted to perform their social duty and did not fear death. They did not
 think a life in which nothing is worth dying for is worth living
 
-# On Becoming a Stoic: Start Now and Prepared to Be Mocked
+## On Becoming a Stoic: Start Now and Prepared to Be Mocked
 
 Having a philosophy of life simplifies everyday living by easing decision making. Just choose the
 ones more aligned by your philosophy's goals. Irvine argues that if you lack a philosophy, it's too
@@ -312,46 +314,46 @@ mocked.
 
 Some reasons to practice Stoicism:
 
-* experience fewer negative emotions like anger, grief, anxiety
-* enjoy tranquility
-* take pleasure in the simple things
+- experience fewer negative emotions like anger, grief, anxiety
+- enjoy tranquility
+- take pleasure in the simple things
 
-# The Decline of Stoicism
+## The Decline of Stoicism
 
 Stoicism mostly fell off the charts after the collapse of the Roman empire. It competed a bit with
 Christianity - but the religion offered an afterlife. Many people lived by Stoic ideals without
 actually being Stoics (like Henry Thoreau).
 
-# Stoicism Reconsidered
+## Stoicism Reconsidered
 
 Advice for seeking tranquility:
 
-* become self-aware and reflect how we respond to the day's events
-* use reasoning to overcome negative emotions
-* don't pursue wealth, but feel free to enjoy it if received (without clinging)
-* be careful about who you become friends with
-* unhappiness is caused by insatiability and things out of our control - use negative visualization
+- become self-aware and reflect how we respond to the day's events
+- use reasoning to overcome negative emotions
+- don't pursue wealth, but feel free to enjoy it if received (without clinging)
+- be careful about who you become friends with
+- unhappiness is caused by insatiability and things out of our control - use negative visualization
   and respect the trichotomy of control
 
-# Practicing Stoicism
+## Practicing Stoicism
 
 Some advice from the author for practicing Stoicism:
 
-* practice stealth Stoicism at first
-* don't try to master all techniques at once, do it one at a time
-* negative visualization is to daily living as salt is to cooking
-* humor is a great tool to use for response
-* experiment with voluntary discomfort
-* try yoga
-* simplify your lifestyle
+- practice stealth Stoicism at first
+- don't try to master all techniques at once, do it one at a time
+- negative visualization is to daily living as salt is to cooking
+- humor is a great tool to use for response
+- experiment with voluntary discomfort
+- try yoga
+- simplify your lifestyle
 
-# A Stoic Reading Program
+## A Stoic Reading Program
 
 Some essays to read by Seneca found in "Seneca: Dialogues and Essays":
 
-* On the Happy Life
-* On Tranquility of Mind
-* On the Shortness of Life
+- On the Happy Life
+- On Tranquility of Mind
+- On the Shortness of Life
 
 Another good book is Musonius's "The Roman Socrates".
 

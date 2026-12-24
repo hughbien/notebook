@@ -2,9 +2,9 @@
 
 Notes from Jason Scully's [Grappler's Guide](https://grapplersguide.com).
 
-# Closed Guard Bottom
+## Closed Guard Bottom
 
-## Concepts
+### Concepts
 
 If you have short legs and cannot physically close legs around opponent, don't play closed guard.
 Play open guard instead. If you can almost close your legs, lift your hips off the ground. It will
