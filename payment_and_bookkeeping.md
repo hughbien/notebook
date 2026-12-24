@@ -30,7 +30,7 @@ Parties involved:
   acquirer/issuer and is often referred to as payment rails
 - customer's bank (issuer, issuing bank)
 
-```mmd
+```mermaid
 sequenceDiagram
   participant Customer
   participant Merchant
@@ -77,7 +77,7 @@ a separate authorization/capture.
   The payment processor is responsible for processing payment which involves sending it to
   other participants. The PSP is the payment gateway and processor combined.
 
-```mmd
+```mermaid
 sequenceDiagram
   participant Customer
   participant Checkout as Merchant Checkout (browser side)

@@ -2,7 +2,7 @@
 
 [Anatomy Of The Swipe](https://www.academyoftheswipe.com) by Ahmed Siddiqui.
 
-```mmd
+```mermaid
 flowchart TD
   A[Customer] -->|swipes card| B[Merchant / POS Terminal]
   B -->|sends transaction data| C[Acquirer / Merchant's Bank]
