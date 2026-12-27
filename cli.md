@@ -417,6 +417,63 @@ calc                                         # start an interactive calculator s
 
 Useful when you want arbitrary-precision or exact calculations rather than normal shell arithmetic.
 
+## `AGENTS.md`
+
+**Summary:** A README for coding agents. Provides persistent instructions about how to work
+with a project. Standard Markdown with no required headings or fields.
+
+**Install:** Create `AGENTS.md` in the repository root or run `/init` inside Codex CLI to generate one.
+
+Homepage <https://agents.md/>
+
+Useful things to include:
+
+- Project structure and architecture
+- Build, test, lint, and formatting commands
+- Coding conventions and preferred libraries
+- Common mistakes and non-obvious behavior
+- Files that should never be modified
+- Commit and pull request conventions
+
+Example `AGENTS.md`:
+
+```markdown
+# Project instructions
+
+## Development
+
+- Run `make setup` to install dependencies.
+- Run `make check` before finishing changes.
+- Run `make test` to execute the full test suite.
+
+## Code style
+
+- Prefer the standard library.
+- Follow existing naming conventions.
+- Ask before adding dependencies.
+
+## Restrictions
+
+- Do not modify generated files.
+- Do not commit unless explicitly requested.
+```
+
+Agents load instructions in order:
+
+```text
+~/.codex/AGENTS.md              # personal defaults across all projects
+project/AGENTS.md               # repository-wide instructions
+project/src/AGENTS.md           # directory-specific instructions
+project/src/api/AGENTS.md       # more specific instructions
+```
+
+- Agents walk from the repository root down to the current working directory.
+- More specific instructions take precedence when rules conflict.
+- `AGENTS.override.md` replaces `AGENTS.md` in the same directory.
+
+Keep instructions concise. Focus on things the agent would otherwise get wrong.
+Update the file whenever you find yourself repeatedly correcting the same behavior.
+
 ## Summary
 
 ```text
