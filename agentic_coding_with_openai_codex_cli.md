@@ -10,15 +10,6 @@ opens with a staging bug in an unfamiliar Node service. During the investigation
 second defect, wrote a test and proposed a pull request. The engineer still had to decide whether
 both fixes belonged together and whether the evidence justified merging them.
 
-This guide assumes you can use a shell, read a diff and judge a test. Chapters 1-9 explain how to
-give one agent a task and set limits. Chapters 10-19 cover reuse, parallel work, cost and production
-controls. Chapters 20-24 apply those ideas in different codebases. Chapters 25-28 ask how to measure
-the results and organize a team around them.
-
-The examples below adapt the 2026 first edition. Check `codex --version`, `codex --help` and the
-relevant subcommand's help before relying on a flag, model name or default. Vaughan's experience
-with a particular release is a starting point for experiments in your own repository.
-
 ## Chapter 1: What Is Codex CLI?
 
 [Codex CLI](https://github.com/openai/codex) is an open-source terminal program that lets a model

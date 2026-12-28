@@ -10,16 +10,6 @@ idea from the first prompt in a terminal to automated code reviews and teams of 
 to practice throughout is deciding **what the next decision requires, who should make it and what
 evidence would show it was right**.
 
-The book assumes experience with Git, a shell, Python or TypeScript, environment variables,
-language models and retrieval. Have Claude Code access, Node.js and npm for HookHub, the Next.js
-project that ties together the early chapters. Later exercises use GitHub CLI, Actions, Cursor
-and Claude Desktop. Packt supplies a code bundle (chapter 12) and
-[color figures](https://packt.link/gbp/9781806022595).
-
-Commands and interface labels follow the March 2026 edition. The author draws on public material
-and his own experiments. Treat his accounts of internal prompts and routing as models of observed
-behavior. The compact practice exercises below adapt the book's examples.
-
 ## Chapter 1: Context Engineering
 
 **Context** is everything the model can use when it chooses its next action. The context window
@@ -1063,16 +1053,3 @@ If the browser is unavailable, the render check stays pending. In a fresh sessio
 before trusting the result. A worker that can resume without repeating the search or assuming an
 unrun check passed demonstrates all four strategies from chapter 1. Write the evidence, select
 what matters now, compress the history and isolate the investigation.
-
-## Chapter 12: Unlock Your Exclusive Benefits
-
-Packt's purchase verification gives you access to the complete example projects, useful when
-you want to compare a workshop result with the author's implementation. This edition also lists
-DRM-free PDF and EPUB copies, Packt Reader access and a seven-day library trial for eligible
-first-time users.
-
-If you bought directly from Packt, sign in and look under **Your Orders** for **Download Code**.
-Otherwise, choose the matching edition at [Packt Unlock](https://packtpub.com/unlock), sign in
-or create an account, and upload a PDF, PNG or JPG invoice up to 10 MB. Direct purchases need
-no invoice. If verification fails, check the edition and purchase record against
-[Packt's help page](https://www.packtpub.com/unlock-benefits/help).

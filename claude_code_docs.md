@@ -9,12 +9,6 @@ project, change files and run programs. Start with one change you can check. Giv
 a way to reproduce it and a boundary on what it may change. Then inspect the result in the same
 environment where the problem occurred.
 
-This guide groups the 238 pages in the
-[English documentation](https://code.claude.com/docs/llms.txt) into the eight main sections listed
-on December 26, 2026. The links lead to the full option tables, release history and troubleshooting
-steps. The examples use a small Python program that loses the leading zeros in customer IDs. Start
-here for the exercise, or jump to the decision you need.
-
 | If you want to... | Read |
 | --- | --- |
 | Delegate work or connect a tool | [Build with Claude Code](#build-with-claude-code) |

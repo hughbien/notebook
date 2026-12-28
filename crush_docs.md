@@ -7,14 +7,6 @@ what to try, and tools let it inspect files, run commands and propose edits. A s
 conversation and tool results together. You can switch models in the same session or start a
 separate one to keep two jobs apart.
 
-This guide covers the 54 pages in Charm's [documentation index](https://crush.charm.land/llms.txt)
-as of December 26, 2026. The examples follow a small Go program that counts lines in a file.
-
-**Check your version.** The [online manual](https://crush.charm.land/llms-full.txt) describes
-features that vary by build. In local checks, Crush v1.0.0 rejected `crush acp`, the hook flag
-`--on-error deny` and the `redact-secrets` option. Check `crush --version` and the relevant
-command's `--help` before relying on those features.
-
 | Task | Section |
 | --- | --- |
 | Choose a hosted or local model | [Providers](#providers) |
