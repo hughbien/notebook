@@ -50,23 +50,6 @@ elsewhere, pass the same `prefix` to the build and install commands. To detect d
 `./configure` before `make`. In a Git checkout, generate that script with Autoconf and
 `make configure`. Use `make install-release-doc` to skip building the docs locally.
 
-## Release notes
-
-The site's [release notes](https://jonas.github.io/tig/NEWS.html) run through **2.5.4**.
-Check `tig --version` if a shortcut behaves differently after an upgrade.
-
-- **2.5.x** added the reflog view and the `2` key for staging part of a change. From 2.5.2, pass
-  the directory as a separate argument to `-C`. In 2.5.4, Tig started using `.mailmap` by
-  default to group author aliases and added `TIG_EDITOR` for opening files.
-- **2.2 to 2.4** added XDG configuration paths and persistent Readline history. Since 2.2,
-  commands bound to keys run from the repository root, even if you started Tig in a subdirectory.
-- **2.0** changed many shortcuts and moved defaults into the system `tigrc`. Old configurations
-  may need angle brackets around special keys, such as `<Up>`.
-
-If an upgrade produces warnings about the system `tigrc`, try `TIGRC_SYSTEM='' tig` inside a
-repository. This uses the built-in defaults for that launch and still loads your personal
-settings. If the warnings disappear, compare the system file with the packaged defaults.
-
 ## tig(1)
 
 The [command-line reference](https://jonas.github.io/tig/doc/tig.1.html) describes how to pick
